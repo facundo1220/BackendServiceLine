@@ -1,5 +1,10 @@
 # Log de decisiones — Marco de referencia técnico de la solución
 
+> **Log en pausa desde el 17 de noviembre de 2026.** Por decisión del autor no se registran
+> decisiones nuevas mientras esté en curso la reescritura de la redacción de la tesis y del
+> expediente, porque el registro estaba costando más tiempo del que aportaba. Nada de lo escrito
+> se retira, y el log se retoma al cerrar esa reescritura.
+
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
 Fase 1 — dimensión de la solución · Sección 3.2 del documento
 
