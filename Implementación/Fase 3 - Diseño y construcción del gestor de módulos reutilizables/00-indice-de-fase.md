@@ -63,7 +63,7 @@ Cuatro insumos, todos existentes. Ninguno se vuelve a producir acá.
 | :-- | :-- | :-- |
 | Frontera funcional entre las fases | El índice de la Fase 2 | El núcleo y el punto de extensión son de la Fase 2; las operaciones de composición, consulta, actualización y remoción son de acá |
 | Puntos de extensión construidos y verificados | Los documentos de la Fase 2 | Contrato de operación y registro estático, los seis puertos del núcleo, los puertos técnicos del producto, el arreglo de módulos del registro, el tipo de activo del catálogo y la resolución de activos por identificador |
-| Revisión externa del artefacto | `Fase 4 .../Insumos/seguimiento-de-mejoras.md` | Nueve temas con su triage, separados en comprometidos y candidatos. No es un backlog: un candidato entra solo si un requisito lo sostiene |
+| Revisión externa del artefacto | `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` | Nueve temas con su triage, separados en comprometidos y candidatos. No es un backlog: un candidato entra solo si un requisito lo sostiene |
 | Requerimientos diferidos a esta fase | Fase 1, doc 06 | RF-06 a RF-09 y RF-11 a RF-13, más la mitad pendiente de RF-10, RNF-02 y RNF-06 |
 
 ---

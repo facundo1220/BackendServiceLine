@@ -1148,7 +1148,7 @@ Hay una razón más fuerte que el criterio. Desde **ADR-130**, incorporar el mó
 
 **Verificación (2026-11-02).** `check:push` en verde, código de salida 0, cero vulnerabilidades. Comprobado rompiéndolo, como pide **ADR-126**: cambiado `scope: 'persistence'` por `scope: 'store'` en la plantilla del adaptador, `verify:generation` falla con `The product did not declare which persistence adapter is bound.`
 
-**Traza.** RF-02, RNF-02, T-09, ADR-076, ADR-082, ADR-084, ADR-090, ADR-126, ADR-130, Fase 3 ADR-110, Doc 2 §8, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G1-b.
+**Traza.** RF-02, RNF-02, T-09, ADR-076, ADR-082, ADR-084, ADR-090, ADR-126, ADR-130, Fase 3 ADR-110, Doc 2 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-b.
 
 ---
 
@@ -1170,7 +1170,7 @@ La lectura tolera las dos formas. `derivedOperations` normaliza la lista: un ide
 
 **Verificación (2026-11-02).** `check:push` en verde. Tres pruebas nuevas en `status.operation.spec.ts`: una cuenta e informa, una comprueba que un producto sin `derivation` no dice nada de operaciones, y una lee un registro con la forma anterior y lo declara como tal.
 
-**Traza.** RF-02, RF-05, RF-08, RF-10, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §13, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G1-c.
+**Traza.** RF-02, RF-05, RF-08, RF-10, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §13, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
 
 ---
 
@@ -1332,7 +1332,7 @@ No es cosmético. El valor viaja al `project.json` y al README de todo producto 
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el archivo contra su esquema y la unicidad de sus identificadores; `check:commit` en verde con 220 pruebas. Ninguna prueba afirmaba los valores anteriores, lo que es parte del problema: el espacio de selección no tiene comprobación de que su Business Area sea una de las cinco. Agregarla exige que el archivo declare las cinco áreas, que es trabajo de la transcripción.
 
-**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 §11, Doc 2 §10, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 §11, Doc 2 §10, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
@@ -1375,7 +1375,7 @@ What this derivation produces
 
 Con un agregado nombrado de otro modo aparece además la fila `Bolsillo  (reference capability names it TermDeposit)`, y con el nombre sugerido esa fila no está. Respondida la confirmación con `no`, la operación informa `Nothing was written.` y el directorio del producto queda vacío, comprobado por prueba.
 
-**Traza.** RF-01, RF-02, RNF-01, RNF-02, T-14, ADR-081, ADR-082, ADR-083, ADR-129, Doc 4 §5, Doc 5 §2, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G5.
+**Traza.** RF-01, RF-02, RNF-01, RNF-02, T-14, ADR-081, ADR-082, ADR-083, ADR-129, Doc 4 §5, Doc 5 §2, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G5.
 
 ---
 
@@ -1403,7 +1403,7 @@ El caso de `Term Deposit` era directo: su Business Domain `Loans and Deposits` p
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el espacio de selección; `check:push` en verde con 224 pruebas y cero vulnerabilidades. La consulta quedó registrada en el insumo de P-06, con la URL de la vista y qué da y qué no da el portal.
 
-**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 §11, Doc 2 §10, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 §11, Doc 2 §10, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
