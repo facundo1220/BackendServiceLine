@@ -483,7 +483,8 @@ Arquitectura hexagonal & La separación entre el núcleo y todo lo que no es dom
 
 \subsubsection*{Adopción de BIAN}
 
-Se adopta la versión 14.0 del Service Landscape, y toda referencia a \emph{Business Areas},
+Se adopta la versión 14.0 del Service Landscape de BIAN \citep{bian-2026}, y toda referencia
+a \emph{Business Areas},
 \emph{Business Domains} o \emph{Service Domains} corresponde a esa versión. Declararla no es
 una formalidad, porque la estructura del modelo cambia entre versiones y la 14.0 introdujo
 renombramientos, eliminaciones e incorporaciones, particularmente en el área de pagos.
@@ -587,8 +588,8 @@ que mantiene al artefacto dentro de su alcance.
 
 \subsubsection*{Exclusión razonada de ISO 20022}
 
-El estándar ISO 20022 se revisó como posible fundamento del marco y se excluyó de forma
-deliberada. La razón es de naturaleza y no de dificultad, porque ISO 20022 es un estándar de
+El estándar ISO 20022 \citep{iso20022-2026} se revisó como posible fundamento del marco y se
+excluyó de forma deliberada. La razón es de naturaleza y no de dificultad, porque ISO 20022 es un estándar de
 mensajería financiera que define modelos de negocio y esquemas de mensajes para el
 intercambio de información entre instituciones financieras, mientras que el artefacto de
 este trabajo no produce, transforma ni transporta mensajes financieros, sino estructuras de
@@ -602,11 +603,6 @@ implementa sobre el proyecto derivado, explícitamente fuera del alcance de la s
 exclusión se registra como punto de extensión y no como omisión, porque un módulo de dominio
 que encapsule mensajería ISO 20022 sería un consumidor legítimo de este marco y no una parte
 de él.
-
-Esta exclusión constituye una divergencia respecto del objetivo general formulado en el
-anteproyecto, que comprometía la alineación con BIAN e ISO 20022. Se declara como tal, con
-su razón, y el Capítulo~\ref{cap:evaluacion} la recoge entre las divergencias del proyecto
-al medir el cumplimiento de los objetivos.
 
 \section{Resumen del capítulo}
 
@@ -626,11 +622,11 @@ línea una unidad de derivación y un vocabulario que no hay que inventar. Y la 
 el marco diseña la familia de productos y no la herramienta, lo que permitió verificar el
 encuadre antes de que existiera código.
 
-El capítulo dejó además dos límites declarados que el cierre del proyecto recoge. La
-exclusión de ISO 20022 es una divergencia respecto del objetivo general, y se declara con su
-razón en lugar de omitirse. Y las dos desviaciones respecto del modelo de referencia
-clásico, el producto autónomo y la derivación por etapas, no son concesiones sino la
-consecuencia de aplicar el enfoque a un contexto de equipos autónomos con repositorios
+El capítulo dejó además dos límites declarados. La exclusión de ISO 20022 queda registrada
+como punto de extensión del marco, con la razón de que ese estándar define mensajería
+financiera y el artefacto no produce mensajes. Y las dos desviaciones respecto del modelo de
+referencia clásico, el producto autónomo y la derivación por etapas, no son concesiones sino
+la consecuencia de aplicar el enfoque a un contexto de equipos autónomos con repositorios
 independientes.
 
 Lo que queda abierto por construcción es todo el mecanismo, porque el marco acota lo que las

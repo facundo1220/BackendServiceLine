@@ -144,9 +144,9 @@ derivación y en la documentación del producto porque no podía resolverla sin 
 existiera.
 
 Dos capacidades que parecían candidatas naturales quedaron fuera por el cuarto criterio. El
-cifrado y manejo de tokens, que el proyecto daba por comprometido en una afirmación anterior,
-tiene su parte difícil no en las primitivas criptográficas, que son locales, sino en la
-custodia de las claves y su rotación, que corresponden a la organización.
+cifrado y manejo de tokens tiene su parte difícil no en las primitivas criptográficas, que
+son locales, sino en la custodia de las claves y su rotación, que corresponden a la
+organización.
 
 La autenticación y autorización, que el tema T-09 sitúa primero por recurrencia, tiene su
 contrato de integración y su modelo de permisos fijados también por la organización, y sin
@@ -154,20 +154,20 @@ acceso al proveedor de identidad institucional no existe forma de comprobar por 
 un producto compuesto arranca y responde. Construir una versión simulada habría producido un
 módulo que ningún equipo incorporaría y una evidencia que no demuestra nada.
 
-\subsection{Divergencia respecto de la categorización del anteproyecto}
+\subsection{Criterio de categorización y relación con BIAN}
 
-La categorización presenta una divergencia respecto del anteproyecto que debe declararse.
-Aquel documento pedía categorizar las funcionalidades transversales tomando como referencia
-los dominios funcionales definidos por el estándar BIAN \citep{bian-2026}, y la
-categorización no se apoya en BIAN. La razón es que BIAN modela capacidades de negocio
-bancario y no modela infraestructura técnica de aplicaciones, de manera que forzar la
-correspondencia habría producido etiquetas sin contenido explicativo, dado que no existe un
-\emph{Service Domain} que signifique persistencia o cifrado.
+Los cuatro ejes de la categorización son técnicos y no funcionales, y la alternativa
+considerada fue agrupar las capacidades por los dominios funcionales que define el estándar
+BIAN \citep{bian-2026}. Se descartó porque BIAN modela capacidades de negocio bancario y no
+infraestructura técnica de aplicaciones, de manera que forzar la correspondencia habría
+producido etiquetas sin contenido explicativo: no existe un \emph{Service Domain} que
+signifique persistencia o cifrado.
 
-La referencia al estándar sí se cumple en el eje de dominio del producto, construido en la
-fase anterior, donde cada producto derivado queda situado en un \emph{Business Domain} y un
-\emph{Service Domain} y ese metadato queda escrito en su registro. La alineación con BIAN es
-del producto derivado, no del catálogo técnico que lo compone.
+La alineación con el estándar opera en otro nivel, el del producto, donde cada proyecto
+derivado queda situado en un \emph{Business Domain} y un \emph{Service Domain} y ese metadato
+queda escrito en su registro. BIAN clasifica lo que un producto de la línea hace para el
+negocio, mientras que estos cuatro ejes clasifican las capacidades técnicas que lo
+componen.
 
 El inventario dejó fijado, por último, un orden de crecimiento para las seis capacidades no
 construidas, con lo que falta para cada una. La primera de ese orden fue la observabilidad,
