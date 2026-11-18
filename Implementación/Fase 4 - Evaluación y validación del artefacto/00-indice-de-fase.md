@@ -9,7 +9,7 @@ quién mide y cómo, después se mide, y al final se interpreta.
 | | |
 | :-- | :-- |
 | **Capítulo de tesis** | `src/6-evaluacion-validacion.tex`, que se narra al cerrar la fase |
-| **Log de decisiones** | `01-adr-evaluacion-y-validacion.md` |
+| **Log de decisiones** | Ninguno. La fase no lleva log propio: lo que decide sobre el método de la evaluación vive en este índice y en el doc 2, y la corrección de un artefacto va al log de la fase que lo construyó |
 | **Código** | Ninguno nuevo. La fase ejerce lo publicado en el feed, no el repositorio de trabajo |
 | **Estado** | **abierta el 2026-11-06**. Los cuatro documentos existen: los dos del Bloque A en `hecho`, y el de las mediciones y el informe escritos y listos para recibir el insumo de las llamadas |
 
@@ -33,7 +33,7 @@ Comprobable, parte por parte. La fase está completa cuando:
    resultado adverso está reportado con el mismo peso que uno favorable.
 4. Cada **participante** de la evaluación está caracterizado con su rol, lo que su participación sostiene y lo
    que la sesga, y cada sesión que ejecutó está registrada.
-5. Toda **desviación respecto del anteproyecto** está declarada con su ADR, y ninguna se presenta como si no
+5. Toda **desviación respecto del anteproyecto** está declarada por escrito, y ninguna se presenta como si no
    hubiera ocurrido.
 
 ## Lo que esta fase hereda, y por eso no construye
@@ -41,7 +41,7 @@ Comprobable, parte por parte. La fase está completa cuando:
 | Qué hereda | De dónde | Para qué le sirve |
 | :-- | :-- | :-- |
 | El veredicto de los 22 requerimientos | Los campos `Traza` de los logs, y la bitácora del seguimiento de mejoras | Al 2026-11-06 estaban cerrados veinte con evidencia. Esta fase cierra los que faltan; el veredicto de los veintidós se levanta una sola vez, al cerrar el proyecto, en el documento de trazabilidad |
-| La rúbrica de nueve criterios, escrita por alguien ajeno **antes** de que la Fase 3 construyera | `Insumos/revision-externa-2026-10-28-original.md` y `Insumos/seguimiento-de-mejoras.md` | Es el instrumento de medición del juicio externo, y su primera aplicación es el «antes» |
+| La rúbrica de nueve criterios, escrita por alguien ajeno **antes** de que la Fase 3 construyera | `Insumos/Revision externa/revision-externa-2026-10-28-original.md` y `Insumos/Revision externa/seguimiento-de-mejoras.md` | Es el instrumento de medición del juicio externo, y su primera aplicación es el «antes» |
 | Los circuitos reproducibles: `verify:generation` y `verify:composition` | Fases 2 y 3 | La evaluación parte de un estado verificado y no de una demostración |
 | Los activos publicados en el feed | El registro de paquetes privado | Lo que se evalúa se instala como lo instalaría cualquiera, no se compila del repositorio. La evaluación corre sobre lo que el feed sirve el día de cada llamada, y el doc 3 declara qué versión fue |
 
@@ -86,16 +86,17 @@ veredicto. Lo que cambia entre ellas es qué se mide, y eso son cuatro secciones
 | :-- | :-- | :-- | :-- | :-- |
 | 4 | Informe de evaluación | Los hallazgos, las recomendaciones y la pertinencia del artefacto. Es el resultado esperado 4 del anteproyecto | `04-informe-de-evaluacion.md` | **listo para recibir el insumo** |
 
-## Insumos que abren la fase
+## Insumos de la fase
 
-| Insumo | Qué aporta |
-| :-- | :-- |
-| `Insumos/revision-externa-2026-10-28-original.md` | El informe externo tal como se recibió, con sus nueve criterios. Es el «antes» |
-| `Insumos/seguimiento-de-mejoras.md` | Qué se hizo con cada hallazgo, en diecisiete grupos, con el comando que lo prueba, y el estado de la rúbrica: ocho de nueve cumplidos |
-| `Insumos/Linea base/01-inventario-de-tareas-de-arranque.md` y `02-datos-autoreportados.md` | Las dos fuentes del doc 1: el inventario de las 31 tareas de arranque con su cubeta, y el autoreporte recogido en las entrevistas de agosto de 2026, que es la única fuente anterior al artefacto |
-| `Insumos/auditoria-de-cierre-2026-11-07.md` | **Instantánea del 2026-11-07, superada por la siguiente.** La revisión de punta a punta antes de evaluar: 168 ADR sin huecos, la cadena de trazabilidad completa, y las siete afirmaciones del expediente sobre el código comprobadas por ejecución. Seis hallazgos, cuatro corregidos en el pase |
-| `Insumos/auditoria-de-alineacion-2026-11-09.md` | **Instantánea del 2026-11-09, la más reciente de las dos.** El barrido de las cuatro fases más `Codigo/` después de las ocho rondas del día: 198 ADR, 505 pruebas, los dos circuitos y el cruce de los cuatro conceptos que las rondas movieron. **Cinco hallazgos, todos de estado y todos corregidos en el pase**; ninguna contradicción de fondo |
-| `Insumos/bitacora-de-sesiones.md` | Nace vacío. Una entrada por sesión: fecha, participante, qué se le pidió, qué hizo, **dónde se trabó** y qué quedó registrado |
+Tres carpetas, una por naturaleza, en el mismo orden en que la fase las usa: contra qué se compara, con qué
+se conduce una sesión y qué juicio externo existía antes de evaluar.
+
+| Carpeta | Insumo | Qué aporta |
+| :-- | :-- | :-- |
+| `Linea base/` | `01-inventario-de-tareas-de-arranque.md` y `02-datos-autoreportados.md` | Las dos fuentes del doc 1: el inventario de las 31 tareas de arranque con su cubeta, y el autoreporte recogido en las entrevistas de agosto de 2026, que es la única fuente anterior al artefacto |
+| `Instrumentos/` | `guion-de-validacion-desarrollador-interno.md` | El guion de la sesión de una hora, con la forma del protocolo de entrevistas de la Fase 1: introducción, preguntas abiertas, la herramienta en sus manos, preguntas cerradas y lo que el participante reporta después. Los guiones del líder técnico y del evaluador externo viven acá cuando se escriban |
+| `Revision externa/` | `revision-externa-2026-10-28-original.md` | El informe externo tal como se recibió, con sus nueve criterios. Es el «antes» |
+| `Revision externa/` | `seguimiento-de-mejoras.md` | Qué se hizo con cada hallazgo, en diecisiete grupos, con el comando que lo prueba, y el estado de la rúbrica: ocho de nueve cumplidos |
 
 ## Decisiones abiertas al abrir la fase
 
@@ -103,7 +104,7 @@ Se enumeran para que su ausencia no se lea como olvido. Ninguna se resuelve en e
 
 | Decisión | Dónde se toma |
 | :-- | :-- |
-| Cómo se evalúa sin el caso de estudio del laboratorio, y qué se pierde con ello | este índice, con su ADR |
+| Cómo se evalúa sin el caso de estudio del laboratorio, y qué se pierde con ello | este índice |
 | Qué sostiene la medición hecha por quien construyó el artefacto, y cómo se acota su sesgo | Doc 2 §2 |
 | Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §7 |
 | **RF-16**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §11 y doc 3 §2.5. El custodio natural del catálogo participa en la evaluación |

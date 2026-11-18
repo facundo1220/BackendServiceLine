@@ -92,7 +92,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** Dos reglas del marco quedan sin ejercitar con un módulo solo: que un producto admite un único adaptador por puerto, y que dos productos conviven con versiones distintas del mismo activo (RNF-06). La primera se comprueba con una prueba negativa de la operación de composición, que rechaza incorporar un segundo adaptador del mismo puerto. La segunda se comprueba con dos versiones publicadas del mismo módulo, que la operación de actualización necesita de todos modos. Ninguna de las dos exige un módulo más.
 
-**Traza.** RF-09, RNF-06, ADR-006, ADR-038, el índice de la fase, Doc 1, Doc 6, Doc 7, `Fase 4 .../Insumos/seguimiento-de-mejoras.md`.
+**Traza.** RF-09, RNF-06, ADR-006, ADR-038, el índice de la fase, Doc 1, Doc 6, Doc 7, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md`.
 
 ---
 
@@ -402,7 +402,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** Quien quiera la interfaz la monta en su producto, que es código suyo, o la organización la publica una vez para todos los servicios a partir de sus documentos.
 
-**Traza.** RF-04, RNF-04, ADR-082, Doc 4 §6, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` (#8).
+**Traza.** RF-04, RNF-04, ADR-082, Doc 4 §6, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` (#8).
 
 ---
 
@@ -642,7 +642,7 @@ El marcador admite una tercera forma de comentario, la de Markdown —`<!-- bsl:
 
 **Verificación (2026-11-02).** `verify:composition` corre el circuito completo y agrega tres comprobaciones sobre el producto compuesto: que el aviso de pérdida de datos ya no está, que el README dice que los registros sobreviven al reinicio, y que nombra el adaptador que el módulo generó. La incorporación pasó de nueve a diez cambios aplicados. Comprobado rompiéndolo, como pide **ADR-126**: quitado el binding del manifiesto, el circuito falla con `The readme still claims the product stores nothing after the module went in.`
 
-**Traza.** RF-06, RF-07, RF-13, RNF-02, ADR-082, ADR-101, ADR-102, ADR-117, ADR-121, ADR-122, ADR-126, Doc 2 §6, Doc 5 §6, Doc 5 §7, Doc 7 §5, MR-04 §4, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G1-a.
+**Traza.** RF-06, RF-07, RF-13, RNF-02, ADR-082, ADR-101, ADR-102, ADR-117, ADR-121, ADR-122, ADR-126, Doc 2 §6, Doc 5 §6, Doc 5 §7, Doc 7 §5, MR-04 §4, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-a.
 
 ---
 
@@ -698,7 +698,7 @@ Lo que **no** entra, y la razón es del marco: un endpoint para que la plataform
 
 **Verificación (2026-11-05).** `verify:composition` incorpora `@bsl/observability` al mismo producto que ya tenía `@bsl/persistence`, con el registro del producto declarando los dos módulos, y el producto pasa su propia verificación con ambos.
 
-**Traza.** RF-09, RF-14, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §10, Doc 2 §12, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G11.
+**Traza.** RF-09, RF-14, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §10, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
 
 ---
 
@@ -748,7 +748,7 @@ El fallo de una exportación se informa por el logger y el lote se descarta. La 
 
 **Verificación (2026-11-05).** 36 pruebas del módulo, y el circuito contra un colector de verdad: el producto exportó sus entradas, tres spans y la duración de sus requests, continuando la traza del llamador y sin responder bajo el span de quien lo llamó.
 
-**Traza.** RF-09, RNF-01, RNF-02, C-02, ADR-108, ADR-139, ADR-151, ADR-156, Doc 1 §6, Doc 3, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G11.
+**Traza.** RF-09, RNF-01, RNF-02, C-02, ADR-108, ADR-139, ADR-151, ADR-156, Doc 1 §6, Doc 3, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
 
 ---
 
@@ -770,7 +770,7 @@ La causa es un ciclo que solo existe con este módulo: el logger del producto re
 
 **Verificación (2026-11-05).** Las dos pruebas pasan en el activo base, y el módulo prueba además que no pide el logger mientras se construye. El circuito, que antes terminaba sin una sola señal y sin un solo aviso, exporta.
 
-**Traza.** RF-09, ADR-110, ADR-156, ADR-157, ADR-161, Doc 2 §2, Doc 2 §12, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` G11-a.
+**Traza.** RF-09, ADR-110, ADR-156, ADR-157, ADR-161, Doc 2 §2, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11-a.
 
 ---
 
@@ -820,7 +820,7 @@ Con la documentación apagada, `/docs` y sus dos archivos responden `404`: un se
 
 **Verificación (2026-11-06).** El activo base levantado con `NODE_ENV=development`: `/docs` responde `200` como `text/html`, la hoja de estilos y el script del visor responden `200` desde `node_modules`, la página no contiene ninguna dirección `http` y el asiento de arranque lleva `docs` al lado de `health`. Con `NODE_ENV=production`: `/docs` y sus archivos responden `404`, el asiento de arranque no nombra `docs`, y `/openapi.json` y las sondas siguen respondiendo `200`. El circuito de generación comprueba las cuatro cosas sobre un producto derivado, y el activo base tiene nueve pruebas nuevas, entre ellas que la página no carga nada de internet.
 
-**Traza.** RF-04, RNF-02, RNF-04, ADR-082, ADR-111, ADR-113, Doc 4 §6, `Fase 4 .../Insumos/seguimiento-de-mejoras.md` (#8, G12).
+**Traza.** RF-04, RNF-02, RNF-04, ADR-082, ADR-111, ADR-113, Doc 4 §6, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` (#8, G12).
 
 ---
 
@@ -909,7 +909,7 @@ El mensaje del rechazo por forma dice lo que pasó, que es distinto de lo que di
 
 Hasta esta fecha nada lo mostraba. El circuito de composición trabajaba sobre **un** producto, y el de generación derivaba tres o cuatro **sin módulos**. La afirmación «compartido entre proyectos» descansaba en un argumento —el módulo es un paquete versionado, el cableado se renderiza con los nombres del producto, así que nada lo ata al primero que lo tome— y un argumento no es evidencia. Es además el argumento más fácil de romper sin que nadie lo note: un módulo cuyo adaptador quedara nombrado por el agregado del primer producto habría funcionado perfectamente en los circuitos y habría sido inservible en el segundo.
 
-La brecha la encontró la auditoría de cumplimiento del anteproyecto de **ADR-184**, y su causa mecánica está ahí: el índice de la Fase 4 colapsaba los objetivos 2 y 3 en uno, y al colapsarlos perdía justamente esta cláusula.
+La brecha la encontró la auditoría de cumplimiento del anteproyecto, y su causa mecánica está ahí: el índice de la Fase 4 colapsaba los objetivos 2 y 3 en uno, y al colapsarlos perdía justamente esta cláusula.
 
 **Decisión.** El circuito de composición incorpora **el mismo módulo a un segundo producto**, derivado de otra capacidad y con otro agregado, y comprueba lo que hace que el módulo sea reutilizable y no acoplado:
 
@@ -928,7 +928,7 @@ La brecha la encontró la auditoría de cumplimiento del anteproyecto de **ADR-1
 
 **Consecuencia.** El circuito pasa de 21 a **22 pasos**, y los 8 rechazos siguen siendo 8. El objetivo específico 3 y el resultado esperado 3 quedan cumplidos **con evidencia por ejecución** y no por argumento, y RNF-06 queda comprobado en su criterio literal.
 
-**Traza.** Objetivo específico 3, resultado esperado 3, RF-06, RF-07, RF-09, RNF-06, ADR-101, ADR-105, ADR-122, ADR-126, ADR-184, Doc 2 §8, Doc 7 §4 y §6.
+**Traza.** Objetivo específico 3, resultado esperado 3, RF-06, RF-07, RF-09, RNF-06, ADR-101, ADR-105, ADR-122, ADR-126, Doc 2 §8, Doc 7 §4 y §6.
 
 ---
 
