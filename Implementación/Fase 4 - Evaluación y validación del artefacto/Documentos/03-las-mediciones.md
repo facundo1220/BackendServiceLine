@@ -106,7 +106,7 @@ análisis después pase: el criterio es sobre la adaptación, no sobre el result
 ## 2. Criterio 2 · La incorporación y la actualización de un módulo
 
 El criterio nombra la correcta incorporación. Se mide además la **actualización**, que el criterio no nombra
-pero las brechas sí: que actualizar no destruya lo que el equipo cambió es B-02 y la razón de ser del gestor.
+pero los requerimientos sí: que actualizar no destruya lo que el equipo cambió es RF-13 y la razón de ser del gestor.
 
 ### 2.1 La referencia: cómo se reutiliza hoy
 

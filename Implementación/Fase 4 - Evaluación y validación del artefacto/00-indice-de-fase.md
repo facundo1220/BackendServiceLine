@@ -165,6 +165,6 @@ El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita
 | Hallazgos y recomendaciones | Doc 4 §4 y §5 |
 | Pertinencia del artefacto | Doc 4 §8 |
 | Límites de la evaluación | Doc 4 §9 |
-| Cobertura de requerimientos y brechas | El documento de trazabilidad del cierre |
+| Cobertura de los veintidós requerimientos | El documento de trazabilidad del cierre |
 | Trabajos futuros, para el capítulo 7 | Doc 4 §6 |
 | Lecciones aprendidas, para el capítulo 7 | La §9 del doc 1 —la ventana de medición que se venció— y los hallazgos de método del doc 4 |

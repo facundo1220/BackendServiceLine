@@ -180,7 +180,7 @@ estos impactos, 5. Eso es T-03 medido en percepción: el costo técnico se paga 
 **Qué se compara.** Contra esta fila, no contra un tiempo: hoy incorporar una capacidad ya resuelta
 es copiar y ajustar a mano, sin vínculo con el origen y sin propagación; la herramienta ofrece una operación de
 un comando que la incorpora y otra que la actualiza preservando lo que el equipo cambió. La comparación es de
-mecanismo y de costo de propagación, y es exactamente lo que B-01 y B-02 enuncian como brechas.
+mecanismo y de costo de propagación, y es exactamente lo que RF-06 y RF-11 piden.
 
 ## 8. Cómo se mide el otro lado
 
@@ -225,8 +225,8 @@ aprendidas de la tesis.
 | :---- | :---- |
 | El problema que la línea base cuantifica | T-01, T-02, T-03 (arranque manual, concentrado y pagado en alcance) |
 | El mecanismo que la §7 describe | T-04, T-05 |
-| Las necesidades | T-01, T-02, T-03, T-14 |
-| Las brechas | B-01 (incorporar a un proyecto en curso), B-02 (propagar el cambio de un módulo) |
+| Los temas que la sostienen | T-01, T-02, T-03, T-14 |
+| Lo que ninguna solución existente resuelve | Incorporar una capacidad a un proyecto en curso, y propagar el cambio de un módulo |
 | Los requerimientos que se evalúan contra esta referencia | RF-01, RF-06, RNF-01 |
 | El compromiso del anteproyecto | Objetivo específico 4, criterios 1 y 2 |
 
