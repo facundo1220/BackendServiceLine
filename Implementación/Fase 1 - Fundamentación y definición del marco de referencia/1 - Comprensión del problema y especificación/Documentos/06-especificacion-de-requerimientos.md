@@ -1,6 +1,6 @@
 # Especificación de requerimientos
 
-Traduce los temas y las brechas en veintidós requerimientos —dieciséis funcionales y seis no funcionales—, cada uno con su origen, su prioridad MoSCoW y su criterio de aceptación. Delimita además el alcance de la solución: qué entra, qué queda fuera y con qué razón.
+Traduce los temas del análisis cualitativo y lo que el estudio comparativo encontró sin resolver en veintidós requerimientos —dieciséis funcionales y seis no funcionales—, cada uno con su origen, su prioridad MoSCoW y su criterio de aceptación. Es la única salida del bloque de comprensión: lo que no llega a requerimiento no obliga a nada. Delimita además el alcance de la solución: qué entra, qué queda fuera y con qué razón.
 
 ## 1. Alcance de la solución
 
@@ -10,7 +10,7 @@ La solución es una herramienta de línea de comandos que genera proyectos backe
 
 Se implementa como CLI únicamente, sin componentes de servidor. El catálogo de plantillas y módulos se resuelve de forma declarativa mediante un manifiesto versionado, y la distribución se apoya en el registro de paquetes existente en la organización.
 
-Esta decisión responde a la brecha B-03: las soluciones que ofrecen catálogo gobernado exigen desplegar y operar una plataforma, costo desproporcionado para el contexto, y al tema T-14, que fija el umbral de uso en un comando.
+Esta decisión responde a lo que el estudio comparativo encontró sin resolver —las soluciones que ofrecen catálogo gobernado exigen desplegar y operar una plataforma, costo desproporcionado para el contexto— y al tema T-14, que fija el umbral de uso en un comando.
 
 **Dentro del alcance**
 
@@ -43,10 +43,12 @@ Se adopta la escala MoSCoW.
 
 | Nivel | Significado | Criterio de asignación |
 | :---- | :---- | :---- |
-| M - Must have | Imprescindible | Responde a una de las tres brechas identificadas, o sin él la solución no resuelve el problema levantado |
+| M - Must have | Imprescindible | Recoge algo que ninguna solución existente resuelve, o sin él la solución no resuelve el problema levantado |
 | S - Should have | Importante | Responde a una necesidad documentada, pero la solución sigue siendo válida sin él en esta fase |
 | C - Could have | Deseable | Aporta valor comprobado y puede quedar fuera si el alcance lo exige |
 | W - Won't have | Excluido de esta fase | Reconocido como valioso, pero explícitamente diferido |
+
+**Ocho requerimientos que ninguna solución existente satisface.** RF-06 y RF-07 recogen la incorporación de un módulo a un proyecto en curso; RF-10, RF-11 y RF-13 la propagación del cambio de un módulo sin destruir lo que el equipo modificó; y RF-14, RF-16 y RNF-01 el catálogo con propiedad y reglas de incorporación sin que eso encarezca el uso diario. El estudio comparativo los evaluó contra las ocho herramientas y ninguna los cubre. Son los que justifican construir en lugar de adoptar, y por eso ninguno puede bajar de prioridad sin cambiar la razón de ser del trabajo.
 
 ## 3. Requerimientos funcionales
 
@@ -64,8 +66,8 @@ Se adopta la escala MoSCoW.
 
 | ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
 | :---- | :---- | :---- | :---- | :---- |
-| RF-06 | La herramienta debe incorporar un módulo transversal a un proyecto ya existente, sin que el usuario edite manualmente archivos del proyecto | M | T-04, T-09, B-01 | Ejecutado el comando sobre un proyecto en curso, el módulo queda integrado y el proyecto sigue ejecutándose |
-| RF-07 | La incorporación de un módulo debe modificar los archivos del proyecto que deban referenciarlo, sin sobrescribir código propio del desarrollador | M | T-04, T-09, B-01 | Tras incorporar un módulo, el código previo del proyecto permanece intacto y las referencias necesarias quedan registradas |
+| RF-06 | La herramienta debe incorporar un módulo transversal a un proyecto ya existente, sin que el usuario edite manualmente archivos del proyecto | M | T-04, T-09 | Ejecutado el comando sobre un proyecto en curso, el módulo queda integrado y el proyecto sigue ejecutándose |
+| RF-07 | La incorporación de un módulo debe modificar los archivos del proyecto que deban referenciarlo, sin sobrescribir código propio del desarrollador | M | T-04, T-09 | Tras incorporar un módulo, el código previo del proyecto permanece intacto y las referencias necesarias quedan registradas |
 | RF-08 | La herramienta debe permitir consultar qué módulos están disponibles y cuáles están incorporados en un proyecto | S | T-04, T-09, T-15 | El comando de consulta lista los módulos del catálogo y los presentes en el proyecto con su versión |
 | RF-09 | El catálogo debe disponer de al menos un módulo transversal construido conforme al marco de referencia, que permita validar la composición y la actualización | S | T-04, T-09 | Existe un módulo funcional en el catálogo, incorporable y actualizable sobre un proyecto real. Las demás capacidades identificadas en el análisis quedan como catálogo a construir posteriormente |
 
@@ -73,8 +75,8 @@ Se adopta la escala MoSCoW.
 
 | ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
 | :---- | :---- | :---- | :---- | :---- |
-| RF-10 | El proyecto debe registrar qué módulos tiene incorporados y en qué versión | M | T-05, B-02 | Existe en el proyecto un registro consultable con el módulo y su versión |
-| RF-11 | La herramienta debe actualizar un módulo incorporado a una versión posterior, sin intervención manual sobre el proyecto | M | T-05, B-02 | Publicada una versión nueva de un módulo, el comando de actualización la aplica y el proyecto sigue ejecutándose |
+| RF-10 | El proyecto debe registrar qué módulos tiene incorporados y en qué versión | M | T-05, T-06 | Existe en el proyecto un registro consultable con el módulo y su versión |
+| RF-11 | La herramienta debe actualizar un módulo incorporado a una versión posterior, sin intervención manual sobre el proyecto | M | T-05, T-06 | Publicada una versión nueva de un módulo, el comando de actualización la aplica y el proyecto sigue ejecutándose |
 | RF-12 | La herramienta debe informar si un proyecto tiene módulos desactualizados respecto del catálogo | M | T-06 | El comando de verificación identifica los módulos con versión inferior a la vigente |
 | RF-13 | La actualización de un módulo debe preservar el código propio del proyecto que lo consume | M |  T-10 | Modificado el código del proyecto que usa un módulo y actualizado este módulo, las modificaciones del desarrollador permanecen intactas. El tratamiento de las modificaciones sobre el módulo mismo depende de si el marco lo define como inmutable o editable |
 
@@ -82,7 +84,7 @@ Se adopta la escala MoSCoW.
 
 | ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
 | :---- | :---- | :---- | :---- | :---- |
-| RF-14 | El catálogo de plantillas y módulos debe definirse de forma declarativa y versionada, sin requerir componentes de servidor | M | T-15, B-03 | El catálogo se declara en un artefacto versionado y la herramienta opera sin infraestructura adicional |
+| RF-14 | El catálogo de plantillas y módulos debe definirse de forma declarativa y versionada, sin requerir componentes de servidor | M | T-14, T-15 | El catálogo se declara en un artefacto versionado y la herramienta opera sin infraestructura adicional |
 | RF-15 | Los módulos y plantillas deben distribuirse mediante el registro de paquetes existente en la organización | M | T-12 | La herramienta obtiene módulos y plantillas del registro sin canal propio de distribución |
 | RF-16 | El catálogo debe registrar la propiedad de cada módulo y las condiciones para incorporar uno nuevo | S | T-15 | Cada entrada del catálogo declara su responsable, y existe un procedimiento documentado de incorporación |
 

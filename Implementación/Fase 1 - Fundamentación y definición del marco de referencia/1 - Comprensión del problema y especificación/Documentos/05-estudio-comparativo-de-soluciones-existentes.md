@@ -1,6 +1,6 @@
 # Estudio comparativo de soluciones existentes
 
-Evalúa ocho soluciones existentes contra las once necesidades que el análisis cualitativo dejó enunciadas, y extrae las tres brechas (`B-xx`) que ninguna de ellas cierra. Esas brechas son lo que justifica construir en lugar de adoptar.
+Evalúa ocho soluciones existentes contra los once ejes que el análisis cualitativo dejó enunciados, y concluye qué de lo que el contexto necesita no resuelve ninguna de ellas. Ese hallazgo no se conserva como una capa propia: se recoge como requerimiento, y es lo que justifica construir en lugar de adoptar.
 
 ## 1. Soluciones analizadas
 
@@ -99,11 +99,11 @@ Aunque ninguna solución sirva como respuesta directa, varias aportan mecanismos
 | Cookiecutter | Plantilla parametrizada con lógica condicional | Mecanismo de externalización de lo variable en la generación |
 | CLI de NestJS | Generación que modifica el código que referencia lo generado | Precedente de integración automática dentro del framework de destino |
 
-## 5. Brechas identificadas
+## 5. Lo que ninguna solución resuelve
 
 Del cruce entre las ocho soluciones y los once ejes surgen tres capacidades que el contexto necesita y que ninguna herramienta del mercado resuelve.
 
-**B-01 Incorporar un módulo a un proyecto en curso**
+**Incorporar un módulo a un proyecto en curso**
 
 **Intervención:** Cuando meses después ese proyecto necesita autenticación, observabilidad o el consumo de un servicio compartido, no hay forma de incorporarlo salvo a mano.
 
@@ -111,7 +111,7 @@ Del cruce entre las ocho soluciones y los once ejes surgen tres capacidades que 
 
 **Por qué no alcanza.** Su modelo exige que todos los proyectos convivan en un mismo repositorio, y el contexto estudiado trabaja con repositorios independientes por proyecto.
 
-**B-02 Propagar el cambio de un módulo**
+**Propagar el cambio de un módulo**
 
 **En qué consiste:** Cuando una capacidad compartida cambia, el cambio debe llegar a los proyectos que la usan sin intervenir cada uno. Es el costo que la caracterización documenta en la migración del servicio de identidad.
 
@@ -119,11 +119,13 @@ Del cruce entre las ocho soluciones y los once ejes surgen tres capacidades que 
 
 **Por qué no alcanza:** Su unidad es la plantilla completa del proyecto. Lo que cambió en el caso documentado fue una capacidad puntual, no la estructura, y actualizar la plantilla entera no propaga el cambio de un módulo.
 
-**B-03 Catálogo con reglas y bajo costo de uso**
+**Catálogo con reglas y bajo costo de uso**
 
 **En qué consiste:** Sostener un catálogo de plantillas y módulos exige propiedad definida, control de acceso y reglas de incorporación, sin que eso encarezca el uso diario de la herramienta.
 
 **Solución más cercana:** Backstage y Port. Ofrecen catálogo con metadatos, modelo de propiedad, control de acceso por roles, aprobaciones y evaluaciones de cumplimiento.
 
 **Por qué no alcanza:** Exigen desplegar, configurar y operar una aplicación propia antes de generar el primer proyecto, costo desproporcionado para un equipo de cuatro desarrolladores. En el extremo opuesto, las herramientas de un comando no tienen catálogo alguno.
+
+**Las tres se recogen como requerimientos**, que es la única salida de este bloque. La primera en RF-06 y RF-07, la segunda en RF-10, RF-11 y RF-13, y la tercera en RF-14, RF-16 y RNF-01. No se conservan como una capa con identificador propio, porque un hallazgo que no llega a requerimiento no obliga a nada y uno que llega ya está obligando desde ahí.
 

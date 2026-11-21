@@ -1,6 +1,6 @@
 # Informe de análisis cualitativo
 
-Convierte las nueve entrevistas, consolidadas en un registro por rol, en quince temas (`T-xx`) agrupados en cinco grupos temáticos, cada uno respaldado en lo que dijo un rol concreto. Es el nodo de origen de toda la trazabilidad del proyecto: ninguna brecha ni requerimiento posterior se sostiene si no llega hasta acá.
+Convierte las nueve entrevistas, consolidadas en un registro por rol, en quince temas (`T-xx`) agrupados en cinco grupos temáticos, cada uno respaldado en lo que dijo un rol concreto. Es el nodo de origen de toda la trazabilidad del proyecto: ningún requerimiento posterior se sostiene si no llega hasta acá.
 
 ## 1. Temas identificados
 

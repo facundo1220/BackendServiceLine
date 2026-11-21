@@ -8,7 +8,7 @@
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
 Fase 1 — dimensión de la solución · Sección 3.2 del documento
 
-Las decisiones estructurales que conforman el marco de referencia técnico. Cada una es trazable a una necesidad (N-xx), una brecha (B-xx) o un requerimiento (RF-xx / RNF-xx) ya establecidos, y su campo *Consecuencias* la convierte en restricción vinculante para las fases posteriores.
+Las decisiones estructurales que conforman el marco de referencia técnico. Cada una es trazable a un tema (T-xx) o a un requerimiento (RF-xx / RNF-xx) ya establecidos, y su campo *Consecuencias* la convierte en restricción vinculante para las fases posteriores.
 
 ## Convenciones
 
@@ -102,13 +102,13 @@ de su Bloque A.
 
 **Alternativas.** Usar LPS solo como lente conceptual, sin incorporarlo al marco teórico. Se descarta porque deja sin nombre la separación entre construir los activos y derivar un producto, que es la estructura de las fases 2, 3 y 4.
 
-**Por qué.** La práctica actual documentada en T-04, reutilizar copiando código entre proyectos, corresponde a lo que la literatura de LPS denomina *clone-and-own*. El problema que la literatura atribuye de manera característica a ese enfoque, la divergencia progresiva entre productos clonados, coincide con la brecha B-02 identificada de forma independiente en el estudio comparativo. El encuadre explica el problema, no solo lo describe.
+**Por qué.** La práctica actual documentada en T-04, reutilizar copiando código entre proyectos, corresponde a lo que la literatura de LPS denomina *clone-and-own*. El problema que la literatura atribuye de manera característica a ese enfoque, la divergencia progresiva entre productos clonados, coincide con lo que el estudio comparativo identificó de forma independiente: que ninguna herramienta propaga el cambio de una capacidad compartida. El encuadre explica el problema, no solo lo describe.
 
 **Matices declarados.** El encaje no es el de una LPS clásica en dos aspectos que el marco reconoce explícitamente. Primero, los productos derivados quedan bajo control autónomo del equipo que los recibe y pueden modificarse libremente (RNF-02), a diferencia de la derivación gobernada permanentemente por la línea. Segundo, la derivación no ocurre en un solo acto: el RF-06 exige incorporar capacidades a un proyecto ya derivado, lo que corresponde a configuración por etapas (*staged configuration*).
 
 **Consecuencia.** El marco teórico incorpora siete términos: línea de producto de software, core asset, alcance de la línea, domain engineering y application engineering, variabilidad y punto de variación, feature model, binding time y clone-and-own. Bibliografía base: Clements y Northrop (2001); Clements (2002); Pohl, Böckle y van der Linden (2005); Apel et al. (2013); Kang et al. (1990); Dubinsky et al. (2013).
 
-**Traza.** T-04, T-06, B-01, B-02.
+**Traza.** T-04, T-05, T-06.
 
 ---
 
@@ -234,7 +234,7 @@ de su Bloque A.
 
 **Estado:** Aceptada · 2026-09-11 · Item MR-04 · Remapeado desde MR-05 el 2026-09-14
 
-**Contexto.** Un módulo puede entregarse como dependencia consumida en ejecución, como código copiado dentro del proyecto, o como combinación de ambos. La decisión determina cómo se resuelven B-01 y B-02.
+**Contexto.** Un módulo puede entregarse como dependencia consumida en ejecución, como código copiado dentro del proyecto, o como combinación de ambos. La decisión determina cómo se satisfacen RF-06 y RF-11.
 
 **Decisión.** Entrega híbrida. La implementación del módulo, es decir sus adapters, reside en un paquete versionado distribuido por el registro. El mecanismo de derivación genera únicamente el *wiring* específico del proyecto: el registro en el punto de composición, la entrada correspondiente en el esquema de configuración, las variables de entorno de ejemplo y, cuando aplique, la declaración del port en el proyecto.
 
@@ -242,13 +242,13 @@ de su Bloque A.
 
 **Alternativas.** (a) Solo paquete: resuelve la propagación de forma trivial pero elimina toda capacidad de adaptación, lo que choca con T-10 y RNF-02. (b) Solo código inyectado: maximiza la adaptabilidad pero convierte la propagación en un problema de fusión a tres vías con conflictos, reproduciendo la limitación que el estudio comparativo identificó en Copier y Cruft.
 
-**Por qué.** La lógica se propaga por versionado del paquete, lo que resuelve B-02 sin merges. La incorporación a un proyecto en curso es real porque el mecanismo modifica código existente, patrón que el estudio comparativo identificó en los generadores de Nx. La adaptación se canaliza por sustitución de adapter (ADR-012) en lugar de edición de fuentes.
+**Por qué.** La lógica se propaga por versionado del paquete, lo que satisface RF-11 sin merges. La incorporación a un proyecto en curso es real porque el mecanismo modifica código existente, patrón que el estudio comparativo identificó en los generadores de Nx. La adaptación se canaliza por sustitución de adapter (ADR-012) en lugar de edición de fuentes.
 
 **Por qué pertenece al marco.** Dos equipos que diseñaran el mecanismo por separado y eligieran formas de entrega distintas producirían líneas con garantías de propagación incompatibles: en una, un cambio alcanza a los productos existentes; en la otra, no. Es una regla, no una decisión de diseño.
 
 **Consecuencia.** La Fase 3 construye dos artefactos por módulo: el paquete y el generador de wiring, versionados de forma coordinada. La forma concreta del wiring corresponde a la Fase 3. El RF-13 se satisface por construcción, dado que el código del módulo no reside en el proyecto consumidor.
 
-**Traza.** B-01, B-02, T-04, T-09, T-05, RF-06, RF-07, RF-11, RF-13, RNF-02.
+**Traza.** T-04, T-05, T-09, RF-06, RF-07, RF-11, RF-13, RNF-02.
 
 ---
 
@@ -264,7 +264,7 @@ de su Bloque A.
 
 **Consecuencia.** El contract package se versiona de forma independiente de los módulos. Un cambio en él es un cambio de contrato y se rige por ADR-013. Un módulo declara qué versión de contrato implementa. La regla de dependencia de ADR-022 admite el contract package como destino permitido desde la capa de aplicación.
 
-**Traza.** T-04, T-09, B-01, RF-06, RF-07, RNF-02.
+**Traza.** T-04, T-09, RF-06, RF-07, RNF-02.
 
 ---
 
@@ -344,7 +344,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Carácter provisional conservado.** Si la Fase 3 evidencia que la regeneración de wiring produce conflictos con frecuencia, la decisión se revisa e incorpora un mecanismo de fusión acotado al wiring.
 
-**Traza.** B-02, RF-11, RF-13, ADR-009, ADR-026.
+**Traza.** T-05, RF-11, RF-13, ADR-009, ADR-026.
 
 ---
 
@@ -354,13 +354,13 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Decisión.** El catálogo se materializa en dos capas. La **fuente de verdad y punto de gobernanza** es un repositorio Git que contiene un manifiesto declarativo con los activos, sus metadatos, su responsable y su estado. El **canal de distribución** es un paquete versionado publicado automáticamente desde ese repositorio.
 
-**Por qué.** La capa Git aporta gobernanza real sin costo adicional: la incorporación de una entrada al catálogo es un pull request, el control de acceso son políticas de rama con revisores obligatorios por ruta, y las aprobaciones son revisiones. La capa de paquete aporta resolución versionada, inmutabilidad y caché, y usa el mismo canal, credenciales y red que los módulos. La combinación reproduce el patrón de catálogo con modelo de propiedad identificado en Backstage y Port, sin desplegar ni operar una aplicación, que es precisamente la brecha B-03.
+**Por qué.** La capa Git aporta gobernanza real sin costo adicional: la incorporación de una entrada al catálogo es un pull request, el control de acceso son políticas de rama con revisores obligatorios por ruta, y las aprobaciones son revisiones. La capa de paquete aporta resolución versionada, inmutabilidad y caché, y usa el mismo canal, credenciales y red que los módulos. La combinación reproduce el patrón de catálogo con modelo de propiedad identificado en Backstage y Port, sin desplegar ni operar una aplicación, que es precisamente lo que el estudio comparativo encontró insalvable en esas dos.
 
 **Instanciación de referencia.** En Azure DevOps Repos, la propiedad declarada en el manifiesto se hace exigible mediante políticas de rama con revisores obligatorios por ruta. La gobernanza se redacta como propuesta genérica con esta instanciación como ejemplo.
 
 **Consecuencia.** El formato concreto del manifiesto corresponde a la Fase 3.
 
-**Traza.** B-03, T-15, RF-14, RF-16.
+**Traza.** T-14, T-15, RF-14, RF-16.
 
 ---
 
@@ -400,7 +400,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Estado:** Aceptada · 2026-09-11 · Cierre del proyecto · Remapeado desde MR-07 el 2026-09-14
 
-**Decisión.** El marco de referencia se valida mediante un walkthrough documentado que recorre cada requerimiento funcional y no funcional y establece qué decisión del marco lo habilita, junto con una matriz de trazabilidad de cada decisión hacia la necesidad, brecha o requerimiento que la origina.
+**Decisión.** El marco de referencia se valida mediante un walkthrough documentado que recorre cada requerimiento funcional y no funcional y establece qué decisión del marco lo habilita, junto con una matriz de trazabilidad de cada decisión hacia el tema o el requerimiento que la origina.
 
 **Alternativas.** Revisión con las funciones de arquitectura y liderazgo técnico. Se difiere por disponibilidad; queda registrada como posible refuerzo de la validación.
 

@@ -23,8 +23,8 @@ Carpeta: `1 - Comprensión del problema y especificación/Documentos/`
 | 2 | Identificación de stakeholders | Qué roles entrevistar y qué aporta cada perspectiva, con el modelo de capas de Alexander | `02-identificacion-de-stakeholders.md` | hecho |
 | 3 | Protocolo de entrevistas y guiones por rol | Método de las entrevistas y los guiones por rol, con la cobertura de qué cierra cada uno | `03-protocolo-de-entrevistas.md` | hecho |
 | 4 | Informe de análisis cualitativo | Convierte las entrevistas en temas (T-xx) respaldados en citas, agrupados en cinco grupos temáticos | `04-informe-de-analisis-cualitativo.md` | hecho |
-| 5 | Estudio comparativo de soluciones existentes | Evalúa 8 herramientas contra los temas y extrae las brechas (B-xx) que justifican construir | `05-estudio-comparativo-de-soluciones-existentes.md` | hecho |
-| 6 | Especificación de requerimientos | Traduce los temas y las brechas en RF/RNF con origen, prioridad MoSCoW y criterio de aceptación | `06-especificacion-de-requerimientos.md` | hecho |
+| 5 | Estudio comparativo de soluciones existentes | Evalúa 8 herramientas contra los temas y concluye qué no resuelve ninguna, que es lo que justifica construir | `05-estudio-comparativo-de-soluciones-existentes.md` | hecho |
+| 6 | Especificación de requerimientos | Traduce los temas y lo que ninguna solución resuelve en RF/RNF con origen, prioridad MoSCoW y criterio de aceptación. Es la única salida del bloque | `06-especificacion-de-requerimientos.md` | hecho |
 
 ## Bloque B. Definición del marco de referencia
 
@@ -53,8 +53,8 @@ abstracto y vuelta a escribir en concreto son dos fuentes de la misma verdad.
 
 ## Cierre de la fase
 
-Está completa cuando los ocho documentos están en `hecho`, cada tema y cada brecha tienen su
-origen en una fuente citable, y los veintidós requerimientos tienen criterio de aceptación.
+Está completa cuando los ocho documentos están en `hecho`, cada tema tiene su origen en una fuente
+citable, y los veintidós requerimientos tienen criterio de aceptación.
 
 **Cumplida el 2026-11-06.** Los documentos están en `hecho`, las decisiones del marco tienen su
 origen declarado y comprobado por cierre transitivo.
@@ -81,7 +81,7 @@ que lo que antes se citaba como Anexo A, B o C se remite ahora al documento de f
 | Identificación y justificación de stakeholders | Bloque A, doc 02, con el modelo de capas y el criterio de selección |
 | Protocolo de recolección de información | Bloque A, doc 03, resumido a tipo de entrevista y cobertura alcanzada. El consentimiento y las reglas de tratamiento del material salieron del capítulo el 15 de noviembre de 2026, porque el capítulo 1 ya los declara como delimitación de confidencialidad |
 | Análisis cualitativo y temas derivados | Bloque A, doc 04. Los quince temas se nombran por lo que dicen y conservan su identificador; los cinco grupos son la unidad de la que salen los requerimientos, y la tabla del capítulo muestra qué temas componen cada grupo |
-| Estudio comparativo de soluciones existentes | Bloque A, doc 05. En el cuerpo, el marco de evaluación en una tabla y las tres brechas; la matriz celda por celda se remite al doc 05. Los patrones de referencia salieron del capítulo el 15 de noviembre de 2026 |
+| Estudio comparativo de soluciones existentes | Bloque A, doc 05. En el cuerpo, el marco de evaluación en una tabla y las tres capacidades que ninguna solución resuelve; la matriz celda por celda se remite al doc 05. Los patrones de referencia salieron del capítulo el 15 de noviembre de 2026 |
 | Especificación de requerimientos | Bloque A, doc 06. En el cuerpo, el conteo de los veintidós, el criterio de priorización y qué exige cada capacidad; la ficha de cada uno se remite al doc 06. El alcance de la solución salió del capítulo el 15 de noviembre de 2026, porque el capítulo 1 ya lo transcribe del anteproyecto |
 | La solución como línea de producto de software | Bloque B, MR-01, con los cuatro elementos constitutivos y las dos desviaciones declaradas. Desde el 15 de noviembre de 2026 la tabla de los cuatro elementos **contrasta tres estados** —lo que el enfoque exige, cómo estaba en el contexto y cómo se materializa en la línea—, porque la pertinencia del encuadre está en que los cuatro ya existían sin declarar |
 | Fundamentos adoptados | Bloque B, MR-02, con el alcance de adopción de cada uno y la exclusión razonada de ISO 20022 |
@@ -101,8 +101,8 @@ pase que movió los documentos, que es la regla: el mapeo se actualiza y la deud
 | Qué queda fuera | Por qué | Dónde vive |
 | :---- | :---- | :---- |
 | El catálogo completo de los veintidós requerimientos | El cuerpo necesita el conteo y el criterio, no la ficha de cada uno | Doc 06 del Bloque A |
-| La matriz comparativa de las ocho soluciones, celda por celda | El argumento son las brechas, no la evaluación de cada eje | Doc 05 del Bloque A |
-| Los patrones de referencia que cuatro soluciones aportaron al marco | El argumento del capítulo son las brechas; de dónde salió cada mecanismo es historia del diseño | Doc 05 §4 del Bloque A |
+| La matriz comparativa de las ocho soluciones, celda por celda | El argumento es lo que ninguna resuelve, no la evaluación de cada eje | Doc 05 del Bloque A |
+| Los patrones de referencia que cuatro soluciones aportaron al marco | El argumento del capítulo es lo que ninguna resuelve; de dónde salió cada mecanismo es historia del diseño | Doc 05 §4 del Bloque A |
 | Las tablas de reglas del marco: nomenclatura, campos y estados del catálogo, condiciones de validez | Son especificación verificable, no argumento | Los documentos 1, 2 y 3 de la Fase 2 |
 | El alcance de la solución, con lo que entra y lo que queda fuera | El capítulo 1 lo transcribe del anteproyecto, y decirlo dos veces es decirlo con dos redacciones | Doc 06 §1 del Bloque A, y el capítulo 1 |
 | Los guiones de entrevista por rol, el formato de consentimiento y las reglas de tratamiento del material | Es el instrumento y su protocolo ético, no el hallazgo, y el capítulo 1 ya declara la confidencialidad | Doc 03 del Bloque A |

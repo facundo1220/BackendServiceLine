@@ -1,6 +1,6 @@
 # Caracterización como Línea de Producto de Software
 
-Encuadra la solución como una línea de producto de software y declara sus cuatro elementos constitutivos: el alcance de la familia, su arquitectura común, el conjunto de activos y el procedimiento de derivación. Las tres brechas no se cierran eligiendo otra herramienta sino definiendo el enfoque que gobierna su uso.
+Encuadra la solución como una línea de producto de software y declara sus cuatro elementos constitutivos: el alcance de la familia, su arquitectura común, el conjunto de activos y el procedimiento de derivación. Los requerimientos que ninguna solución existente satisface no se cumplen eligiendo otra herramienta sino definiendo el enfoque que gobierna su uso.
 
 ## 1. Enfoque adoptado
 
@@ -8,7 +8,7 @@ Se opta por una línea de producto de software: un enfoque de ingeniería que de
 
 Las soluciones del estudio comparativo son mecanismos de reutilización. Cada una atiende una preocupación concreta y la resuelve dentro de su ámbito: copiar y adaptar un producto existente, distribuir una capacidad ya construida, producir el punto de partida de un proyecto nuevo, o catalogar los activos y asignarles propiedad. Ninguna declara un alcance, una arquitectura común ni un procedimiento de derivación, porque no es su propósito.
 
-Las tres brechas identificadas no se cierran eligiendo una herramienta distinta, sino definiendo el enfoque que gobierna su uso. El artefacto propuesto implementa este gobierno.
+Los ocho requerimientos que el estudio comparativo dejó sin cubrir no se cumplen eligiendo una herramienta distinta, sino definiendo el enfoque que gobierna su uso. El artefacto propuesto implementa este gobierno.
 
 ## 2. Elementos de una línea de producto
 
