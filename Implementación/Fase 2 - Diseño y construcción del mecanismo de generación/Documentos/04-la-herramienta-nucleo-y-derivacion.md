@@ -38,6 +38,10 @@ La herramienta no es un producto de la familia: no expone una API HTTP ni modela
 | `cli/` | La composición: análisis de argumentos, despacho, adaptadores y traducción de error a código de salida |
 | `model/`, `domain-space/`, `assets/` | Los artefactos declarativos del doc 1 y el pin de versiones |
 
+Los cuatro grupos, los puertos por los que el núcleo alcanza el exterior y los adaptadores que los satisfacen son lo que la vista de componentes muestra.
+
+![][image2]
+
 **Por qué el centro es puro.** `core` no importa el sistema de archivos, el proceso, la ejecución de comandos ni la librería de preguntas. La consecuencia práctica es que cada pieza se prueba con dobles escritos a mano, sin directorio temporal, sin red y sin terminal, lo que hace que las pruebas del núcleo corran en cualquier entorno y sean deterministas. La composición de rutas se admite, porque compone cadenas y no toca el sistema de archivos. La regla se hace cumplir con el analizador, igual que en el producto, acotada por ruta: los adaptadores sí pueden importar esos módulos, porque es su función.
 
 **Por qué el registro de operaciones no vive en el núcleo.** Enumerar las operaciones obliga a importarlas, y `core` no puede importar `operations` sin invertir la regla de dependencia que este mismo documento declara. El registro es del grupo `operations` y el despacho vive en `cli`, que sí puede depender de `core`. El núcleo aporta el *contrato* de operación, no la lista de las que existen. La consecuencia práctica es que el despachador recibe las operaciones en sus servicios en lugar de importarlas: una prueba despacha contra un registro propio sin tocar el real.
@@ -139,6 +143,10 @@ La regla que gobierna un punto se encuentra por su expresión de oferta, y un pu
 **Por qué la resolución devuelve respuestas y registros.** Una selección deja dos cosas: el valor elegido y el registro de la opción, con todos sus campos. Las reglas y las plantillas necesitan el segundo —`operations.some(o => o.mutates)` no se puede evaluar con el identificador de la operación—, así que la resolución devuelve ambos en lugar de obligar a la operación a volver a buscar la opción.
 
 **Lo que la operación aporta.** El núcleo no sabe de dónde salen las opciones de un punto de selección: eso lo resuelve una función que la operación implementa. La derivación la implementa contra el espacio de selección de dominio, y la Fase 3 contra el catálogo de módulos.
+
+**La selección cierra con las capacidades reutilizables.** Resueltos los trece puntos, la creación ofrece las capacidades del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto está escrito. La oferta se filtra con las formas que el catálogo declara de cada módulo, de modo que con una plantilla a la que ningún módulo sirve la pregunta no se hace: la tercera regla entre ramas del modelo de características pasa de rechazo a ausencia de oferta. El tiempo de ligado no se mueve —una capacidad liga al componer, sobre un producto que ya existe—, y la revisión final admite corregir la elección como corrige cualquier respuesta.
+
+**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características: toda característica obligatoria presente, cada cardinalidad respetada y las tres reglas entre ramas cumplidas. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta; esta comprobación decide si la selección completa es una configuración que la línea admite, y nombra la regla que la rechaza. Un producto se escribe cuando su configuración es válida y no antes.
 
 ## 6. Evaluador de las reglas del modelo
 
@@ -338,7 +346,7 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 
 **Repositorio del producto.** El comando inicializa el repositorio y deja un commit inicial con todo lo generado, salvo que se le pida omitirlo. Es lo que hacen las herramientas equivalentes del ecosistema, y hay una razón propia: el commit inicial es la línea de base contra la cual se ve qué modificó el equipo, que es lo que RNF-02 protege y lo que la actualización de la Fase 3 necesita distinguir. Si git no está instalado, la herramienta avisa y termina igual: el producto está generado y la ausencia de repositorio no lo invalida.
 
-**El resumen de la derivación** nombra la capacidad y el agregado, las operaciones cuyo efecto de negocio queda al equipo, dónde persiste el producto y qué pasa con sus eventos. Hay un punto abierto: afirma algo sobre los eventos en un producto que nunca publica eventos, porque una plantilla no puede declarar qué puntos de variación honra.
+**El resumen de la derivación** nombra la capacidad y el agregado, las operaciones cuyo efecto de negocio queda al equipo, dónde persiste el producto, qué pasa con sus eventos y qué capacidades reutilizables se incorporan a continuación. La línea de persistencia dice lo que la derivación escribió —memoria— y, cuando hay capacidades elegidas, dice que es así **antes** de ellas, porque el producto compuesto persiste en una base de datos y el resumen quedaría afirmando lo contrario de lo que el readme del producto ya dice. Hay un punto abierto: afirma algo sobre los eventos en un producto que nunca publica eventos, porque una plantilla no puede declarar qué puntos de variación honra.
 
 ## 15. Empaquetado de la herramienta
 
@@ -368,5 +376,6 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 Lo diferido queda como punto de extensión del mecanismo y no como limitación de la solución.
 
 [image1]: <../Insumos/Diagramas/MG-04_fig1_derivacion_de_una_operacion.svg>
+[image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>

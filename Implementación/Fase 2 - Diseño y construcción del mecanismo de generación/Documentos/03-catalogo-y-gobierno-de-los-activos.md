@@ -91,6 +91,7 @@ El catálogo es un manifiesto declarativo. Una entrada no contiene el activo: lo
 | `owner` | El equipo que responde por el activo |
 | `description` | Qué capacidad aporta |
 | `contractVersion` | Versión mayor del contrato que implementa. Obligatoria para un módulo, admitida para una plantilla y prohibida para el contract package y para un activo base |
+| `serves` | Las formas de producto que el manifiesto del módulo declara servir. Admitida solo para un módulo |
 | `status` | `proposed`, `active` o `deprecated` |
 
 *Archivo: `catalog.json` en `bsl-catalog`, una entrada*
@@ -103,6 +104,7 @@ El catálogo es un manifiesto declarativo. Una entrada no contiene el activo: lo
   "owner": "Line governance",
   "description": "Relational persistence capability: connection to the product store and execution of statements inside a transaction. The product writes its own repository adapter on top of it.",
   "contractVersion": 0,
+  "serves": [{ "shape": "nestjs-hexagonal", "version": 1 }],
   "status": "active"
 }
 ```
@@ -110,6 +112,8 @@ El catálogo es un manifiesto declarativo. Una entrada no contiene el activo: lo
 El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `additionalProperties: false` convierte un campo mal escrito en un error en lugar de ignorarlo en silencio, y una regla condicional declara `contractVersion` obligatoria para un módulo y prohibida para los dos tipos que no la tienen. El manifiesto apunta a su esquema y la validación corre en su `verify`.
 
 **Por qué `contractVersion` no aplica a todo tipo.** Responde a una pregunta concreta: qué versión mayor del contrato implementa el activo, de modo que pueda saberse si sigue siendo compatible cuando el contrato sube de mayor. El contract package **es** el contrato, y su propia versión ya es esa información. Un activo base lo **consume**, y esa relación se expresa como dependencia en su manifiesto, donde el gestor de paquetes la hace cumplir; duplicarla en el catálogo crearía dos fuentes de verdad que pueden divergir. Una plantilla sí la declara, porque su manifiesto declara además la versión exacta contra la que se construyó.
+
+**`serves` es una pista, y el manifiesto es el veredicto.** El catálogo existe para decidir sin descargar, y esa es la razón de que la entrada declare las formas que un módulo sirve: el comando que crea un producto ofrece las capacidades que sirven a la forma que va a derivar, y responderlo desde los manifiestos exigiría descargar cada módulo del catálogo para dibujar una lista. Lo que decide una incorporación sigue siendo el manifiesto dentro del paquete. La validación de los artefactos compara las dos declaraciones cuando el repositorio del catálogo está al lado y falla si difieren, porque una pista divergente ofrecería una capacidad que la composición después rechaza. Un módulo cuya entrada no declara formas no se ofrece al crear, y el rechazo lo dice con esas palabras: lo que ocurre es que todavía nadie lo sabe.
 
 **Por qué la plantilla es un tipo y no una segunda entrada de activo base.** No es cosmético: es lo que permite que `contractVersion` tenga reglas distintas por tipo, lo que `bsl templates list` distinga el almacén de los módulos sin leer nombres, y lo que vuelve exigible que una plantilla declare el contrato contra el que se construyó.
 
@@ -165,6 +169,10 @@ El manifiesto se publica como paquete versionado desde su repositorio, y la herr
 
 La herramienta sigue declarando el catálogo como dependencia con versión exacta, pero eso **ya no es la fuente, es el respaldo**, y no hay que moverlo cuando el catálogo gana una entrada.
 
+Quiénes participan y con qué habla la herramienta es lo que la vista de contexto muestra: el equipo que deriva, el gobierno de la línea, el registro de paquetes de la organización y los dos repositorios que publican en él.
+
+![][image1]
+
 ![][cap1]
 
 El listado del almacén muestra las dos cosas que esta sección decide. La primera línea nombra la versión del catálogo y **de qué fuente salió**, que es lo que permite saber si una ejecución respondió con red o sin ella. Las dos filas traen el estado de cada entrada, que es lo que decide si una plantilla se puede derivar o solo mirar.
@@ -179,6 +187,10 @@ El listado del almacén muestra las dos cosas que esta sección decide. La prime
 | :---- | :---- |
 | `bsl-catalog` | El manifiesto del catálogo y sus políticas de revisión |
 | `bsl-assets` | El contrato, las plantillas bajo `packages/templates/`, los módulos bajo `packages/modules/` y la herramienta, como paquetes independientes |
+
+Las piezas que se publican y por dónde llega cada una al equipo son lo que la vista de contenedores muestra: los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta los resuelve.
+
+![][image2]
 
 **Por qué el catálogo va aparte.** El catálogo gobierna activos que no le pertenecen. Alojado junto a ellos, incorporar una entrada y modificar el activo que esa entrada describe serían el mismo cambio, revisado en el mismo acto, y la revisión que el marco exige perdería su objeto. El repositorio propio es lo que permite aplicar políticas sobre las rutas del manifiesto y hacer exigible la propiedad declarada.
 
@@ -238,3 +250,5 @@ La publicación se realiza de forma local, con credencial del usuario. La condic
 | Un activo no se retira del catálogo | `deprecated` es terminal mientras no exista un procedimiento de migración de sus consumidores |
 
 [cap1]: <../Insumos/Evidencias/MG-03_cap1_almacen_de_plantillas.png>
+[image1]: <../Insumos/Diagramas/MG-03_fig2_contexto_de_la_linea.svg>
+[image2]: <../Insumos/Diagramas/MG-03_fig3_contenedores_de_la_linea.svg>

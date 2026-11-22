@@ -249,13 +249,13 @@ Trece puntos describen lo que se decide **al derivar**, y eso deja fuera dos dif
 | Pieza | Qué difiere entre dos productos | Cuándo se decide | De dónde salen sus opciones |
 | :---- | :---- | :---- | :---- |
 | `template` | El modelo de ejecución y la forma del código del producto | Antes de la primera pregunta del cuestionario | Las entradas de tipo plantilla del catálogo |
-| `modules` | Qué capacidades reutilizables incorpora | Después de que el producto existe, al componer | Las entradas de tipo módulo del catálogo |
+| `modules` | Qué capacidades reutilizables incorpora | Se eligen al crear el producto y se ligan al componer, cuando el producto ya existe | Las entradas de tipo módulo del catálogo |
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
 **El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los trece puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
-**Lo que esto cierra, y lo que no.** El modelo pasa a declarar la variabilidad completa de la línea: **quince piezas**, trece resueltas al derivar y dos fuera. Lo que **no** cambia es cuándo se decide cada cosa: incorporar un módulo sigue siendo un acto propio sobre un producto que ya existe, por la razón que la fase declaró al separar generar de componer. Que las dos cosas se decidan en el mismo acto es una decisión de producto y no de documentación, y queda abierta.
+**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **quince piezas**, trece resueltas al derivar y dos fuera. Las dos que están fuera se eligen hoy en el comando que crea el producto —la plantilla antes de la primera pregunta, las capacidades reutilizables al cerrarlas— y conservan su tiempo de ligado: la plantilla liga antes de derivar y una capacidad liga al componer, sobre un producto que ya existe. Elegir y ligar son dos momentos distintos, y es la distinción que permite incorporar una capacidad a un producto que lleva un año corriendo.
 
 **Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
 
@@ -435,6 +435,41 @@ Una selección de características es válida cuando cumple tres condiciones a l
 | La misma de arriba, con la plantilla de funciones | La tercera regla entre ramas: ningún módulo del catálogo declara servir a esa forma de producto, y la composición lo rechaza antes de tocar un archivo |
 
 **Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos rechaza un árbol que no lo sea —una sola raíz, ningún padre inexistente, ninguna característica que no llegue a la raíz— y comprueba que ningún tiempo de ligado del árbol sea uno que el modelo de variabilidad no use. Las tres comprobaciones se probaron rompiéndolas.
+
+### 14.5 Qué realiza cada característica
+
+Un modelo de características describe el espacio del problema, y la pregunta que falta es cuál activo construye cada una de sus diez características. El modelo de referencia la llama **mapeo** y la sitúa entre el análisis del dominio y su implementación: se establece una vez y no por producto.
+
+El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
+
+| Característica | Qué la realiza | Dónde está declarado |
+| :---- | :---- | :---- |
+| Arquitectura común | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| API HTTP documentada | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
+| Operaciones de la capacidad | El punto de variación de las operaciones | `realisedBy` de la característica |
+| Operaciones de las subdivisiones | El punto de variación de los behavior qualifiers | `realisedBy` de la característica |
+| Eventos de dominio | El punto de variación de los eventos | `realisedBy` de la característica |
+| Pruebas de ejemplo | El punto de variación de las pruebas de ejemplo | `realisedBy` de la característica |
+| Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
+
+**Por qué el activo declara y la característica no lo lista.** Es la razón de §14.1 aplicada al mapeo: publicar un activo no toca el modelo. Si la característica nombrara sus activos, cada módulo publicado sería un cambio de este archivo, y el árbol pasaría a describir el estado del catálogo en una fecha. Un punto de variación, en cambio, sí es parte del modelo, y además ya declaraba en su campo `affects` qué archivos del producto toca: nombrar el punto alcanza para seguir el mapeo hasta el archivo.
+
+**Cómo se comprueba.** La validación de los artefactos exige el mapeo completo: todo punto nombrado en `realisedBy` existe, todo `realises` nombra una característica que existe, y ninguna característica queda sin algo que la realice. Las tres comprobaciones se probaron rompiéndolas.
+
+### 14.6 Cómo se decide que una configuración es válida
+
+La definición de §14.4 la aplica una función del núcleo que recibe el árbol y la selección resuelta —las respuestas del cuestionario, la plantilla elegida y las capacidades reutilizables— y devuelve toda razón por la que esa selección no es válida. La derivación la invoca **antes de construir el plan**, de modo que un producto se escribe cuando su configuración es válida y no antes.
+
+Las características que todo producto lleva entran a la configuración por lo que la plantilla declara realizar: una plantilla que realiza la API HTTP documentada es lo que pone esa característica en la configuración del producto que deriva.
+
+| Qué decide | Quién lo decide | Cuándo |
+| :---- | :---- | :---- |
+| Qué se ofrece, y qué respuesta se acepta | Las restricciones del modelo de variabilidad | En la pregunta que produce la respuesta |
+| Si la selección entera es una configuración válida | La comprobación contra el árbol | Al cerrar la selección, antes de derivar |
+
+Son dos preguntas distintas y las dos hacen falta: rechazar en la pregunta es lo que evita perder las demás respuestas, y decidir sobre el árbol es lo que permite afirmar que el mecanismo no produce un producto que la línea no admite. Una regla declarada en el modelo y sin comprobación en la versión instalada **hace inválida la configuración** en lugar de pasar en silencio, porque una regla escrita sin mecanismo es la forma en que una regla deja de cumplirse.
 
 [image1]: <../Insumos/Diagramas/MG-01_fig1_estructura_canonica.svg>
 [image2]: <../Insumos/Diagramas/MG-01_fig2_clases_de_variabilidad.svg>

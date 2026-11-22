@@ -13,6 +13,7 @@ Una plantilla de la línea es un activo del catálogo del mismo rango que un mó
 | Se describe a sí misma | El paquete trae `bsl-template.json` con su esquema al lado | `verify:manifest` del paquete, contra el esquema |
 | Declara el contrato contra el que se construyó | `contract`, con paquete y versión exacta | El esquema lo exige; el `prepublishOnly` comprueba que el feed lo sirva |
 | Declara qué forma de producto deriva | `productShape`, con identificador, versión entera, puntos de inserción y puertos | El esquema lo exige; `bsl templates show` lo imprime |
+| Declara qué características del modelo realiza | `realises`, con los nombres que el modelo de características usa | La validación de los artefactos exige que cada nombre sea una característica, y que ninguna característica quede sin activo que la realice |
 | Dice dónde viven sus archivos | `files.assetRoot` y `files.templates` | `verify:manifest`, que comprueba que cada archivo nombrado está donde dice |
 | Declara de qué está hecho su producto | `catalog`, con sus tres clases de entrada | `verify:manifest`, con tres reglas que el esquema no puede expresar |
 | Se llama como el catálogo la llama | El `id` del manifiesto es el de su entrada del catálogo | La herramienta, al derivar y al mostrar |
@@ -39,6 +40,7 @@ Dos cosas que esto hace posibles: una plantilla de otro equipo vive en el reposi
 | Sección | Qué declara |
 | :-- | :-- |
 | `schemaVersion`, `id`, `package`, `description` | Identidad. El `id` es el del catálogo, y es también el nombre por el que se la nombra al derivar |
+| `realises` | Las características del modelo que la plantilla realiza: la plantilla misma, la arquitectura común y la API HTTP documentada |
 | `contract` | Paquete y versión exacta del contrato contra el que se construyó |
 | `productShape` | La forma del producto que deriva: §4 |
 | `files` | `assetRoot` y `templates`, relativos al paquete |
@@ -52,6 +54,8 @@ Dos cosas que esto hace posibles: una plantilla de otro equipo vive en el reposi
 | `copy` | `from`, `to`, `when` | Los bytes viajan sin leerse |
 | `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | El contenido se rinde desde una plantilla. `forEach` escribe un archivo por ítem de una lista; `forItem` lo escribe una vez, para el ítem que un `pick` eligió. Los dos a la vez están prohibidos por el esquema |
 | `json` | `from`, `to`, `when`, `set`, `unset` | Se lee un JSON del activo y se cambian campos concretos |
+
+**Qué hace la derivación con `realises`.** Las características que toda la familia lleva entran a la configuración del producto por ahí: la plantilla declara que realiza la arquitectura común y la API HTTP documentada, y la comprobación de validez las encuentra presentes. Una plantilla anterior a este campo no declara nada y se lee como realizando las tres que toda plantilla de la línea realizaba entonces, que es la misma cláusula de compatibilidad que un módulo de esquema 1.0 recibe para las formas que sirve.
 
 **Por qué la clase `json` y no una plantilla.** Las versiones de las dependencias son del activo: ahí se decidieron y ahí se actualizan. Si viajaran en una plantilla, cada subida de versión del activo exigiría tocar la plantilla y las dos listas divergirían en silencio. Cambiar campos concretos conserva una sola fuente.
 
