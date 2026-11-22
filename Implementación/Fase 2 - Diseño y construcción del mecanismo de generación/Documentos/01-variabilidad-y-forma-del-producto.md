@@ -1,6 +1,6 @@
 # Variabilidad y forma del producto generado
 
-Fija dónde vive cada elemento de un producto de la familia, qué dependencias admite y cómo se nombra cada cosa, y declara qué difiere entre un producto y otro con la precisión suficiente para que el mecanismo de derivación lo consuma sin interpretar nada. Entrega tres archivos declarativos que la herramienta lee en ejecución: el modelo de variabilidad, el espacio de selección de dominio y los grupos de negocio.
+Fija dónde vive cada elemento de un producto de la familia, qué dependencias admite y cómo se nombra cada cosa, y declara **toda** la variabilidad de la línea con la precisión suficiente para que el mecanismo de derivación consuma la suya sin interpretar nada: lo que se decide al derivar, lo que se decide antes y lo que se decide después, cada pieza con el momento en que se liga. Entrega tres archivos declarativos que la herramienta lee en ejecución: el modelo de variabilidad, el espacio de selección de dominio y los grupos de negocio.
 
 ---
 
@@ -176,7 +176,7 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 ## 8. Puntos de variación
 
-Trece puntos en cuatro etapas. El archivo es `variability-model.json`, y su esquema declara qué campos admite cada uno.
+Trece puntos en cuatro etapas. El archivo es `variability-model.json`, y su esquema declara qué campos admite cada uno. Son los que la derivación resuelve; la variabilidad que se decide en otro momento está en §8.b, y entre las dos suman lo que de verdad difiere entre dos productos de la línea.
 
 | Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -214,6 +214,7 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
   "class": "identity",
   "type": "string",
   "required": true,
+  "bindingTime": "derivation",
   "stage": "Capability",
   "prompt": "Name of the root aggregate",
   "defaultFrom": "serviceDomain.suggestedAggregate",
@@ -238,6 +239,25 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 **Qué queda por mover, declarado como punto de extensión.** El modelo de variabilidad es de la herramienta, y con más de una familia de plantillas tendría que ser de cada plantilla: hoy una plantilla puede referirse a él pero no reemplazarlo. Lo mismo vale para los nombres que el estándar impone sobre una operación, que son el último trozo de lógica del estándar dentro de la herramienta. Moverlos exige transforms encadenados en el motor, que el de hoy no tiene.
 
 ![][image2]
+
+## 8.b. La variabilidad que la derivación no resuelve
+
+Trece puntos describen lo que se decide **al derivar**, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
+
+**Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana un segundo arreglo, `boundElsewhere`, que declara esas dos piezas sin convertirlas en preguntas de la derivación. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
+
+| Pieza | Qué difiere entre dos productos | Cuándo se decide | De dónde salen sus opciones |
+| :---- | :---- | :---- | :---- |
+| `template` | El modelo de ejecución y la forma del código del producto | Antes de la primera pregunta del cuestionario | Las entradas de tipo plantilla del catálogo |
+| `modules` | Qué capacidades reutilizables incorpora | Después de que el producto existe, al componer | Las entradas de tipo módulo del catálogo |
+
+**Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
+
+**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los trece puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
+
+**Lo que esto cierra, y lo que no.** El modelo pasa a declarar la variabilidad completa de la línea: **quince piezas**, trece resueltas al derivar y dos fuera. Lo que **no** cambia es cuándo se decide cada cosa: incorporar un módulo sigue siendo un acto propio sobre un producto que ya existe, por la razón que la fase declaró al separar generar de componer. Que las dos cosas se decidan en el mismo acto es una decisión de producto y no de documentación, y queda abierta.
+
+**Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
 
 ## 9. Validación y normalización
 
@@ -346,5 +366,76 @@ Tres propiedades del recorrido, que son de la resolución y no de la pantalla:
 
 **Límite asumido.** La tecla de escape en la primera pregunta del modelo sale del comando y no vuelve a la pregunta de la plantilla, porque ésa es su propio acto antes del cuestionario y el resolvedor del núcleo conoce solo este modelo. Hacerle aceptar una pregunta que no es un punto de variación acoplaría el núcleo al catálogo por una tecla. El día que una plantilla traiga su propio modelo de variabilidad, elegirla pasa a ser la primera pregunta del cuestionario y el límite se va solo.
 
+## 14. El modelo de características de la línea
+
+### 14.1 Qué es
+
+Un modelo de características describe una familia de productos como **una sola jerarquía**: una característica raíz de la que todo cuelga, cada hija declarada obligatoria u opcional respecto de su padre, las que admiten varias opciones declarando cuántas, y un conjunto de reglas entre ramas distintas que la jerarquía no puede expresar. Con eso queda definido lo único que el modelo existe para definir: **qué selección de características produce un producto legítimo de la familia y cuál no**.
+
+Lo que las secciones anteriores declaran es cada decisión por separado —su clase, sus valores, su condición de oferta— y eso no dice de qué cuelga cada una ni qué combinaciones valen. El modelo de características agrega las tres cosas que faltan: la **jerarquía**, la **cardinalidad** de lo que admite varias opciones, y la **noción de validez** de una selección completa.
+
+**Por qué la cardinalidad y no grupos de hermanas.** La forma clásica agrupa características hermanas y declara que se elige una, o una o más, de entre ellas. Acá las opciones de una característica no son hermanas dibujadas en el árbol: son entradas del catálogo o del espacio de selección, y cambian cuando alguien publica un activo. Entonces la característica declara **cuántas** admite y **de dónde** salen, en lugar de listarlas. La consecuencia es que publicar una plantilla o un módulo no toca el modelo, y que el árbol describe la línea en lugar de describir el estado del catálogo en una fecha.
+
+El archivo es `feature-model.json`, con su esquema al lado, y es el único que guarda la jerarquía: todo lo demás que el árbol afirma lo leen de los artefactos que ya lo declaraban.
+
+### 14.2 El árbol
+
+![][image3]
+
+| Característica | Cuelga de | Relación | Opciones que admite | Cuándo se decide | De dónde salen |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Producto de la línea | — | raíz | — | — | — |
+| Arquitectura común | la raíz | obligatoria | — | al derivar | — |
+| API HTTP documentada | la raíz | obligatoria | — | al derivar | — |
+| Capacidad de negocio | la raíz | obligatoria | exactamente una | al derivar | El espacio de selección de dominio |
+| Operaciones de la capacidad | la capacidad | obligatoria | una o más | al derivar | Las operaciones de la capacidad elegida |
+| Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Los behavior qualifiers de la capacidad |
+| Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
+| Eventos de dominio | la raíz | opcional | — | al derivar | — |
+| Pruebas de ejemplo | la raíz | opcional | — | al derivar | — |
+| Capacidades reutilizables | la raíz | opcional | cualquier número | al componer | Las entradas de tipo módulo del catálogo |
+
+**Las dos primeras ramas son lo común de la familia**, y están en el árbol por la misma razón que lo variable: un modelo de características que solo dibujara lo que cambia no diría qué tienen en común los productos que describe. La arquitectura común reúne los invariantes de §5, y la API documentada es la condición de pertenencia que el alcance de la familia exige.
+
+**Por qué la capacidad tiene hijas y las demás no.** Las operaciones solo existen respecto de una capacidad: cuáles se ofrecen depende de cuál se eligió, y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas.
+
+### 14.3 Las reglas entre ramas
+
+Tres condiciones relacionan características de ramas distintas, y ninguna se lee en el árbol. Cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
+
+| Regla | Qué exige | Qué la hace cumplir |
+| :---- | :---- | :---- |
+| Los eventos exigen una operación que mute | Que al menos una operación seleccionada modifique el estado del agregado | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
+| Las operaciones de subdivisión exigen subdivisiones | Que la capacidad elegida declare behavior qualifiers | El origen del punto de variación, que no ofrece nada cuando la capacidad no declara ninguno |
+| Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
+
+**La tercera es la que más dice sobre la línea.** Hoy ningún módulo del catálogo sirve a la plantilla de funciones, de modo que un producto derivado de ella no admite ninguna capacidad reutilizable. No es un defecto: es una combinación que el modelo declara inválida y que la herramienta rechaza nombrando la causa, en lugar de producir un producto roto.
+
+### 14.4 Qué es una configuración válida
+
+Una selección de características es válida cuando cumple tres condiciones a la vez: **toda característica obligatoria está presente** siempre que lo esté su padre, **cada característica que admite opciones respeta cuántas admite**, y **las tres reglas entre ramas se cumplen**. Un producto de la familia es el resultado de una configuración válida, y el mecanismo no produce ninguno que no lo sea.
+
+*Una configuración válida*
+
+| Característica | Selección |
+| :---- | :---- |
+| Capacidad de negocio | Term Deposit |
+| Operaciones de la capacidad | initiate, retrieve, control |
+| Operaciones de las subdivisiones | las dos de Interest |
+| Plantilla | la de servidor propio |
+| Eventos de dominio | sí |
+| Pruebas de ejemplo | sí |
+| Capacidades reutilizables | persistencia |
+
+*Dos configuraciones inválidas, con la regla que las rechaza*
+
+| Selección | Por qué no vale |
+| :---- | :---- |
+| La misma de arriba, pero sin ninguna operación | La cardinalidad de las operaciones exige una o más, y la restricción del modelo la comprueba antes de derivar |
+| La misma de arriba, con la plantilla de funciones | La tercera regla entre ramas: ningún módulo del catálogo declara servir a esa forma de producto, y la composición lo rechaza antes de tocar un archivo |
+
+**Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos rechaza un árbol que no lo sea —una sola raíz, ningún padre inexistente, ninguna característica que no llegue a la raíz— y comprueba que ningún tiempo de ligado del árbol sea uno que el modelo de variabilidad no use. Las tres comprobaciones se probaron rompiéndolas.
+
 [image1]: <../Insumos/Diagramas/MG-01_fig1_estructura_canonica.svg>
-[image2]: <../Insumos/Diagramas/MG-01_fig2_modelo_caracteristicas.svg>
+[image2]: <../Insumos/Diagramas/MG-01_fig2_clases_de_variabilidad.svg>
+[image3]: <../Insumos/Diagramas/MG-01_fig3_modelo_de_caracteristicas.svg>

@@ -26,7 +26,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y qué difiere entre un producto y otro, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
+| 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y toda la variabilidad de la línea con su tiempo de ligado —lo que se decide al derivar, lo que se decide antes y lo que se decide al componer—, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
 | 2 | Plantillas y contratos de la línea | Qué puede ser una plantilla —manifiesto, frontera de lo expresable como dato y contrato de forma del producto— y los dos primeros activos construidos: el artefacto de contratos con sus dos clases de puerto, y la plantilla de la que se deriva un producto | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
 | 3 | Catálogo y gobierno de los activos | Qué hace válido a un activo, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-activos.md` | hecho |
 
@@ -104,7 +104,8 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | :-- | :-- |
 | Alcance del mecanismo y frontera entre fases | este índice |
 | La forma de un producto de la familia: capas, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4, con la figura de la estructura canónica |
-| Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §13, con sus dos figuras |
+| Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §13, con sus dos figuras. Desde el 21 de noviembre de 2026 incluye §8.b, la variabilidad que la derivación no resuelve —la plantilla y los módulos— y el tiempo de ligado de cada pieza, que es lo que hace que el modelo declare la línea entera y no solo su cuestionario |
+| El modelo de características de la línea | Doc 1 §14, con la figura del árbol. En el cuerpo, la jerarquía con su cardinalidad y las tres reglas entre ramas, y la definición de configuración válida con un ejemplo válido y dos inválidas; la tabla de las diez características se remite al doc 1 |
 | Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package como artefacto neutral |
 | La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta |
 | El almacén de plantillas: manifiesto, frontera de lo expresable como dato y contrato de forma | Doc 2 §1 a §4 y §15 a §16. La evidencia de genericidad se narra por lo que demuestra, en sus dos formas |
