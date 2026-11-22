@@ -128,6 +128,8 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-199 | Cada característica del modelo nombra qué la realiza, y cada activo qué característica realiza | Doc 1 / Doc 2 | Aceptada | — |
 | ADR-200 | Las capacidades reutilizables se eligen en el recorrido de creación | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-201 | La validez de una configuración se decide contra el árbol, antes de derivar | Doc 1 / Doc 4 | Aceptada | — |
+| ADR-206 | El cuestionario repite un bloque de preguntas por cada capacidad del producto | Doc 1 / Doc 4 | Aceptada | — |
+| ADR-207 | Cada capacidad escribe sus propios archivos, y el módulo un adaptador por agregado | Doc 1 / Doc 2 | Aceptada | — |
 
 ---
 
@@ -2772,6 +2774,49 @@ sin terminal. Falta el render de la pregunta, que exige terminal y lo confirma e
 
 **Traza.** RF-02, RF-05, RNF-01, ADR-126, ADR-166, ADR-169, ADR-171, ADR-196, P-60, Doc 1 §11,
 Doc 5 §2.
+
+
+## ADR-206 · El cuestionario repite un bloque de preguntas por cada capacidad del producto
+
+**Estado:** Aceptada · 2026-11-22
+
+**Contexto.** Con un producto que realiza una o más capacidades del estándar, el agregado, las operaciones y las operaciones de subdivisión dejan de tener un valor por producto: hay uno por capacidad. El cuestionario era plano y guardaba un valor por punto, de modo que la segunda capacidad habría sobrescrito a la primera.
+
+**Decisión.** El modelo declara dos listas —ocho puntos del producto y seis de cada capacidad— y la resolución camina **una lista de pasos que se expande**: al cerrarse la pregunta de capacidades, inserta un bloque de preguntas por cada una elegida, justo detrás de ella. Cada capacidad tiene su propio ámbito de respuestas, y ve las del producto más el registro de la suya bajo el nombre `capability`, que es lo que permite que un punto diga `capability.operations` sin nombrar un Service Domain que el modelo no puede conocer.
+
+**Por qué una lista de pasos y no un segundo mecanismo.** Retroceder, olvidar y volver a preguntar funcionan igual sea el paso del producto o de una capacidad, así que repetir un bloque no cuesta un segundo recorrido ni una segunda forma de cancelar. Volver a la elección de capacidades retira los bloques que había expandido **por lo que son** y no por dónde están, porque se insertan en medio de la lista.
+
+**Lo que una regla del producto lee.** Una regla sobre el producto entero —que los eventos exigen una operación que mute— necesita las operaciones de todas las capacidades, y las de cada una viven un ámbito más abajo. La resolución las reúne en un solo lugar y agrega los nombres de los agregados, que es lo que la regla nueva de agregados distintos compara. La revisión lee esos mismos valores, de modo que lo que la resolución rechaza es lo que la revisión avisa.
+
+**Lo que decide la gramática.** Una primitiva nueva, `X.unique`, cierta cuando una lista no repite ningún valor. Es lo que expresa la regla de agregados distintos sin que la gramática crezca un operador general.
+
+**Límite asumido.** Una bandera responde a un punto de capacidad mientras el producto realice una sola; con varias, las respuestas llegan por archivo de entrada, que nombra a qué capacidad pertenece cada valor. La revisión corrige una respuesta de una capacidad nombrando cuál, y cambiar qué capacidades realiza el producto se hace recorriendo las preguntas otra vez, porque reconstruye todos los bloques.
+
+**Verificación (2026-11-22).** `check:push` en verde con código 0, **517 pruebas** de la línea y el circuito de generación con **cuatro productos**, el último de tres capacidades.
+
+**Traza.** ADR-004, ADR-145, ADR-166, ADR-169, ADR-197, ADR-201, ADR-205, Fase 2 doc 1 §8.
+
+---
+
+## ADR-207 · Cada capacidad escribe sus propios archivos, y el módulo un adaptador por agregado
+
+**Estado:** Aceptada · 2026-11-22
+
+**Contexto.** La derivación construía un solo juego de nombres de agregado para todo el producto, y la plantilla escribía una entidad, un repositorio, un controlador y una respuesta con esos nombres. Un producto de tres capacidades habría escrito los tres sobre el mismo archivo.
+
+**Decisión.** La derivación produce **un ámbito por capacidad**, con los nombres de su agregado, sus operaciones y los métodos de su repositorio, y el ámbito del producto lleva la lista de capacidades más las operaciones de todas aplanadas. En el manifiesto de la plantilla, los archivos que pertenecen a un agregado se repiten sobre `capabilities` igual que un caso de uso se repite sobre `operations`: **el intérprete no cambió una línea**, porque la repetición ya era parte de su gramática.
+
+**Lo que pertenece a la capacidad y no al producto.** Los métodos del repositorio y los símbolos que el controlador importa. Leerlos del producto haría que un controlador importara lo que usa otro, y el analizador del producto rechaza un import sin uso: es un defecto que apareció al derivar el producto de tres capacidades y que la puerta atrapó.
+
+**Y lo que pertenece al producto y no a la capacidad.** La prueba de humo que inicia un registro y lo vuelve a consultar tiene que hacerlo sobre **el mismo** agregado, así que el par se lee de la primera capacidad que sirva las dos operaciones. Tomarlo de la lista aplanada habría dejado una prueba que inicia un agregado y consulta otro.
+
+**La composición de un módulo.** Un módulo declara su archivo una vez y el producto decide cuántas veces se escribe: la incorporación escribe un adaptador por agregado y la región que reemplaza lleva una línea por cada uno. La actualización hace lo mismo, conservando lo que el equipo editó en cada uno.
+
+**El registro del producto.** `domain` pasa a declarar la capacidad de producto y un arreglo `realises` con una entrada por capacidad —su Service Domain, su grupo, su área, la entidad que gobierna, su agregado y sus operaciones—. Leerlo es uniforme para un producto de una capacidad y para uno de varias.
+
+**Verificación (2026-11-22).** El circuito de generación deriva `bnpl-api` con **63 archivos** y tres agregados, que pasa su propia verificación; los otros tres productos quedan en 68, 40 y 43 archivos, idénticos a los de antes. El producto de referencia se regeneró y su prueba de igualdad byte a byte vuelve a pasar.
+
+**Traza.** ADR-171, ADR-173, ADR-175, ADR-180, ADR-193, ADR-205, ADR-206, Fase 2 doc 1 §8, Fase 3 doc 2.
 
 ---
 

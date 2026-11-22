@@ -176,17 +176,14 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 ## 8. Puntos de variación
 
-Trece puntos en cuatro etapas. El archivo es `variability-model.json`, y su esquema declara qué campos admite cada uno. Son los que la derivación resuelve; la variabilidad que se decide en otro momento está en §8.b, y entre las dos suman lo que de verdad difiere entre dos productos de la línea.
+Catorce puntos en cuatro etapas, repartidos en dos listas: **ocho se resuelven una vez por producto** y **seis una vez por cada capacidad que el producto realiza**, porque un producto es un bounded context que realiza una o más capacidades del estándar y cada una aporta su agregado y sus operaciones. El archivo es `variability-model.json`, y su esquema declara qué campos admite cada uno. Son los que la derivación resuelve; la variabilidad que se decide en otro momento está en §8.b, y entre las dos suman lo que de verdad difiere entre dos productos de la línea.
+
+**Los ocho del producto.**
 
 | Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| `serviceDomain` | Capability | Identidad | Sí | Entrada del espacio de selección, o una capacidad declarada | — |
-| `businessDomain` | Capability | Identidad | Sí | Uno de los nueve Business Domains | — |
-| `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
-| `controlRecordName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
-| `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la entrada |
-| `operations` | Surface | Selección | Sí, al menos una | Subconjunto de `operations` de la entrada | Todas |
-| `qualifierOperations` | Surface | Selección | No | Subconjunto de las operaciones de sus behavior qualifiers | Ninguna |
+| `productCapability` | Capability | Identidad | Sí | Nombre del bounded context, cada palabra capitalizada | — |
+| `serviceDomains` | Capability | Selección | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
 | `projectName` | Project | Identidad | Sí | Cadena en kebab-case | — |
 | `description` | Project | Identidad | Sí | Texto breve | — |
 | `owner` | Project | Identidad | Sí | Equipo responsable | — |
@@ -194,19 +191,34 @@ Trece puntos en cuatro etapas. El archivo es `variability-model.json`, y su esqu
 | `domainEvents` | Options | Presencia | No | Booleano | `true` |
 | `sampleTests` | Options | Presencia | No | Booleano | `true` |
 
-**Cinco de los trece no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
+**Los seis de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Sus opciones y su valor por defecto salen de la capacidad que se está resolviendo, que el modelo nombra `capability`.
+
+| Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| `businessDomain` | Capability | Identidad | Sí | Uno de los nueve Business Domains | — |
+| `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
+| `controlRecordName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
+| `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad |
+| `operations` | Surface | Selección | Sí, al menos una | Subconjunto de `operations` de la capacidad | Todas |
+| `qualifierOperations` | Surface | Selección | No | Subconjunto de las operaciones de sus behavior qualifiers | Ninguna |
+
+**Cinco de los catorce no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
 
 | Punto | Se ofrece |
 | :---- | :---- |
 | `businessDomain`, `capabilityName`, `controlRecordName` | Solo si la capacidad se declara fuera del catálogo |
 | `qualifierOperations` | Solo si la capacidad declara behavior qualifiers |
-| `domainEvents` | Solo si alguna operación seleccionada modifica estado |
+| `domainEvents` | Solo si alguna operación seleccionada, de cualquier capacidad, modifica estado |
+
+**Qué reparte las dos listas.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado, sus operaciones y sus rutas. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
+
+**Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola; un producto que realice varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor. El archivo tiene la forma del registro que el producto escribe, así que un producto derivado se vuelve a derivar desde su propio registro.
 
 El nombre del proyecto es también el nombre de su paquete. El producto derivado no se publica en ningún registro, por lo que no lleva espacio de nombres.
 
 **La forma de un punto de variación es la decisión de este documento.** Lo que un punto declara es lo que la herramienta puede hacer con él sin conocerlo: de dónde salen sus opciones, qué condición debe cumplir su valor, qué produce y bajo qué regla se ofrece.
 
-*Archivo: `src/model/variability-model.json`, un punto de cada clase*
+*Archivo: `src/model/variability-model.json`, el punto del agregado, que se resuelve una vez por capacidad*
 
 ```json
 {
@@ -216,13 +228,13 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
   "required": true,
   "bindingTime": "derivation",
   "stage": "Capability",
-  "prompt": "Name of the root aggregate",
-  "defaultFrom": "serviceDomain.suggestedAggregate",
+  "prompt": "Name of the aggregate of this capability",
+  "defaultFrom": "capability.suggestedAggregate",
   "validation": {
     "pattern": "^[A-Z][A-Za-z0-9]*$",
     "maxLength": 40,
     "format": "PascalCase",
-    "example": "TermDeposit"
+    "example": "Loan"
   },
   "affects": ["src/domain/<aggregate>/", "<aggregate>.entity.ts", "<aggregate>.repository.ts"]
 }
@@ -242,7 +254,7 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 
 ## 8.b. La variabilidad que la derivación no resuelve
 
-Trece puntos describen lo que se decide **al derivar**, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
+Catorce puntos describen lo que se decide **al derivar**, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
 
 **Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana un segundo arreglo, `boundElsewhere`, que declara esas dos piezas sin convertirlas en preguntas de la derivación. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
 
@@ -253,9 +265,9 @@ Trece puntos describen lo que se decide **al derivar**, y eso deja fuera dos dif
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
-**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los trece puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
+**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los catorce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
-**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **quince piezas**, trece resueltas al derivar y dos fuera. Las dos que están fuera se eligen hoy en el comando que crea el producto —la plantilla antes de la primera pregunta, las capacidades reutilizables al cerrarlas— y conservan su tiempo de ligado: la plantilla liga antes de derivar y una capacidad liga al componer, sobre un producto que ya existe. Elegir y ligar son dos momentos distintos, y es la distinción que permite incorporar una capacidad a un producto que lleva un año corriendo.
+**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **dieciséis piezas**, catorce resueltas al derivar y dos fuera. Las dos que están fuera se eligen hoy en el comando que crea el producto —la plantilla antes de la primera pregunta, las capacidades reutilizables al cerrarlas— y conservan su tiempo de ligado: la plantilla liga antes de derivar y una capacidad liga al componer, sobre un producto que ya existe. Elegir y ligar son dos momentos distintos, y es la distinción que permite incorporar una capacidad a un producto que lleva un año corriendo.
 
 **Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
 
@@ -387,7 +399,8 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 | Producto de la línea | — | raíz | — | — | — |
 | Arquitectura común | la raíz | obligatoria | — | al derivar | — |
 | API HTTP documentada | la raíz | obligatoria | — | al derivar | — |
-| Capacidad de negocio | la raíz | obligatoria | exactamente una | al derivar | El espacio de selección de dominio |
+| Bounded context del producto | la raíz | obligatoria | — | al derivar | — |
+| Capacidad de negocio | el contexto | obligatoria | una o más | al derivar | El espacio de selección de dominio |
 | Operaciones de la capacidad | la capacidad | obligatoria | una o más | al derivar | Las operaciones de la capacidad elegida |
 | Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Los behavior qualifiers de la capacidad |
 | Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
@@ -395,25 +408,28 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 | Pruebas de ejemplo | la raíz | opcional | — | al derivar | — |
 | Capacidades reutilizables | la raíz | opcional | cualquier número | al componer | Las entradas de tipo módulo del catálogo |
 
+**El nivel del contexto es lo que sostiene la cardinalidad de la capacidad.** Un producto aloja un bounded context y ese contexto realiza **una o más** capacidades del estándar, cada una con su agregado. Por eso la capacidad cuelga del contexto y no de la raíz: lo que un producto tiene uno de es el contexto, y lo que puede tener varios son las capacidades que el contexto realiza.
+
 **Las dos primeras ramas son lo común de la familia**, y están en el árbol por la misma razón que lo variable: un modelo de características que solo dibujara lo que cambia no diría qué tienen en común los productos que describe. La arquitectura común reúne los invariantes de §5, y la API documentada es la condición de pertenencia que el alcance de la familia exige.
 
 **Por qué la capacidad tiene hijas y las demás no.** Las operaciones solo existen respecto de una capacidad: cuáles se ofrecen depende de cuál se eligió, y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas.
 
 ### 14.3 Las reglas entre ramas
 
-Tres condiciones relacionan características de ramas distintas, y ninguna se lee en el árbol. Cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
+Cuatro condiciones relacionan características de ramas distintas, y ninguna se lee en el árbol. Cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
 
 | Regla | Qué exige | Qué la hace cumplir |
 | :---- | :---- | :---- |
 | Los eventos exigen una operación que mute | Que al menos una operación seleccionada modifique el estado del agregado | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
 | Las operaciones de subdivisión exigen subdivisiones | Que la capacidad elegida declare behavior qualifiers | El origen del punto de variación, que no ofrece nada cuando la capacidad no declara ninguno |
 | Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
+| Dos capacidades no comparten el nombre de su agregado | Que cada capacidad del contexto nombre su agregado de una manera propia | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
 
 **La tercera es la que más dice sobre la línea.** Hoy ningún módulo del catálogo sirve a la plantilla de funciones, de modo que un producto derivado de ella no admite ninguna capacidad reutilizable. No es un defecto: es una combinación que el modelo declara inválida y que la herramienta rechaza nombrando la causa, en lugar de producir un producto roto.
 
 ### 14.4 Qué es una configuración válida
 
-Una selección de características es válida cuando cumple tres condiciones a la vez: **toda característica obligatoria está presente** siempre que lo esté su padre, **cada característica que admite opciones respeta cuántas admite**, y **las tres reglas entre ramas se cumplen**. Un producto de la familia es el resultado de una configuración válida, y el mecanismo no produce ninguno que no lo sea.
+Una selección de características es válida cuando cumple tres condiciones a la vez: **toda característica obligatoria está presente** siempre que lo esté su padre, **cada característica que admite opciones respeta cuántas admite**, y **las cuatro reglas entre ramas se cumplen**. Un producto de la familia es el resultado de una configuración válida, y el mecanismo no produce ninguno que no lo sea.
 
 *Una configuración válida*
 
@@ -438,7 +454,7 @@ Una selección de características es válida cuando cumple tres condiciones a l
 
 ### 14.5 Qué realiza cada característica
 
-Un modelo de características describe el espacio del problema, y la pregunta que falta es cuál activo construye cada una de sus diez características. El modelo de referencia la llama **mapeo** y la sitúa entre el análisis del dominio y su implementación: se establece una vez y no por producto.
+Un modelo de características describe el espacio del problema, y la pregunta que falta es cuál activo construye cada una de sus once características. El modelo de referencia la llama **mapeo** y la sitúa entre el análisis del dominio y su implementación: se establece una vez y no por producto.
 
 El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 
