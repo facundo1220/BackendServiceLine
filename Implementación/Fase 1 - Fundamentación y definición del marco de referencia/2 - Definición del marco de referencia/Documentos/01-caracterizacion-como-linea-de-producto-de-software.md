@@ -27,14 +27,14 @@ De la definición se desprenden cuatro elementos constitutivos.
 
 La práctica actual del contexto corresponde a lo que la literatura denomina clone-and-own: construir un producto nuevo copiando uno existente, sin conservar vínculo entre la copia y el origen. Es una estrategia de bajo costo inicial, ampliamente documentada en la industria, cuyo problema característico es que los productos se separan con el tiempo: al no existir un mecanismo que propague los cambios, cada copia evoluciona por su cuenta y la divergencia crece con el número de copias (Dubinsky et al., 2013).
 
-Que el enfoque aplique depende de que los cuatro elementos que una línea de producto exige:
+En este contexto la práctica tiene un origen identificable: existe una **plantilla interna** que el equipo declara como punto de partida de un proyecto nuevo, y los productos se construyen clonándola. Eso da a los cuatro elementos que una línea de producto exige un soporte observable en los artefactos, además del testimonio.
 
-- Existe una familia, aunque no esté declarada: los productos del contexto comparten propósito y estructura, no son casos aislados entre sí.
-- Existe una arquitectura común, aunque no esté codificada: T-02 registra la existencia de un patrón arquitectónico de la organización que el desarrollador debe dominar antes de ser productivo, hoy transmitido por imitación visual de otros proyectos en lugar de por un activo.
-- Existe un núcleo común, aunque no esté gestionado como activo: T-09 registra un conjunto reconocido de funcionalidades transversales que se repite entre productos, hoy reutilizado por copia.
-- Existe un mecanismo de derivación, aunque no esté formalizado: copiar un proyecto y ajustarlo es, en sí mismo, una forma de derivar un producto a partir de un origen común; carece de trazabilidad y de vínculo con ese origen, pero cumple la función.
+- Existe una familia, aunque no esté declarada: los productos del contexto comparten propósito, plataforma, organización, herramientas y vocabulario, y lo comparten por descendencia de la misma plantilla.
+- Existe una arquitectura común, aunque no esté codificada como activo gobernado: la plantilla fija el orden de arranque, la separación entre negocio, funcionalidades transversales e integraciones, y la nomenclatura por rol. T-02 registra el mismo patrón desde la experiencia del desarrollador, que debe dominarlo antes de ser productivo.
+- Existe un núcleo común, aunque no esté gestionado como activo: la plantilla resuelve de una vez el guard de autorización, la transformación de respuestas, la validación, el tratamiento de errores, el logger, la persistencia por ORM y el entorno de trabajo completo. T-09 registra el conjunto de funcionalidades transversales que se repite entre productos, hoy reutilizado por copia.
+- Existe un mecanismo de derivación, aunque no esté formalizado: clonar la plantilla y ajustarla es, en sí mismo, una forma de derivar un producto a partir de un origen común, y cumple la función.
 
-El enfoque se adopta porque el problema tiene la forma que una línea de producto está diseñada para tratar, y porque los elementos que exige ya están presentes, aunque de forma informal.
+Lo que la línea de producto aporta sobre ese estado es el **vínculo** entre el origen y sus descendientes. Hoy cada producto se lleva la forma el día que se clona y evoluciona solo, de modo que un cambio en la plantilla alcanza únicamente a los productos que nazcan después de él. El enfoque se adopta porque el problema tiene la forma que una línea de producto está diseñada para tratar, y porque los elementos que exige ya están presentes de forma informal.
 
 ## 4. Organización general de la línea
 
@@ -59,11 +59,15 @@ La misma organización se lee por capas: el entorno regulado donde la línea ope
 
 ## 5. Alcance de la familia de productos
 
-Servicios backend sobre Node.js y TypeScript, cada uno responsable de un único bounded context, que exponen al menos una API HTTP documentada bajo el estándar OpenAPI, consumen servicios corporativos y pueden publicar o consumir eventos.
-
-Quedan fuera de la familia las aplicaciones frontend, las aplicaciones sin API HTTP expuesta —procesos batch, workers agendados—, los scripts de propósito único, las aplicaciones con más de un bounded context, y los servicios sobre lenguajes o ecosistemas distintos de los declarados.
+Servicios backend sobre Node.js y TypeScript, cada uno responsable de un único bounded context —una capacidad de producto que realiza una o más capacidades del estándar—, que exponen al menos una API HTTP documentada bajo el estándar OpenAPI y que resuelven en sus bordes todo lo exterior a su lógica de negocio.
 
 La exposición de al menos una API HTTP es la condición mínima de pertenencia. Garantiza que todos los productos comparten la misma superficie de entrada, lo que **hace viable** una plantilla única sin obligarla, y da sentido a la documentación OpenAPI como capacidad transversal de la línea.
+
+**El entorno de un producto.** Un producto de la familia se relaciona con un entorno de cinco clases: el transporte por el que le llegan las peticiones, la persistencia donde guarda su estado, la mensajería por la que publica o consume eventos, los servicios externos que llama para funcionar —entre ellos los corporativos, que es lo que toda solución del contexto consume—, y la observabilidad con que reporta de sí mismo. De las cinco, el transporte HTTP es el que todo producto tiene, por la condición mínima; las otras cuatro son capacidades admitidas, de modo que un producto que no publique eventos pertenece igual.
+
+Lo que la familia exige de ellas es **dónde viven**: en el borde del producto y fuera de su lógica de negocio. Es la condición que hace posible que un activo de la línea se acople a un producto derivado, porque el acoplamiento ocurre exactamente ahí. Cómo se materializa ese borde —un puerto que el núcleo declara y un adaptador que lo satisface, con la dependencia apuntando siempre hacia el núcleo— lo fija la arquitectura común, que es un elemento distinto de este alcance.
+
+Quedan fuera de la familia las aplicaciones frontend, las aplicaciones sin API HTTP expuesta —procesos batch, workers agendados—, los scripts de propósito único, las aplicaciones con más de un bounded context, y los servicios sobre lenguajes o ecosistemas distintos de los declarados.
 
 **Qué no es la exclusión.** No excluye un modelo de ejecución. Un producto sin servidor propio —una función con trigger HTTP— cumple la condición mínima y pertenece a la familia; lo que no pertenece es lo que no expone API. Cuántas plantillas tiene la línea, y sobre qué modelo de ejecución deriva cada una, es decisión del mecanismo de derivación y no del alcance de la familia: dos plantillas derivan dos clases de producto que cumplen las mismas condiciones de pertenencia, y lo que las distingue es de qué está hecho su producto, que es lo que cada manifiesto declara.
 

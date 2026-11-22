@@ -1,10 +1,5 @@
 # Log de decisiones — Marco de referencia técnico de la solución
 
-> **Log en pausa desde el 17 de noviembre de 2026.** Por decisión del autor no se registran
-> decisiones nuevas mientras esté en curso la reescritura de la redacción de la tesis y del
-> expediente, porque el registro estaba costando más tiempo del que aportaba. Nada de lo escrito
-> se retira, y el log se retoma al cerrar esa reescritura.
-
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
 Fase 1 — dimensión de la solución · Sección 3.2 del documento
 
@@ -43,9 +38,9 @@ El marco se desarrolla en cinco documentos independientes.
 | ID | Decisión | Item | Estado | Revisada después por |
 | :---- | :---- | :---- | :---- | :---- |
 | ADR-001 | Adoptar línea de producto de software como encuadre teórico | MR-01 | Aceptada | — |
-| ADR-002 | Alcance declarado de la familia de productos | MR-01 | Revisada | **ADR-191** |
+| ADR-002 | Alcance declarado de la familia de productos | MR-01 | Revisada | **ADR-191**, **ADR-204** |
 | ADR-003 | Correspondencia entre fases y ciclo domain/application engineering | MR-01 | Aceptada | — |
-| ADR-004 | Un proyecto generado equivale a un bounded context | MR-02 | Aceptada | — |
+| ADR-004 | Un proyecto generado equivale a un bounded context | MR-02 | Revisada | **ADR-205** |
 | ADR-005 | TypeScript como lenguaje del marco y de los artefactos | MR-01 | Aceptada | — |
 | ADR-006 | BIAN gobierna el dominio del proyecto, no el catálogo de módulos | MR-02 | Aceptada | — |
 | ADR-007 | Exclusión razonada de ISO 20022 | MR-02 | Aceptada | — |
@@ -85,6 +80,9 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-041 | Despriorización de la verificación de conformidad | Transversal | Aceptada | — |
 | ADR-165 | Cómo se toma la línea base con la ventana vencida | Bloque A | Aceptada | — |
 | ADR-191 | La familia admite un producto sin servidor propio | MR-01 | Revisada | — |
+| ADR-203 | La caracterización de los proyectos existentes se funda en la plantilla de la que descienden | Bloque A / MR-01 | Aceptada | — |
+| ADR-204 | El alcance declara el entorno del producto por sus cinco clases y por el borde donde vive | MR-01 | Revisada | — |
+| ADR-205 | Un producto es un bounded context que realiza una o más capacidades del estándar | MR-02 | Revisada | — |
 
 La numeración del proyecto es global continua y cada decisión va al log de la fase cuyo artefacto toca. ADR-165
 se escribe aquí, fuera del rango ADR-001..041 de esta fase, porque el artefacto que decide es el documento 7
@@ -114,7 +112,7 @@ de su Bloque A.
 
 ## ADR-002 · Alcance declarado de la familia de productos
 
-**Estado:** Revisada · 2026-09-11 · Item MR-01 · **revisada el 2026-11-09 por ADR-191**
+**Estado:** Revisada · 2026-09-11 · Item MR-01 · **revisada el 2026-11-09 por ADR-191 y el 2026-11-22 por ADR-204**
 
 **Contexto.** Una línea de producto exige un alcance gestionado. Sin él los core assets se vuelven genéricos e inservibles, o se acoplan a un caso particular.
 
@@ -130,7 +128,9 @@ de su Bloque A.
 
 **Qué no se tocó, que es lo que hace que esto sea una Revisión y no una Ruptura.** La declaración de la familia —el párrafo de la decisión— no cambia en una palabra, ni la condición mínima, ni la unidad de derivación, ni la dirección de dependencia. De la justificación cae la parte que deducía «una plantilla base única», que **ADR-171** ya había revisado por su cuenta.
 
-**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, MR-01 §5, MR-01 §7.
+**Qué se revisó (2026-11-22, ADR-204).** La cláusula «consumen servicios corporativos y pueden publicar o consumir eventos» nombraba una práctica del contexto en lugar de una propiedad de forma. Pasa a declarar **las cinco clases del entorno de un producto** —transporte, persistencia, mensajería, servicios externos y observabilidad— y **el borde donde se resuelven**, que es lo que delimita y lo que hace posible que un activo de la línea se acople. La condición mínima de pertenencia, la unidad de derivación y la dirección de dependencia se conservan.
+
+**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, ADR-204, MR-01 §5, MR-01 §7.
 
 ---
 
@@ -150,7 +150,7 @@ de su Bloque A.
 
 ## ADR-004 · Un proyecto generado equivale a un bounded context
 
-**Estado:** Aceptada · 2026-09-11 · Item MR-02 · Remapeado desde MR-01 el 2026-09-14
+**Estado:** Revisada · 2026-09-11 · Item MR-02 · Remapeado desde MR-01 el 2026-09-14 · **revisada el 2026-11-22 por ADR-205**
 
 **Decisión.** La unidad de derivación es un proyecto que aloja exactamente un bounded context, correspondiente a un Service Domain. No se admite la derivación de productos que alojen varios.
 
@@ -162,7 +162,9 @@ de su Bloque A.
 
 **Consecuencia.** La estructura canónica de MR-03 se dimensiona para un solo contexto. La composición de módulos opera sobre esa unidad. El registro de versiones es único por repositorio.
 
-**Traza.** ADR-006, ADR-019, RF-01.
+**Qué se revisó (2026-11-22, ADR-205).** La equivalencia entre el bounded context y **un** Service Domain. La unidad de derivación se conserva —un producto aloja un contexto— y lo que ese contexto realiza pasa a ser **una o más** capacidades del estándar, cada una con su agregado. El criterio de elementalidad sigue gobernando qué es una capacidad; lo que deja de deducirse de él es cuántas caben en un producto, porque un Service Domain es una unidad de capacidad y no de despliegue. La propiedad de no solapamiento sigue operando entre productos, y dentro de uno la hace cumplir la regla de agregados distintos.
+
+**Traza.** ADR-006, ADR-019, ADR-205, RF-01.
 
 ---
 
@@ -852,6 +854,82 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 **Qué hay que ajustar fuera del código.** La frase de la Fase 1 doc 06 y la de MR-01 §5, las dos con nota fechada. Y el **capítulo 3 de la tesis**, que narra el marco y transcribe el alcance de la familia: queda en **P-42**.
 
 **Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, ADR-002, ADR-008, ADR-017, ADR-171, ADR-176, ADR-179, ADR-180, ADR-194, MR-01 §5 y §6, MR-01 §7, Fase 1 doc 06, el índice de la Fase 2 y su doc 7.
+
+---
+
+## ADR-203 · La caracterización de los proyectos existentes se funda en la plantilla de la que descienden
+
+**Estado:** Aceptada · 2026-11-22 · Items Bloque A doc 01 y MR-01
+
+**Contexto.** El punto 6 del doc 01 registraba tres productos del equipo inspeccionados en su estructura y explicaba lo que comparten por imitación del anterior. Al volver sobre la fuente apareció que uno de los tres tiene una condición distinta: es una **plantilla interna** cuyo propio documento de presentación la declara punto de partida de un proyecto nuevo, y los productos del equipo se construyen clonándola. Lo que el documento llamaba parecido entre productos es descendencia de un artefacto que existe.
+
+**Decisión.** La caracterización de los proyectos existentes se funda **únicamente** en esa plantilla. El punto 6 describe **la forma que impone** —el orden de arranque, las tres zonas del árbol, la anatomía de un módulo de negocio en seis piezas con un rol cada una, las funcionalidades transversales resueltas una vez, la superficie de entrada configurada, la persistencia por ORM, la configuración por variables de entorno y el entorno de trabajo completo— y declara esa forma como lo que todo proyecto del equipo hereda el día que arranca.
+
+**Por qué una sola fuente.** La plantilla es el artefacto que define la forma de la familia, y lo declara ella misma. Un producto ya derivado muestra esa forma más lo que su equipo le agregó después, de modo que separar lo heredado de lo propio exige inspeccionar el origen de todas maneras. Caracterizando el origen, lo que se afirma es exactamente lo que comparten los productos, sin que la afirmación dependa de cuántos se hayan inspeccionado.
+
+**Y es lo que vuelve comprobable la afirmación central del encuadre.** Que exista una familia dejaba de apoyarse en que varios productos se parecen, y pasa a apoyarse en que todos salen del mismo lugar. Con eso el diagnóstico de clone-and-own tiene en este contexto su origen identificado, y lo que la línea aporta queda nombrado con precisión: el vínculo entre el origen y sus descendientes, porque hoy un cambio en la plantilla alcanza solo a los productos que nazcan después de él.
+
+**Consecuencia sobre MR-01.** Los cuatro elementos constitutivos del §3 conservan su argumento y ganan soporte observable: la arquitectura común es el orden y la organización que la plantilla fija, el núcleo común son las funcionalidades transversales que resuelve, y el mecanismo de derivación es el acto de clonarla. Los temas del análisis cualitativo siguen sosteniendo los mismos puntos desde la experiencia del desarrollador.
+
+**Consecuencia sobre el marco adoptado.** La forma heredada liga la pieza que orquesta con la que persiste, porque el servicio recibe el modelo del ORM y opera sobre él, y entre las seis piezas de un módulo de negocio no hay ninguna que abstraiga el acceso a datos. Esa ligadura está en el proyecto desde su primer día y fija el costo de su crecimiento, lo que convierte la adopción de Domain-Driven Design y arquitectura hexagonal en respuesta a una condición observada en el punto de partida del equipo.
+
+**Qué entra al expediente y en qué forma.** La estructura, los roles, el orden de composición y el juego de claves de configuración, con cada pieza nombrada por su función. El contexto queda descrito por propiedades que cualquier equipo en un entorno equivalente reconoce, que es la regla que rige el documento entero.
+
+**Límite asumido.** La inspección cubre la plantilla, observa su estructura y vale para la fecha en que se hizo. Lo que cada producto derivado le agregó después de clonarla queda fuera de lo que esta caracterización afirma.
+
+**Verificación (2026-11-22).** Las cifras comprobadas contra el repositorio de la plantilla: 36 archivos de código, 2 módulos de negocio de ejemplo y 2 integraciones externas.
+
+**Traza.** T-02, T-09, RF-01, RF-05, RNF-02, ADR-001, ADR-002, ADR-020, ADR-022, ADR-024, Fase 1 doc 01 §5 y §6, MR-01 §2 y §3, MR-02.
+
+---
+
+## ADR-204 · El alcance declara el entorno del producto por sus cinco clases y por el borde donde vive
+
+**Estado:** Revisada · 2026-11-22 · Item MR-01 · **revisa ADR-002**
+
+**Contexto.** La declaración de la familia decía que sus productos «consumen servicios corporativos y pueden publicar o consumir eventos». Leída como condición de pertenencia, nombra una particularidad del contexto: el consumo del core es lo que toda solución del equipo hace, y un producto que no lo consumiera seguiría perteneciendo a la familia. Eso es caracterización del contexto, que vive en el doc 01 §5, en lugar de una propiedad de forma de los productos.
+
+**Decisión.** El alcance declara la relación del producto con su entorno por dos cosas. Primero, **las cinco clases** de ese entorno: transporte, persistencia, mensajería, servicios externos y observabilidad, que son las que la arquitectura hexagonal adoptada ya enumera como exterior al núcleo. Segundo, y es lo que delimita, **dónde se resuelven**: en el borde del producto y fuera de su lógica de negocio.
+
+**Qué obliga y qué admite.** El transporte HTTP lo tiene todo producto, por la condición mínima de pertenencia. Las otras cuatro son capacidades admitidas, de modo que un producto sin mensajería pertenece igual. Lo que la familia exige es la ubicación, y no la presencia de cada clase.
+
+**Por qué el borde es lo que delimita.** Un activo de la línea se acopla a un producto derivado exactamente ahí: el módulo aporta el adaptador que satisface un puerto, y la composición escribe el cableado en el borde. Un producto que resolviera sus dependencias externas dentro de su lógica carecería del punto donde el acoplamiento ocurre, de modo que la línea no podría servirlo. La condición de alcance y la mecánica de composición quedan diciendo lo mismo desde sus dos lados.
+
+**La frontera con la arquitectura común, que es lo que esta decisión cuida.** El alcance declara **que** el entorno existe y vive en el borde. Cómo se materializa ese borde —un puerto que el núcleo declara, un adaptador que lo satisface, y la dependencia apuntando siempre hacia el núcleo— lo fija la arquitectura común. Son dos elementos constitutivos distintos y dos cuadrantes distintos del modelo de referencia, y mezclarlos metería la solución dentro del espacio del problema.
+
+**Por qué es un refinamiento.** La condición mínima de pertenencia se conserva, la unidad de derivación también, y todo producto conserva su lado: los dos que la línea deriva hoy cumplen la declaración nueva igual que cumplían la anterior. Es un refinamiento de MR-01 §5, de la misma categoría que el que ADR-191 hizo sobre el modelo de ejecución.
+
+**Consecuencia.** El alcance queda enunciado por propiedades de forma, con lo que es transferible a cualquier equipo que construya esta clase de producto. El consumo de servicios corporativos sigue registrado donde corresponde, como la funcionalidad con incidencia universal en el contexto.
+
+**Qué hay que ajustar fuera del marco.** El capítulo 3 de la tesis, que transcribe el alcance de la familia.
+
+**Traza.** RF-01, RF-04, RF-09, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §2 y §5, MR-02 §5, Fase 1 doc 01 §5.
+
+---
+
+## ADR-205 · Un producto es un bounded context que realiza una o más capacidades del estándar
+
+**Estado:** Revisada · 2026-11-22 · Item MR-02 · **revisa ADR-004**
+
+**Contexto.** La unidad de derivación equiparaba el bounded context de un producto con **un** Service Domain, de modo que un producto servía exactamente una capacidad del estándar. Los productos reales del contexto no tienen esa forma: una solución de negocio —un producto de pago diferido, un depósito digital— agrupa varias capacidades del estándar que comparten lenguaje y dueño, y la línea solo podía derivar APIs de una capacidad cada una. El autor pidió que la herramienta modele una capacidad completa en un solo producto.
+
+**Qué se revisa y qué se conserva.** Lo que se revisa es la **equivalencia** entre contexto y Service Domain. La unidad de derivación no se mueve: un producto sigue alojando **un** bounded context, y lo que ese contexto puede realizar pasa de una capacidad a una o más. El estándar lo admite, porque un Service Domain es una unidad de capacidad y no de despliegue: cómo se empaquetan varias es decisión de la organización.
+
+**Decisión.** El contexto se nombra con una **capacidad de producto**, en el lenguaje del banco, y declara las capacidades del estándar que realiza. Cada una aporta su agregado, sus operaciones, sus rutas y su entrada del registro. El producto registra el área y el grupo de la primera que realiza, y cada capacidad registra los suyos, porque un contexto puede alcanzar grupos distintos del estándar.
+
+**Qué lo delimita, para que el contexto no se vuelva un saco.** Dos condiciones. La primera es de negocio: lo que comparte el lenguaje ubicuo y el responsable pertenece al mismo contexto, y lo que no, es otro producto. La segunda es comprobable y la hace cumplir el mecanismo: **dos capacidades del mismo contexto no nombran su agregado de la misma manera**, porque escribirían los mismos archivos. La propiedad de no solapamiento sigue operando entre productos, de modo que una capacidad del estándar la realiza un solo producto.
+
+**Por qué no es una Ruptura.** El encuadre de línea de producto, el alcance de la familia, la unidad de derivación y la dirección de dependencia se conservan; lo que cambia es cuántas capacidades caben dentro de la unidad. Es una **Revisión** de ADR-004 más un refinamiento de MR-01 §5 y de MR-02 §3.
+
+**Consecuencia sobre el modelo.** El modelo de variabilidad se parte en dos listas: ocho puntos por producto y **seis por cada capacidad que realiza**, con su tiempo de ligado intacto. El modelo de características gana el nivel **bounded context**, del que cuelga la capacidad con cardinalidad *una o más*, y una cuarta regla entre ramas por los agregados distintos. La variabilidad de la línea pasa a **dieciséis piezas**.
+
+**Consecuencia sobre lo construido.** La resolución del cuestionario repite un bloque de preguntas por capacidad, con su paso atrás y sus rechazos; la derivación produce un agregado, un controlador, un repositorio y un juego de casos de uso por capacidad; la composición de un módulo escribe un adaptador por agregado y su región lleva una línea por cada uno. Un producto de una sola capacidad se deriva exactamente como antes.
+
+**Límite asumido.** Una bandera responde a un punto de capacidad mientras el producto realice una sola; un producto que realice varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor. El archivo tiene la forma del registro que el producto escribe.
+
+**Verificación (2026-11-22).** `check:push` en verde con código 0. El circuito de generación deriva un cuarto producto, `bnpl-api`, con **63 archivos y tres agregados** —préstamo, transacción y cliente—, y pasa su propia verificación. Las 517 pruebas de la línea en verde.
+
+**Traza.** Alcance del anteproyecto, RF-01, RF-02, RF-05, ADR-002, ADR-004, ADR-006, ADR-019, ADR-020, ADR-191, ADR-204, MR-01 §5, MR-02 §3, Fase 2 doc 1 §8 y §14.
 
 ---
 

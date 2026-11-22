@@ -4,7 +4,7 @@ En una entidad financiera regulada, el equipo que construye software consume un 
 
 El contexto queda descrito por **propiedades comunes a cualquier equipo en una organización de ese tipo**, no por datos particulares de ésta: sin estructura interna nominal, sin composición exacta, sin stack con proveedor concreto. Son dos razones y cada una alcanza sola: la confidencialidad, y que el análisis solo es trasladable si el contexto está en propiedades y no en detalles irrepetibles. Las entrevistas se hicieron sobre el equipo que construye; a las áreas institucionales no se las entrevistó, así que lo relativo a ellas se enuncia como el marco bajo el cual el equipo opera y no como caracterización propia.
 
-Los puntos 1 a 5 describen el entorno a partir de lo que los entrevistados dijeron. El punto 6 lo contrasta con los proyectos mismos, inspeccionados en su estructura, y es lo que convierte la afirmación de que existe una familia en algo comprobado y no referido.
+Los puntos 1 a 5 describen el entorno a partir de lo que los entrevistados dijeron. El punto 6 lo contrasta con el artefacto del que nacen los proyectos, inspeccionado en su estructura, y es lo que convierte la afirmación de que existe una familia en algo comprobado y no referido: los productos del equipo se construyen clonando una plantilla interna que existe como repositorio, de modo que la familia tiene un origen identificable y una forma común documentable.
 
 ## 1. Cómo opera el entorno
 
@@ -56,60 +56,67 @@ Las funcionalidades que se repiten entre soluciones incluyen: consumo del core b
 
 De todas, la única con incidencia universal conocida es el **consumo del core**, presente en el 100 % de las soluciones, porque toda solución del equipo consume el core por definición.
 
-**Mecanismo actual de reutilización.** Para el consumo del core existe una librería propia que agiliza la conexión. Para el resto de funcionalidades, el mecanismo es **copiar y pegar**: cuando una funcionalidad es nueva se desarrolla para ese proyecto, y si otro la necesita se copia desde el primero. No existe ninguna librería interna de backend publicada.
+**Mecanismo actual de reutilización.** Para el consumo del core existe una librería propia que agiliza la conexión. El arranque de un proyecto nuevo se resuelve **clonando una plantilla interna**, cuya forma describe el punto 6 y de la que descienden los productos del equipo. Para el resto de funcionalidades, el mecanismo es **copiar y pegar**: cuando una funcionalidad es nueva se desarrolla para ese proyecto, y si otro la necesita se copia desde el primero. No existe ninguna librería interna de backend publicada.
 
 **Evidencia del costo de propagación.** El patrón que cuantifica el problema: cuando el core publica un servicio equivalente a uno que el equipo había construido por su cuenta, migrar hacia el servicio central obliga a modificar manualmente todos los proyectos afectados —código, bases de datos y permisos—. Al no existir un mecanismo de propagación, cualquier cambio transversal se paga tantas veces como proyectos lo incorporen.
 
 ## 6. Estructura de los proyectos existentes
 
-Lo anterior se sostiene en lo que los entrevistados dijeron. Esta sección lo contrasta con los proyectos mismos: **tres productos del equipo, inspeccionados en su estructura el 21 de noviembre de 2026**. Lo que se registra son propiedades —cómo están organizados, con qué herramientas, qué comparten y en qué difieren—, nunca el nombre de un proyecto, el de un proveedor externo ni ninguna ruta. Los tres se nombran por su papel: la **plantilla interna** que el equipo usa como punto de partida, el **producto intermedio** y el **producto mayor**.
+Lo anterior se sostiene en lo que los entrevistados dijeron. Esta sección lo contrasta con el artefacto del que nacen los proyectos del equipo: la **plantilla interna**, inspeccionada en su estructura el 22 de noviembre de 2026. Su propio documento de presentación la declara punto de partida de un proyecto nuevo, y los productos se construyen clonándola, de modo que su forma es la que todo proyecto del equipo tiene el día que arranca. Caracterizar los proyectos existentes es entonces describir **la forma que esa plantilla impone**. Lo que se registra son propiedades —cómo está organizada, con qué piezas, con qué herramientas— y cada pieza se nombra por su función.
 
-**La escala de cada uno**, que es lo que permite leer el resto.
+**Su escala**, que es lo que permite leer el resto: 36 archivos de código, 2 módulos de negocio de ejemplo y 2 integraciones externas.
 
-| Producto | Archivos de código | Módulos de negocio | Integraciones externas |
-| :---- | :---- | :---- | :---- |
-| Plantilla interna | 36 | 2 | 2 |
-| Producto intermedio | 322 | 11 | 5 |
-| Producto mayor | 663 | 5 | 6 |
+### La forma que la plantilla impone
 
-### Lo común
+La plantilla resuelve de una vez el arranque, la organización del código, lo transversal, la salida al exterior, la persistencia, la configuración y el entorno de trabajo. Esas siete zonas son lo que un proyecto nuevo recibe el día que se clona.
 
-Siete propiedades aparecen en los tres, sin excepción.
+**El arranque compone el servicio en un orden fijo.** Un único punto de entrada configura el servidor, publica la documentación de API, instala la validación global, instala el logger, monta la ruta de estado, registra el filtro de errores y escucha. Todo producto que nazca de la plantilla arranca igual.
+
+**El árbol separa tres zonas por la naturaleza de lo que contienen.** El negocio, con una carpeta por funcionalidad; lo transversal, en una carpeta común; y lo que habla con el exterior, con una carpeta por proveedor. A ellas se suman la configuración, la conexión de datos y las utilidades.
+
+**Un módulo de negocio tiene seis piezas con un rol cada una**, y es la unidad que el equipo repite: el módulo que declara y cablea, el controlador que expone la superficie HTTP, el servicio que orquesta, el modelo que declara la tabla con decoradores del ORM, la entidad que traduce lo persistido a la forma de salida, y las interfaces que fijan los contratos de datos. La nomenclatura por rol que los productos del equipo comparten nace aquí.
+
+**Lo transversal está resuelto una vez.** Un guard de autorización que lee el token del encabezado, con un decorador que marca las rutas públicas; un interceptor que envuelve toda respuesta en una forma común; un pipe de validación cuyo detalle depende del entorno de despliegue; un filtro que captura todo fallo y lo traduce a una respuesta estable registrando el detalle en el log; middlewares de conexión y sincronización de datos aplicados a todas las rutas; y un logger propio.
+
+**La superficie de entrada llega configurada**: un prefijo global que nombra el servicio y su versión mayor, orígenes cruzados acotados por lista y por métodos, cabeceras de seguridad, lectura de cookies, documentación OpenAPI generada desde decoradores y habilitada por entorno, y una ruta de estado que reporta servidor y base de datos.
+
+**La persistencia es un ORM sobre motor relacional**, con modelos declarados por decoradores, carga automática y sincronización, y el detalle de consultas visible fuera de producción.
+
+**La configuración vive entera en variables de entorno**, con un archivo de ejemplo versionado que declara las claves sin valores, agrupadas por entorno de despliegue, orígenes permitidos, parámetros de aplicación, conexión de datos, firma y vigencia de tokens, y credenciales del proveedor externo.
+
+**El entorno de trabajo viaja completo**: analizador estático, formateador, hooks que corren antes del commit y sobre su mensaje, convención de mensajes de confirmación, pruebas unitarias y extremo a extremo con reporte de cobertura, compilador rápido, versión de Node fijada en archivo, y pipelines de integración continua con instalación, auditoría de dependencias, análisis, pruebas, publicación de resultados y de cobertura, build, análisis de calidad y una auditoría programada semanal.
+
+### Lo que todo proyecto hereda
+
+Las propiedades que un proyecto nuevo recibe el día que se clona la plantilla, y que por lo tanto son comunes a los productos del equipo.
 
 | Propiedad | Forma concreta |
 | :---- | :---- |
-| Plataforma y framework | Node con TypeScript, el mismo framework backend de referencia, y la documentación de API generada desde decoradores |
+| Plataforma y framework | Node con TypeScript, un framework backend de referencia, y la documentación de API generada desde decoradores |
 | Organización por funcionalidad | El código se agrupa por funcionalidad de negocio, una carpeta por módulo, que es lo que hace que la estructura exprese el negocio y no la tecnología |
 | Carpeta transversal | Una carpeta común con guards, interceptores, pipes, decoradores y middlewares |
 | Integraciones agrupadas | Una carpeta por proveedor externo, todas bajo un mismo directorio |
-| Persistencia | El mismo ORM sobre el mismo motor relacional |
-| Registro de eventos | La misma librería de logging |
-| Entorno de trabajo | **Idéntico en los tres**: analizador estático, formateador, validador de mensajes de confirmación, ejecutor de pruebas, compilador, versión de Node fijada y el mismo servicio de integración continua con su reporte de cobertura |
+| Persistencia | Un ORM sobre motor relacional, con los modelos declarados por decoradores |
+| Registro de eventos | Un logger de aplicación y el registro de cada request |
+| Configuración | Variables de entorno, con el juego de claves declarado en un archivo de ejemplo versionado |
+| Entorno de trabajo | Analizador estático, formateador, validador de mensajes de confirmación, ejecutor de pruebas, compilador, versión de Node fijada y los pipelines de integración continua con su reporte de cobertura |
 
-A ellas se suma la nomenclatura: los tres usan los mismos sufijos de rol —servicio, controlador, módulo, objeto de transferencia, modelo, repositorio— y el mismo sufijo para los archivos de prueba.
+A ellas se suma la nomenclatura: los sufijos de rol —servicio, controlador, módulo, objeto de transferencia, modelo, repositorio— y el sufijo de los archivos de prueba.
 
-**Lo que esto confirma.** La familia existe antes de declararla. Tres productos construidos en momentos distintos comparten plataforma, organización, herramientas y vocabulario, sin que ningún activo los obligue: lo hacen por imitación del anterior, que es la práctica que el punto 5 describe.
+**Lo que esto confirma.** La familia existe antes de declararla, y existe por descendencia. Los productos del equipo comparten plataforma, organización, herramientas y vocabulario porque todos salieron de la misma plantilla y se llevaron su forma el día que se clonaron. El entorno de trabajo es el caso más nítido, porque viaja entero dentro de ella.
 
-### Lo que varía
+Eso completa lo que el punto 5 describe. El equipo dispone de un punto de partida común y de un acto de derivación —clonar y ajustar—, y lo que queda por construir es el vínculo entre el origen y sus descendientes, que es lo que permitiría que un cambio en la plantilla llegue a los productos que ya salieron de ella.
 
-| Dimensión | Rango observado |
-| :---- | :---- |
-| Tamaño | De 36 a 663 archivos, un factor de dieciocho |
-| Cantidad de módulos de negocio | De 2 a 11, sin relación con el tamaño: el producto con más módulos no es el más grande |
-| Integraciones externas | De 2 a 6, y ninguna coincide por completo entre dos productos |
-| Piezas de ciclo de vida | Solo el mayor lleva migraciones de base de datos, trabajos agendados y análisis de calidad |
-| Capas internas | Solo el mayor las tiene, y solo en parte |
-
-### El movimiento hacia capas, a medio hacer
+### El acoplamiento que la forma heredada trae
 
 El hallazgo que la entrevista no podía dar, y que solo aparece mirando el código.
 
-**El producto mayor empezó a moverse hacia una separación por capas y hacia puertos, por su cuenta, y quedó a mitad de camino.** Siete de sus unidades de negocio tienen dominio, aplicación e infraestructura separados; el resto no. Trece archivos declaran un puerto o un adaptador, concentrados en tres de esas unidades. Y el proyecto arrastra una segunda jerarquía completa, un intento posterior de reorganización que convive con la primera en el mismo repositorio.
+**El servicio recibe el modelo del ORM y opera sobre él.** La pieza que orquesta y la que persiste quedan ligadas desde el primer día del proyecto, porque la ligadura está en la forma que el proyecto hereda. El módulo de negocio declara sus seis piezas y entre ellas no hay ninguna que abstraiga el acceso a datos: la entidad traduce lo persistido a la forma de salida, y la decisión de negocio se escribe sobre el modelo de la tabla.
 
-Los otros dos productos no tienen capas, ni puertos, ni agregados, ni objetos de valor.
+Es la propiedad que fija el costo del crecimiento. Mientras el proyecto es pequeño la ligadura se paga poco; cuando crece, cada regla de negocio nueva se escribe sobre la tecnología de persistencia, y desligarlas después exige reorganizar el código que ya está escrito.
 
-**Qué significa para el marco de referencia.** Adoptar Domain-Driven Design y arquitectura hexagonal no introduce una preocupación que el equipo no tuviera: la tenía, la empezó a resolver y no pudo hacerlo de forma uniforme. El resultado observable de intentarlo sin un mecanismo son dos arquitecturas conviviendo en un mismo producto y una separación aplicada a una parte de sus módulos. El marco no recicla la estructura existente ni la reemplaza por una ajena: toma lo que los tres ya comparten —organización por funcionalidad, carpeta transversal, integraciones agrupadas, nomenclatura por rol— y resuelve de una vez lo que uno de ellos intentó solo.
+**Qué significa para el marco de referencia.** Adoptar Domain-Driven Design y arquitectura hexagonal responde a esa condición observada en el punto de partida del equipo, y no a una preferencia. El marco conserva lo que la plantilla ya resuelve bien —organización por funcionalidad, carpeta transversal, integraciones agrupadas, nomenclatura por rol, entorno de trabajo completo— y cambia lo que la forma heredada deja ligado, declarando la dirección de dependencia entre la decisión de negocio y la tecnología que la guarda.
 
-### Límites de esta inspección
+### Alcance de esta inspección
 
-Son tres productos y no todos los del equipo. Se miró la estructura y no el comportamiento: nada de lo anterior dice si el código funciona bien, cuánto cuesta mantenerlo o qué tan seguido se toca. Y es una instantánea de una fecha: lo que esos proyectos sean después no cambia lo que aquí se registra, pero tampoco queda cubierto por ello.
+Lo registrado vale para la plantilla interna del equipo, que es el artefacto del que nacen sus proyectos. Lo observado es su estructura: cómo está organizada, con qué piezas, en qué orden las compone y con qué herramientas. Y vale para la fecha de la inspección, de modo que describe la forma que la plantilla tenía ese día y, con ella, la que recibe un proyecto que arranque desde ahí.

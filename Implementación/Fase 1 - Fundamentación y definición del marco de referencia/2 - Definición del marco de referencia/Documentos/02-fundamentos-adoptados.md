@@ -44,17 +44,21 @@ El subconjunto de Service Domains contenidos en ellos constituye el espacio de s
 
 ## 3. Unidad de derivación y criterio de granularidad
 
-Cada ejecución del mecanismo de derivación produce un proyecto que aloja exactamente un bounded context, correspondiente a un Service Domain. No se admite la derivación de productos que alojen varios.
+Cada ejecución del mecanismo de derivación produce un proyecto que aloja **exactamente un bounded context**. Ese contexto es una capacidad de producto, nombrada en el lenguaje del banco, y **realiza una o más capacidades del estándar**, cada una con su propio agregado. La unidad de derivación es el contexto, y es la que no se multiplica.
 
-El criterio que fundamenta la regla es la elementalidad definida por BIAN: un Service Domain es una capacidad de negocio discreta cuyo alcance es elemental, de modo que si se descompone más, las partes pierden su contexto de negocio propio y pasan a ser de naturaleza utilitaria.
+El criterio que fundamenta la regla es la cohesión del contexto: un bounded context tiene un lenguaje ubicuo propio y un responsable de negocio, y lo que comparte ese lenguaje pertenece al mismo producto. La elementalidad definida por BIAN gobierna el otro nivel: un Service Domain es una capacidad de negocio discreta cuyo alcance es elemental, de modo que si se descompone más, las partes pierden su contexto de negocio propio y pasan a ser de naturaleza utilitaria. Un Service Domain es por lo tanto una unidad de **capacidad** y no de despliegue, y cómo se empaquetan varias de ellas lo decide la organización.
 
-La propiedad de no solapamiento aporta la contraparte: los Service Domains definen capacidades discretas y no solapadas, por lo que la información que gobiernan también lo es. Trasladada al contexto, esa propiedad impide que dos proyectos del laboratorio sean dueños de la misma información.
+La propiedad de no solapamiento aporta la contraparte, y opera entre productos: los Service Domains definen capacidades discretas y no solapadas, por lo que la información que gobiernan también lo es. Trasladada al contexto, esa propiedad impide que dos proyectos del laboratorio sean dueños de la misma información, y por eso una capacidad del estándar la realiza un solo producto.
+
+Dentro de un producto la regla es la simétrica: dos capacidades del mismo contexto nombran su agregado de manera propia, porque dos agregados con el mismo nombre escribirían los mismos archivos y el segundo sobrescribiría al primero. El mecanismo lo comprueba antes de construir el plan.
 
 **Registro del dominio como metadato**
 
-Todo proyecto derivado registra, como metadato, el Service Domain al que corresponde y el Business Domain que lo contiene. El mecanismo de derivación solicita ese dato al generar y lo escribe en el proyecto junto al registro de versiones.
+Todo proyecto derivado registra, como metadato, la capacidad de producto que nombra su contexto y, por cada capacidad del estándar que realiza, el Service Domain, el Business Domain que lo contiene, el área, la entidad que gobierna y el agregado que la aloja. El mecanismo de derivación solicita esos datos al generar y los escribe en el proyecto junto al registro de versiones.
 
-La regla admite un caso de excepción y una prohibición. Si el producto corresponde a una capacidad que no figura en el espacio de selección por defecto, se permite declarar un Service Domain fuera de ese subconjunto, registrando el Business Domain que lo contiene. Lo que no se admite es omitir el metadato: sin él, la delimitación de dominio queda sin efecto verificable y la alineación con BIAN se vuelve declarativa.
+Un contexto puede realizar capacidades de grupos distintos del estándar, de modo que el área y el grupo del producto son los de la primera que realiza y cada capacidad registra los suyos. Así el registro dice de qué grupo viene cada una en lugar de afirmar que todas comparten uno.
+
+La regla admite un caso de excepción y una prohibición. Si una capacidad no figura en el espacio de selección por defecto, se permite declararla fuera de ese subconjunto, registrando el Business Domain que la contiene. Lo que no se admite es omitir el metadato: sin él, la delimitación de dominio queda sin efecto verificable y la alineación con BIAN se vuelve declarativa.
 
 ![][image1]
 

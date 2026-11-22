@@ -19,7 +19,7 @@ Carpeta: `1 - Comprensión del problema y especificación/Documentos/`
 
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 1 | Caracterización organizacional y tecnológica | Describe el entorno por propiedades transferibles, separa lo que el equipo decide de lo impuesto, y contrasta lo que las entrevistas dijeron con la estructura de tres proyectos existentes: qué comparten, en qué difieren y el movimiento hacia capas que uno de ellos dejó a medio hacer | `01-caracterizacion-organizacional-y-tecnologica.md` | hecho |
+| 1 | Caracterización organizacional y tecnológica | Describe el entorno por propiedades transferibles, separa lo que el equipo decide de lo impuesto, y contrasta lo que las entrevistas dijeron con la plantilla interna de la que nacen los proyectos: la forma que impone, lo que todo proyecto hereda y el acoplamiento que esa forma trae | `01-caracterizacion-organizacional-y-tecnologica.md` | hecho |
 | 2 | Identificación de stakeholders | Qué roles entrevistar y qué aporta cada perspectiva, con el modelo de capas de Alexander | `02-identificacion-de-stakeholders.md` | hecho |
 | 3 | Protocolo de entrevistas y guiones por rol | Método de las entrevistas y los guiones por rol, con la cobertura de qué cierra cada uno | `03-protocolo-de-entrevistas.md` | hecho |
 | 4 | Informe de análisis cualitativo | Convierte las entrevistas en temas (T-xx) respaldados en citas, agrupados en cinco grupos temáticos | `04-informe-de-analisis-cualitativo.md` | hecho |
@@ -77,7 +77,7 @@ que lo que antes se citaba como Anexo A, B o C se remite ahora al documento de f
 
 | Sección del capítulo | De dónde se destila |
 | :---- | :---- |
-| Caracterización del contexto de aplicación | Bloque A, doc 01, por propiedades transferibles. Desde el 21 de noviembre de 2026 incluye la estructura de tres proyectos existentes: lo que comparten, en qué difieren, y que el mayor ya había empezado a separar en capas sin poder hacerlo de forma uniforme, que es lo que vuelve la adopción de DDD y hexagonal una respuesta y no una preferencia |
+| Caracterización del contexto de aplicación | Bloque A, doc 01, por propiedades transferibles. **Desde el 22 de noviembre de 2026 su punto 6 se funda únicamente en la plantilla interna del equipo**, que es el artefacto del que nacen sus proyectos: describe la forma que esa plantilla impone, declara lo que todo proyecto hereda el día que se clona, y nombra el acoplamiento entre la pieza que orquesta y la que persiste, que es lo que vuelve la adopción de DDD y hexagonal una respuesta y no una preferencia. Con eso la familia tiene origen identificable y forma documentable |
 | Identificación y justificación de stakeholders | Bloque A, doc 02, con el modelo de capas y el criterio de selección |
 | Protocolo de recolección de información | Bloque A, doc 03, resumido a tipo de entrevista y cobertura alcanzada. El consentimiento y las reglas de tratamiento del material salieron del capítulo el 15 de noviembre de 2026, porque el capítulo 1 ya los declara como delimitación de confidencialidad |
 | Análisis cualitativo y temas derivados | Bloque A, doc 04. Los quince temas se nombran por lo que dicen y conservan su identificador; los cinco grupos son la unidad de la que salen los requerimientos, y la tabla del capítulo muestra qué temas componen cada grupo |
