@@ -62,6 +62,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
   "id": "persistence",
   "package": "@bsl/persistence",
   "contractVersion": 0,
+  "realises": ["reusable-capabilities"],
   "provides": ["DATABASE_PORT"],
   "serves": [{ "shape": "nestjs-hexagonal", "version": 1 }],
   "composition": {
@@ -95,7 +96,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
 
 | Nivel | Campos obligatorios |
 | :---- | :---- |
-| Raíz | `schemaVersion`, `id`, `package`, `contractVersion`, `provides`, `serves`, `composition` |
+| Raíz | `schemaVersion`, `id`, `package`, `contractVersion`, `provides`, `serves`, `composition`. `realises` es admitido |
 | Una forma servida | `shape`, `version` |
 | `composition` | `import`, `register` |
 | Una variable de configuración | `name`, `schema`, `example`, `comment` |
@@ -103,6 +104,10 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
 | Un cableado | `region`, `path`, `replace` |
 
 Un manifiesto que no las cumpla falla al verificar el paquete del módulo, no al incorporarlo a un producto.
+
+**Qué declara `realises`, y por qué lo declara el módulo.** Nombra la característica del modelo de la línea que el módulo construye —las capacidades reutilizables— y es el mapeo que el modelo de referencia pide entre el espacio del problema y el activo que lo implementa. Lo declara el activo por la misma razón por la que la característica no lista sus opciones: publicar un módulo no toca el modelo. La validación de los artefactos exige que el nombre sea una característica que existe y que ninguna característica quede sin activo que la realice. El campo es opcional al leer, porque un módulo escrito contra otro modelo no realiza ninguna de estas características y lo dice dejándolo fuera.
+
+**Y las formas que sirve se declaran dos veces, a propósito.** El manifiesto es el veredicto y la entrada del catálogo es la pista: el comando que crea un producto ofrece las capacidades que sirven a la forma que va a derivar, y responderlo desde los manifiestos exigiría descargar cada módulo del catálogo para dibujar una lista. La validación de los artefactos compara las dos declaraciones y falla si difieren, porque una pista divergente ofrecería una capacidad que la composición después rechaza.
 
 **Dónde vive el esquema, y quién decide.** El esquema viaja junto al manifiesto, dentro del paquete, para que el editor ayude y valide mientras se escribe, y la prueba del propio módulo lo valida contra él. En ejecución, quien decide si la herramienta compone es la comprobación que la herramienta hace en código, campo por campo, con mensajes que nombran lo que falta y dan un ejemplo. Un esquema responde «no válido»; quien escribe un módulo necesita saber qué campo y cómo.
 

@@ -142,10 +142,10 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Alcance de la fase y frontera con la evaluación | este índice |
 | Qué capacidades transversales existen y cuál se construyó | Doc 1, con el criterio de elección y lo descartado |
-| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §8, con la figura del paquete al producto |
+| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §8, con la figura del paquete al producto. **Agregado el 22 de noviembre de 2026:** el manifiesto declara qué característica del modelo realiza el módulo, y su entrada del catálogo declara como pista las formas que sirve (doc 2 §3) |
 | El módulo de persistencia como caso de referencia del marco | Doc 2 §9 a §13, con la figura de las dos clases de puerto |
 | A qué forma de producto sirve un módulo | Doc 2 §6, con la regla que rechaza antes de tocar nada |
-| El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición |
+| El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición. **Agregado el 22 de noviembre de 2026:** la composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
 | El segundo módulo del catálogo, y lo que prueba del mecanismo | Doc 2 §14 |
 | Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |

@@ -37,6 +37,8 @@ Las cuatro aceptan el directorio del producto y la vista previa del plan; `add` 
 
 **Nada de esto conoce a la persistencia.** La operación no nombra ningún módulo: todo lo que escribe sale del manifiesto que el módulo publica.
 
+**Y es el único camino que incorpora.** El comando que crea un producto ofrece las capacidades reutilizables del catálogo y, con el producto ya escrito, pasa por esta misma función: los once pasos, las nueve reglas y los mismos rechazos. Elegir una capacidad al crear el producto y elegirla meses después se distinguen en el momento, no en lo que ocurre, y el circuito comprueba que los dos caminos dejan el mismo producto. Lo que un rechazo cuesta en el camino de la creación es que el producto queda escrito sin esa capacidad, que es un producto válido de la línea, y la operación de incorporar queda disponible para volver a intentarlo.
+
 ![][image1]
 
 ## 3. El plan que produce
