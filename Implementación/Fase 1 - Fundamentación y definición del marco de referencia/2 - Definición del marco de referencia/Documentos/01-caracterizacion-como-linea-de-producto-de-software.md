@@ -53,6 +53,10 @@ Cinco flujos conectan los cuadrantes: el mapeo entre características y activos,
 
 Los dos cuadrantes superiores son ingeniería de dominio y corresponden a las fases 1, 2 y 3. Los dos inferiores son ingeniería de aplicación y ocurren cada vez que un desarrollador usa la herramienta.
 
+La misma organización se lee por capas: el entorno regulado donde la línea opera, los activos que gobierna, la herramienta que deriva y el producto que un equipo recibe.
+
+![][image2]
+
 ## 5. Alcance de la familia de productos
 
 Servicios backend sobre Node.js y TypeScript, cada uno responsable de un único bounded context, que exponen al menos una API HTTP documentada bajo el estándar OpenAPI, consumen servicios corporativos y pueden publicar o consumir eventos.
@@ -69,7 +73,7 @@ El modelo de referencia presenta dos asunciones implícitas que el contexto no s
 
 Productos autónomos. El modelo no contempla flujo de retorno desde el producto derivado. Aquí el proyecto se entrega a un equipo que conserva autonomía para modificarlo (RNF-02). La línea no gobierna el producto después de derivado: mantiene un vínculo que permite propagar cambios, pero no impone su aceptación.
 
-Derivación por etapas. En el modelo la selección de características ocurre una sola vez y precede a la derivación. Aquí puede repetirse sobre un producto ya derivado (RF-06), lo que convierte la derivación en una actividad recurrente.
+Derivación por etapas. En el modelo la selección de características ocurre una sola vez y precede a la derivación. Aquí la selección ocurre al crear el producto, como el modelo pide, y **además puede repetirse** sobre un producto ya derivado (RF-06), lo que convierte la derivación en una actividad recurrente. Lo que se repite es el acto de elegir una capacidad reutilizable y ligarla; lo que el modelo no contempla es que vuelva a ocurrir cuando el producto ya existe, y es lo que un producto que lleva un año corriendo necesita para incorporar una capacidad nueva.
 
 Ambas se originan en la misma condición: los productos pertenecen a equipos autónomos que trabajan en repositorios independientes.
 
@@ -102,22 +106,26 @@ Todo cambio se clasifica en una de cuatro categorías, y la categoría determina
 
 Un cambio sobre una de ellas se clasifica con la tabla de arriba y se aplica donde la regla vive. «Se cambia el documento correspondiente» es ese documento, no este.
 
-**Cómo ha operado, de hecho.** La sección se escribió al cerrar el marco, cuando el mecanismo era una previsión. Con las Fases 2 y 3 cerradas se puede mostrar funcionando. Nueve cambios lo han ejercido:
+**Cómo ha operado, de hecho.** La sección se escribió al cerrar el marco, cuando el mecanismo era una previsión. Con las Fases 2 y 3 cerradas se puede mostrar funcionando. Diez cambios lo han ejercido, y cada uno declara de dónde vino:
 
-| Qué cambió | Categoría | Dónde quedó |
-| :---- | :---- | :---- |
-| Las dos clases de puerto, la escala de adaptación y la definición de cambio incompatible se precisaron al construir | Revisión | Las tres decisiones originales quedaron revisadas, cada una con su motivo escrito |
-| RF-04 quedaba sin cubrir y sin fase asignada al cerrar la Fase 2 | Extensión | Quedó excluido de esa fase y reasignado a la Fase 3, donde se construyó |
-| Una decisión del marco atribuía su consecuencia a RNF-04 en lugar de RNF-06 | Revisión | Corregida con nota fechada; RNF-04 quedó fuera de su traza |
-| El formato legible del log del producto, que se había diferido al módulo de observabilidad | Refinamiento | Se adelantó al activo base, dejando al módulo la correlación y las métricas |
-| La jerarquía del estándar: el Business Domain de una capacidad estaba mal situado | Revisión | Corregido, fijando además que ante una discrepancia manda la fuente oficial |
-| De dónde se transcribe el dato de una capacidad | Extensión | Del documento oficial del Service Domain, no de una vista del portal ni de una paráfrasis |
-| El catálogo admite más de una plantilla, y una plantilla se describe a sí misma | Refinamiento, con una revisión adentro | El refinamiento es de MR-01 §5: la superficie común **hace viable** una plantilla única, que habilita y no obliga. La revisión alcanza a la decisión que sostenía la lectura contraria, que estaba diferida a la Fase 2 y se resolvió allí sin aceptarse. La tabla de tipos de activo gana la plantilla como cuarto tipo, en el doc 3 §1 de la Fase 2 |
-| La forma del producto es un contrato declarado, con nombre y versión, que el producto lleva y el módulo compara | Extensión | Lo que antes se describía en prosa pasó a dato, y su supuesto implícito —«el producto derivó del activo base que escribió esas marcas»— pasó a comprobable |
-| La familia excluía «las aplicaciones serverless», y queda excluyendo las aplicaciones **sin API HTTP expuesta** | Revisión de una exclusión, más un refinamiento de MR-01 §5 | Revisa un elemento constitutivo del encuadre y la exclusión del doc 06 del Bloque A. Lo construido es `@bsl/azure-functions-api`, una plantilla que deriva un producto sin servidor propio |
+| Qué cambió | Categoría | Quién lo originó | Dónde quedó |
+| :---- | :---- | :---- | :---- |
+| Las dos clases de puerto, la escala de adaptación y la definición de cambio incompatible se precisaron al construir | Revisión | La construcción | Las tres decisiones originales quedaron revisadas, cada una con su motivo escrito |
+| RF-04 quedaba sin cubrir y sin fase asignada al cerrar la Fase 2 | Extensión | La construcción | Quedó excluido de esa fase y reasignado a la Fase 3, donde se construyó |
+| Una decisión del marco atribuía su consecuencia a RNF-04 en lugar de RNF-06 | Revisión | La revisión del expediente | Corregida con nota fechada; RNF-04 quedó fuera de su traza |
+| El formato legible del log del producto, que se había diferido al módulo de observabilidad | Refinamiento | La construcción | Se adelantó al activo base, dejando al módulo la correlación y las métricas |
+| La jerarquía del estándar: el Business Domain de una capacidad estaba mal situado | Revisión | El uso de la herramienta | Corregido, fijando además que ante una discrepancia manda la fuente oficial |
+| De dónde se transcribe el dato de una capacidad | Extensión | El uso de la herramienta | Del documento oficial del Service Domain, no de una vista del portal ni de una paráfrasis |
+| El catálogo admite más de una plantilla, y una plantilla se describe a sí misma | Refinamiento, con una revisión adentro | La auditoría del anteproyecto | El refinamiento es de MR-01 §5: la superficie común **hace viable** una plantilla única, que habilita y no obliga. La revisión alcanza a la decisión que sostenía la lectura contraria, que estaba diferida a la Fase 2 y se resolvió allí sin aceptarse. La tabla de tipos de activo gana la plantilla como cuarto tipo, en el doc 3 §1 de la Fase 2 |
+| La forma del producto es un contrato declarado, con nombre y versión, que el producto lleva y el módulo compara | Extensión | La construcción | Lo que antes se describía en prosa pasó a dato, y su supuesto implícito —«el producto derivó del activo base que escribió esas marcas»— pasó a comprobable |
+| La familia excluía «las aplicaciones serverless», y queda excluyendo las aplicaciones **sin API HTTP expuesta** | Revisión de una exclusión, más un refinamiento de MR-01 §5 | La auditoría del anteproyecto | Revisa un elemento constitutivo del encuadre y la exclusión del doc 06 del Bloque A. Lo construido es `@bsl/azure-functions-api`, una plantilla que deriva un producto sin servidor propio |
+| La selección de una capacidad reutilizable ocurre al crear el producto, y además puede repetirse sobre uno ya derivado | Revisión del alcance de la segunda desviación declarada | El seguimiento del encuadre contra el modelo de referencia | La desviación del punto 6 queda reescrita: la selección entra al cuadrante que el modelo le asigna y el ligado sigue ocurriendo en la composición |
 
-**Ninguno de los nueve es una Ruptura.** Los cuatro elementos constitutivos siguen en pie y el encuadre de MR-01 no se revisó. En el caso de la novena fila, que es el único que toca una exclusión del alcance, la condición mínima de pertenencia —exponer al menos una API HTTP documentada bajo OpenAPI— no se tocó, y el producto de la plantilla nueva la cumple entera. Lo revisado fue una exclusión cuya razón declarada era otra: «servidor propio». La exclusión que de verdad protege el encuadre, las aplicaciones sin API expuesta, sigue vigente, y es la que dejó fuera la tercera opción que esa ronda evaluó, un worker agendado.
+**Ninguno de los diez es una Ruptura.** Los cuatro elementos constitutivos siguen en pie y el encuadre de MR-01 no se revisó. En el caso de la novena fila, que es el único que toca una exclusión del alcance, la condición mínima de pertenencia —exponer al menos una API HTTP documentada bajo OpenAPI— no se tocó, y el producto de la plantilla nueva la cumple entera. Lo revisado fue una exclusión cuya razón declarada era otra: «servidor propio». La exclusión que de verdad protege el encuadre, las aplicaciones sin API expuesta, sigue vigente, y es la que dejó fuera la tercera opción que esa ronda evaluó, un worker agendado.
 
-**Dos de las nueve no las motivó la construcción.** La de la segunda plantilla y la de la exclusión de serverless corrigen estrechamientos que el proyecto se puso a sí mismo y que el anteproyecto nunca pidió: no habla de una sola plantilla ni excluye serverless. Las dos aparecieron en una auditoría del anteproyecto, no al construir. El mecanismo de este punto las clasificó bien; lo que no existía era un paso que comparara lo construido contra el compromiso original antes de evaluarlo, y eso es un hueco del método, no del marco.
+**Cuatro orígenes, y el que más dice es el tercero.** Dos cambios los originó el uso de la herramienta y del producto derivado, en la evaluación que un desarrollador externo hizo sobre un producto que había derivado: es el flujo de nuevos requerimientos del modelo de referencia, que va desde el análisis de requerimientos hacia el análisis del dominio. Los mismos dos actos ampliaron además el espacio de selección del dominio, que es otro artefacto de ese cuadrante: el segundo nivel del estándar entró al espacio y se admitió declarar una capacidad que el catálogo no ofrece. Lo que una necesidad de un producto concreto obligó a ampliar quedó disponible para todo producto futuro, que es exactamente lo que ese flujo describe.
+
+**Dos de las diez no las motivó la construcción.** La de la segunda plantilla y la de la exclusión de serverless corrigen estrechamientos que el proyecto se puso a sí mismo y que el anteproyecto nunca pidió: no habla de una sola plantilla ni excluye serverless. Las dos aparecieron en una auditoría del anteproyecto, no al construir. El mecanismo de este punto las clasificó bien; lo que no existía era un paso que comparara lo construido contra el compromiso original antes de evaluarlo, y eso es un hueco del método, no del marco.
 
 [image1]: <../Insumos/Diagramas/MR-01_fig1_modelo_de_referencia.svg>
+[image2]: <../Insumos/Diagramas/MR-01_fig2_vista_por_capas.svg>

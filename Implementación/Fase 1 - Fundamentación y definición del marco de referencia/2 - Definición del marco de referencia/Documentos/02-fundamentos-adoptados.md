@@ -38,6 +38,10 @@ De los 38 Business Domains del Service Landscape, nueve corresponden al tipo de 
 
 El subconjunto de Service Domains contenidos en ellos constituye el espacio de selección por defecto del mecanismo de derivación.
 
+**La cobertura, medida.** El subconjunto son **46 capacidades**, y el espacio de selección sirve **cinco** de ellas: cuatro con su descripción y sus operaciones redactadas a partir de las vistas del landscape, y `Term Deposit` **transcrita de su documento oficial**, con su definición literal, sus cuatro operaciones de nivel control record y sus diez subdivisiones con treinta operaciones. La diferencia entre una y otra forma de entrada es la fuente, y es la que el marco fija: el dato de una capacidad se transcribe del documento oficial de su Service Domain.
+
+**Qué sostiene la alineación con cinco de cuarenta y seis.** Lo que el objetivo compromete es alineación con el estándar, y lo que la alineación exige es que la identidad, la frontera y la nomenclatura de un producto salgan del estándar, lo que cumple toda capacidad que el espacio sirve. Llevar una capacidad más al espacio es transcribir su documento oficial, que es un acto mecánico sobre un insumo que el proyecto obtiene por capacidad: con el documento a la vista, la transcripción de `Term Deposit` fue de una ronda. Lo que la cobertura declara es cuántas capacidades están servidas hoy, y las cuatro redactadas a partir del landscape lo dicen de sí mismas en el propio espacio de selección.
+
 ## 3. Unidad de derivación y criterio de granularidad
 
 Cada ejecución del mecanismo de derivación produce un proyecto que aloja exactamente un bounded context, correspondiente a un Service Domain. No se admite la derivación de productos que alojen varios.
@@ -70,16 +74,18 @@ La relación entre bounded contexts de proyectos distintos queda fuera del alcan
 
 **Nivel táctico**
 
-Se adoptan seis patrones. Cuatro constituyen el núcleo mínimo sin el cual no hay modelado táctico, y dos entran por decisiones ya tomadas en el marco.
+Se adoptan seis patrones. Cuatro constituyen el núcleo mínimo sin el cual no hay modelado táctico, y dos entran por decisiones ya tomadas en el marco. Cada uno declara además **dónde se materializa**, porque el mecanismo de derivación produce la estructura, los nombres y los contratos vacíos, y las reglas de negocio las escribe el equipo que recibe el producto.
 
-| Patrón | Qué aporta |
-| :---- | :---- |
-| Entidad | Objeto con identidad propia que persiste a través de cambios de estado |
-| Objeto de valor | Objeto sin identidad, definido por sus atributos e inmutable |
-| Agregado y raíz de agregado | Frontera de consistencia y único punto de entrada a su interior |
-| Repositorio | Única salida del dominio hacia la persistencia, expresada en lenguaje del dominio |
-| Servicio de dominio | Lógica de negocio que no pertenece naturalmente a una sola entidad |
-| Evento de dominio | Hecho relevante del dominio que otros pueden observar |
+| Patrón | Qué aporta | Dónde se materializa |
+| :---- | :---- | :---- |
+| Entidad | Objeto con identidad propia que persiste a través de cambios de estado | El esqueleto derivado: la entidad del agregado, con su identidad y su estado |
+| Objeto de valor | Objeto sin identidad, definido por sus atributos e inmutable | La lógica que el equipo escribe: un objeto de valor aparece cuando un atributo tiene regla propia, y cuál es esa regla lo sabe el negocio del producto |
+| Agregado y raíz de agregado | Frontera de consistencia y único punto de entrada a su interior | El esqueleto derivado: el agregado raíz, nombrado por el control record de la capacidad |
+| Repositorio | Única salida del dominio hacia la persistencia, expresada en lenguaje del dominio | El esqueleto derivado: el puerto de repositorio del dominio y el adaptador que lo satisface |
+| Servicio de dominio | Lógica de negocio que no pertenece naturalmente a una sola entidad | La lógica que el equipo escribe: un servicio de dominio aparece cuando una regla abarca más de una entidad, y cuál es esa regla lo sabe el negocio del producto |
+| Evento de dominio | Hecho relevante del dominio que otros pueden observar | El esqueleto derivado: un evento por operación que cambia estado, con su puerto y su adaptador en proceso |
+
+**Qué sostiene el reparto.** Los cuatro que el esqueleto materializa son los que se derivan del dato del estándar: la capacidad nombra el agregado, sus operaciones nombran los casos de uso y los eventos, y la salida hacia la persistencia es un puerto del dominio. Los dos restantes se materializan con la primera regla de negocio que el equipo escribe, y es el mismo reparto que el alcance de la solución fija cuando asigna la lógica de negocio al equipo que recibe el producto. Adoptarlos es declarar el vocabulario con que esa lógica se modela, que es lo que vuelve comparable un producto de la línea con otro.
 
 **Nota terminológica.** En este trabajo el término módulo designa un core asset del catálogo. El patrón táctico de Domain-Driven Design denominado Module no se adopta con ese nombre, para evitar que un mismo término designe dos cosas distintas dentro del marco.
 
