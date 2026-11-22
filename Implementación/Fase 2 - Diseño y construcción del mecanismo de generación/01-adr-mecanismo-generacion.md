@@ -1,10 +1,5 @@
 # Log de decisiones — Mecanismo de generación
 
-> **Log en pausa desde el 17 de noviembre de 2026.** Por decisión del autor no se registran
-> decisiones nuevas mientras esté en curso la reescritura de la redacción de la tesis y del
-> expediente, porque el registro estaba costando más tiempo del que aportaba. Nada de lo escrito
-> se retira, y el log se retoma al cerrar esa reescritura.
-
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
 Fase 2 — diseño y construcción del mecanismo de generación
 
@@ -130,6 +125,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-196 | Leer una plantilla no es derivar de ella, y publicar un activo no activa su entrada | Doc 3 / Doc 4 | Aceptada | — |
 | ADR-197 | La plantilla se decide antes de la primera pregunta, y se pregunta si la invocación no la nombra | Doc 1 / Doc 5 | Aceptada | — |
 | ADR-198 | El reporte de la derivación se lee del producto escrito | Doc 5 | Aceptada | — |
+| ADR-199 | Cada característica del modelo nombra qué la realiza, y cada activo qué característica realiza | Doc 1 / Doc 2 | Aceptada | — |
+| ADR-200 | Las capacidades reutilizables se eligen en el recorrido de creación | Doc 1 / Doc 4 | Aceptada | — |
+| ADR-201 | La validez de una configuración se decide contra el árbol, antes de derivar | Doc 1 / Doc 4 | Aceptada | — |
 
 ---
 
@@ -2816,6 +2814,115 @@ código, la prueba de la segunda forma falla. Y derivando los dos productos de v
 hexagonal imprime exactamente los pasos de antes.
 
 **Traza.** RF-02, RNF-01, ADR-126, ADR-179, ADR-193, ADR-194, P-60, Doc 5 §2.
+
+## ADR-199 · Cada característica del modelo nombra qué la realiza, y cada activo qué característica realiza
+
+**Estado:** Aceptada · 2026-11-22 · Doc 1 / Doc 2
+
+**Contexto.** El modelo de referencia de línea de producto conecta el análisis del dominio con su
+implementación por una flecha de mapeo: qué activo implementa cada característica, establecido una
+vez y no por producto. El modelo de características declaraba las diez características y ninguna
+decía qué la construye. Para las trece decisiones que la derivación resuelve, el dato existía de
+hecho en el campo `affects` de cada punto de variación; para las dos piezas que el catálogo sirve
+—la plantilla y las capacidades reutilizables— no existía en ninguna parte.
+
+**Decisión.** El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
+
+| Lado | Campo | Qué declara |
+| :---- | :---- | :---- |
+| El modelo | `realisedBy` de la característica | Los puntos de variación que la derivación resuelve para producirla |
+| El activo | `realises` del manifiesto | Las características que ese activo realiza |
+
+Una característica cuyo origen es el catálogo deja `realisedBy` vacío: la nombra el activo. Las
+plantillas declaran `template`, `common-architecture` y `http-api`; los módulos declaran
+`reusable-capabilities`.
+
+**Por qué el activo declara y no el modelo.** Es la misma razón por la que una característica
+declara cuántas opciones admite en lugar de listarlas: publicar un activo no toca el modelo. Si el
+modelo nombrara sus activos, cada módulo publicado sería un cambio del archivo que describe la
+línea, y el árbol pasaría a describir el estado del catálogo en una fecha.
+
+**Consecuencia.** La validación de artefactos exige el mapeo completo: todo `realisedBy` nombra un
+punto de variación que existe, todo `realises` nombra una característica que existe, y cada
+característica que no es la raíz nombra algo que la realiza, sea un punto o un activo. Una
+característica que la línea ofreciera y nada construyera falla la verificación.
+
+**Límite asumido.** Un manifiesto de plantilla anterior a este campo no declara nada, y la
+derivación lo lee como realizando las tres características que toda plantilla de la línea realizaba
+entonces. Es la misma cláusula que un módulo de esquema 1.0 recibe para las formas que sirve, y se
+retira con esos manifiestos en `1.0.0`.
+
+**Verificación.** Las tres comprobaciones, rotas a propósito: un `realisedBy` con un punto
+inexistente, una característica sin nada que la realice y un `realises` que no nombra una
+característica. Las tres fallan con código 1 nombrando la causa.
+
+**Traza.** RF-14, RF-16, ADR-171, ADR-180, Doc 1 §14, Doc 2 §2.
+
+## ADR-200 · Las capacidades reutilizables se eligen en el recorrido de creación
+
+**Estado:** Aceptada · 2026-11-22 · Doc 1 / Doc 4 · Revisa el alcance de la segunda desviación declarada
+
+**Contexto.** El modelo de referencia pone toda selección de características en el cuadrante de
+análisis de requerimientos. Las capacidades reutilizables se elegían solo después, con el comando
+que las incorpora sobre un producto que ya existe, de modo que una parte de la variabilidad de la
+línea nunca pasaba por ese cuadrante.
+
+**Decisión.** El recorrido de creación ofrece las capacidades reutilizables del catálogo, y lo que
+se elige se incorpora en cuanto el producto está escrito. `--modules` las nombra en la invocación.
+El tiempo de ligado sigue siendo la composición: lo que se mueve es **el momento de la selección**.
+
+La oferta se filtra por la forma que la plantilla elegida deriva, leyendo las formas que el catálogo
+declara de cada módulo. Con la plantilla de funciones ningún módulo sirve, así que la pregunta no se
+hace: la tercera regla entre ramas del modelo de características pasa de rechazo a ausencia de
+oferta.
+
+**Por qué el catálogo declara las formas que un módulo sirve.** Lo único que lo sabe es el manifiesto
+dentro del paquete, y responderlo en la pregunta exigiría descargar cada módulo del catálogo para
+dibujar una lista. La entrada del catálogo lo declara como pista —igual que ya declaraba la versión
+mayor del contrato—, y lo que decide una incorporación sigue siendo el manifiesto. La validación de
+artefactos compara los dos.
+
+**Consecuencia.** Incorporar sobre un producto en curso queda exactamente como estaba, que es RF-06
+y el requerimiento que ninguna solución existente satisface. Los dos caminos pasan por una sola
+función de incorporación, con un solo juego de reglas y de rechazos. Una incorporación que falle
+después de escrito el producto deja el producto —que es válido por sí mismo— y nombra la causa.
+
+**Verificación.** El circuito de composición deriva el mismo producto con su capacidad en un solo
+comando y comprueba que es, archivo por archivo y registro por registro, el que los dos comandos
+dejan. Tres pruebas más: la elección por bandera, el rechazo de una capacidad que no sirve a la
+forma antes de escribir nada, y la pregunta que se hace cuando el catálogo ofrece una.
+
+**Traza.** RF-06, RF-08, RF-09, RNF-01, ADR-166, ADR-169, ADR-180, ADR-197, Doc 1 §8.b, Doc 4 §2.
+
+## ADR-201 · La validez de una configuración se decide contra el árbol, antes de derivar
+
+**Estado:** Aceptada · 2026-11-22 · Doc 1 / Doc 4
+
+**Contexto.** El modelo de características define qué es una configuración válida —toda
+característica obligatoria presente, cada cardinalidad respetada, las tres reglas entre ramas
+cumplidas— y quien lo hacía cumplir eran tres mecanismos distintos, cada uno rechazando lo suyo en
+otro momento. Ningún componente leía el árbol para decidir si la selección completa de un producto
+es una configuración que la línea admite.
+
+**Decisión.** El núcleo gana una función que recibe el árbol y la selección resuelta —las
+respuestas, la plantilla y las capacidades elegidas— y devuelve toda razón por la que esa selección
+no es válida. La derivación la invoca antes de construir el plan, de modo que un producto se escribe
+cuando su configuración es válida y no antes.
+
+**Qué decide cada cosa.** Las restricciones del modelo de variabilidad deciden **qué se ofrece** y
+rechazan una respuesta en la pregunta que la produjo, que es lo que evita perder las demás. Esta
+función decide **qué vale**, sobre la selección entera, y nombra la regla que rechaza. Son dos
+preguntas distintas y el árbol es lo que vuelve automatizable la segunda.
+
+**Consecuencia.** Una regla declarada en el modelo y sin comprobación en esta versión hace inválida
+la configuración en lugar de pasar en silencio. Es deliberado: una regla escrita sin mecanismo es lo
+que este proyecto ya registró cuatro veces como la forma en que una regla deja de cumplirse.
+
+**Verificación.** Las tres configuraciones que el doc 1 §14.4 escribe —la válida y las dos
+inválidas— son las pruebas, con la regla que rechaza cada una. Más la regla sin comprobación, la
+característica obligatoria ausente y las dos reglas entre ramas que faltaban por ejercer.
+
+**Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §14, Doc 4 §2.
 
 ## Decisiones pendientes de esta fase
 

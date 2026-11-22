@@ -1,10 +1,5 @@
 # Log de decisiones — Gestor de módulos reutilizables
 
-> **Log en pausa desde el 17 de noviembre de 2026.** Por decisión del autor no se registran
-> decisiones nuevas mientras esté en curso la reescritura de la redacción de la tesis y del
-> expediente, porque el registro estaba costando más tiempo del que aportaba. Nada de lo escrito
-> se retira, y el log se retoma al cerrar esa reescritura.
-
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
 Fase 3 — diseño y construcción del gestor de módulos reutilizables
 
@@ -77,6 +72,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 | ADR-183 | Quitar un módulo restaura lo que la derivación escribió | Doc 6 / Doc 7 | Aceptada | — |
 | ADR-190 | Un módulo en dos productos, con versiones distintas a la vez | Doc 7 | Aceptada | — |
 | ADR-195 | Un solo tutorial, que viaja con la herramienta | `packages/cli/TUTORIAL.md` | Aceptada | — |
+| ADR-202 | El manifiesto del módulo declara qué característica realiza, y su entrada del catálogo qué formas sirve | Doc 2 / Doc 3 | Aceptada | — |
 
 ---
 
@@ -989,6 +985,41 @@ saber dónde buscarla.
 **Traza.** RF-02, RF-06, RF-12, RF-13, RNF-01, T-14, ADR-082, ADR-093, ADR-094, ADR-096, ADR-178, ADR-183, ADR-192, ADR-194, `packages/cli/TUTORIAL.md`, `packages/cli/TUTORIAL.md`.
 
 ---
+
+## ADR-202 · El manifiesto del módulo declara qué característica realiza, y su entrada del catálogo qué formas sirve
+
+**Estado:** Aceptada · 2026-11-22 · Doc 2 / Doc 3
+
+**Contexto.** El modelo de características de la línea declara las capacidades reutilizables como una
+de sus diez características, y ningún artefacto decía qué módulo la realiza. Y la oferta de módulos
+en el recorrido de creación necesita saber qué formas sirve cada uno antes de descargarlo, que es lo
+único que permite ofrecer una capacidad contra la forma del producto que se va a derivar.
+
+**Decisión.** Dos campos, cada uno donde se conoce el dato.
+
+| Dónde | Campo | Qué declara |
+| :---- | :---- | :---- |
+| `bsl-module.json` | `realises` | Las características del modelo que el módulo realiza, hoy `reusable-capabilities` |
+| Entrada del catálogo | `serves` | Las formas de producto que el manifiesto del módulo declara servir |
+
+**Qué es cada uno.** `realises` es el mapeo del modelo de referencia desde la característica hacia el
+activo que la implementa, declarado por el activo de modo que publicar un módulo no toque el modelo.
+`serves` en el catálogo es una **pista**: el catálogo existe para decidir sin descargar, y ya
+declaraba por la misma razón la versión mayor del contrato. Lo que decide una incorporación sigue
+siendo el manifiesto dentro del paquete, que es el que la composición lee.
+
+**Consecuencia.** Una pista que divergiera del manifiesto ofrecería una capacidad que la composición
+después rechaza, que es la fricción que el recorrido ya quitó una vez. La validación de artefactos
+compara las dos declaraciones cuando el repositorio del catálogo está al lado, y falla si difieren.
+Un módulo cuya entrada no declara formas queda sin ofrecerse en la creación, y el rechazo lo dice
+con esas palabras en lugar de afirmar que no sirve: lo que ocurre es que nadie lo sabe todavía.
+
+**Verificación.** La comprobación de divergencia, rota a propósito: con el catálogo diciendo
+`azure-functions@1` y el manifiesto `nestjs-hexagonal@1`, la validación falla con código 1 y nombra
+las dos. El circuito de composición sigue con sus ocho rechazos, el cuarto de ellos comparando la
+forma contra el manifiesto.
+
+**Traza.** RF-08, RF-09, RF-14, RF-16, ADR-101, ADR-180, ADR-199, ADR-200, Doc 2 §2, Doc 3 §2.
 
 ## Decisiones pendientes de esta fase
 
