@@ -10,16 +10,16 @@
 <text x="430" y="80" font-size="13" fill="#323232" text-anchor="middle">Una selección sobre el modelo</text>
 <rect x="56" y="214" width="235" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="173.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Identidad</text>
-<text x="173.5" y="262" font-size="13" fill="#323232" text-anchor="middle">projectName · serviceDomain</text>
-<text x="173.5" y="280" font-size="13" fill="#323232" text-anchor="middle">aggregateName · owner</text>
-<text x="173.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Obligatorios, uno cada uno</text>
+<text x="173.5" y="262" font-size="13" fill="#323232" text-anchor="middle">productCapability · owner</text>
+<text x="173.5" y="280" font-size="13" fill="#323232" text-anchor="middle">aggregateName</text>
+<text x="173.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Nombran, no agregan piezas</text>
 <rect x="313" y="214" width="235" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="430.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección</text>
-<text x="430.5" y="262" font-size="13" fill="#323232" text-anchor="middle">Operaciones del dominio</text>
+<text x="430.5" y="262" font-size="13" fill="#323232" text-anchor="middle">Capacidades del dominio</text>
 <text x="430.5" y="280" font-size="13" fill="#323232" text-anchor="middle">Cada una produce código</text>
-<text x="430.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Obligatoria: al menos una</text>
+<text x="430.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Cambian cuántos archivos</text>
 <rect x="570" y="214" width="235" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="687.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Presencia</text>
+<text x="687.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Inclusión</text>
 <text x="687.5" y="262" font-size="13" fill="#323232" text-anchor="middle">domainEvents · sampleTests</text>
 <text x="687.5" y="280" font-size="13" fill="#323232" text-anchor="middle">Opcionales, por defecto sí</text>
 <rect x="180" y="386" width="500" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>

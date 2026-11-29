@@ -103,13 +103,38 @@ A ellos se suman tres valores que la fase declara fijos, y que por eso no son pu
 
 ## 6. Clases de variabilidad
 
-| Clase | Qué resuelve | Forma de la decisión |
-| :---- | :---- | :---- |
-| Identidad | Qué representa el producto y cómo se nombra | Un valor escrito o elegido |
-| Selección | Qué capacidades del dominio incorpora | Un subconjunto de un conjunto declarado, o de los términos del estándar cuando la capacidad se declara |
-| Presencia | Qué piezas opcionales se incluyen | Inclusión u omisión |
+Cada punto de variación declara **qué le hace al producto** la decisión que resuelve. Son tres clases,
+y la clasificación es propia: la teoría del feature model clasifica la relación de una característica
+con su padre —obligatoria, opcional, alternativa— y eso vive en el modelo de características; esto
+clasifica otra cosa, que es el efecto de responder una pregunta.
 
-La clase de selección sitúa este modelo en el cuadrante de análisis de requerimientos de la aplicación: es el punto donde quien deriva elige características y no solo nombra lo que se genera.
+| Clase | Qué efecto tiene en el producto | Forma de la decisión |
+| :---- | :---- | :---- |
+| Identidad | Nombra al producto o a algo que contiene. Responderla distinto deja el mismo conjunto de archivos con otro nombre | Un valor escrito o elegido |
+| Selección | Incorpora capacidades del dominio, con los archivos que cada una produce. Responderla distinto cambia **cuántos archivos** tiene el producto | Un subconjunto de un conjunto declarado, o de los términos del estándar cuando la capacidad se declara |
+| Inclusión | Pone o deja fuera una pieza que la plantilla ya sabe escribir | Inclusión u omisión |
+
+**La clase dice el efecto y no la forma de responder**, que es lo que declara el tipo del punto. El
+caso que lo muestra es `businessDomain`: se elige de una lista de nueve y su clase es **identidad**,
+porque lo que aporta es el nombre del grupo al que la capacidad pertenece y no una pieza más del
+producto.
+
+**La obligatoriedad tampoco la decide la clase.** La declaran `required` y `minItems`: de los tres
+puntos de selección, dos exigen al menos una opción y `qualifierOperations` admite ninguna.
+
+Leído sobre un producto que realiza tres capacidades del estándar, el reparto queda así.
+
+| Clase | Del producto | De cada capacidad |
+| :---- | :---- | :---- |
+| Identidad | `productCapability`, `projectName`, `description`, `owner`, `authorEmail` | `businessDomain`, `capabilityName`, `controlRecordName`, `aggregateName` |
+| Selección | `serviceDomains` | `operations`, `qualifierOperations` |
+| Inclusión | `domainEvents`, `sampleTests` | — |
+
+**La inclusión existe solo al nivel del producto**, y es una consecuencia de qué son esas dos piezas:
+los eventos de dominio y las pruebas de ejemplo son del producto entero y no de una capacidad suya.
+
+La clase de selección sitúa este modelo en el cuadrante de análisis de requerimientos de la
+aplicación: es el punto donde quien deriva elige características y no solo nombra lo que se genera.
 
 ## 7. Espacio de selección de dominio
 
@@ -188,8 +213,8 @@ Catorce puntos en cuatro etapas, repartidos en dos listas: **ocho se resuelven u
 | `description` | Project | Identidad | Sí | Texto breve | — |
 | `owner` | Project | Identidad | Sí | Equipo responsable | — |
 | `authorEmail` | Project | Identidad | Sí | Dirección de correo | — |
-| `domainEvents` | Options | Presencia | No | Booleano | `true` |
-| `sampleTests` | Options | Presencia | No | Booleano | `true` |
+| `domainEvents` | Options | Inclusión | No | Booleano | `true` |
+| `sampleTests` | Options | Inclusión | No | Booleano | `true` |
 
 **Los seis de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Sus opciones y su valor por defecto salen de la capacidad que se está resolviendo, que el modelo nombra `capability`.
 
@@ -242,7 +267,7 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
 
 El campo `affects` es lo que convierte el modelo en evidencia: enumera qué produce cada punto, y es contra eso que se verifica el criterio de aceptación de RF-02 sin inspeccionar el código del generador.
 
-**Papel de los esquemas.** Un esquema no lo lee quien deriva ni interviene en la derivación: declara qué campos son obligatorios, de qué tipo es cada uno y qué valores admite. Su función es que un error de transcripción se detecte al construir la herramienta, señalando la entrada y el campo, y no al derivar un producto, cuando el efecto es un proyecto mal generado. Hace cumplir además dos reglas condicionales: un punto de tipo `selection` o `multi-select` exige `source`, y un punto de clase `presence` debe ser booleano y traer `default`. La condición `additionalProperties: false` es deliberada: un campo escrito con un nombre equivocado se detecta como error en lugar de ignorarse en silencio.
+**Papel de los esquemas.** Un esquema no lo lee quien deriva ni interviene en la derivación: declara qué campos son obligatorios, de qué tipo es cada uno y qué valores admite. Su función es que un error de transcripción se detecte al construir la herramienta, señalando la entrada y el campo, y no al derivar un producto, cuando el efecto es un proyecto mal generado. Hace cumplir además dos reglas condicionales: un punto de tipo `selection` o `multi-select` exige `source`, y un punto de clase `inclusion` debe ser booleano y traer `default`. La condición `additionalProperties: false` es deliberada: un campo escrito con un nombre equivocado se detecta como error en lugar de ignorarse en silencio.
 
 **Formato.** Los tres artefactos se declaran en JSON, el mismo formato del manifiesto del catálogo. La uniformidad evita que la herramienta interprete dos lenguajes declarativos, permite validar todo con el mismo mecanismo y no agrega dependencias de análisis. Sus textos están en inglés, como todo el contenido de los repositorios de código.
 

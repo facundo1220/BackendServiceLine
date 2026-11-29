@@ -130,6 +130,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-201 | La validez de una configuración se decide contra el árbol, antes de derivar | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-206 | El cuestionario repite un bloque de preguntas por cada capacidad del producto | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-207 | Cada capacidad escribe sus propios archivos, y el módulo un adaptador por agregado | Doc 1 / Doc 2 | Aceptada | — |
+| ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | — |
 
 ---
 
@@ -2817,6 +2818,33 @@ Doc 5 §2.
 **Verificación (2026-11-22).** El circuito de generación deriva `bnpl-api` con **63 archivos** y tres agregados, que pasa su propia verificación; los otros tres productos quedan en 68, 40 y 43 archivos, idénticos a los de antes. El producto de referencia se regeneró y su prueba de igualdad byte a byte vuelve a pasar.
 
 **Traza.** ADR-171, ADR-173, ADR-175, ADR-180, ADR-193, ADR-205, ADR-206, Fase 2 doc 1 §8, Fase 3 doc 2.
+
+
+## ADR-208 · La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion`
+
+**Estado:** Revisada · 2026-11-29 · revisa la nomenclatura de las clases de variabilidad del doc 1 §6
+
+**Contexto.** Un punto de variación declara dos cosas distintas con dos campos: `type`, que es cómo se responde la pregunta, y `class`, que es qué le hace la respuesta al producto. La tabla del doc 1 §6 nombraba las tres clases y declaraba la **forma de la decisión** de cada una, que es justamente lo que el otro campo dice, de modo que el lector las leía como una clasificación por tipo de respuesta. Leída así, `businessDomain` es un contraejemplo inmediato: se elige de una lista de nueve y su clase es `identity`.
+
+**Decisión.** La tabla declara **qué efecto tiene cada clase en el producto** antes que la forma de la decisión, y la tercera clase pasa de `presence` a `inclusion`.
+
+| Clase | Qué efecto tiene |
+| :---- | :---- |
+| Identidad | Nombra al producto o a algo que contiene; el conjunto de archivos no cambia |
+| Selección | Incorpora capacidades del dominio, y con ellas los archivos que cada una produce |
+| Inclusión | Pone o deja fuera una pieza que la plantilla ya sabe escribir |
+
+**Por qué `inclusion`.** Las tres pasan a nombrar el acto que ocurre, en el mismo registro: se identifica, se selecciona, se incluye. `presence` nombraba un estado y por eso desentonaba. El nombre queda además libre de dos colisiones: `optional` ya es la relación de una característica con su padre en el modelo de características, y `Options` es una etapa del cuestionario.
+
+**Lo que la clase no dice, y se declara donde se declara.** La forma de la respuesta la dice `type`. La obligatoriedad la dicen `required` y `minItems`: de los tres puntos de selección, dos exigen al menos una opción y `qualifierOperations` admite ninguna, de modo que la clase no implica obligatoriedad.
+
+**Qué es propio y qué viene de la teoría, declarado en el documento.** La clasificación por relación con el padre —obligatoria, opcional, alternativa, or— es del feature model y vive en el modelo de características. Las tres clases son propias de este trabajo y clasifican otra cosa: el efecto de responder una pregunta. El documento lo dice ahora, porque leerlas como teoría llevaría a buscarlas en una fuente que no las tiene.
+
+**Para qué existe la clasificación.** El esquema la hace exigible: un punto de selección declara `source`, uno de inclusión es booleano y trae `default`, y uno de identidad declara su `validation`. Sin ella la herramienta tendría que saber qué es cada punto; con ella lee el modelo y actúa.
+
+**Verificación (2026-11-29).** `check:push` en verde con código 0. La validación de artefactos acepta el modelo con el enum nuevo y rechaza el valor anterior, porque el esquema lo cierra.
+
+**Traza.** ADR-044, ADR-199, ADR-201, ADR-206, Fase 2 doc 1 §6 y §8.
 
 ---
 

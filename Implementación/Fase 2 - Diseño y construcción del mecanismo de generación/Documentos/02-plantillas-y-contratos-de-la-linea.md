@@ -296,20 +296,33 @@ RF-10 exige que el producto declare qué activos incorpora y en qué versión. E
     "author": ""
   },
   "domain": {
+    "productCapability": "Party Reference Data Directory",
     "businessArea": "Sales and Service",
     "businessDomain": "Customer Management",
-    "serviceDomain": "Party Reference Data Directory",
-    "controlRecord": "Party Reference Data Directory Entry",
-    "declaredOutsideCatalog": false
+    "realises": [
+      {
+        "serviceDomain": "Party Reference Data Directory",
+        "businessArea": "Sales and Service",
+        "businessDomain": "Customer Management",
+        "controlRecord": "Party Reference Data Directory Entry",
+        "aggregate": "PartyReference",
+        "declaredOutsideCatalog": false,
+        "operations": ["initiate", "retrieve"]
+      }
+    ]
   },
   "assets": [],
   "modules": []
 }
 ```
 
-El registro de un producto derivado lleva los mismos campos con `kind: "product"`, y además los cuatro
-que solo tienen sentido después de derivar: el agregado, la forma, la entrada con que se derivó y los
-activos que incorporó con su versión.
+El registro de un producto derivado lleva los mismos campos con `kind: "product"`, y además los tres
+que solo tienen sentido después de derivar: la forma, la entrada con que se derivó y los activos que
+incorporó con su versión. El bloque `domain` nombra el bounded context del producto en
+`productCapability` y lleva en `realises` una entrada por cada capacidad del estándar que el contexto
+realiza, con su grupo, la entidad que gobierna, el agregado que la aloja y las operaciones que sirve:
+un contexto puede alcanzar grupos distintos, de modo que el área y el grupo de arriba son los de la
+primera y cada entrada registra los suyos.
 
 | Campo | Para qué existe |
 | :---- | :---- |
