@@ -277,22 +277,26 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 
 ![][image2]
 
-## 8.b. La variabilidad que la derivación no resuelve
+## 8.b. La variabilidad que se liga en otro momento
 
-Catorce puntos describen lo que se decide **al derivar**, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
+Catorce puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
 
-**Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana un segundo arreglo, `boundElsewhere`, que declara esas dos piezas sin convertirlas en preguntas de la derivación. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
+**Las dos son variabilidad de la línea, y lo que las distingue es cuándo quedan ligadas.** Las dos se deciden dentro del mismo comando que crea el producto: la plantilla antes de que el cuestionario empiece, y las capacidades reutilizables al cerrarlo. Lo que ocurre en otro momento es el ligado: la plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito.
+
+**Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana un segundo arreglo, `boundElsewhere` —ligada en otro momento—, que declara esas dos piezas sin convertirlas en preguntas del cuestionario. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
 
 | Pieza | Qué difiere entre dos productos | Cuándo se decide | De dónde salen sus opciones |
 | :---- | :---- | :---- | :---- |
-| `template` | El modelo de ejecución y la forma del código del producto | Antes de la primera pregunta del cuestionario | Las entradas de tipo plantilla del catálogo |
-| `modules` | Qué capacidades reutilizables incorpora | Se eligen al crear el producto y se ligan al componer, cuando el producto ya existe | Las entradas de tipo módulo del catálogo |
+| `template` | El modelo de ejecución y la forma del código del producto | Se elige antes de la primera pregunta y liga ahí mismo, porque decide qué se va a derivar | Las entradas de tipo plantilla del catálogo |
+| `modules` | Qué capacidades reutilizables incorpora | Se eligen al cerrar el cuestionario y ligan al componer, sobre el producto ya escrito | Las entradas de tipo módulo del catálogo |
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
 **El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los catorce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
-**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **dieciséis piezas**, catorce resueltas al derivar y dos fuera. Las dos que están fuera se eligen hoy en el comando que crea el producto —la plantilla antes de la primera pregunta, las capacidades reutilizables al cerrarlas— y conservan su tiempo de ligado: la plantilla liga antes de derivar y una capacidad liga al componer, sobre un producto que ya existe. Elegir y ligar son dos momentos distintos, y es la distinción que permite incorporar una capacidad a un producto que lleva un año corriendo.
+**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **dieciséis piezas**, catorce que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
+
+**Que una pieza ligue en otro momento no la hace menor.** Incorporar una capacidad reutilizable escribe archivos en el producto —un adaptador por agregado— y modifica varios más. Lo que la separa de los catorce no es cuánto produce, sino que **parte de un producto que ya existe** en lugar de producirlo.
 
 **Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
 
