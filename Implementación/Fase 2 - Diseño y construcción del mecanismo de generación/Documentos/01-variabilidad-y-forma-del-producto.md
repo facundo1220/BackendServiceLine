@@ -201,7 +201,15 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 ## 8. Puntos de variación
 
-Catorce puntos en cuatro etapas, repartidos en dos listas: **ocho se resuelven una vez por producto** y **seis una vez por cada capacidad que el producto realiza**, porque un producto es un bounded context que realiza una o más capacidades del estándar y cada una aporta su agregado y sus operaciones. El archivo es `variability-model.json`, y su esquema declara qué campos admite cada uno. Son los que la derivación resuelve; la variabilidad que se decide en otro momento está en §8.b, y entre las dos suman lo que de verdad difiere entre dos productos de la línea.
+La variabilidad de la línea son **dieciséis piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
+
+| Lista | Cuántas | Qué agrupa |
+| :---- | :---- | :---- |
+| **Producto** | ocho | Lo que se decide una vez, sobre el producto entero |
+| **Capacidad** | seis | Lo que se decide una vez por cada capacidad que el producto realiza |
+| **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica, en §8.b |
+
+Las catorce de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en cuatro etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y sus operaciones: de ahí que las dos listas existan.
 
 **Los ocho del producto.**
 
@@ -235,7 +243,7 @@ Catorce puntos en cuatro etapas, repartidos en dos listas: **ocho se resuelven u
 | `qualifierOperations` | Solo si la capacidad declara behavior qualifiers |
 | `domainEvents` | Solo si alguna operación seleccionada, de cualquier capacidad, modifica estado |
 
-**Qué reparte las dos listas.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado, sus operaciones y sus rutas. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
+**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado, sus operaciones y sus rutas. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
 
 **Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola; un producto que realice varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor. El archivo tiene la forma del registro que el producto escribe, así que un producto derivado se vuelve a derivar desde su propio registro.
 
@@ -277,13 +285,15 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 
 ![][image2]
 
-## 8.b. La variabilidad que se liga en otro momento
+## 8.b. Los activos: la variabilidad que el catálogo sirve
 
 Catorce puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
 
-**Las dos son variabilidad de la línea, y lo que las distingue es cuándo quedan ligadas.** Las dos se deciden dentro del mismo comando que crea el producto: la plantilla antes de que el cuestionario empiece, y las capacidades reutilizables al cerrarlo. Lo que ocurre en otro momento es el ligado: la plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito.
+**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica: una plantilla, y las capacidades reutilizables. Es lo único que comparten, y es lo que las separa de las otras catorce, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
 
-**Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana un segundo arreglo, `boundElsewhere` —ligada en otro momento—, que declara esas dos piezas sin convertirlas en preguntas del cuestionario. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
+**Y las dos ligan en un momento distinto de la derivación**, que es lo que cada una declara: la plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito. Las dos se eligen dentro del mismo comando que crea el producto; lo que ocurre en otro momento es el ligado.
+
+**Lo que cambia es el alcance del modelo, no el de la herramienta.** El archivo gana la tercera lista, `assets`, que declara esas dos piezas sin convertirlas en preguntas del cuestionario. El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
 
 | Pieza | Qué difiere entre dos productos | Cuándo se decide | De dónde salen sus opciones |
 | :---- | :---- | :---- | :---- |
@@ -292,7 +302,7 @@ Catorce puntos describen lo que el cuestionario de la derivación responde, y es
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
-**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los catorce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de `boundElsewhere` no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
+**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los catorce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de la lista de activos no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
 **Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **dieciséis piezas**, catorce que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
 

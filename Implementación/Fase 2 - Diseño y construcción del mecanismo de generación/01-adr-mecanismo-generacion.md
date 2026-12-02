@@ -131,6 +131,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-206 | El cuestionario repite un bloque de preguntas por cada capacidad del producto | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-207 | Cada capacidad escribe sus propios archivos, y el módulo un adaptador por agregado | Doc 1 / Doc 2 | Aceptada | — |
 | ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | — |
+| ADR-209 | Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos | Doc 1 | Revisada | — |
 
 ---
 
@@ -2845,6 +2846,29 @@ Doc 5 §2.
 **Verificación (2026-11-29).** `check:push` en verde con código 0. La validación de artefactos acepta el modelo con el enum nuevo y rechaza el valor anterior, porque el esquema lo cierra.
 
 **Traza.** ADR-044, ADR-199, ADR-201, ADR-206, Fase 2 doc 1 §6 y §8.
+
+
+## ADR-209 · Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos
+
+**Estado:** Revisada · 2026-12-01 · revisa la nomenclatura de la tercera lista del modelo de variabilidad
+
+**Contexto.** El modelo declara dieciséis piezas en tres listas. Las dos primeras se nombraban por aquello sobre lo que se decide cada una —el producto entero, y cada capacidad que realiza—, y la tercera por el momento en que queda ligada: `boundElsewhere`. Nombrar dos listas por un criterio y la tercera por otro hacía que la enumeración no se leyera como una sola, y la frase que la introducía —«la variabilidad que la derivación no resuelve»— sugería además que esas dos piezas quedaban fuera del acto de crear un producto, cuando las dos se eligen dentro del mismo comando.
+
+**Decisión.** La tercera lista pasa a llamarse `assets`, y las tres se nombran por lo que agrupan.
+
+| Lista | Qué agrupa |
+| :---- | :---- |
+| Producto | Lo que se decide una vez, sobre el producto entero |
+| Capacidad | Lo que se decide una vez por cada capacidad que el producto realiza |
+| Activos | Las piezas cuyas opciones son activos que el catálogo publica |
+
+**Por qué `assets` y no el momento de ligado.** Lo que la plantilla y las capacidades reutilizables comparten es **dónde viven sus opciones**: en el catálogo, y no en el modelo. De ahí se sigue lo que ya era cierto y ahora el nombre explica, que ninguna de las dos liste sus opciones y que publicar un activo no toque el archivo. El momento de ligado sigue declarado, y lo declara **cada pieza**, igual que las otras catorce: tenerlo además como rótulo de un grupo lo ponía en dos lugares.
+
+**Lo que no cambia.** El esquema sigue exigiendo que una pieza de esta lista declare un momento distinto de la derivación, y que un punto de variación declare la derivación. La validación de artefactos sigue rechazando que una pieza esté en dos de las tres listas y comprobando que cada origen sirva entradas reales del catálogo.
+
+**Verificación (2026-12-01).** `check:push` en verde con código 0. La validación de artefactos y `validar-modelo.mjs` leen la lista con su nombre nuevo, con sus 63 afirmaciones coincidiendo.
+
+**Traza.** ADR-199, ADR-200, ADR-202, ADR-206, ADR-208, Fase 2 doc 1 §8 y §8.b.
 
 ---
 
