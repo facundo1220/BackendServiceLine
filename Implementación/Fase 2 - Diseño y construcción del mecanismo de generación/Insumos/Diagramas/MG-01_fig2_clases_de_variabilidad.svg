@@ -8,33 +8,28 @@
 <rect x="310" y="32" width="240" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="430" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Proyecto derivado</text>
 <text x="430" y="80" font-size="13" fill="#323232" text-anchor="middle">Una selección sobre el modelo</text>
-<rect x="56" y="214" width="235" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="173.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Identidad</text>
-<text x="173.5" y="262" font-size="13" fill="#323232" text-anchor="middle">productCapability · owner</text>
-<text x="173.5" y="280" font-size="13" fill="#323232" text-anchor="middle">aggregateName</text>
-<text x="173.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Nombran, no agregan piezas</text>
-<rect x="313" y="214" width="235" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="430.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección</text>
-<text x="430.5" y="262" font-size="13" fill="#323232" text-anchor="middle">Capacidades del dominio</text>
-<text x="430.5" y="280" font-size="13" fill="#323232" text-anchor="middle">Cada una produce código</text>
-<text x="430.5" y="298" font-size="13" fill="#323232" text-anchor="middle">Cambian cuántos archivos</text>
-<rect x="570" y="214" width="235" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="687.5" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Inclusión</text>
-<text x="687.5" y="262" font-size="13" fill="#323232" text-anchor="middle">domainEvents · sampleTests</text>
-<text x="687.5" y="280" font-size="13" fill="#323232" text-anchor="middle">Opcionales, por defecto sí</text>
+<rect x="102" y="214" width="300" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="252" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Identidad</text>
+<text x="252" y="262" font-size="13" fill="#323232" text-anchor="middle">productCapability · owner</text>
+<text x="252" y="280" font-size="13" fill="#323232" text-anchor="middle">aggregateName</text>
+<text x="252" y="298" font-size="13" fill="#323232" text-anchor="middle">El mismo conjunto, con otro nombre</text>
+<rect x="458" y="214" width="300" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="608" y="240" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección</text>
+<text x="608" y="262" font-size="13" fill="#323232" text-anchor="middle">Capacidades del dominio</text>
+<text x="608" y="280" font-size="13" fill="#323232" text-anchor="middle">Cada una produce código</text>
+<text x="608" y="298" font-size="13" fill="#323232" text-anchor="middle">Cambian cuántos archivos</text>
 <rect x="180" y="386" width="500" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="430" y="412" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reglas que la selección cumple</text>
-<text x="430" y="434" font-size="13" fill="#323232" text-anchor="middle">Al menos una operación seleccionada</text>
+<text x="430" y="434" font-size="13" fill="#323232" text-anchor="middle">Al menos una capacidad, con sus operaciones</text>
 <text x="430" y="452" font-size="13" fill="#323232" text-anchor="middle">El agregado parte del control record</text>
-<text x="430" y="470" font-size="13" fill="#323232" text-anchor="middle">Un evento exige una operación que mute</text>
+<text x="430" y="470" font-size="13" fill="#323232" text-anchor="middle">Cada agregado con un nombre propio</text>
 <rect x="180" y="534" width="500" height="108" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="430" y="560" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Invariantes heredados del marco</text>
 <text x="430" y="582" font-size="13" fill="#323232" text-anchor="middle">Estructura canónica y regla de dependencia</text>
 <text x="430" y="600" font-size="13" fill="#323232" text-anchor="middle">Un bounded context por producto</text>
 <text x="430" y="618" font-size="13" fill="#323232" text-anchor="middle">TypeScript, npm y protocolo REST</text>
-<polyline points="430,104 430,186 173.5,186 173.5,214" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="430,104 430,186 430.5,186 430.5,214" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="430,104 430,186 687.5,186 687.5,214" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="430,104 430,186 252,186 252,214" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="430,104 430,186 608,186 608,214" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <polyline points="430,386 430,346" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <rect x="386.3" y="354" width="87.5" height="22" fill="#ffffff" stroke="none"/>
 <text x="430" y="370" font-size="13" fill="#323232" text-anchor="middle">restringen</text>
