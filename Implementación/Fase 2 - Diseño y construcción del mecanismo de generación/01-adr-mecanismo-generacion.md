@@ -2851,58 +2851,52 @@ Doc 5 §2.
 
 ## ADR-210 · Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla
 
-**Estado:** Revisada · 2026-12-05 · revisa la omisión de las piezas opcionales y la clase de los dos puntos que las decidían
+**Estado:** Revisada · 2026-12-05 · revisa la omisión de las piezas opcionales, la clase de los dos puntos que las decidían y el juego de clases del modelo
 
 **Contexto.** Las dos piezas se respondían al derivar, y los eventos traían además la regla
 `events-require-mutation`: un producto cuyas operaciones solo consultan no tenía hechos que
-publicar, así que la pregunta no se ofrecía. El argumento es correcto **en el instante de derivar**
-y deja de serlo enseguida, porque el conjunto de operaciones no queda congelado: la lógica de
-negocio del equipo se escribe después, y el día que alguien agrega la primera operación que cambia
-estado, la decisión ya está tomada y el producto no tiene de dónde publicar.
+publicar, así que la pregunta no se ofrecía. El argumento vale **en el instante de derivar** y deja
+de valer enseguida, porque la lógica de negocio del equipo se escribe después: el día que alguien
+agrega la primera operación que cambia estado, la decisión ya está tomada y el producto no tiene de
+dónde publicar. **Lo que lo decide es una asimetría:** quitar una pieza que no se usa cuesta borrar
+archivos, y agregarla después cuesta escribir a mano el puerto, el adaptador y su cableado.
 
-**Lo que lo decide es una asimetría.** Quitar de un producto una pieza que no usa cuesta borrar
-archivos; agregarla después cuesta escribir a mano el puerto, el adaptador y su cableado, que es el
-costo de clone-and-own que la línea existe para quitar.
+**Decisión.** Las dos dejan de ser puntos de variación y pasan a ser características **obligatorias**
+que las dos plantillas realizan y declaran en su manifiesto.
 
-**Decisión.** Las dos dejan de ser puntos de variación y pasan a ser características que la
-plantilla realiza y declara en su manifiesto.
+**Lo que costó que fueran obligatorias.** La plantilla de funciones no derivaba eventos, así que
+declararlo sin construirlo habría dejado inválido todo producto suyo. Ahora los deriva, con el
+puerto construido en su **raíz de composición** y pasado al caso de uso, porque un host de
+funciones no tiene contenedor. El caso de uso es el mismo de los dos lados: recibe el puerto y
+publica. Con eso su producto pasa a depender del artefacto de contratos, que su circuito instala
+del tarball que empaca en la corrida.
 
-| Característica | Relación en el árbol | Quién la realiza |
-| :---- | :---- | :---- |
-| Pruebas de ejemplo | obligatoria | Las dos plantillas de la línea |
-| Eventos de dominio | opcional | La plantilla que declara realizarlos, hoy la hexagonal |
-
-**Por qué una obligatoria y la otra opcional.** Las dos plantillas escriben las pruebas en todo
-producto que derivan, así que la característica es común a la familia. La capacidad de publicar la
-realiza hoy la hexagonal, y la de funciones deriva productos sin ella: lo que un producto lleva lo
-dice el manifiesto de la plantilla de la que nace. **La decisión se movió de la persona a la
-plantilla**, que es lo que quita la trampa sin afirmar de la línea algo que una de sus plantillas no
-cumple.
+**Y el juego de clases se achica con ellas.** Los dos puntos retirados eran los únicos de clase
+`inclusion` y los únicos de respuesta booleana; las dos formas quedan fuera del esquema y de los
+tipos, con lo que el modelo declara **dos clases** y **tres formas de respuesta**. Agregar una
+pieza de esa naturaleza obliga entonces a declararla en el esquema y en el documento a la vez.
 
 **Dónde queda el crecimiento, que ya estaba escrito.** Entregar el evento al bus institucional es
-**C-03** del catálogo de la Fase 3, que ya declaraba la cobertura mínima como de la plantilla. La
-capacidad de emitir es código de dominio y de aplicación; el transporte es infraestructura detrás
-de un puerto, y por eso es de un módulo.
+**C-03** del catálogo de la Fase 3. La capacidad de emitir es código de dominio y de aplicación; el
+transporte es infraestructura detrás de un puerto, y por eso es de un módulo.
 
 **Consecuencias medidas.** El modelo pasa de dieciséis piezas a **catorce**, con seis puntos del
 producto y seis restricciones; el cuestionario pierde la etapa `Options`; el árbol conserva sus once
-características con **tres** reglas entre ramas; y las clases de punto en uso quedan en **dos**. El
-esquema sigue admitiendo la clase `inclusion`, que es la forma de una pieza de esta naturaleza el
-día que aparezca.
+características, con **siete obligatorias** y **tres** reglas entre ramas.
 
-**Lo que esto revisa.** **ADR-067**, que omitía del producto la pieza opcional no elegida porque un
-puerto sin emisor sería una declaración sin realización. Ese argumento se conserva donde vale: el
-producto que solo consulta lleva el puerto y su adaptador, y la tabla de eventos de su readme
-aparece cuando hay algo en ella. Lo que se revisa es la omisión, que medía el producto por lo que
-elige el día que nace. Revisa además la clase que **ADR-208** dio a los dos puntos.
+**Lo que esto revisa.** **ADR-067**, que omitía la pieza opcional no elegida porque un puerto sin
+emisor sería una declaración sin realización. Ese argumento se conserva donde vale: el producto que
+solo consulta lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay
+algo en ella. Lo que se revisa es la omisión, que medía el producto por lo que elige el día que
+nace. Revisa además la clase que **ADR-208** dio a los dos puntos.
 
-**Verificación (2026-12-05).** `check:push` en verde con código 0, **517 pruebas** de la línea más
-las 4 del producto de Azure, cero vulnerabilidades. El circuito de generación detectó el cambio por
-sí mismo —el producto de una sola consulta pasó de 40 a 52 archivos— y sus cuatro productos quedan
-en 68, 52, 58 y 76. `validar-modelo.mjs` pasa de 63 a **64** afirmaciones.
+**Verificación (2026-12-05).** `check:push` en verde con código 0, cero vulnerabilidades. El
+circuito de generación detectó el cambio por sí mismo —el producto de una sola consulta pasó de 40
+a 52 archivos— y sus cuatro quedan en 68, 52, 58 y 76. El de la plantilla de funciones pasa su
+verificación con **5 pruebas**. `validar-modelo.mjs` pasa de 63 a **64** afirmaciones.
 
-**Traza.** RF-02, ADR-067, ADR-134, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8, §11, §12 y §14,
-Fase 3 doc 1 §3.
+**Traza.** RF-02, ADR-067, ADR-134, ADR-194, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8, §11,
+§12 y §14, Fase 3 doc 1 §3.
 
 ---
 

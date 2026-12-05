@@ -271,7 +271,7 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
 
 El campo `affects` es lo que convierte el modelo en evidencia: enumera qué produce cada punto, y es contra eso que se verifica el criterio de aceptación de RF-02 sin inspeccionar el código del generador.
 
-**Papel de los esquemas.** Un esquema no lo lee quien deriva ni interviene en la derivación: declara qué campos son obligatorios, de qué tipo es cada uno y qué valores admite. Su función es que un error de transcripción se detecte al construir la herramienta, señalando la entrada y el campo, y no al derivar un producto, cuando el efecto es un proyecto mal generado. Hace cumplir además dos reglas condicionales: un punto de tipo `selection` o `multi-select` exige `source`, y un punto de clase `inclusion` debe ser booleano y traer `default`. La condición `additionalProperties: false` es deliberada: un campo escrito con un nombre equivocado se detecta como error en lugar de ignorarse en silencio.
+**Papel de los esquemas.** Un esquema no lo lee quien deriva ni interviene en la derivación: declara qué campos son obligatorios, de qué tipo es cada uno y qué valores admite. Su función es que un error de transcripción se detecte al construir la herramienta, señalando la entrada y el campo, y no al derivar un producto, cuando el efecto es un proyecto mal generado. Hace cumplir además una regla condicional: un punto de tipo `selection` o `multi-select` exige `source`. Y hace cumplir el juego de clases y el de formas de respuesta que la línea usa, de modo que una clase o una forma nueva se agrega al esquema a la vez que al documento. La condición `additionalProperties: false` es deliberada: un campo escrito con un nombre equivocado se detecta como error en lugar de ignorarse en silencio.
 
 **Formato.** Los tres artefactos se declaran en JSON, el mismo formato del manifiesto del catálogo. La uniformidad evita que la herramienta interprete dos lenguajes declarativos, permite validar todo con el mismo mecanismo y no agrega dependencias de análisis. Sus textos están en inglés, como todo el contenido de los repositorios de código.
 
@@ -356,7 +356,9 @@ El parámetro del control record se llama `:id` y no como el estándar lo escrib
 
 ## 11. Eventos de dominio
 
-Todo producto de la plantilla hexagonal lleva la **capacidad de publicar**: la clase base `DomainEvent` en `domain/shared/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `infrastructure/events/`, y un evento por cada operación con `mutates: true`. La plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas: un producto cuyas operaciones solo consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay algo en ella.
+Todo producto de la línea lleva la **capacidad de publicar**: la clase base `DomainEvent` en `domain/shared/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `infrastructure/events/`, y un evento por cada operación con `mutates: true`. Cada plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas: un producto cuyas operaciones solo consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay algo en ella.
+
+**Las dos plantillas la realizan, cada una con la mecánica de su forma.** La hexagonal registra el adaptador en el módulo de plataforma y lo inyecta por token; la de funciones lo construye en su raíz de composición y lo pasa al caso de uso, porque un host de funciones no tiene contenedor. El caso de uso es el mismo de los dos lados: recibe el puerto y publica.
 
 **Por qué la capacidad viaja con la plantilla y no se pregunta.** El conjunto de operaciones de un producto queda fijado al derivar, y la lógica de negocio del equipo se escribe después: el día que alguien agrega la primera operación que cambia estado, publicar tiene que costar una línea y no reconstruir el puerto, el adaptador y su cableado a mano. Quitar del producto lo que no usa cuesta borrar tres archivos; escribirlo después cuesta exactamente lo que la línea existe para evitar. Esa asimetría es la razón, y es la misma con que la plantilla trae las pruebas de ejemplo.
 
@@ -446,7 +448,7 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 | Operaciones de la capacidad | la capacidad | obligatoria | una o más | al derivar | Las operaciones de la capacidad elegida |
 | Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Los behavior qualifiers de la capacidad |
 | Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
-| Eventos de dominio | la raíz | opcional | — | al derivar | Lo decide la plantilla, que declara si la realiza |
+| Eventos de dominio | la raíz | obligatoria | — | al derivar | — |
 | Pruebas de ejemplo | la raíz | obligatoria | — | al derivar | — |
 | Capacidades reutilizables | la raíz | opcional | cualquier número | al componer | Las entradas de tipo módulo del catálogo |
 
@@ -454,7 +456,7 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 
 **Las dos primeras ramas son lo común de la familia**, y están en el árbol por la misma razón que lo variable: un modelo de características que solo dibujara lo que cambia no diría qué tienen en común los productos que describe. La arquitectura común reúne los invariantes de §5, y la API documentada es la condición de pertenencia que el alcance de la familia exige.
 
-**Hay una tercera rama que todo producto lleva y que no es del marco: las pruebas de ejemplo.** Están en el árbol como obligatorias porque la plantilla las escribe en todo producto que deriva, y la razón de que no se pregunten es la de §11: lo que es barato de quitar y caro de agregar después viaja con el producto. **Los eventos de dominio quedan al lado, como opcional que la plantilla decide**, porque hoy una de las dos plantillas realiza esa capacidad: lo que un producto lleva lo dice el manifiesto de la plantilla de la que nace, y no una respuesta de quien deriva.
+**Hay dos ramas más que todo producto lleva y que no son del marco: los eventos de dominio y las pruebas de ejemplo.** Están en el árbol como obligatorias porque las dos plantillas las escriben en todo producto que derivan, y la razón de que no se pregunten es la de §11: lo que es barato de quitar y caro de agregar después viaja con el producto. Lo que un producto lleva lo dice el manifiesto de la plantilla de la que nace, y no una respuesta de quien deriva.
 
 **Por qué la capacidad tiene hijas y las demás no.** Las operaciones solo existen respecto de una capacidad: cuáles se ofrecen depende de cuál se eligió, y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas.
 
@@ -504,7 +506,7 @@ El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 | Arquitectura común | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | API HTTP documentada | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Pruebas de ejemplo | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| Eventos de dominio | La plantilla que declara realizarlos | `realises` del manifiesto de esa plantilla |
+| Eventos de dominio | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
 | Operaciones de la capacidad | El punto de variación de las operaciones | `realisedBy` de la característica |

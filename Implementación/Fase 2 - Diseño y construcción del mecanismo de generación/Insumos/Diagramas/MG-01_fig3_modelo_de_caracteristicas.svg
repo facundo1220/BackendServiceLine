@@ -49,8 +49,8 @@
 <circle cx="104" cy="606" r="5.5" fill="#323232"/>
 <rect x="112" y="648" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="416" y="670" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Eventos de dominio</text>
-<text x="416" y="690" font-size="13" fill="#323232" text-anchor="middle">opcional · lo decide la plantilla · al derivar</text>
-<circle cx="104" cy="674" r="5.5" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="416" y="690" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
+<circle cx="104" cy="674" r="5.5" fill="#323232"/>
 <rect x="112" y="716" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="416" y="738" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Capacidades reutilizables</text>
 <text x="416" y="758" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al componer</text>

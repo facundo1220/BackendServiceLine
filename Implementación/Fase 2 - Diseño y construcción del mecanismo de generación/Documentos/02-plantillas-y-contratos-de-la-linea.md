@@ -156,7 +156,7 @@ El **contract package** es ese artefacto neutral: un core asset que contiene las
 | :---- | :---- | :---- |
 | `LoggerPort` | Registro de eventos de aplicación | Todo producto lo usa desde su arranque |
 | `ConfigPort<TConfig>` | Acceso a la configuración externalizada | RNF-05 exige que los valores residan fuera del código |
-| `EventPublisherPort` | Publicación de eventos de dominio | Lo requiere la plantilla que realiza los eventos de dominio |
+| `EventPublisherPort` | Publicación de eventos de dominio | Lo realizan las dos plantillas, en todo producto que derivan |
 | `DatabasePort` | Conexión y ejecución de sentencias en una transacción | Lo implementa el módulo de persistencia |
 | `TelemetryPort` | Entrega de entradas, spans y mediciones a un colector | Lo implementa el módulo de observabilidad |
 
