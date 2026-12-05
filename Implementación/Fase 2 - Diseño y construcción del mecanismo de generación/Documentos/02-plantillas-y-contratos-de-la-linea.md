@@ -156,7 +156,7 @@ El **contract package** es ese artefacto neutral: un core asset que contiene las
 | :---- | :---- | :---- |
 | `LoggerPort` | Registro de eventos de aplicación | Todo producto lo usa desde su arranque |
 | `ConfigPort<TConfig>` | Acceso a la configuración externalizada | RNF-05 exige que los valores residan fuera del código |
-| `EventPublisherPort` | Publicación de eventos de dominio | Lo requiere el punto de variación `domainEvents` |
+| `EventPublisherPort` | Publicación de eventos de dominio | Lo requiere la plantilla que realiza los eventos de dominio |
 | `DatabasePort` | Conexión y ejecución de sentencias en una transacción | Lo implementa el módulo de persistencia |
 | `TelemetryPort` | Entrega de entradas, spans y mediciones a un colector | Lo implementa el módulo de observabilidad |
 
@@ -330,7 +330,7 @@ primera y cada entrada registra los suyos.
 | `domain` | Metadato de dominio exigido por el marco |
 | `aggregate` | Nombre del agregado raíz, que es el vocabulario del producto y puede diferir del que la capacidad sugiere |
 | `shape` | La forma del producto, copiada del manifiesto de la plantilla: §4 |
-| `derivation` | Con qué se derivó: operaciones elegidas y banderas de eventos y de pruebas de ejemplo |
+| `derivation` | Con qué se derivó: las operaciones elegidas y lo que cada una hace |
 | `assets` | Qué activos y versiones incorporó el producto y cuándo |
 | `modules` | Cada módulo incorporado, su versión y su cableado. Lo escribe la Fase 3 |
 

@@ -103,7 +103,7 @@ A ellos se suman tres valores que la fase declara fijos, y que por eso no son pu
 
 ## 6. Clases de variabilidad
 
-Cada punto de variación declara **qué le hace al producto** la decisión que resuelve. Son tres clases,
+Cada punto de variación declara **qué le hace al producto** la decisión que resuelve. Son dos clases,
 y la clasificación es propia: la teoría del feature model clasifica la relación de una característica
 con su padre —obligatoria, opcional, alternativa— y eso vive en el modelo de características; esto
 clasifica otra cosa, que es el efecto de responder una pregunta.
@@ -112,7 +112,6 @@ clasifica otra cosa, que es el efecto de responder una pregunta.
 | :---- | :---- | :---- |
 | Identidad | Nombra al producto o a algo que contiene. Responderla distinto deja el mismo conjunto de archivos con otro nombre | Un valor escrito o elegido |
 | Selección | Incorpora capacidades del dominio, con los archivos que cada una produce. Responderla distinto cambia **cuántos archivos** tiene el producto | Un subconjunto de un conjunto declarado, o de los términos del estándar cuando la capacidad se declara |
-| Inclusión | Pone o deja fuera una pieza que la plantilla ya sabe escribir | Inclusión u omisión |
 
 **La clase dice el efecto y no la forma de responder**, que es lo que declara el tipo del punto. El
 caso que lo muestra es `businessDomain`: se elige de una lista de nueve y su clase es **identidad**,
@@ -128,10 +127,10 @@ Leído sobre un producto que realiza tres capacidades del estándar, el reparto 
 | :---- | :---- | :---- |
 | Identidad | `productCapability`, `projectName`, `description`, `owner`, `authorEmail` | `businessDomain`, `capabilityName`, `controlRecordName`, `aggregateName` |
 | Selección | `serviceDomains` | `operations`, `qualifierOperations` |
-| Inclusión | `domainEvents`, `sampleTests` | — |
 
-**La inclusión existe solo al nivel del producto**, y es una consecuencia de qué son esas dos piezas:
-los eventos de dominio y las pruebas de ejemplo son del producto entero y no de una capacidad suya.
+**Las dos clases aparecen en las dos listas, y es el mismo par de actos repetido a dos niveles**: el
+producto se nombra y elige qué capacidades del estándar realiza; cada capacidad se nombra y elige qué
+operaciones sirve.
 
 La clase de selección sitúa este modelo en el cuadrante de análisis de requerimientos de la
 aplicación: es el punto donde quien deriva elige características y no solo nombra lo que se genera.
@@ -201,17 +200,17 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 ## 8. Puntos de variación
 
-La variabilidad de la línea son **dieciséis piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
+La variabilidad de la línea son **catorce piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
 
 | Lista | Cuántas | Qué agrupa |
 | :---- | :---- | :---- |
-| **Producto** | ocho | Lo que se decide una vez, sobre el producto entero |
+| **Producto** | seis | Lo que se decide una vez, sobre el producto entero |
 | **Capacidad** | seis | Lo que se decide una vez por cada capacidad que el producto realiza |
 | **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica, en §8.b |
 
-Las catorce de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en cuatro etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y sus operaciones: de ahí que las dos listas existan.
+Las doce de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en tres etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y sus operaciones: de ahí que las dos listas existan.
 
-**Los ocho del producto.**
+**Los seis del producto.**
 
 | Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -221,8 +220,6 @@ Las catorce de las dos primeras son los puntos de variación que la derivación 
 | `description` | Project | Identidad | Sí | Texto breve | — |
 | `owner` | Project | Identidad | Sí | Equipo responsable | — |
 | `authorEmail` | Project | Identidad | Sí | Dirección de correo | — |
-| `domainEvents` | Options | Inclusión | No | Booleano | `true` |
-| `sampleTests` | Options | Inclusión | No | Booleano | `true` |
 
 **Los seis de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Sus opciones y su valor por defecto salen de la capacidad que se está resolviendo, que el modelo nombra `capability`.
 
@@ -235,13 +232,12 @@ Las catorce de las dos primeras son los puntos de variación que la derivación 
 | `operations` | Surface | Selección | Sí, al menos una | Subconjunto de `operations` de la capacidad | Todas |
 | `qualifierOperations` | Surface | Selección | No | Subconjunto de las operaciones de sus behavior qualifiers | Ninguna |
 
-**Cinco de los catorce no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
+**Cuatro de los doce no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
 
 | Punto | Se ofrece |
 | :---- | :---- |
 | `businessDomain`, `capabilityName`, `controlRecordName` | Solo si la capacidad se declara fuera del catálogo |
 | `qualifierOperations` | Solo si la capacidad declara behavior qualifiers |
-| `domainEvents` | Solo si alguna operación seleccionada, de cualquier capacidad, modifica estado |
 
 **Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado, sus operaciones y sus rutas. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
 
@@ -287,9 +283,9 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 
 ## 8.b. Los activos: la variabilidad que el catálogo sirve
 
-Catorce puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
+Doce puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
 
-**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica: una plantilla, y las capacidades reutilizables. Es lo único que comparten, y es lo que las separa de las otras catorce, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
+**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica: una plantilla, y las capacidades reutilizables. Es lo único que comparten, y es lo que las separa de las otras doce, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
 
 **Y las dos ligan en un momento distinto de la derivación**, que es lo que cada una declara: la plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito. Las dos se eligen dentro del mismo comando que crea el producto; lo que ocurre en otro momento es el ligado.
 
@@ -302,11 +298,11 @@ Catorce puntos describen lo que el cuestionario de la derivación responde, y es
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
-**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los catorce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de la lista de activos no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
+**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los doce puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de la lista de activos no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
-**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **dieciséis piezas**, catorce que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
+**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **catorce piezas**, doce que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
 
-**Que una pieza ligue en otro momento no la hace menor.** Incorporar una capacidad reutilizable escribe archivos en el producto —un adaptador por agregado— y modifica varios más. Lo que la separa de los catorce no es cuánto produce, sino que **parte de un producto que ya existe** en lugar de producirlo.
+**Que una pieza ligue en otro momento no la hace menor.** Incorporar una capacidad reutilizable escribe archivos en el producto —un adaptador por agregado— y modifica varios más. Lo que la separa de los doce no es cuánto produce, sino que **parte de un producto que ya existe** en lugar de producirlo.
 
 **Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
 
@@ -360,19 +356,22 @@ El parámetro del control record se llama `:id` y no como el estándar lo escrib
 
 ## 11. Eventos de dominio
 
-La inclusión produce la clase base `DomainEvent` en `domain/shared/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `infrastructure/events/`, y un evento por cada operación con `mutates: true`.
+Todo producto de la plantilla hexagonal lleva la **capacidad de publicar**: la clase base `DomainEvent` en `domain/shared/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `infrastructure/events/`, y un evento por cada operación con `mutates: true`. La plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas: un producto cuyas operaciones solo consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay algo en ella.
 
-Se ofrece como pieza opcional porque un producto cuyas operaciones solo consultan información no tiene hechos de negocio que publicar, y generar en ese caso un puerto sin emisor dejaría en el producto una declaración sin uso. La regla `events-require-mutation` expresa esa condición.
+**Por qué la capacidad viaja con la plantilla y no se pregunta.** El conjunto de operaciones de un producto queda fijado al derivar, y la lógica de negocio del equipo se escribe después: el día que alguien agrega la primera operación que cambia estado, publicar tiene que costar una línea y no reconstruir el puerto, el adaptador y su cableado a mano. Quitar del producto lo que no usa cuesta borrar tres archivos; escribirlo después cuesta exactamente lo que la línea existe para evitar. Esa asimetría es la razón, y es la misma con que la plantilla trae las pruebas de ejemplo.
+
+**Lo que sí es una capacidad reutilizable es el destino.** El adaptador en proceso cubre el mínimo, y el puerto anticipa su reemplazo: entregar el evento al bus institucional es la capacidad C-03 del catálogo de la Fase 3, y se incorpora al producto ya escrito sin tocar ni el dominio ni la aplicación. La capacidad de emitir es de la plantilla porque es código de dominio y de aplicación; el transporte es infraestructura detrás de un puerto, que es lo que un módulo del catálogo reemplaza.
 
 ## 12. Reglas del modelo
 
 | Regla | Tipo | Expresión en el modelo |
 | :---- | :---- | :---- |
+| Al menos una capacidad | Obligatoriedad | `at-least-one-capability` |
 | Al menos una operación | Obligatoriedad | `at-least-one-operation` |
+| Agregados con nombre propio dentro del contexto | Unicidad | `distinct-aggregates` |
 | Operaciones condicionadas al Service Domain | Dependencia | `operations.source = serviceDomain.operations` |
 | Operaciones de qualifier condicionadas al Service Domain | Dependencia | `qualifierOperations.source = serviceDomain.behaviorQualifiers` |
 | Agregado condicionado al Service Domain | Dependencia | `aggregateName.defaultFrom` |
-| Eventos condicionados a operaciones que modifican estado | Dependencia | `events-require-mutation` |
 | Business Domain, nombre de capacidad y entidad gobernada, solo para una capacidad declarada | Dependencia | `declared-businessdomain`, `declared-capabilityname`, `declared-controlrecordname` |
 
 Las reglas residen en el modelo y no en el código del generador. Esa separación es lo que permitió ampliar la variabilidad en la Fase 3 sin modificar la herramienta.
@@ -391,21 +390,25 @@ La resolución del modelo produce un documento que el mecanismo de derivación c
   "owner": "Laboratorio Digital",
   "authorEmail": "persona@ejemplo.co",
   "domain": {
+    "productCapability": "Term Deposit",
     "businessArea": "Operations and Execution",
     "businessDomain": "Loans and Deposits",
-    "serviceDomain": "Term Deposit",
-    "controlRecord": "Term Deposit Facility",
-    "declaredOutsideCatalog": false
-  },
-  "aggregateName": "TermDeposit",
-  "operations": ["initiate", "update", "retrieve", "control"],
-  "qualifierOperations": ["Interest.retrieve", "Interest.execute"],
-  "domainEvents": true,
-  "sampleTests": true
+    "realises": [
+      {
+        "serviceDomain": "Term Deposit",
+        "businessArea": "Operations and Execution",
+        "businessDomain": "Loans and Deposits",
+        "controlRecord": "Term Deposit Facility",
+        "aggregate": "TermDeposit",
+        "declaredOutsideCatalog": false,
+        "operations": ["initiate", "update", "retrieve", "control"]
+      }
+    ]
+  }
 }
 ```
 
-**Recorrido de una resolución.** Los puntos se resuelven en el orden declarado. `projectName` se valida contra su patrón. `serviceDomain` se resuelve contra el espacio de selección y fija la entrada de dominio; a partir de ella, `aggregateName` toma su valor por defecto de `suggestedAggregate` y `operations` ofrece únicamente las operaciones que esa entrada declara. `domainEvents` se ofrece solo si alguna operación seleccionada muta, según su `offerWhen`. El resultado no conserva opciones ni valores por defecto pendientes: cada punto aparece con un valor único y normalizado.
+**Recorrido de una resolución.** Los puntos se resuelven en el orden declarado. `projectName` se valida contra su patrón. `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad; a partir de ella, `aggregateName` toma su valor por defecto de `suggestedAggregate` y `operations` ofrece únicamente las operaciones que esa entrada declara. El resultado no conserva opciones ni valores por defecto pendientes: cada punto aparece con un valor único y normalizado.
 
 Tres propiedades del recorrido, que son de la resolución y no de la pantalla:
 
@@ -443,32 +446,33 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 | Operaciones de la capacidad | la capacidad | obligatoria | una o más | al derivar | Las operaciones de la capacidad elegida |
 | Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Los behavior qualifiers de la capacidad |
 | Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
-| Eventos de dominio | la raíz | opcional | — | al derivar | — |
-| Pruebas de ejemplo | la raíz | opcional | — | al derivar | — |
+| Eventos de dominio | la raíz | opcional | — | al derivar | Lo decide la plantilla, que declara si la realiza |
+| Pruebas de ejemplo | la raíz | obligatoria | — | al derivar | — |
 | Capacidades reutilizables | la raíz | opcional | cualquier número | al componer | Las entradas de tipo módulo del catálogo |
 
 **El nivel del contexto es lo que sostiene la cardinalidad de la capacidad.** Un producto aloja un bounded context y ese contexto realiza **una o más** capacidades del estándar, cada una con su agregado. Por eso la capacidad cuelga del contexto y no de la raíz: lo que un producto tiene uno de es el contexto, y lo que puede tener varios son las capacidades que el contexto realiza.
 
 **Las dos primeras ramas son lo común de la familia**, y están en el árbol por la misma razón que lo variable: un modelo de características que solo dibujara lo que cambia no diría qué tienen en común los productos que describe. La arquitectura común reúne los invariantes de §5, y la API documentada es la condición de pertenencia que el alcance de la familia exige.
 
+**Hay una tercera rama que todo producto lleva y que no es del marco: las pruebas de ejemplo.** Están en el árbol como obligatorias porque la plantilla las escribe en todo producto que deriva, y la razón de que no se pregunten es la de §11: lo que es barato de quitar y caro de agregar después viaja con el producto. **Los eventos de dominio quedan al lado, como opcional que la plantilla decide**, porque hoy una de las dos plantillas realiza esa capacidad: lo que un producto lleva lo dice el manifiesto de la plantilla de la que nace, y no una respuesta de quien deriva.
+
 **Por qué la capacidad tiene hijas y las demás no.** Las operaciones solo existen respecto de una capacidad: cuáles se ofrecen depende de cuál se eligió, y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas.
 
 ### 14.3 Las reglas entre ramas
 
-Cuatro condiciones relacionan características de ramas distintas, y ninguna se lee en el árbol. Cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
+Tres condiciones relacionan características de ramas distintas, y ninguna se lee en el árbol. Cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
 
 | Regla | Qué exige | Qué la hace cumplir |
 | :---- | :---- | :---- |
-| Los eventos exigen una operación que mute | Que al menos una operación seleccionada modifique el estado del agregado | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
 | Las operaciones de subdivisión exigen subdivisiones | Que la capacidad elegida declare behavior qualifiers | El origen del punto de variación, que no ofrece nada cuando la capacidad no declara ninguno |
-| Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
 | Dos capacidades no comparten el nombre de su agregado | Que cada capacidad del contexto nombre su agregado de una manera propia | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
+| Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
 
 **La tercera es la que más dice sobre la línea.** Hoy ningún módulo del catálogo sirve a la plantilla de funciones, de modo que un producto derivado de ella no admite ninguna capacidad reutilizable. No es un defecto: es una combinación que el modelo declara inválida y que la herramienta rechaza nombrando la causa, en lugar de producir un producto roto.
 
 ### 14.4 Qué es una configuración válida
 
-Una selección de características es válida cuando cumple tres condiciones a la vez: **toda característica obligatoria está presente** siempre que lo esté su padre, **cada característica que admite opciones respeta cuántas admite**, y **las cuatro reglas entre ramas se cumplen**. Un producto de la familia es el resultado de una configuración válida, y el mecanismo no produce ninguno que no lo sea.
+Una selección de características es válida cuando cumple tres condiciones a la vez: **toda característica obligatoria está presente** siempre que lo esté su padre, **cada característica que admite opciones respeta cuántas admite**, y **las tres reglas entre ramas se cumplen**. Un producto de la familia es el resultado de una configuración válida, y el mecanismo no produce ninguno que no lo sea.
 
 *Una configuración válida*
 
@@ -477,9 +481,7 @@ Una selección de características es válida cuando cumple tres condiciones a l
 | Capacidad de negocio | Term Deposit |
 | Operaciones de la capacidad | initiate, retrieve, control |
 | Operaciones de las subdivisiones | las dos de Interest |
-| Plantilla | la de servidor propio |
-| Eventos de dominio | sí |
-| Pruebas de ejemplo | sí |
+| Plantilla | la de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo |
 | Capacidades reutilizables | persistencia |
 
 *Dos configuraciones inválidas, con la regla que las rechaza*
@@ -501,12 +503,12 @@ El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 | :---- | :---- | :---- |
 | Arquitectura común | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | API HTTP documentada | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| Pruebas de ejemplo | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| Eventos de dominio | La plantilla que declara realizarlos | `realises` del manifiesto de esa plantilla |
 | Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
 | Operaciones de la capacidad | El punto de variación de las operaciones | `realisedBy` de la característica |
 | Operaciones de las subdivisiones | El punto de variación de los behavior qualifiers | `realisedBy` de la característica |
-| Eventos de dominio | El punto de variación de los eventos | `realisedBy` de la característica |
-| Pruebas de ejemplo | El punto de variación de las pruebas de ejemplo | `realisedBy` de la característica |
 | Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
 
 **Por qué el activo declara y la característica no lo lista.** Es la razón de §14.1 aplicada al mapeo: publicar un activo no toca el modelo. Si la característica nombrara sus activos, cada módulo publicado sería un cambio de este archivo, y el árbol pasaría a describir el estado del catálogo en una fecha. Un punto de variación, en cambio, sí es parte del modelo, y además ya declaraba en su campo `affects` qué archivos del producto toca: nombrar el punto alcanza para seguir el mapeo hasta el archivo.
