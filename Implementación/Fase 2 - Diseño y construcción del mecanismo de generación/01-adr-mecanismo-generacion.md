@@ -50,7 +50,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-064 | Forma del comando de generación y destino del producto | Doc 5 | Aceptada | — |
 | ADR-065 | Plantillas en la herramienta y motor de sustitución sin lógica | Doc 5 | Aceptada | **ADR-172** |
 | ADR-066 | El activo base es la salida de las plantillas, verificado por regeneración | Doc 5 | Aceptada | — |
-| ADR-067 | Punto de composición generado y omisión de las piezas opcionales | Doc 5 | Aceptada | **ADR-134** |
+| ADR-067 | Punto de composición generado y omisión de las piezas opcionales | Doc 5 | Revisada | **ADR-134**, **ADR-210** |
 | ADR-068 | Derivación por término de acción y recorte de los términos no usados | Doc 5 | Aceptada | — |
 | ADR-069 | Determinismo definido sobre el árbol, excluyendo el momento de derivación | Doc 5 | Aceptada | — |
 | ADR-070 | Rango del contrato en el producto y versión exacta en su registro | Doc 5 | Aceptada | — |
@@ -130,8 +130,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-201 | La validez de una configuración se decide contra el árbol, antes de derivar | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-206 | El cuestionario repite un bloque de preguntas por cada capacidad del producto | Doc 1 / Doc 4 | Aceptada | — |
 | ADR-207 | Cada capacidad escribe sus propios archivos, y el módulo un adaptador por agregado | Doc 1 / Doc 2 | Aceptada | — |
-| ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | — |
+| ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | **ADR-210** |
 | ADR-209 | Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos | Doc 1 | Revisada | — |
+| ADR-210 | Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla | Doc 1 | Revisada | — |
 
 ---
 
@@ -513,7 +514,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 ## ADR-067 · Punto de composición generado y omisión de las piezas opcionales
 
-**Estado:** Aceptada · 2026-10-20 · Doc 5 · **Revisada en ADR-134** (2026-11-02): `sampleTests` decide las pruebas de ejemplo del dominio; la prueba de humo de la superficie HTTP y su arranque se generan siempre.
+**Estado:** Aceptada · 2026-10-20 · Doc 5 · **Revisada en ADR-134** (2026-11-02): `sampleTests` decide las pruebas de ejemplo del dominio; la prueba de humo de la superficie HTTP y su arranque se generan siempre. · **Revisada en ADR-210** (2026-12-05): las dos piezas dejan de elegirse y viajan con la plantilla que las realiza.
 
 **Contexto.** `app.module.ts` depende de todo lo que el producto eligió, y las piezas opcionales del modelo —eventos de dominio y pruebas de ejemplo— podían generarse e ignorarse o no generarse.
 
@@ -2847,6 +2848,63 @@ Doc 5 §2.
 
 **Traza.** ADR-044, ADR-199, ADR-201, ADR-206, Fase 2 doc 1 §6 y §8.
 
+
+## ADR-210 · Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla
+
+**Estado:** Revisada · 2026-12-05 · revisa la omisión de las piezas opcionales y la clase de los dos puntos que las decidían
+
+**Contexto.** Las dos piezas se respondían al derivar, y los eventos traían además la regla
+`events-require-mutation`: un producto cuyas operaciones solo consultan no tenía hechos que
+publicar, así que la pregunta no se ofrecía. El argumento es correcto **en el instante de derivar**
+y deja de serlo enseguida, porque el conjunto de operaciones no queda congelado: la lógica de
+negocio del equipo se escribe después, y el día que alguien agrega la primera operación que cambia
+estado, la decisión ya está tomada y el producto no tiene de dónde publicar.
+
+**Lo que lo decide es una asimetría.** Quitar de un producto una pieza que no usa cuesta borrar
+archivos; agregarla después cuesta escribir a mano el puerto, el adaptador y su cableado, que es el
+costo de clone-and-own que la línea existe para quitar.
+
+**Decisión.** Las dos dejan de ser puntos de variación y pasan a ser características que la
+plantilla realiza y declara en su manifiesto.
+
+| Característica | Relación en el árbol | Quién la realiza |
+| :---- | :---- | :---- |
+| Pruebas de ejemplo | obligatoria | Las dos plantillas de la línea |
+| Eventos de dominio | opcional | La plantilla que declara realizarlos, hoy la hexagonal |
+
+**Por qué una obligatoria y la otra opcional.** Las dos plantillas escriben las pruebas en todo
+producto que derivan, así que la característica es común a la familia. La capacidad de publicar la
+realiza hoy la hexagonal, y la de funciones deriva productos sin ella: lo que un producto lleva lo
+dice el manifiesto de la plantilla de la que nace. **La decisión se movió de la persona a la
+plantilla**, que es lo que quita la trampa sin afirmar de la línea algo que una de sus plantillas no
+cumple.
+
+**Dónde queda el crecimiento, que ya estaba escrito.** Entregar el evento al bus institucional es
+**C-03** del catálogo de la Fase 3, que ya declaraba la cobertura mínima como de la plantilla. La
+capacidad de emitir es código de dominio y de aplicación; el transporte es infraestructura detrás
+de un puerto, y por eso es de un módulo.
+
+**Consecuencias medidas.** El modelo pasa de dieciséis piezas a **catorce**, con seis puntos del
+producto y seis restricciones; el cuestionario pierde la etapa `Options`; el árbol conserva sus once
+características con **tres** reglas entre ramas; y las clases de punto en uso quedan en **dos**. El
+esquema sigue admitiendo la clase `inclusion`, que es la forma de una pieza de esta naturaleza el
+día que aparezca.
+
+**Lo que esto revisa.** **ADR-067**, que omitía del producto la pieza opcional no elegida porque un
+puerto sin emisor sería una declaración sin realización. Ese argumento se conserva donde vale: el
+producto que solo consulta lleva el puerto y su adaptador, y la tabla de eventos de su readme
+aparece cuando hay algo en ella. Lo que se revisa es la omisión, que medía el producto por lo que
+elige el día que nace. Revisa además la clase que **ADR-208** dio a los dos puntos.
+
+**Verificación (2026-12-05).** `check:push` en verde con código 0, **517 pruebas** de la línea más
+las 4 del producto de Azure, cero vulnerabilidades. El circuito de generación detectó el cambio por
+sí mismo —el producto de una sola consulta pasó de 40 a 52 archivos— y sus cuatro productos quedan
+en 68, 52, 58 y 76. `validar-modelo.mjs` pasa de 63 a **64** afirmaciones.
+
+**Traza.** RF-02, ADR-067, ADR-134, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8, §11, §12 y §14,
+Fase 3 doc 1 §3.
+
+---
 
 ## ADR-209 · Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos
 
