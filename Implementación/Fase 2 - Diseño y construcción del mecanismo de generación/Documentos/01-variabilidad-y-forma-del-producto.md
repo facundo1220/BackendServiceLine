@@ -6,39 +6,54 @@ Fija dónde vive cada elemento de un producto de la familia, qué dependencias a
 
 ## 1. Estructura canónica
 
-El proyecto se organiza primero por capa y, dentro de la capa de dominio, por agregado. Dentro de la capa, el rol que se repite tiene carpeta propia; el que no, queda a la vista en la raíz de su carpeta.
+El proyecto se organiza primero por **capacidad** y, dentro de cada una, por capa. Una capacidad que el producto realiza tiene su carpeta, con su dominio, su aplicación y su infraestructura; lo que sirve a todas vive en `shared/`. Dentro de la capa, el rol que se repite tiene carpeta propia; el que no, queda a la vista en la raíz de su carpeta.
 
 ```
 src/
   config/
-  domain/
-    shared/
+  shared/
+    domain/
+    infrastructure/
+      <adaptadores agrupados por capacidad técnica>/
+  capabilities/
     <agregado>/
-      <agregado>.entity.ts
-      <agregado>.repository.ts
-      events/
-  application/
-    <operación>/
-  infrastructure/
-    <adaptadores agrupados por capacidad técnica>/
+      domain/
+        <agregado>.entity.ts
+        <agregado>.repository.ts
+        events/
+      application/
+        <operación>.use-case.ts
+      infrastructure/
+        http/
+        persistence/
 ```
 
 | Ubicación | Contiene |
 | :---- | :---- |
-| `domain/<agregado>/` | La raíz de agregado, sus entidades, sus objetos de valor y el contrato de su repositorio |
-| `domain/<agregado>/events/` | Los eventos de dominio del agregado, uno por hecho de negocio |
-| `domain/shared/` | Objetos de valor comunes a más de un agregado |
-| `application/<operación>/` | El caso de uso de esa operación y lo que solo a ella pertenece. No contiene reglas de negocio |
-| `infrastructure/` | Los adaptadores, agrupados por la capacidad técnica que realizan |
+| `capabilities/<agregado>/` | Todo lo que una capacidad realizada aporta al producto |
+| `capabilities/<agregado>/domain/` | La raíz de agregado, sus entidades, sus objetos de valor y el contrato de su repositorio |
+| `capabilities/<agregado>/domain/events/` | Los eventos de dominio del agregado, uno por hecho de negocio |
+| `capabilities/<agregado>/application/` | Un caso de uso por operación, y lo que solo a ella pertenece. No contiene reglas de negocio |
+| `capabilities/<agregado>/infrastructure/` | Los adaptadores propios de esa capacidad: su superficie HTTP y su persistencia |
+| `shared/domain/` | La clase base del evento y los objetos de valor comunes a más de una capacidad |
+| `shared/infrastructure/` | Los adaptadores que sirven a todo el producto, agrupados por la capacidad técnica que realizan |
 | `config/` | La lectura y validación de la configuración externalizada |
 
-**Por qué un nivel más.** La agrupación por agregado resuelve dónde vive una capacidad; no resuelve qué pasa cuando un rol se repite. Un producto con cinco operaciones acumula cinco casos de uso hermanos, tres eventos junto a la entidad y un tipo expuesto de entrada por operación, y la forma se aplana justo donde más crece. La carpeta propia se le da al rol que multiplica, no a todos: la entidad y el repositorio del agregado siguen siendo lo primero que se ve al abrir su carpeta.
+**Por qué la capacidad va arriba.** Un producto realiza una o más capacidades del estándar, y cada una trae su agregado, sus operaciones y sus adaptadores. Repartiendo primero por capa, los archivos de una capacidad quedan en tres árboles y el nombre del agregado se repite como prefijo en cada archivo para decir a cuál pertenece; con cuatro capacidades, la carpeta de los casos de uso tiene veinte carpetas hermanas que no dicen de quién es cada una. Agrupando primero por capacidad, lo que cambia junto queda junto: una capacidad se lee, se revisa y crece dentro de su carpeta, y agregar una segunda deja la primera intacta.
 
-**Límite de la regla.** Fuera del dominio no hay nivel de agregado. Un producto aloja un solo bounded context, de modo que esa carpeta sería siempre una sola y no agruparía nada.
+**Por qué un nivel más dentro.** La agrupación por capacidad resuelve dónde vive lo de cada una; no resuelve qué pasa cuando un rol se repite dentro. La carpeta propia se le da al rol que multiplica —el evento, el tipo expuesto de entrada—, no a todos: la entidad y el repositorio del agregado siguen siendo lo primero que se ve al abrir su dominio.
+
+**Cómo se nombra la carpeta de una capacidad.** Por su agregado en kebab. El modelo de características exige que dos capacidades de un producto no compartan el nombre de su agregado, y la forma del producto declara que una capacidad gobierna un solo agregado, de modo que el nombre identifica la capacidad sin ambigüedad y es el mismo que llevan los archivos de adentro.
+
+**Cómo se nombra lo que se importa.** Por el alias `@/`, que apunta a `src/`. La ruta de un import dice dónde vive lo importado y no cuántos niveles hay que subir desde quien lo nombra, de modo que mover una carpeta no reescribe el texto de los archivos que la nombran.
+
+**La carpeta de pruebas espeja a `src/`.** La prueba de un archivo vive bajo la misma ruta, así que la carpeta dice qué se está probando y una prueba se encuentra desde el archivo que ejerce. Lo que prueba un archivo de la raíz de `src/` —la composición, la superficie HTTP entera— vive en la raíz de `test/`.
 
 ![][image1]
 
 ## 2. Reglas de dependencia
+
+Una capa es un rol, y el producto la tiene dos veces: en `shared/`, para lo que toda capacidad usa, y dentro de cada capacidad, para lo suyo. Las dos escrituras son la misma capa y responden a la misma regla, de modo que la tabla habla de capas y no de carpetas.
 
 | Origen | Destino permitido |
 | :---- | :---- |
@@ -48,6 +63,8 @@ src/
 | `config` | Únicamente `config` |
 
 De esas direcciones se deriva el criterio verificable: ningún elemento de `domain` importa un elemento de `application` o de `infrastructure`. El dominio no conoce el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
+
+**La restricción es entre capas y no entre capacidades.** Una capacidad que necesita algo de otra lo pide por un puerto, igual que a cualquier otro exterior; lo que la carpeta aporta es que ese acoplamiento se ve al leerla.
 
 El punto de composición queda fuera de la restricción, porque su función es unir las capas y es el único lugar que las conoce todas a la vez.
 
@@ -62,6 +79,8 @@ El punto de composición queda fuera de la restricción, porque su función es u
 | Idioma | Todo el código se escribe en inglés, incluidos los nombres del dominio, que provienen del vocabulario del Service Domain |
 | Identificadores | El nombre incorpora el rol del elemento como sufijo, de modo que el rol sea evidente sin conocer la ubicación del archivo |
 | Archivos | Nombre en minúsculas con guiones, seguido del sufijo de rol y la extensión |
+| Carpetas | La de una capacidad lleva el nombre de su agregado en kebab; la de una capa, el nombre de la capa |
+| Imports | Dentro del producto se nombra por el alias `@/`, que apunta a `src/` |
 
 | Elemento | Archivo |
 | :---- | :---- |
@@ -85,7 +104,7 @@ Un invariante no es una decisión de este punto: es una regla ya establecida que
 
 | Invariante | Origen |
 | :---- | :---- |
-| Estructura canónica de capas y agregado | §1 |
+| Estructura canónica por capacidad y capa | §1 |
 | Reglas de dependencia y su severidad de error | §2 |
 | Convenciones de nomenclatura e idioma | §3 |
 | Separación entre tipos expuestos y objetos de dominio | §4 |
@@ -265,7 +284,11 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
     "format": "PascalCase",
     "example": "Loan"
   },
-  "affects": ["src/domain/<aggregate>/", "<aggregate>.entity.ts", "<aggregate>.repository.ts"]
+  "affects": [
+    "src/capabilities/<aggregate>/domain/",
+    "<aggregate>.entity.ts",
+    "<aggregate>.repository.ts"
+  ]
 }
 ```
 

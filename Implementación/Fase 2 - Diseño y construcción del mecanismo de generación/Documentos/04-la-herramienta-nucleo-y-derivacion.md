@@ -308,7 +308,7 @@ export function render(template: string, context: RenderContext): string {
 
 | Elemento | Regla | Ejemplo |
 | :---- | :---- | :---- |
-| Directorio del agregado | `src/domain/<agregado en kebab>/` | `src/domain/term-deposit/` |
+| Directorio de la capacidad | `src/capabilities/<agregado en kebab>/` | `src/capabilities/term-deposit/` |
 | Clase del caso de uso | `{ActionTerm}{Agregado}{Calificador}UseCase` | `ExecuteTermDepositInterestUseCase` |
 | Archivo del caso de uso | kebab de la clase, sin el sufijo de rol | `execute-term-deposit-interest.use-case.ts` |
 | Clase del evento | `{Agregado}{Calificador}{TérminoEnParticipio}` | `TermDepositInterestExecuted` |
