@@ -55,12 +55,12 @@ Corresponde a la *configuración de la arquitectura* de T-01.
 
 | # | Tarea | Qué la resuelve hoy en el activo base | Cubeta |
 | :-- | :---- | :---- | :---- |
-| B1 | Establecer la estructura de carpetas por capas | Los 31 archivos de `src` distribuidos en dominio, aplicación, infraestructura y configuración | Cubierta |
+| B1 | Establecer la estructura de carpetas por capacidad y capa | Los 31 archivos de `src` repartidos entre `shared/`, la carpeta de cada capacidad y la configuración | Cubierta |
 | B2 | Montar el punto de composición y el arranque del servicio | `src/app.module.ts`, `src/platform.module.ts`, `src/main.ts` | Cubierta |
 | B3 | Declarar los puertos técnicos y asociar sus adaptadores | `@bsl/contracts` y la asociación en `platform.module.ts` | Cubierta |
-| B4 | Modelar la primera capacidad: entidad, repositorio y evento de dominio | `src/domain/` (4 archivos) | Cubierta |
-| B5 | Escribir los casos de uso de esa capacidad | `src/application/` | Cubierta |
-| B6 | Escribir el adaptador de entrada HTTP: controlador, request validado y response | `src/infrastructure/http/` | Cubierta |
+| B4 | Modelar la primera capacidad: entidad, repositorio y evento de dominio | `src/capabilities/<agregado>/domain/` (4 archivos) | Cubierta |
+| B5 | Escribir los casos de uso de esa capacidad | `src/capabilities/<agregado>/application/` | Cubierta |
+| B6 | Escribir el adaptador de entrada HTTP: controlador, request validado y response | `src/capabilities/<agregado>/infrastructure/http/` | Cubierta |
 | B7 | Publicar el documento OpenAPI del servicio | `openapi.ts`, `openapi.controller.ts` | Cubierta |
 | B8 | Servir la documentación de la API como página | `api-docs.controller.ts` con el visor instalado con el producto | Cubierta |
 | B9 | Publicar los eventos de dominio | `in-process-event-publisher.adapter.ts` | Cubierta |
@@ -71,7 +71,7 @@ Corresponde a los *componentes de infraestructura* de T-01 y al núcleo transver
 
 | # | Tarea | Qué la resuelve hoy | Cubeta |
 | :-- | :---- | :---- | :---- |
-| C1 | Registrar los eventos de operación con formato, redacción y contexto de request | `src/infrastructure/logging/` (7 archivos) | Cubierta |
+| C1 | Registrar los eventos de operación con formato, redacción y contexto de request | `src/shared/infrastructure/logging/` (7 archivos) | Cubierta |
 | C2 | Continuar la traza distribuida del llamador | `trace-context.ts`, según el estándar W3C Trace Context | Cubierta |
 | C3 | Responder por todo fallo en un solo lugar | `error-handler.filter.ts`, `request-context.middleware.ts`, `request-logging.interceptor.ts` | Cubierta |
 | C4 | Exponer las sondas de salud | `health.controller.ts` | Cubierta |
