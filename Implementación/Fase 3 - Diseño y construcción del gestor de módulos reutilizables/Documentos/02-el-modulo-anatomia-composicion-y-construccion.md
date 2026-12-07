@@ -64,7 +64,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
   "contractVersion": 0,
   "realises": ["reusable-capabilities"],
   "provides": ["DATABASE_PORT"],
-  "serves": [{ "shape": "nestjs-hexagonal", "version": 1 }],
+  "serves": [{ "shape": "nestjs-hexagonal", "version": 2 }],
   "composition": {
     "import": "import { PersistenceModule } from '@bsl/persistence';",
     "register": "PersistenceModule.register(),"
@@ -80,7 +80,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
   "scaffolds": [
     {
       "template": "templates/sql-repository.ts.tpl",
-      "target": "src/infrastructure/persistence/sql-{{aggregateKebab}}.repository.ts",
+      "target": "{{repositoryAdapters}}/sql-{{aggregateKebab}}.repository.ts",
       "describe": "Repository adapter of the aggregate, written on the database port"
     }
   ],
@@ -188,7 +188,7 @@ El registro del producto reserva su arreglo de módulos desde la Fase 2, con el 
       "wiring": {
         "edits": [{ "path": "src/app.module.ts", "marker": "bsl:module-imports", "region": "bsl:module:persistence:module-imports" }],
         "regions": [{ "path": "src/app.module.ts", "region": "bsl:repository-binding" }],
-        "files": [{ "path": "src/infrastructure/persistence/sql-party-reference.repository.ts", "digest": "sha256:4f1c0d8b…" }],
+        "files": [{ "path": "src/capabilities/party-reference/infrastructure/persistence/sql-party-reference.repository.ts", "digest": "sha256:4f1c0d8b…" }],
         "configuration": ["DATABASE_FILE"]
       }
     }

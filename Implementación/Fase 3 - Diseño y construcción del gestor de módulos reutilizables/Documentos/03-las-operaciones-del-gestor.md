@@ -105,13 +105,13 @@ para que el módulo la reemplace, y es la misma mecánica del cableado: lo de ad
   Product         deposit-api
   Ports provided  DATABASE_PORT
   Configuration   DATABASE_FILE
-  Written         src/infrastructure/persistence/sql-term-deposit.repository.ts · Repository adapter of the aggregate, written on the database port
+  Written         src/capabilities/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts · Repository adapter of the aggregate, written on the database port
   ok  10 changes applied; the record of the product declares the module
 
 Next steps:
 ───────────
   npm install
-  review src/infrastructure/persistence/sql-term-deposit.repository.ts, which is yours from now on
+  review src/capabilities/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts, which is yours from now on
 ```
 
 El activo se resolvió por ruta local, de ahí la duración nula. La forma de la salida la decide el adaptador de consola y no el texto de cada mensaje: lo que la operación decide es qué escribe.
@@ -128,7 +128,7 @@ Modules of deposit-api
 ID           PACKAGE           IN PRODUCT  PUBLISHED  STATE
 ───────────────────────────────────────────────────────────
 persistence  @bsl/persistence  0.1.0       0.2.0      outdated
-  src/infrastructure/persistence/sql-term-deposit.repository.ts was changed after 'persistence' was incorporated; an update will leave it as it is.
+  src/capabilities/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts was changed after 'persistence' was incorporated; an update will leave it as it is.
 
 Next steps:
 ───────────
@@ -162,7 +162,7 @@ Next steps:
 ────────────────────────────────────────────
   Product        deposit-api
   Configuration  DATABASE_FILE, DATABASE_BUSY_TIMEOUT_MS
-  !   src/infrastructure/persistence/sql-term-deposit.repository.ts kept as it is: it was changed after the module was incorporated, so the update left it as it is
+  !   src/capabilities/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts kept as it is: it was changed after the module was incorporated, so the update left it as it is
   ok  9 changes applied
 ```
 
