@@ -7,7 +7,7 @@
 <text x="688" y="58" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Fuera de la restricción</text>
 <rect x="32" y="32" width="480" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="272" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">infrastructure</text>
-<text x="272" y="80" font-size="13" fill="#323232" text-anchor="middle">http/ · persistence/ · logging/</text>
+<text x="272" y="80" font-size="13" fill="#323232" text-anchor="middle">En shared/ y en cada capacidad</text>
 <text x="272" y="98" font-size="13" fill="#323232" text-anchor="middle">Adaptadores de entrada y de salida</text>
 <text x="272" y="116" font-size="13" fill="#323232" text-anchor="middle">Única capa que conoce el framework</text>
 <rect x="32" y="196" width="480" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
