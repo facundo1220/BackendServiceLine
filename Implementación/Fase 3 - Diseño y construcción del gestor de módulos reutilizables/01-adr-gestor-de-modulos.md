@@ -73,6 +73,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 | ADR-190 | Un módulo en dos productos, con versiones distintas a la vez | Doc 7 | Aceptada | — |
 | ADR-195 | Un solo tutorial, que viaja con la herramienta | `packages/cli/TUTORIAL.md` | Aceptada | — |
 | ADR-202 | El manifiesto del módulo declara qué característica realiza, y su entrada del catálogo qué formas sirve | Doc 2 / Doc 3 | Aceptada | — |
+| ADR-212 | La forma declara dónde escribe un módulo, y el módulo deja de adivinarlo | Doc 2 | Aceptada | — |
 
 ---
 
@@ -1021,8 +1022,49 @@ forma contra el manifiesto.
 
 **Traza.** RF-08, RF-09, RF-14, RF-16, ADR-101, ADR-180, ADR-199, ADR-200, Doc 2 §2, Doc 3 §2.
 
+## ADR-212 · La forma declara dónde escribe un módulo, y el módulo deja de adivinarlo
+
+**Estado:** Aceptada · 2026-12-06
+
+**Contexto.** Un módulo trae archivos propios y tiene que ponerlos en algún lugar. Hasta acá cada
+manifiesto llevaba una carpeta del producto escrita adentro —`src/infrastructure/persistence/…`—,
+y nada la comparaba contra la forma: la composición valida las **regiones** contra los puntos de
+inserción y nunca el destino de un andamio, y el esquema del manifiesto no le pone patrón. Mover
+la forma del producto dejaba ese destino apuntando a una carpeta que ya no existe, sin más aviso
+que el circuito fallando.
+
+**Decisión.** La forma gana `layout`: las carpetas donde un módulo escribe, cada una con el nombre
+que la forma le da, y el valor es una expresión sobre los nombres de una capacidad. El producto la
+copia en su registro como ya copia los puntos de inserción, y el manifiesto del módulo nombra la
+ranura en vez de la carpeta.
+
+**Por qué.** Es lo que los puntos de inserción dejaron de ser, aplicado a los archivos que un
+módulo trae: un dato del producto que vivía en quien lo leía. Es además la lección que este
+proyecto ya escribió al leer del producto los pasos que la herramienta imprime, en lugar de
+afirmarlos de memoria.
+
+**Cómo se rechaza lo que no existe.** Una ranura que la forma no declara deja el marcador sin
+valor, y el motor que renderiza el destino de un andamio ya falla nombrando el marcador. No hizo
+falta una comprobación nueva.
+
+**Consecuencia.** Los dos módulos declaran servir `nestjs-hexagonal@2`, y sus dos entradas del
+catálogo lo declaran también. Un módulo escrito contra la forma anterior se rechaza nombrando las
+dos formas, que es lo que la versión existe para hacer.
+
+**Límite asumido.** Hoy la forma declara una sola ranura, la de los adaptadores de repositorio,
+porque es la única que un módulo de la línea usa. Otra clase de módulo que traiga archivos pedirá
+la suya, y el acto de agregarla es declararla en la forma.
+
+**Verificación (2026-12-06).** El circuito de composición con sus **22 pasos y 8 rechazos**, con el
+adaptador escrito en la carpeta de la capacidad y el segundo producto comprobando que el cableado
+se nombra por **su** agregado. La comprobación cruzada entre la entrada del catálogo y el
+manifiesto atrapó la desalineación al primer intento, con la entrada todavía en `@1`.
+
+**Traza.** RF-07, RF-10, ADR-176, ADR-180, ADR-181, ADR-198, ADR-211, Doc 2 §4.
+
 ## Decisiones pendientes de esta fase
 
 Las decisiones abiertas al abrir la fase están enumeradas en `00-indice-de-fase.md`, con el documento donde cada una se resuelve. Mientras una siga abierta, no se registra acá: este log guarda lo decidido, no lo que falta decidir.
 
 **Pendiente de aplicar a los documentos (2026-11-02).** ADR-130 agrega el séptimo punto de inserción y la forma de marcador de Markdown. Quedan por ajustar el doc 2 §6 y su nota de alineación, que declara que los puntos son seis; el doc 5 §6, donde la fila «Un marcador es una línea de comentario propia» describe las formas admitidas, y el doc 5 §7, que enumera los puntos de inserción. El doc 7 §5 gana las tres comprobaciones nuevas del circuito. Fuera de esta fase, el doc 5 §8 de la Fase 2 transcribe `README.md.tpl`, que ahora lleva la región; es un caso más de **P-21**.
+

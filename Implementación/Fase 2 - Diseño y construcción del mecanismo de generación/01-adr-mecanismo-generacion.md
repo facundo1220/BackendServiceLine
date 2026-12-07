@@ -133,6 +133,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | **ADR-210** |
 | ADR-209 | Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos | Doc 1 | Revisada | — |
 | ADR-210 | Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla | Doc 1 | Revisada | — |
+| ADR-211 | La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja | Doc 1 | Revisada | — |
 
 ---
 
@@ -3072,6 +3073,59 @@ inválidas— son las pruebas, con la regla que rechaza cada una. Más la regla 
 característica obligatoria ausente y las dos reglas entre ramas que faltaban por ejercer.
 
 **Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §14, Doc 4 §2.
+
+## ADR-211 · La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja
+
+**Estado:** Revisada · 2026-12-06 · revisa la estructura canónica, que repartía primero por capa
+
+**Contexto.** Un producto repartía sus archivos por capa: `src/domain/`, `src/application/` y
+`src/infrastructure/`, con el agregado como carpeta solo dentro del dominio y como prefijo del
+nombre de archivo fuera de él. La forma se escribió cuando un producto alojaba un bounded context
+que realizaba **una** capacidad del estándar, y el doc 1 §1 lo decía con todas las letras: «fuera
+del dominio no hay nivel de agregado, porque esa carpeta sería siempre una sola». Esa premisa
+dejó de ser cierta cuando un producto pasó a realizar **una o más** capacidades, y nadie volvió
+sobre la frase. `bnpl-api`, con tres agregados, la contradice en el disco: lo de cada capacidad
+queda en tres árboles y la carpeta de los casos de uso tiene seis hermanas que no dicen de quién
+es cada una.
+
+**Decisión.** La capacidad es el primer nivel: `src/capabilities/<agregado en kebab>/`, con su
+`domain/`, su `application/` y su `infrastructure/` adentro, y `src/shared/` para lo que sirve a
+todas. `test/` espeja a `src/`, de modo que la prueba de un archivo vive bajo la misma ruta.
+Dentro del producto se importa por el alias `@/`, que apunta a `src/`.
+
+**Por qué.** Lo que cambia junto queda junto: una capacidad se lee, se revisa y crece dentro de su
+carpeta, y agregar una segunda deja la primera intacta. El README que la plantilla escribía ya
+anunciaba el problema y se lo entregaba al equipo —«agrupá por feature cuando pase; el movimiento
+es tuyo y no de la línea»—, que es clone-and-own: cada equipo reorganizando a mano lo mismo.
+
+**Lo que no se movió.** El vocabulario de las capas y la regla de dependencia. Una capa es un rol
+y el producto la tiene dos veces, en `shared/` y dentro de cada capacidad; las dos escrituras son
+la misma capa y responden a la misma regla. La restricción sigue siendo entre capas y no entre
+capacidades: una capacidad alcanza a otra por un puerto, como a cualquier exterior.
+
+**Alternativas.** Adoptar el vocabulario de la guía de referencia del contexto —`domain/{model,
+services}`, `services/`, `adapters/`, `dtos/`— se descartó: obliga a reescribir la regla de capas,
+su analizador y lo que la tesis narra, a cambio de nombrar lo mismo. Conservar la carpeta por
+operación dentro de `application/` se descartó porque la carpeta de la capacidad ya agrupa, y el
+nombre del caso de uso repetía el del agregado dos veces en la ruta.
+
+**El alias costó menos de lo previsto.** `nest build` reescribe el alias al emitir por sí mismo, así
+que el producto hexagonal no recibe ninguna dependencia nueva. El de Azure compila con `tsc`
+pelado, que no lo reescribe, y lleva `tsc-alias` como dependencia de desarrollo, que la auditoría
+de RNF-04 no alcanza porque corre con `--omit=dev`.
+
+**Consecuencia.** La forma del producto sube a `nestjs-hexagonal@2` y `azure-functions@2`.
+
+**Verificación (2026-12-06).** El oráculo byte a byte de la plantilla hexagonal en verde, después
+de darle dientes: una ruta que el activo no tiene pasó de ignorarse a ser una diferencia con su
+nombre, comprobado rompiéndolo antes de mover nada. Los cuatro productos del circuito de
+generación en **68, 52, 58 y 76** archivos, las mismas cifras de antes porque mover no agrega ni
+quita ninguno, cada uno pasando su propia verificación. La regla de dependencia comprobada
+rompiéndola, con el import prohibido en su forma de alias. El producto de referencia con sus
+**105 pruebas** y el de Azure con **5**, desde sus carpetas nuevas. El `dist` del producto cargado
+entero para comprobar que el alias se resolvió.
+
+**Traza.** RF-03, RF-05, RNF-03, ADR-004, ADR-205, ADR-210, Doc 1 §1 a §3, Doc 2 §6.
 
 ## Decisiones pendientes de esta fase
 
