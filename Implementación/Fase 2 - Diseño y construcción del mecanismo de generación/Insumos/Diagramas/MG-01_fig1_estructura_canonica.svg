@@ -1,36 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" height="820" viewBox="0 0 620 820" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="620" height="820" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="860" viewBox="0 0 660 860" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="660" height="860" fill="#ffffff"/>
 <defs>
 <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker>
 </defs>
-<rect x="100" y="392" width="460" height="396" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="330" y="418" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">capabilities/&lt;agregado&gt;/ — una por capacidad</text>
-<rect x="210" y="32" width="200" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="310" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">src/</text>
-<text x="310" y="80" font-size="13" fill="#323232" text-anchor="middle">Un bounded context,</text>
-<text x="310" y="98" font-size="13" fill="#323232" text-anchor="middle">una o más capacidades</text>
-<rect x="120" y="142" width="420" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="330" y="168" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">config/</text>
-<text x="330" y="190" font-size="13" fill="#323232" text-anchor="middle">Esquema de variables de entorno</text>
-<text x="330" y="208" font-size="13" fill="#323232" text-anchor="middle">Lectura única al arrancar</text>
-<rect x="120" y="262" width="420" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="330" y="288" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">shared/</text>
-<text x="330" y="310" font-size="13" fill="#323232" text-anchor="middle">domain/ · infrastructure/</text>
-<text x="330" y="328" font-size="13" fill="#323232" text-anchor="middle">Lo que toda capacidad usa</text>
-<rect x="120" y="438" width="420" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="330" y="464" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">domain/</text>
-<text x="330" y="486" font-size="13" fill="#323232" text-anchor="middle">Entidad, repositorio y eventos</text>
-<text x="330" y="504" font-size="13" fill="#323232" text-anchor="middle">No depende de nada más</text>
-<rect x="120" y="558" width="420" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="330" y="584" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">application/</text>
-<text x="330" y="606" font-size="13" fill="#323232" text-anchor="middle">Un caso de uso por operación</text>
-<text x="330" y="624" font-size="13" fill="#323232" text-anchor="middle">Orquesta el dominio y los puertos</text>
-<rect x="120" y="678" width="420" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="330" y="704" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">infrastructure/</text>
-<text x="330" y="726" font-size="13" fill="#323232" text-anchor="middle">http/ · persistence/</text>
-<text x="330" y="744" font-size="13" fill="#323232" text-anchor="middle">Adaptadores de entrada y de salida</text>
-<polyline points="310,104 310,122 80,122 80,412" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="80,187 120,187" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="80,307 120,307" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="80,412 100,412" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="100" y="452" width="480" height="378" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="340" y="478" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">contexts/&lt;subdominio&gt;/ — uno por pieza del negocio</text>
+<rect x="220" y="32" width="220" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="330" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">src/</text>
+<text x="330" y="80" font-size="13" fill="#323232" text-anchor="middle">Un bounded context,</text>
+<text x="330" y="98" font-size="13" fill="#323232" text-anchor="middle">uno o más subdominios</text>
+<rect x="120" y="142" width="440" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="168" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">config/</text>
+<text x="340" y="190" font-size="13" fill="#323232" text-anchor="middle">Variables de entorno, leídas al arrancar</text>
+<rect x="120" y="234" width="440" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="260" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">platform/</text>
+<text x="340" y="282" font-size="13" fill="#323232" text-anchor="middle">http/ · logging/ · observability/</text>
+<text x="340" y="300" font-size="13" fill="#323232" text-anchor="middle">configuration/ · events/</text>
+<rect x="120" y="344" width="440" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="370" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">shared/domain/ · application/</text>
+<text x="340" y="392" font-size="13" fill="#323232" text-anchor="middle">Lo común, y lo que orquesta varios</text>
+<rect x="120" y="498" width="440" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="524" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">domain/</text>
+<text x="340" y="546" font-size="13" fill="#323232" text-anchor="middle">model/ · ports/ · events/ · services/</text>
+<text x="340" y="564" font-size="13" fill="#323232" text-anchor="middle">Entidad, puerto, hechos y reglas</text>
+<text x="340" y="582" font-size="13" fill="#323232" text-anchor="middle">No depende de nada más</text>
+<rect x="120" y="626" width="440" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="652" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">application/</text>
+<text x="340" y="674" font-size="13" fill="#323232" text-anchor="middle">Un caso de uso por operación</text>
+<rect x="120" y="718" width="440" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="340" y="744" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">infrastructure/</text>
+<text x="340" y="766" font-size="13" fill="#323232" text-anchor="middle">http/ · http/dtos/ · persistence/</text>
+<text x="340" y="784" font-size="13" fill="#323232" text-anchor="middle">Adaptadores de entrada y de salida</text>
+<polyline points="330,104 330,122 80,122 80,472" fill="none" stroke="#323232" stroke-width="1.6"/>
+<polyline points="80,178 120,178" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="80,279 120,279" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="80,380 120,380" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="80,472 100,472" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 </svg>
