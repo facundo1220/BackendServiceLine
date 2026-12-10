@@ -133,7 +133,10 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-208 | La clase de un punto nombra el efecto de la decisión, y la tercera pasa a `inclusion` | Doc 1 | Revisada | **ADR-210** |
 | ADR-209 | Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos | Doc 1 | Revisada | — |
 | ADR-210 | Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla | Doc 1 | Revisada | — |
-| ADR-211 | La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja | Doc 1 | Revisada | — |
+| ADR-211 | La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja | Doc 1 | Revisada | **ADR-213** |
+| ADR-213 | El subdominio es la unidad de agrupación, y no la capacidad del estándar | Doc 1 | Revisada | — |
+| ADR-214 | Realizar una capacidad no obliga a exponer sus operaciones | Doc 1 | Revisada | — |
+| ADR-215 | Una operación de andamio no guarda ni anuncia | Doc 1 | Revisada | — |
 
 ---
 
@@ -3126,6 +3129,115 @@ rompiéndola, con el import prohibido en su forma de alias. El producto de refer
 entero para comprobar que el alias se resolvió.
 
 **Traza.** RF-03, RF-05, RNF-03, ADR-004, ADR-205, ADR-210, Doc 1 §1 a §3, Doc 2 §6.
+
+## ADR-213 · El subdominio es la unidad de agrupación, y no la capacidad del estándar
+
+**Estado:** Revisada · 2026-12-10 · revisa la agrupación por capacidad y el reparto de lo transversal
+
+**Contexto.** La ronda anterior puso la capacidad arriba, en `src/capabilities/<agregado>/`. El
+autor leyó un producto derivado y la carpeta le resultó ajena, y al mirarlo la causa era de fondo:
+**la carpeta se nombraba por el agregado y se rotulaba por la capacidad**, porque la línea las
+equiparaba. Un producto real agrupa piezas que el estándar no nombra —un alta de cliente, un pago
+mínimo, una contabilidad— y la guía de diseño del contexto las trata como subdominios de un
+producto. Atar la carpeta a la capacidad obligaba a declarar cada pieza interna como capacidad.
+
+**Decisión.** El primer nivel es el **subdominio**, en `src/contexts/<subdominio>/`. La derivación
+escribe uno por cada capacidad que el producto realiza, y el equipo agrega los suyos con la misma
+forma sin que el estándar los nombre. El estándar nombra y registra lo que el producto realiza, y
+eso vive en el registro del producto.
+
+**Lo transversal, ordenado por naturaleza.** `platform/` reemplaza a `shared/infrastructure/`:
+`http/endpoints` las rutas de verdad, `http/pipeline` lo que toda request atraviesa, `logging` el
+log y `observability` la traza y la telemetría, que no eran logging y vivían con él. El reparto
+sale de la cadena real de dependencias y no de la intuición.
+
+**Y tres ordenamientos más.** El dominio se reparte en `model/`, `ports/`, `events/` y `services/`;
+lo que el borde HTTP acepta y lo que responde viven juntos en `infrastructure/http/dtos/`, porque
+son la misma cosa y estaban guardados de dos formas; y **un caso de uso que cruza subdominios tiene
+dónde vivir**, en `src/application/`, que antes no existía y dejaba a ese caso sin dueño.
+
+**Por qué `contexts` y no otra palabra.** Es la que la guía de diseño del contexto usa para estas
+carpetas. El producto sigue alojando **un** bounded context y cada carpeta es un subdominio suyo:
+el plural es el de la guía y no una afirmación de que el producto aloje varios, y el documento lo
+dice con esas palabras para que nadie lo lea al revés.
+
+**Consecuencia.** La forma sube a `nestjs-hexagonal@3` y `azure-functions@3`, con la ranura de
+disposición y el `serves` de los dos módulos detrás.
+
+**Verificación (2026-12-10).** El oráculo byte a byte en verde después de cada movimiento; las
+**105 pruebas** del producto de referencia y las **5** del de Azure desde sus carpetas nuevas; los
+cuatro productos del circuito de generación pasando su propia verificación; la regla de dependencia
+comprobada rompiéndola con el import prohibido en su forma de alias.
+
+**Traza.** RF-03, RF-05, RNF-03, ADR-205, ADR-211, ADR-212, Doc 1 §1 a §3, Doc 2 §6.
+
+## ADR-214 · Realizar una capacidad no obliga a exponer sus operaciones
+
+**Estado:** Revisada · 2026-12-10 · revisa el mínimo de la selección de operaciones
+
+**Contexto.** El punto de variación de las operaciones exigía **al menos una** y ofrecía **todas**
+marcadas. El autor lo reportó al derivar: trae una capacidad del estándar y se lleva endpoints que
+no sabe si va a usar. Medido, el estándar describe de 2 a 4 operaciones de control record por
+capacidad y hasta 30 de behavior qualifier, y lo que la línea deja completo son `Initiate`,
+`Update` y `Retrieve`: el resto llega como andamio.
+
+**Y el argumento que habría defendido el default no aplica.** La línea ya decidió traer una pieza
+aunque no se use, porque quitarla cuesta borrar archivos y agregarla después cuesta escribirla a
+mano. Para una operación esa asimetría **no existe**: quitarla obliga a tocar los mismos cinco
+lugares que agregarla, porque no es un archivo suelto sino algo hilvanado en el controlador, el
+cableado y el documento.
+
+**Decisión.** `minItems` pasa de 1 a **0**. Una capacidad realizada sin ninguna operación deja el
+agregado, su puerto —que declara `save` y `findById`, que es lo que un agregado necesita para
+existir— y su adaptador, y no escribe controlador, rutas ni documento. Por defecto se ofrecen
+marcadas las operaciones que **no cambian estado**.
+
+**Por qué ese default.** Es explicable en una línea: el producto nace exponiendo lo que la
+derivación deja terminado, y lo que necesita una regla de negocio se elige a conciencia.
+
+**Límite asumido.** Un producto cuyas capacidades no exponen ninguna operación sirve solo sus
+sondas, su documento y su página. Sigue siendo un API HTTP documentada, que es la condición de
+pertenencia de la familia, y queda sin negocio hasta que el equipo abra su superficie.
+
+**Verificación (2026-12-10).** Las **362 pruebas** de la herramienta, con el rótulo de la pregunta
+perdiendo su mínimo, que es lo que lo delata; el circuito de generación con sus cuatro productos.
+
+**Traza.** RF-02, RF-05, ADR-141, ADR-200, Doc 1 §1, §8 y §10.
+
+## ADR-215 · Una operación de andamio no guarda ni anuncia
+
+**Estado:** Revisada · 2026-12-10 · revisa qué publica una operación sin efecto escrito
+
+**Contexto.** `Control`, `Execute` y toda operación de behavior qualifier llegan como andamio: la
+línea no puede escribir su efecto, que depende de la capacidad de negocio. Lo que hacían era cargar
+el agregado, **guardarlo sin cambiarlo** y **publicar un evento de dominio** diciendo que la
+operación había ocurrido. En un producto desplegado, llamar esa ruta anunciaba un hecho de negocio
+que no pasó, y un suscriptor habría actuado sobre él.
+
+**Decisión.** Un andamio lee, responde y no escribe: ni guarda ni publica. Su comentario dice qué
+falta y en qué orden —escribir el efecto, guardar, publicar—, y el evento de esa operación lo
+escribe quien escriba el efecto, con el del `Initiate` al lado como ejemplo.
+
+**Por qué.** Guardar un agregado que no cambió y anunciar un hecho que no ocurrió son la misma
+mentira, y la segunda sale del proceso. Un endpoint que existe y no hace nada es menos grave que
+uno que dice haber hecho algo.
+
+**Consecuencia medida.** Los productos del circuito pierden los eventos que anunciaban lo que nunca
+pasaba: `term-deposit-api` baja de 68 a **64** archivos y `pocket-api` de 58 a **57**.
+
+**Y seis plantillas quedaron sin forma de renderizarse.** Dos lo estaban desde que los eventos se
+volvieron obligatorios, porque `Initiate` y `Update` son siempre `mutates: true` en todo el espacio
+de selección; las otras cuatro con esta decisión. Se retiraron con sus entradas del catálogo. **El
+validador de manifiesto no lo veía:** comprueba que cada plantilla esté *nombrada* por el catálogo,
+no que alguna combinación de respuestas pueda *renderizarla*. Queda declarado como hueco, sin
+mecanismo que lo cubra.
+
+**Verificación (2026-12-10).** Las 362 pruebas, con las afirmaciones del evento reescritas por lo
+que ahora es cierto; los dos circuitos, el de composición con sus 22 pasos y 8 rechazos; y el
+`verify` de la plantilla de Azure, cuya rama de andamio dejó de importar un evento que ya no se
+genera.
+
+**Traza.** RF-05, ADR-067, ADR-210, ADR-214, Doc 1 §10 y §11.
 
 ## Decisiones pendientes de esta fase
 
