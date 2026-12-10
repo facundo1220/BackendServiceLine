@@ -6,54 +6,59 @@ Fija dónde vive cada elemento de un producto de la familia, qué dependencias a
 
 ## 1. Estructura canónica
 
-El proyecto se organiza primero por **capacidad** y, dentro de cada una, por capa. Una capacidad que el producto realiza tiene su carpeta, con su dominio, su aplicación y su infraestructura; lo que sirve a todas vive en `shared/`. Dentro de la capa, el rol que se repite tiene carpeta propia; el que no, queda a la vista en la raíz de su carpeta.
+El proyecto se organiza primero por **subdominio** y, dentro de cada uno, por capa. Un subdominio es una pieza del negocio que el producto posee: la derivación escribe uno por cada capacidad del estándar que el producto realiza, y el equipo agrega los suyos con la misma forma. Lo que sirve a todos vive en `shared/`, lo que la línea aporta en `platform/`, y los casos de uso que cruzan subdominios en `application/`.
 
 ```
 src/
   config/
+  platform/
+    http/endpoints/ · http/pipeline/ · http/openapi.ts
+    logging/ · observability/ · configuration/ · events/
   shared/
     domain/
-    infrastructure/
-      <adaptadores agrupados por capacidad técnica>/
-  capabilities/
-    <agregado>/
+  application/
+  contexts/
+    <subdominio>/
       domain/
-        <agregado>.entity.ts
-        <agregado>.repository.ts
-        events/
+        model/ · ports/ · events/ · services/
       application/
-        <operación>.use-case.ts
       infrastructure/
-        http/
-        persistence/
+        http/ · http/dtos/ · persistence/
 ```
 
 | Ubicación | Contiene |
 | :---- | :---- |
-| `capabilities/<agregado>/` | Todo lo que una capacidad realizada aporta al producto |
-| `capabilities/<agregado>/domain/` | La raíz de agregado, sus entidades, sus objetos de valor y el contrato de su repositorio |
-| `capabilities/<agregado>/domain/events/` | Los eventos de dominio del agregado, uno por hecho de negocio |
-| `capabilities/<agregado>/application/` | Un caso de uso por operación, y lo que solo a ella pertenece. No contiene reglas de negocio |
-| `capabilities/<agregado>/infrastructure/` | Los adaptadores propios de esa capacidad: su superficie HTTP y su persistencia |
-| `shared/domain/` | La clase base del evento y los objetos de valor comunes a más de una capacidad |
-| `shared/infrastructure/` | Los adaptadores que sirven a todo el producto, agrupados por la capacidad técnica que realizan |
+| `contexts/<subdominio>/` | Todo lo que un subdominio aporta al producto |
+| `contexts/<subdominio>/domain/model/` | La raíz de agregado y sus objetos de valor |
+| `contexts/<subdominio>/domain/ports/` | Las interfaces por las que se sirve el dominio, empezando por su repositorio |
+| `contexts/<subdominio>/domain/events/` | Los hechos que el subdominio anuncia |
+| `contexts/<subdominio>/domain/services/` | Las reglas que no son de un solo agregado |
+| `contexts/<subdominio>/application/` | Un caso de uso por operación |
+| `contexts/<subdominio>/infrastructure/` | Su superficie HTTP, con `dtos/` para lo que acepta y lo que responde, y su persistencia |
+| `application/` | Los casos de uso que orquestan varios subdominios |
+| `shared/domain/` | La clase base del evento y los objetos de valor comunes |
+| `platform/` | Lo que la línea aporta, agrupado por la naturaleza de cada pieza |
 | `config/` | La lectura y validación de la configuración externalizada |
 
-**Por qué la capacidad va arriba.** Un producto realiza una o más capacidades del estándar, y cada una trae su agregado, sus operaciones y sus adaptadores. Repartiendo primero por capa, los archivos de una capacidad quedan en tres árboles y el nombre del agregado se repite como prefijo en cada archivo para decir a cuál pertenece; con cuatro capacidades, la carpeta de los casos de uso tiene veinte carpetas hermanas que no dicen de quién es cada una. Agrupando primero por capacidad, lo que cambia junto queda junto: una capacidad se lee, se revisa y crece dentro de su carpeta, y agregar una segunda deja la primera intacta.
+**Por qué el subdominio va arriba.** Lo que cambia junto queda junto: un subdominio se lee, se revisa y crece dentro de su carpeta, y agregar uno deja los demás intactos. Repartiendo primero por capa, lo de cada uno queda en tres árboles y el nombre del agregado se repite como prefijo en cada archivo para decir a cuál pertenece.
 
-**Por qué un nivel más dentro.** La agrupación por capacidad resuelve dónde vive lo de cada una; no resuelve qué pasa cuando un rol se repite dentro. La carpeta propia se le da al rol que multiplica —el evento, el tipo expuesto de entrada—, no a todos: la entidad y el repositorio del agregado siguen siendo lo primero que se ve al abrir su dominio.
+**Por qué el subdominio no es la capacidad.** El estándar nombra y registra lo que el producto realiza, y eso vive en el registro del producto; no decide cómo se divide el código. Un producto real agrupa piezas que el estándar no nombra —un alta de cliente, un cálculo de pago mínimo— y necesita carpeta para ellas con la misma forma. Atar la carpeta a la capacidad obligaba a declarar cada pieza interna como capacidad del estándar.
 
-**Cómo se nombra la carpeta de una capacidad.** Por su agregado en kebab. El modelo de características exige que dos capacidades de un producto no compartan el nombre de su agregado, y la forma del producto declara que una capacidad gobierna un solo agregado, de modo que el nombre identifica la capacidad sin ambigüedad y es el mismo que llevan los archivos de adentro.
+**La capa es un rol, y el producto la tiene en más de un lugar.** En `shared/`, en `platform/`, en `application/` y dentro de cada subdominio. Las cuatro escrituras son la misma capa y responden a la misma regla, que es por qué la tabla de §2 nombra capas y nunca carpetas.
 
-**Cómo se nombra lo que se importa.** Por el alias `@/`, que apunta a `src/`. La ruta de un import dice dónde vive lo importado y no cuántos niveles hay que subir desde quien lo nombra, de modo que mover una carpeta no reescribe el texto de los archivos que la nombran.
+**Cómo se nombra la carpeta de un subdominio derivado.** Por su agregado en kebab. El modelo de características exige que dos capacidades de un producto no compartan el nombre de su agregado, de modo que el nombre identifica sin ambigüedad y es el mismo que llevan los archivos de adentro.
 
-**La carpeta de pruebas espeja a `src/`.** La prueba de un archivo vive bajo la misma ruta, así que la carpeta dice qué se está probando y una prueba se encuentra desde el archivo que ejerce. Lo que prueba un archivo de la raíz de `src/` —la composición, la superficie HTTP entera— vive en la raíz de `test/`.
+**Cómo se nombra lo que se importa.** Por el alias `@/`, que apunta a `src/`. La ruta de un import dice dónde vive lo importado y no cuántos niveles hay que subir desde quien lo nombra.
+
+**La carpeta de pruebas espeja a `src/`.** La prueba de un archivo vive bajo la misma ruta. Lo que prueba un archivo de la raíz de `src/` vive en la raíz de `test/`.
+
+**El vocabulario viene de la guía del equipo.** `contexts/` es la palabra con que la guía de diseño del contexto nombra estas carpetas. El producto sigue alojando **un** bounded context, y cada carpeta es un subdominio suyo; el plural es el de la guía y no una afirmación de que el producto aloje varios.
 
 ![][image1]
 
 ## 2. Reglas de dependencia
 
-Una capa es un rol, y el producto la tiene dos veces: en `shared/`, para lo que toda capacidad usa, y dentro de cada capacidad, para lo suyo. Las dos escrituras son la misma capa y responden a la misma regla, de modo que la tabla habla de capas y no de carpetas.
+Una capa es un rol, y el producto la tiene en más de un lugar: en `shared/` y en `platform/` para lo que sirve a todos, en `application/` para lo que orquesta varios subdominios, y dentro de cada subdominio para lo suyo. Todas esas escrituras son la misma capa y responden a la misma regla, de modo que la tabla habla de capas y no de carpetas.
 
 | Origen | Destino permitido |
 | :---- | :---- |
@@ -64,7 +69,9 @@ Una capa es un rol, y el producto la tiene dos veces: en `shared/`, para lo que 
 
 De esas direcciones se deriva el criterio verificable: ningún elemento de `domain` importa un elemento de `application` o de `infrastructure`. El dominio no conoce el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
 
-**La restricción es entre capas y no entre capacidades.** Una capacidad que necesita algo de otra lo pide por un puerto, igual que a cualquier otro exterior; lo que la carpeta aporta es que ese acoplamiento se ve al leerla.
+**Una capacidad puede realizarse sin exponer ninguna de sus operaciones.** El estándar describe la superficie completa de una capacidad, y un producto implementa la parte que necesita: elegir ninguna deja el agregado, su puerto —que declara `save` y `findById`, que es lo que un agregado necesita para existir— y su adaptador, y no escribe controlador, rutas ni documento. El subdominio existe en el dominio y su superficie HTTP se abre cuando el equipo sabe qué endpoint necesita. Por defecto se ofrecen marcadas **las operaciones que no cambian estado**, que son las que la derivación deja completas.
+
+**La restricción es entre capas y no entre subdominios.** Un subdominio que necesita algo de otro lo pide por un puerto, igual que a cualquier otro exterior; lo que la carpeta aporta es que ese acoplamiento se ve al leerla. Un caso de uso que cruza dos no pertenece a ninguno y vive en `application/`.
 
 El punto de composición queda fuera de la restricción, porque su función es unir las capas y es el único lugar que las conoce todas a la vez.
 
@@ -138,7 +145,8 @@ porque lo que aporta es el nombre del grupo al que la capacidad pertenece y no u
 producto.
 
 **La obligatoriedad tampoco la decide la clase.** La declaran `required` y `minItems`: de los tres
-puntos de selección, dos exigen al menos una opción y `qualifierOperations` admite ninguna.
+puntos de selección, solo el de las capacidades exige al menos una opción, y los dos de operaciones
+admiten ninguna.
 
 Leído sobre un producto que realiza tres capacidades del estándar, el reparto queda así.
 
@@ -248,7 +256,7 @@ Las doce de las dos primeras son los puntos de variación que la derivación res
 | `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
 | `controlRecordName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
 | `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad |
-| `operations` | Surface | Selección | Sí, al menos una | Subconjunto de `operations` de la capacidad | Todas |
+| `operations` | Surface | Selección | Sí, puede quedar vacía | Subconjunto de `operations` de la capacidad | Las que no cambian estado |
 | `qualifierOperations` | Surface | Selección | No | Subconjunto de las operaciones de sus behavior qualifiers | Ninguna |
 
 **Cuatro de los doce no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
@@ -285,7 +293,7 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
     "example": "Loan"
   },
   "affects": [
-    "src/capabilities/<aggregate>/domain/",
+    "src/contexts/<aggregate>/domain/",
     "<aggregate>.entity.ts",
     "<aggregate>.repository.ts"
   ]
@@ -350,11 +358,11 @@ Cada operación produce un recorrido completo desde la superficie externa hasta 
 | Elemento generado | Capa | Multiplicidad |
 | :---- | :---- | :---- |
 | Caso de uso | `application` | Uno por operación seleccionada |
-| Tipo expuesto de entrada | `infrastructure/http` | Uno por operación que recibe datos |
-| Tipo expuesto de salida | `infrastructure/http` | Uno por agregado |
-| Método del controlador y su ruta | `infrastructure/http` | Uno por operación seleccionada |
+| Tipo expuesto de entrada | `infrastructure/http/dtos` | Uno por operación que recibe datos |
+| Tipo expuesto de salida | `infrastructure/http/dtos` | Uno por agregado, si expone alguna operación |
+| Método del controlador y su ruta | `infrastructure/http` | Uno por operación seleccionada; sin operaciones no hay controlador |
 | Método del contrato del repositorio | `domain` | La unión de los métodos que las operaciones seleccionadas necesitan |
-| Evento de dominio | `domain` | Uno por operación con `mutates: true`, si el producto incluye eventos |
+| Evento de dominio | `domain/events` | Uno por operación que cambia estado **y cuyo efecto la derivación escribe** |
 
 **La forma de la ruta.** La base es el agregado en plural y en kebab. El término de acción vive en el método HTTP y en el documento de la API, nunca en la ruta. Una operación de behavior qualifier anida bajo el recurso de su control record.
 
@@ -373,13 +381,15 @@ El parámetro del control record se llama `:id` y no como el estándar lo escrib
 
 **Por qué una sola forma de ruta.** La forma que el estándar publica —segmentos capitalizados y el término de acción como último segmento— existió como punto de variación y se retiró. El costo de un punto de variación no es el código que lo implementa: es que cada documento gana una columna, cada tabla de rutas se escribe dos veces, el circuito deriva un producto más, y quien adopta la herramienta tiene que decidir en su primera semana algo que no sabe decidir. Y el estándar no gobierna la URL en este marco, sino el dominio: el agregado sale del control record, los casos de uso y los eventos se nombran con el término de acción, y el documento OpenAPI lleva el `operationId` del término y los tags de los dos niveles. **La trazabilidad vivía en el documento de la API, no en la URL**, y es lo que vuelve barata esa decisión. Lo que se pierde es comparar las URLs carácter a carácter con el documento publicado del Service Domain, que lo necesita quien implementa el estándar como contrato de interoperabilidad entre entidades y no quien construye un servicio interno.
 
-**Lo que el mecanismo no genera.** El contrato del repositorio declara la unión de los métodos que las operaciones necesitan —`save` si alguna muta, `findById` si alguna consulta o muta—, no uno por operación. En `Execute` y en `Control` el efecto sobre el agregado queda marcado con un comentario y no se inventa: depende de la capacidad de negocio, que el modelo no declara.
+**Lo que el mecanismo no genera.** El contrato del repositorio declara la unión de los métodos que las operaciones necesitan —`save` si alguna muta, `findById` si alguna consulta o muta—, no uno por operación; sin ninguna operación declara los dos, que es lo que un agregado necesita para existir. En `Execute` y en `Control` el efecto sobre el agregado queda marcado con un comentario y no se inventa: depende de la capacidad de negocio, que el modelo no declara.
+
+**Y un andamio no anuncia nada.** Una operación cuyo efecto la derivación no escribe no guarda el agregado ni publica su evento: lee, responde y deja dicho en su comentario qué falta y en qué orden —escribir el efecto, guardar, publicar—. Guardar un agregado que no cambió y anunciar un hecho que no ocurrió son la misma mentira, y un suscriptor actuaría sobre ella. El evento de esa operación lo escribe quien escribe el efecto, con el del `Initiate` al lado como ejemplo.
 
 **Recorte declarado.** Los términos de acción `Request`, `Exchange`, `Notify` y `Evaluate` no se derivan: ninguna entrada del espacio de selección los usa, y una plantilla sin un caso que la ejercite sería código no verificado. Si una entrada futura los declara, la herramienta falla al resolver la entrada nombrando el término no soportado, en lugar de generar un producto incompleto.
 
 ## 11. Eventos de dominio
 
-Todo producto de la línea lleva la **capacidad de publicar**: la clase base `DomainEvent` en `domain/shared/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `infrastructure/events/`, y un evento por cada operación con `mutates: true`. Cada plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas: un producto cuyas operaciones solo consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay algo en ella.
+Todo producto de la línea lleva la **capacidad de publicar**: la clase base `DomainEvent` en `shared/domain/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `platform/events/`, y un evento por cada operación que cambia estado **y cuyo efecto la derivación escribe**. Cada plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas: un producto cuyas operaciones solo consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando hay algo en ella. Una operación de andamio no trae evento: el hecho que anunciaría todavía no ocurre, y lo escribe quien escriba el efecto.
 
 **Las dos plantillas la realizan, cada una con la mecánica de su forma.** La hexagonal registra el adaptador en el módulo de plataforma y lo inyecta por token; la de funciones lo construye en su raíz de composición y lo pasa al caso de uso, porque un host de funciones no tiene contenedor. El caso de uso es el mismo de los dos lados: recibe el puerto y publica.
 
