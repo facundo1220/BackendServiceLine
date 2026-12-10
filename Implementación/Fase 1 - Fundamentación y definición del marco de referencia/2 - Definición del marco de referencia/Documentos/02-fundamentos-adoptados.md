@@ -6,7 +6,7 @@ Adopta los fundamentos sobre los que se construye la línea, y de cada uno decla
 
 | Fundamento | Elemento que llena | Qué se adopta | Qué queda fuera |
 | :---- | :---- | :---- | :---- |
-| BIAN | Delimitación y nomenclatura del dominio | Service Landscape como taxonomía, criterio de elementalidad, no solapamiento, control récord como referencia de nombre | Functional patterns, Semantic APIs, Business Object Model, catálogo de módulos técnicos |
+| BIAN | Delimitación y nomenclatura del dominio | Service Landscape como taxonomía, criterio de elementalidad, no solapamiento, control récord y behavior qualifiers como referencia de nombre, términos de acción como juego de verbos | Functional patterns, Semantic APIs, Business Object Model, catálogo de módulos técnicos |
 | Domain-Driven Design | Arquitectura común: organización interna del dominio | Nivel estratégico acotado a un contexto y seis patrones tácticos | Patrones tácticos diferidos, relación entre contextos de proyectos distintos |
 | Arquitectura hexagonal | Arquitectura común: relación entre el núcleo y el exterior | Separación núcleo-adaptadores y dirección de dependencia | - |
 
@@ -22,7 +22,13 @@ BIAN gobierna tres aspectos del proyecto generado.
 | :---- | :---- |
 | Identidad | Qué capacidad de negocio representa el proyecto, expresada como un Service Domain del Service Landscape [https\://bian.org/servicelandscape-14-0-0/views/view_54054.html](https://bian.org/servicelandscape-14-0-0/views/view_54054.html)  |
 | Frontera | Hasta dónde llega la responsabilidad del proyecto, según el criterio de elementalidad y no solapamiento |
-| Nomenclatura | El nombre del agregado raíz del esqueleto de dominio, orientado por el control record del Service Domain |
+| Nomenclatura | El nombre del agregado raíz del esqueleto de dominio, orientado por el control record del Service Domain; el nombre de cada parte del agregado, orientado por los behavior qualifiers; y los nombres del caso de uso, del evento y de la ruta de una operación, derivados de su término de acción |
+
+**Qué decide el producto, y por qué es suyo**
+
+Un Service Domain publica además una superficie de servicio: qué operaciones ofrece, con qué mensajes y bajo qué rutas. Esa superficie la describe su Semantic API, y **no entra**: lo que el estándar aporta de una operación es su término de acción, que es vocabulario, y de los diecisiete que normaliza la línea deriva cinco. Qué operaciones expone un producto sobre cada capacidad que realiza lo decide el producto al derivarse, eligiendo de esos cinco.
+
+El reparto se sigue de qué es cada cosa. La identidad, la frontera y la nomenclatura son propiedades de la **capacidad**, y por eso el estándar las fija: dos productos que realicen la misma capacidad la nombran igual y gobiernan la misma información. La superficie es una propiedad del **producto**: qué endpoints necesita atender es una decisión de diseño de quien lo construye, y un producto que exponga una operación menos sigue realizando la capacidad. Fijarla desde el estándar obligaba además a transcribir la Semantic API de cada Service Domain para incorporar una capacidad al espacio de selección, con lo que delimitar un dominio costaba describir una superficie.
 
 **Lo que BIAN no gobierna**
 
@@ -38,9 +44,9 @@ De los 38 Business Domains del Service Landscape, nueve corresponden al tipo de 
 
 El subconjunto de Service Domains contenidos en ellos constituye el espacio de selección por defecto del mecanismo de derivación.
 
-**La cobertura, medida.** El subconjunto son **46 capacidades**, y el espacio de selección sirve **cinco** de ellas: cuatro con su descripción y sus operaciones redactadas a partir de las vistas del landscape, y `Term Deposit` **transcrita de su documento oficial**, con su definición literal, sus cuatro operaciones de nivel control record y sus diez subdivisiones con treinta operaciones. La diferencia entre una y otra forma de entrada es la fuente, y es la que el marco fija: el dato de una capacidad se transcribe del documento oficial de su Service Domain.
+**La cobertura, medida.** El subconjunto son **46 capacidades**, y el espacio de selección sirve **cinco** de ellas: cuatro con su descripción redactada a partir de las vistas del landscape, y `Term Deposit` con su **definición transcrita de su documento oficial** y sus **diez** subdivisiones nombradas. La diferencia entre una y otra forma de entrada es la fuente, y es la que el marco fija: el dato de una capacidad se transcribe del documento oficial de su Service Domain.
 
-**Qué sostiene la alineación con cinco de cuarenta y seis.** Lo que el objetivo compromete es alineación con el estándar, y lo que la alineación exige es que la identidad, la frontera y la nomenclatura de un producto salgan del estándar, lo que cumple toda capacidad que el espacio sirve. Llevar una capacidad más al espacio es transcribir su documento oficial, que es un acto mecánico sobre un insumo que el proyecto obtiene por capacidad: con el documento a la vista, la transcripción de `Term Deposit` fue de una ronda. Lo que la cobertura declara es cuántas capacidades están servidas hoy, y las cuatro redactadas a partir del landscape lo dicen de sí mismas en el propio espacio de selección.
+**Qué sostiene la alineación con cinco de cuarenta y seis.** Lo que el objetivo compromete es alineación con el estándar, y lo que la alineación exige es que la identidad, la frontera y la nomenclatura de un producto salgan del estándar, lo que cumple toda capacidad que el espacio sirve. Llevar una capacidad más al espacio es declarar su área, su grupo, su nombre y su control record, que es lo que las vistas del landscape publican, más los nombres de sus subdivisiones cuando se tenga su documento oficial. Lo que la cobertura declara es cuántas capacidades están servidas hoy, y las cuatro redactadas a partir del landscape lo dicen de sí mismas en el propio espacio de selección.
 
 ## 3. Unidad de derivación y criterio de granularidad
 
@@ -89,7 +95,7 @@ Se adoptan seis patrones. Cuatro constituyen el núcleo mínimo sin el cual no h
 | Servicio de dominio | Lógica de negocio que no pertenece naturalmente a una sola entidad | La lógica que el equipo escribe: un servicio de dominio aparece cuando una regla abarca más de una entidad, y cuál es esa regla lo sabe el negocio del producto |
 | Evento de dominio | Hecho relevante del dominio que otros pueden observar | El esqueleto derivado: un evento por operación que cambia estado, con su puerto y su adaptador en proceso |
 
-**Qué sostiene el reparto.** Los cuatro que el esqueleto materializa son los que se derivan del dato del estándar: la capacidad nombra el agregado, sus operaciones nombran los casos de uso y los eventos, y la salida hacia la persistencia es un puerto del dominio. Los dos restantes se materializan con la primera regla de negocio que el equipo escribe, y es el mismo reparto que el alcance de la solución fija cuando asigna la lógica de negocio al equipo que recibe el producto. Adoptarlos es declarar el vocabulario con que esa lógica se modela, que es lo que vuelve comparable un producto de la línea con otro.
+**Qué sostiene el reparto.** Los cuatro que el esqueleto materializa son los que se derivan del vocabulario del estándar: la capacidad nombra el agregado, el término de acción de cada operación nombra su caso de uso y su evento, y la salida hacia la persistencia es un puerto del dominio. Los dos restantes se materializan con la primera regla de negocio que el equipo escribe, y es el mismo reparto que el alcance de la solución fija cuando asigna la lógica de negocio al equipo que recibe el producto. Adoptarlos es declarar el vocabulario con que esa lógica se modela, que es lo que vuelve comparable un producto de la línea con otro.
 
 **Nota terminológica.** En este trabajo el término módulo designa un core asset del catálogo. El patrón táctico de Domain-Driven Design denominado Module no se adopta con ese nombre, para evitar que un mismo término designe dos cosas distintas dentro del marco.
 
@@ -117,7 +123,8 @@ Los tres fundamentos anteriores se aplican de forma conjunta en cada derivación
 | :---- | :---- |
 | Selección | El desarrollador identifica la capacidad del producto en el Service Landscape: Operations and Execution → Loans and Deposits → Consumer Loan |
 | Registro | El mecanismo escribe el metadato de dominio en el proyecto, junto al registro de versiones |
-| Derivación de nombres | El Service Domain da nombre al bounded context, el control record al agregado raíz, y las service operations orientan los casos de uso y las rutas de la API |
+| Elección de la superficie | El desarrollador elige qué operaciones expone el producto sobre la capacidad, entre los términos de acción que la línea deriva |
+| Derivación de nombres | El Service Domain da nombre al bounded context, el control record al agregado raíz, y el término de acción de cada operación nombra su caso de uso, su evento y su ruta |
 | Generación | Se produce la estructura de capas con los elementos del dominio nombrados y los contratos declarados |
 
 **Qué se genera y qué no**

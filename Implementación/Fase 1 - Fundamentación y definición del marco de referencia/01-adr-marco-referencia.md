@@ -84,6 +84,7 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-204 | El alcance declara el entorno del producto por sus cinco clases y por el borde donde vive | MR-01 | Revisada | — |
 | ADR-205 | Un producto es un bounded context que realiza una o más capacidades del estándar | MR-02 | Revisada | — |
 | ADR-213 | El contrato es una dependencia de ejecución, y lo que lo vuelve inocuo es lo que contiene | MR-04 | Aceptada | — |
+| ADR-217 | El estándar nombra una capacidad y el producto decide su superficie | MR-02 | Aceptada | — |
 
 La numeración del proyecto es global continua y cada decisión va al log de la fase cuyo artefacto toca. ADR-165
 se escribe aquí, fuera del rango ADR-001..041 de esta fase, porque el artefacto que decide es el documento 7
@@ -972,6 +973,30 @@ dependencias propias.
 
 ---
 
+## ADR-217 · El estándar nombra una capacidad y el producto decide su superficie
+
+**Estado:** Aceptada · 2026-12-10 · Item MR-02 · **confirma ADR-006 y revisa el alcance de ADR-139 y ADR-141**
+
+**Contexto.** ADR-006 fija que BIAN gobierna tres aspectos del proyecto generado y **ninguno más**: identidad, frontera y nomenclatura. Después, tres decisiones de la Fase 2 llevaron al espacio de selección la superficie de servicio de cada capacidad: ADR-139 fijó el documento oficial del Service Domain como fuente del dato, ADR-141 incorporó el segundo nivel con sus operaciones, y cada entrada pasó a enumerar qué operaciones publica el estándar sobre su control record y sobre cada subdivisión. El autor preguntó por qué, si lo que el estándar aporta es la identidad, el espacio de selección transcribía la superficie.
+
+**Lo que la medición mostró.** Tres cosas. El inventario casi no lleva información: cuatro de las cinco entradas declaraban las mismas cuatro operaciones, y de las doce capacidades que el autor midió contra su documento oficial, once comparten ese mismo juego. El campo `mutates` es constante por término de acción en las cinco entradas, de modo que no necesitaba la capacidad para existir. Y el inventario solo lo publica la **Semantic API** de cada Service Domain, que es el documento de su superficie: las vistas del landscape no lo dan, lo cual es la razón por la que ADR-139 tuvo que fijar esa fuente. MR-02 §1 declara la Semantic API fuera de lo adoptado.
+
+**Decisión.** El espacio de selección declara de una capacidad su área, su grupo, su nombre, su definición, el control record que gobierna y los nombres de las subdivisiones en que el estándar lo divide. **Qué operaciones expone un producto sobre cada capacidad que realiza lo decide el producto**, al derivarse, sobre la lista cerrada de términos de acción que la línea deriva —cinco de los diecisiete que el estándar normaliza—, la misma para toda capacidad del catálogo y para una declarada fuera de él.
+
+**Por qué el reparto cae ahí.** La identidad, la frontera y la nomenclatura son propiedades de la capacidad: dos productos que realicen la misma la nombran igual y gobiernan la misma información, y de ahí que el estándar las fije. La superficie es una propiedad del producto: qué endpoints necesita atender es una decisión de diseño de quien lo construye, y un producto que exponga una operación menos sigue realizando la capacidad. La elementalidad de BIAN es un criterio sobre el nivel de descomposición y no sobre qué operaciones publica una capacidad, así que el inventario tampoco sostenía la frontera.
+
+**Alternativa descartada.** Refinar ADR-006 con un cuarto aspecto gobernado por el estándar. Se descarta porque obliga a transcribir la Semantic API de cada Service Domain para incorporar una capacidad al espacio, con lo que delimitar un dominio cuesta describir una superficie, y porque el costo era observable: de las doce capacidades medidas, **dos** —`Party Reference Data Directory`, que crea con `Register`, y `Underwriting`, que crea con `Evaluate`— usan términos que la línea no deriva, de modo que transcribir el inventario obligaba a hacer crecer el juego de términos derivables o a publicar una entrada que afirma de la capacidad algo falso. Con el inventario fuera, la pregunta no existe y las doce entran.
+
+**Qué se pierde, dicho sin suavizar.** El documento OpenAPI de un producto deja de poder afirmar que sus operaciones son las que el Service Domain publica. Afirma la capacidad que realiza, y los nombres con que la realiza salen del estándar: el `operationId` lleva el término de acción y los tags nombran los dos niveles. Esa afirmación era verdadera en **una** de las cinco entradas, porque las otras cuatro eran paráfrasis, así que lo que se pierde es una propiedad que la línea casi no tenía.
+
+**Consecuencia.** ADR-006 vuelve a describir lo construido, sin refinarse. Lo que `Term Deposit` conserva de su documento oficial es la definición literal y los nombres de sus diez subdivisiones; el hueco de las otras cuatro entradas se reduce a dos campos de texto y una lista de nombres, que es dato de landscape. El mecanismo lo construye ADR-218, en el log de la Fase 2.
+
+**Verificación (2026-12-10).** El espacio de selección pierde el campo en los dos niveles y la validación de artefactos lo rechaza si vuelve, **comprobada rompiéndola** en los dos. `check:push` en verde con código 0.
+
+**Traza.** Objetivo específico 1, RF-01, RF-02, ADR-004, ADR-006, ADR-139, ADR-141, ADR-205, ADR-218, MR-02 §1, §2 y §6, Fase 2 doc 1 §7, §8, §10, §12, §13 y §14.
+
+---
+
 ## Decisiones diferidas a fases posteriores
 
 | ID | Decisión | Fase | Motivo |
@@ -1017,7 +1042,7 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 | :---- | :---- | :---- |
 | Módulo comprometido para el RF-09 | MR-04, MR-05 | **Resuelto el 2026-10-31 por la Fase 3.** El candidato que esta fase había identificado —el cliente de servicios corporativos, por T-05— no fue el elegido. El doc 1 de la Fase 3 comparó doce capacidades con cinco criterios y **ADR-097** eligió la **persistencia relacional**, construida como `@bsl/persistence`. El marco aportó lo que le correspondía: las condiciones de validez y la frontera entre lo empaquetado y lo generado. La fila de RF-09 de la trazabilidad de cierre del proyecto quedó corregida el 2026-11-04, porque daba la decisión por tomada aquí |
 | Framework de aplicación destino | Fase 2 | Instanciación al inicio de la fase |
-| Listado acotado de Service Domains con nombre exacto | MR-02 | **Resuelto el 2026-11-02.** El espacio queda delimitado a nueve Business Domains —`Party` salió por ADR-137— y los Service Domains del subconjunto están extraídos del portal en `Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`, con su control record y sus operaciones. Cuántos entran al espacio de selección es decisión de la Fase 2 y la toma ADR-138: una entrada existe cuando sirve a un propósito escrito, y hoy son cinco |
+| Listado acotado de Service Domains con nombre exacto | MR-02 | **Resuelto el 2026-11-02.** El espacio queda delimitado a nueve Business Domains —`Party` salió por ADR-137— y los Service Domains del subconjunto están extraídos del portal en `Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`, con su control record. Cuántos entran al espacio de selección es decisión de la Fase 2 y la toma ADR-138: una entrada existe cuando sirve a un propósito escrito, y hoy son cinco |
 | Modelo de variabilidad y puntos de variación concretos | Fase 2 | Depende del diseño del mecanismo |
 
 ## Estado del marco

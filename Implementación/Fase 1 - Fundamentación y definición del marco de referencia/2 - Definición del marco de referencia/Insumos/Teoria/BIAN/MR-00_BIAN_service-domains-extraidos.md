@@ -1,6 +1,6 @@
 # Service Domains de BIAN v14.0 extraídos del portal
 
-Las capacidades de negocio del Service Landscape de BIAN extraídas de su fuente oficial, con el método de extracción escrito para poder repetirlo. Existe porque el insumo de teoría solo trae los nombres y la jerarquía, y el espacio de selección de la herramienta necesita la descripción, el control record y las operaciones de cada capacidad.
+Las capacidades de negocio del Service Landscape de BIAN extraídas de su fuente oficial, con el método de extracción escrito para poder repetirlo. Existe porque el insumo de teoría solo trae los nombres y la jerarquía, y el espacio de selección de la herramienta necesita la descripción, el control record y los nombres de las subdivisiones de cada capacidad.
 
 ## 1. De dónde sale este dato
 
@@ -67,9 +67,15 @@ casos: para `Consumer Loan` devuelve `Consumer Loan` en lugar de `Consumer Loan 
 
 ## El alcance de la derivación, que acota qué operaciones sirven
 
-El estándar define nueve action terms y **esta release de la herramienta deriva cinco**: `Initiate`,
-`Update`, `Retrieve`, `Execute` y `Control`. Las tablas de abajo listan las cinco en la columna de
-operaciones, y las demás aparte, para que ampliar la derivación sea un trabajo con su lista hecha.
+El estándar normaliza diecisiete action terms y **esta release de la herramienta deriva cinco**:
+`Initiate`, `Update`, `Retrieve`, `Execute` y `Control`. Las tablas de abajo listan las cinco en la
+columna de operaciones, y las demás aparte, para que ampliar la derivación sea un trabajo con su
+lista hecha.
+
+**Lo que las operaciones de estas tablas son, y lo que no.** Son el dato del estándar: qué publica
+cada Service Domain en su propia superficie. **No son lo que un producto expone**, que lo decide el
+producto al derivarse eligiendo entre los cinco términos derivables, ni entran al espacio de
+selección. Esta columna sirve para leer el estándar y para comparar un producto con él.
 
 Solo se listan operaciones de nivel `CR`. Las de nivel `BQ` son de los behavior qualifiers del
 Service Domain, un nivel por debajo del agregado raíz que el mecanismo genera.
@@ -177,7 +183,8 @@ Las que están hoy en el espacio de selección van marcadas.
 ## Las cinco sin operaciones de nivel CR
 
 No es que falte extraerlas: v14.0 les define control record pero no les modela operaciones sobre él.
-Para entrar al espacio de selección necesitarían una decisión sobre qué operaciones publicar.
+**Entran al espacio de selección como cualquier otra**, porque lo que una entrada aporta es la
+identidad, la frontera y la nomenclatura, y la superficie la decide el producto.
 
 | Service Domain | Business Domain | Control record |
 | :-- | :-- | :-- |
