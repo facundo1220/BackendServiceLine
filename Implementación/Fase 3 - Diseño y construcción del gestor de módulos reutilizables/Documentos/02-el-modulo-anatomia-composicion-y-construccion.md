@@ -64,7 +64,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
   "contractVersion": 0,
   "realises": ["reusable-capabilities"],
   "provides": ["DATABASE_PORT"],
-  "serves": [{ "shape": "nestjs-hexagonal", "version": 3 }],
+  "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
   "composition": {
     "import": "import { PersistenceModule } from '@bsl/persistence';",
     "register": "PersistenceModule.register(),"

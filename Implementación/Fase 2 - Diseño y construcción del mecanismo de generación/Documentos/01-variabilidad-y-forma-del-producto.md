@@ -17,6 +17,7 @@ src/
   shared/
     domain/
   application/
+  infrastructure/
   contexts/
     <subdominio>/
       domain/
@@ -35,7 +36,8 @@ src/
 | `contexts/<subdominio>/domain/services/` | Las reglas que no son de un solo agregado |
 | `contexts/<subdominio>/application/` | Un caso de uso por operación |
 | `contexts/<subdominio>/infrastructure/` | Su superficie HTTP, con `dtos/` para lo que acepta y lo que responde, y su persistencia |
-| `application/` | Los casos de uso que orquestan varios subdominios |
+| `application/` | Los casos de uso que cruzan subdominios, cada uno tomando el puerto de los que lee |
+| `infrastructure/` | Los adaptadores de esos casos de uso, cuando la ruta no cuelga de un subdominio |
 | `shared/domain/` | La clase base del evento y los objetos de valor comunes |
 | `platform/` | Lo que la línea aporta, agrupado por la naturaleza de cada pieza |
 | `config/` | La lectura y validación de la configuración externalizada |
@@ -71,7 +73,17 @@ De esas direcciones se deriva el criterio verificable: ningún elemento de `doma
 
 **Una capacidad puede realizarse sin exponer ninguna de sus operaciones.** El estándar describe la superficie completa de una capacidad, y un producto implementa la parte que necesita: elegir ninguna deja el agregado, su puerto —que declara `save` y `findById`, que es lo que un agregado necesita para existir— y su adaptador, y no escribe controlador, rutas ni documento. El subdominio existe en el dominio y su superficie HTTP se abre cuando el equipo sabe qué endpoint necesita. Por defecto se ofrecen marcadas **las operaciones que no cambian estado**, que son las que la derivación deja completas.
 
-**La restricción es entre capas y no entre subdominios.** Un subdominio que necesita algo de otro lo pide por un puerto, igual que a cualquier otro exterior; lo que la carpeta aporta es que ese acoplamiento se ve al leerla. Un caso de uso que cruza dos no pertenece a ninguno y vive en `application/`.
+**Y una segunda restricción, entre subdominios.** Un subdominio alcanza solo lo suyo y lo que `shared/` ofrece a todos. Lo que necesita de otro lo pide por un puerto propio, declarado en su dominio y ligado en la raíz de composición, o lo resuelve el producto por encima.
+
+| Dónde vive un caso de uso | Cuándo |
+| :---- | :---- |
+| `contexts/<subdominio>/application/` | Pertenece a un subdominio y alcanza su propio dominio |
+| `application/` | Cruza subdominios: toma el puerto que cada uno declara y compone lo que lee |
+| `infrastructure/` | El adaptador de lo anterior, cuando la ruta no cuelga de un recurso de un subdominio |
+
+**Por qué la segunda restricción existe.** Dos productos del contexto fueron inspeccionados por sus propiedades: en el mayor, un módulo que necesita otro **importa sus tripas** —treinta y cuatro servicios, treinta y tres tipos expuestos y doce modelos cruzan la frontera—, y de un solo módulo cuelgan cincuenta y cinco importaciones. Eso es lo que vuelve inseparable un módulo del resto y lo que convierte cualquier cambio en una propagación. La restricción no impide el cruce, que es legítimo y frecuente: impide que se haga tomando lo de adentro.
+
+**Verificación.** La comprueba el mismo análisis estático que la regla de capas, con el subdominio leído de la ruta del archivo. El mensaje nombra los dos y dice la salida: declarar un puerto propio, u orquestar en la capa de aplicación del producto.
 
 El punto de composición queda fuera de la restricción, porque su función es unir las capas y es el único lugar que las conoce todas a la vez.
 

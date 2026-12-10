@@ -104,7 +104,7 @@ El catálogo es un manifiesto declarativo. Una entrada no contiene el activo: lo
   "owner": "Line governance",
   "description": "Relational persistence capability: connection to the product store and execution of statements inside a transaction. The product writes its own repository adapter on top of it.",
   "contractVersion": 0,
-  "serves": [{ "shape": "nestjs-hexagonal", "version": 3 }],
+  "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
   "status": "active"
 }
 ```
