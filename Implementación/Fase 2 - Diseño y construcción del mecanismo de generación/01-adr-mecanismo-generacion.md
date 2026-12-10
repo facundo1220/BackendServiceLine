@@ -137,6 +137,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-213 | El subdominio es la unidad de agrupación, y no la capacidad del estándar | Doc 1 | Revisada | — |
 | ADR-214 | Realizar una capacidad no obliga a exponer sus operaciones | Doc 1 | Revisada | — |
 | ADR-215 | Una operación de andamio no guarda ni anuncia | Doc 1 | Revisada | — |
+| ADR-216 | Un subdominio alcanza lo suyo, y cruzar es trabajo del producto | Doc 1 | Revisada | — |
 
 ---
 
@@ -3238,6 +3239,54 @@ que ahora es cierto; los dos circuitos, el de composición con sus 22 pasos y 8 
 genera.
 
 **Traza.** RF-05, ADR-067, ADR-210, ADR-214, Doc 1 §10 y §11.
+
+## ADR-216 · Un subdominio alcanza lo suyo, y cruzar es trabajo del producto
+
+**Estado:** Revisada · 2026-12-10 · revisa la regla de dependencia, que solo miraba la capa
+
+**Contexto.** La estructura ya agrupaba por subdominio y tenía `application/` para lo que cruza,
+pero **nada lo hacía cumplir**: la regla de dependencia miraba la capa y no de qué subdominio era
+cada archivo, de modo que un caso de uso de un subdominio podía importar la entidad, el servicio o
+el tipo expuesto de otro y el análisis lo daba por bueno. La carpeta sugería una frontera que no
+existía.
+
+**Y hay evidencia de que eso no se sostiene solo.** Dos productos del contexto, inspeccionados por
+sus propiedades: cuando un módulo necesita otro, **importa sus tripas** —treinta y cuatro
+servicios, treinta y tres tipos expuestos y doce modelos cruzan la frontera—, y de un solo módulo
+cuelgan cincuenta y cinco importaciones. Ninguno de los dos tiene puertos entre módulos. Es la
+misma deriva que el expediente ya registró del punto de partida del equipo, un nivel más arriba.
+
+**Decisión.** Un subdominio alcanza solo lo suyo y lo que `shared/` ofrece a todos. Lo que necesita
+de otro lo pide por un puerto propio, o lo resuelve el producto por encima. El análisis estático lo
+comprueba leyendo de la ruta del archivo a qué subdominio pertenece, y el mensaje nombra los dos y
+dice la salida.
+
+**Dónde va cada caso de uso**, que es lo que la decisión deja decidido: el que pertenece a un
+subdominio, en el suyo; el que cruza, en `application/` del producto, tomando el puerto que cada
+subdominio declara; y su adaptador, en `infrastructure/` del producto cuando la ruta no cuelga de
+un recurso de un subdominio. Esa última carpeta no existía, y un endpoint que no era de nadie no
+tenía dónde vivir.
+
+**Por qué no se impide el cruce.** Cruzar es legítimo y frecuente: un producto real compone varios
+subdominios todo el tiempo. Lo que la regla impide es cruzar **tomando lo de adentro**, que es lo
+que vuelve un módulo inseparable del resto.
+
+**Las dos formas lo comprueban con el mismo mecanismo.** La de funciones adopta el analizador de
+fronteras que la hexagonal ya usaba, en lugar de la restricción por patrón de import que tenía: la
+segunda no puede expresar «otro subdominio» sin saber en cuál está el archivo. Cuesta una
+dependencia de desarrollo, que la auditoría de RNF-04 no alcanza.
+
+**Consecuencia.** La forma sube a `nestjs-hexagonal@4` y `azure-functions@4`, y declara el hecho
+nuevo en `requires`.
+
+**Verificación (2026-12-10).** **Comprobada rompiéndola**, que es lo que ADR-126 pide: con un
+segundo subdominio escrito a mano, un caso de uso que importa el agregado del otro falla nombrando
+los dos; el orquestador que los lee por sus puertos desde `application/` del producto pasa; y un
+controlador en `infrastructure/` del producto, que antes el analizador rechazaba por no pertenecer
+a ninguna capa, pasa. Más `check:push` en verde, los dos circuitos y el `verify` de las dos
+plantillas.
+
+**Traza.** RF-03, RNF-03, ADR-205, ADR-213, Doc 1 §1 y §2, Doc 2 §6.
 
 ## Decisiones pendientes de esta fase
 
