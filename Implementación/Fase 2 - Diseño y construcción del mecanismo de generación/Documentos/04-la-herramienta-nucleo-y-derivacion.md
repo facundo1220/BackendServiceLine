@@ -106,7 +106,7 @@ Seis puertos, uno por clase de efecto. El criterio es el mismo que el marco apli
 
 **Y la forma de una pregunta también.** El adaptador de preguntas decide tres cosas por el mismo criterio:
 
-- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Los defaults del paquete del ecosistema son los contrarios —siete opciones visibles y lista circular— y sobre las dos preguntas más densas del recorrido, la revisión de una derivación con hasta quince opciones y los behavior qualifiers de una capacidad con treinta, eso producía una lista sin primera ni última fila. Decidirlo en el adaptador corrige **todas** las preguntas del recorrido y no la pantalla donde apareció.
+- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Los defaults del paquete del ecosistema son los contrarios —siete opciones visibles y lista circular— y sobre las dos preguntas más densas del recorrido, la revisión de una derivación con hasta quince opciones y las operaciones sobre las subdivisiones de una capacidad, que son cincuenta cuando el estándar le nombra diez, eso producía una lista sin primera ni última fila. Decidirlo en el adaptador corrige **todas** las preguntas del recorrido y no la pantalla donde apareció.
 - **El rechazo ocurre en su sitio.** Una pregunta de texto viaja con la condición que su respuesta debe satisfacer y una selección múltiple con el mínimo que acepta, de modo que el adaptador refresca la pregunta en su lugar cuando la respuesta no sirve. Antes el valor se validaba después de cerrarla, y una respuesta que rompía su patrón en la pregunta doce terminaba el comando entero y perdía las once anteriores, que es lo contrario de lo que RNF-01 pide. La condición no se escribe acá: es la que el modelo declara.
 - **Las dos teclas con que se abandona una pregunta son de la terminal.** La tecla de escape retrocede una pregunta y la interrupción sale; las dos se reportan al núcleo como señales y no como fallos, y el adaptador no escucha nada entre preguntas. La decodificación es de la plataforma, que ya distingue un escape solo del escape que abre la secuencia de una flecha.
 
@@ -146,7 +146,7 @@ La regla que gobierna un punto se encuentra por su expresión de oferta, y un pu
 
 **La selección cierra con las capacidades reutilizables.** Resueltos los doce puntos, la creación ofrece las capacidades del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto está escrito. La oferta se filtra con las formas que el catálogo declara de cada módulo, de modo que con una plantilla a la que ningún módulo sirve la pregunta no se hace: la tercera regla entre ramas del modelo de características pasa de rechazo a ausencia de oferta. El tiempo de ligado no se mueve —una capacidad liga al componer, sobre un producto que ya existe—, y la revisión final admite corregir la elección como corrige cualquier respuesta.
 
-**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características: toda característica obligatoria presente, cada cardinalidad respetada y las cuatro reglas entre ramas cumplidas. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta; esta comprobación decide si la selección completa es una configuración que la línea admite, y nombra la regla que la rechaza. Un producto se escribe cuando su configuración es válida y no antes.
+**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características: toda característica obligatoria presente, cada cardinalidad respetada y las tres reglas entre ramas cumplidas. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta; esta comprobación decide si la selección completa es una configuración que la línea admite, y nombra la regla que la rechaza. Un producto se escribe cuando su configuración es válida y no antes.
 
 ## 6. Evaluador de las reglas del modelo
 
@@ -324,7 +324,7 @@ RF-05 exige que la misma entrada produzca el mismo resultado. Tres reglas lo sos
 
 | Regla | Qué evita |
 | :---- | :---- |
-| Las listas se ordenan por el orden declarado en el espacio de selección, no por el orden en que se escribieron las operaciones | Que `--operations retrieve,initiate` y `--operations initiate,retrieve` produzcan archivos distintos |
+| Las listas se ordenan por el orden en que la línea declara sus términos de acción, no por el orden en que se escribieron las operaciones | Que `--operations retrieve,initiate` y `--operations initiate,retrieve` produzcan archivos distintos |
 | Los fragmentos se componen en orden fijo y se unen con un separador fijo | Que el orden de los métodos dependa de la iteración |
 | Nada consulta el reloj ni el sistema de archivos durante el renderizado | Que el contenido dependa del momento o del entorno |
 

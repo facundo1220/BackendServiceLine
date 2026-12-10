@@ -71,7 +71,7 @@ Una capa es un rol, y el producto la tiene en más de un lugar: en `shared/` y e
 
 De esas direcciones se deriva el criterio verificable: ningún elemento de `domain` importa un elemento de `application` o de `infrastructure`. El dominio no conoce el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
 
-**Una capacidad puede realizarse sin exponer ninguna de sus operaciones.** El estándar describe la superficie completa de una capacidad, y un producto implementa la parte que necesita: elegir ninguna deja el agregado, su puerto —que declara `save` y `findById`, que es lo que un agregado necesita para existir— y su adaptador, y no escribe controlador, rutas ni documento. El subdominio existe en el dominio y su superficie HTTP se abre cuando el equipo sabe qué endpoint necesita. Por defecto se ofrecen marcadas **las operaciones que no cambian estado**, que son las que la derivación deja completas.
+**Una capacidad puede realizarse sin exponer ninguna operación.** El producto decide qué superficie abre sobre cada capacidad que realiza: elegir ninguna deja el agregado, su puerto —que declara `save` y `findById`, que es lo que un agregado necesita para existir— y su adaptador, y no escribe controlador, rutas ni documento. El subdominio existe en el dominio y su superficie HTTP se abre cuando el equipo sabe qué endpoint necesita. Por defecto se ofrecen marcadas **las operaciones que no cambian estado**, que son las que la derivación deja completas.
 
 **Y una segunda restricción, entre subdominios.** Un subdominio alcanza solo lo suyo y lo que `shared/` ofrece a todos. Lo que necesita de otro lo pide por un puerto propio, declarado en su dominio y ligado en la raíz de composición, o lo resuelve el producto por encima.
 
@@ -188,8 +188,7 @@ Cada entrada describe una capacidad de negocio del estándar. Los campos son el 
 | `description` | Qué modela la capacidad, transcrito de su documento publicado |
 | `controlRecord` | Entidad de información que el Service Domain gobierna |
 | `suggestedAggregate` | Valor por defecto del nombre del agregado, en PascalCase |
-| `operations[]` | Las operaciones de nivel control record, cada una con `id`, `actionTerm`, `name`, `plainDescription` y `mutates` |
-| `behaviorQualifiers[]` | Las subdivisiones del control record sobre las que el estándar publica operaciones propias, con la misma forma |
+| `behaviorQualifiers[]` | Las subdivisiones en que el estándar divide el control record, cada una con `name` y `plainName` |
 
 *Archivo: `src/domain-space/service-landscape.json` — la entrada de `Party Reference Data Directory`, la más corta y la única sin behavior qualifiers*
 
@@ -202,25 +201,11 @@ Cada entrada describe una capacidad de negocio del estándar. Los campos son el 
   "description": "Handles the reference data of a party: its identification and the basic information that describes it to the institution.",
   "plainDescription": "The record of who a customer is: how they are identified and the basic data that describes them.",
   "controlRecord": "Party Reference Data Directory Entry",
-  "suggestedAggregate": "PartyReference",
-  "operations": [
-    {
-      "id": "initiate",
-      "actionTerm": "Initiate",
-      "name": "Initiate Party Reference Data Directory Entry",
-      "plainDescription": "Open one",
-      "mutates": true
-    },
-    {
-      "id": "retrieve",
-      "actionTerm": "Retrieve",
-      "name": "Retrieve Party Reference Data Directory Entry",
-      "plainDescription": "Look one up",
-      "mutates": false
-    }
-  ]
+  "suggestedAggregate": "PartyReference"
 }
 ```
+
+**Una entrada dice qué es la capacidad, dónde vive y cómo se nombran sus piezas.** Eso es lo que el estándar gobierna: la identidad, la frontera y la nomenclatura. **Qué operaciones expone un producto es decisión del producto**, y se responde al derivar sobre la lista cerrada de términos de acción que la línea deriva —`Initiate`, `Update`, `Retrieve`, `Execute` y `Control`—, la misma para toda capacidad. De ahí que ninguna entrada enumere operaciones: enumerarlas obligaba a transcribir la Semantic API de cada Service Domain, que es el documento de su superficie publicada, y el espacio de selección pasaba a describir una superficie en lugar de delimitar un dominio.
 
 La descripción en lenguaje llano no es ornamental: el análisis cualitativo registró que el estándar no está en uso en el contexto, de modo que un identificador sin explicación no permitiría elegir con criterio.
 
@@ -235,7 +220,7 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 **La excepción que el marco admite.** MR-02 §3 permite declarar un Service Domain fuera del espacio por defecto registrando el Business Domain que lo contiene, y prohíbe solo omitir el metadato. Está implementado: una capacidad declarada elige su grupo entre los nueve, escribe su nombre y el de la entidad que gobierna, y el registro del producto la marca con `declaredOutsideCatalog`.
 
-**Alcance y límite del dato.** El archivo contiene cinco entradas, y de ellas solo `Term Deposit` está transcrita de su documento oficial publicado. Las otras cuatro conservan la descripción parafraseada con la que entraron, sus operaciones sin verificar contra el documento y ningún behavior qualifier, porque la extracción se hizo de las vistas del landscape, que no los dan. Inventarlas está prohibido, así que el hueco queda declarado en lugar de rellenado. El resto del subconjunto se incorpora sin cambio en el formato ni en la herramienta.
+**Alcance y límite del dato.** El archivo contiene cinco entradas. De ellas, `Term Deposit` tiene su definición transcrita de su documento oficial publicado y sus **diez** subdivisiones nombradas; las otras cuatro conservan la descripción parafraseada con la que entraron y ninguna subdivisión, porque la extracción se hizo de las vistas del landscape. Inventarlas está prohibido, así que el hueco queda declarado en lugar de rellenado. Lo que ese hueco alcanza son dos campos de texto y una lista de nombres: el resto del subconjunto se incorpora sin cambio en el formato ni en la herramienta, y una capacidad se puede derivar con su identidad, su frontera y su agregado antes de que nadie nombre sus subdivisiones.
 
 ## 8. Puntos de variación
 
@@ -247,7 +232,7 @@ La variabilidad de la línea son **catorce piezas en tres listas**, que el archi
 | **Capacidad** | seis | Lo que se decide una vez por cada capacidad que el producto realiza |
 | **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica, en §8.b |
 
-Las doce de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en tres etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y sus operaciones: de ahí que las dos listas existan.
+Las doce de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en tres etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y la superficie que el producto abre sobre ella: de ahí que las dos listas existan.
 
 **Los seis del producto.**
 
@@ -260,7 +245,7 @@ Las doce de las dos primeras son los puntos de variación que la derivación res
 | `owner` | Project | Identidad | Sí | Equipo responsable | — |
 | `authorEmail` | Project | Identidad | Sí | Dirección de correo | — |
 
-**Los seis de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Sus opciones y su valor por defecto salen de la capacidad que se está resolviendo, que el modelo nombra `capability`.
+**Los seis de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Los cuatro de identidad toman su valor por defecto de la capacidad que se está resolviendo, que el modelo nombra `capability`; los dos de superficie se eligen sobre la lista de términos de acción que la línea declara, igual para toda capacidad.
 
 | Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -268,17 +253,17 @@ Las doce de las dos primeras son los puntos de variación que la derivación res
 | `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
 | `controlRecordName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
 | `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad |
-| `operations` | Surface | Selección | Sí, puede quedar vacía | Subconjunto de `operations` de la capacidad | Las que no cambian estado |
-| `qualifierOperations` | Surface | Selección | No | Subconjunto de las operaciones de sus behavior qualifiers | Ninguna |
+| `operations` | Surface | Selección | Sí, puede quedar vacía | Subconjunto de los cinco términos de acción que la línea deriva | Los que no cambian estado |
+| `qualifierOperations` | Surface | Selección | No | Un término de acción sobre una subdivisión que la capacidad declara | Ninguna |
 
 **Cuatro de los doce no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
 
 | Punto | Se ofrece |
 | :---- | :---- |
 | `businessDomain`, `capabilityName`, `controlRecordName` | Solo si la capacidad se declara fuera del catálogo |
-| `qualifierOperations` | Solo si la capacidad declara behavior qualifiers |
+| `qualifierOperations` | Solo si la capacidad declara subdivisiones del control record |
 
-**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado, sus operaciones y sus rutas. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
+**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y las operaciones y rutas que el producto abre sobre ella. Por eso los seis de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
 
 **Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola; un producto que realice varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor. El archivo tiene la forma del registro que el producto escribe, así que un producto derivado se vuelve a derivar desde su propio registro.
 
@@ -391,13 +376,13 @@ Cada operación produce un recorrido completo desde la superficie externa hasta 
 
 El parámetro del control record se llama `:id` y no como el estándar lo escribe: la estructura y los términos de acción son del estándar, y el nombre del parámetro es local al producto.
 
-**Por qué una sola forma de ruta.** La forma que el estándar publica —segmentos capitalizados y el término de acción como último segmento— existió como punto de variación y se retiró. El costo de un punto de variación no es el código que lo implementa: es que cada documento gana una columna, cada tabla de rutas se escribe dos veces, el circuito deriva un producto más, y quien adopta la herramienta tiene que decidir en su primera semana algo que no sabe decidir. Y el estándar no gobierna la URL en este marco, sino el dominio: el agregado sale del control record, los casos de uso y los eventos se nombran con el término de acción, y el documento OpenAPI lleva el `operationId` del término y los tags de los dos niveles. **La trazabilidad vivía en el documento de la API, no en la URL**, y es lo que vuelve barata esa decisión. Lo que se pierde es comparar las URLs carácter a carácter con el documento publicado del Service Domain, que lo necesita quien implementa el estándar como contrato de interoperabilidad entre entidades y no quien construye un servicio interno.
+**Por qué una sola forma de ruta.** La forma que el estándar publica —segmentos capitalizados y el término de acción como último segmento— existió como punto de variación y se retiró. El costo de un punto de variación no es el código que lo implementa: es que cada documento gana una columna, cada tabla de rutas se escribe dos veces, el circuito deriva un producto más, y quien adopta la herramienta tiene que decidir en su primera semana algo que no sabe decidir. Y el estándar no gobierna la URL en este marco, sino el dominio: el agregado sale del control record, los casos de uso y los eventos se nombran con el término de acción, y el documento OpenAPI lleva el término de acción en su `operationId` y los tags de los dos niveles. **La trazabilidad vivía en el documento de la API, no en la URL**, y es lo que vuelve barata esa decisión. Lo que se pierde es comparar las URLs carácter a carácter con el documento publicado del Service Domain, que lo necesita quien implementa el estándar como contrato de interoperabilidad entre entidades y no quien construye un servicio interno.
 
 **Lo que el mecanismo no genera.** El contrato del repositorio declara la unión de los métodos que las operaciones necesitan —`save` si alguna muta, `findById` si alguna consulta o muta—, no uno por operación; sin ninguna operación declara los dos, que es lo que un agregado necesita para existir. En `Execute` y en `Control` el efecto sobre el agregado queda marcado con un comentario y no se inventa: depende de la capacidad de negocio, que el modelo no declara.
 
 **Y un andamio no anuncia nada.** Una operación cuyo efecto la derivación no escribe no guarda el agregado ni publica su evento: lee, responde y deja dicho en su comentario qué falta y en qué orden —escribir el efecto, guardar, publicar—. Guardar un agregado que no cambió y anunciar un hecho que no ocurrió son la misma mentira, y un suscriptor actuaría sobre ella. El evento de esa operación lo escribe quien escribe el efecto, con el del `Initiate` al lado como ejemplo.
 
-**Recorte declarado.** Los términos de acción `Request`, `Exchange`, `Notify` y `Evaluate` no se derivan: ninguna entrada del espacio de selección los usa, y una plantilla sin un caso que la ejercite sería código no verificado. Si una entrada futura los declara, la herramienta falla al resolver la entrada nombrando el término no soportado, en lugar de generar un producto incompleto.
+**Recorte declarado.** De los términos de acción que el estándar normaliza, la línea deriva **cinco**: `Initiate`, `Update`, `Retrieve`, `Execute` y `Control`. Son los que tienen plantilla, y una plantilla sin un caso que la ejercite sería código no verificado. Esos cinco son la lista que la pregunta ofrece, de modo que la elección no puede nombrar un término que la línea no sepa escribir; la derivación conserva de todas formas la comprobación, que falla nombrando el término cuando un archivo de entrada trae uno de los otros.
 
 ## 11. Eventos de dominio
 
@@ -414,10 +399,9 @@ Todo producto de la línea lleva la **capacidad de publicar**: la clase base `Do
 | Regla | Tipo | Expresión en el modelo |
 | :---- | :---- | :---- |
 | Al menos una capacidad | Obligatoriedad | `at-least-one-capability` |
-| Al menos una operación | Obligatoriedad | `at-least-one-operation` |
 | Agregados con nombre propio dentro del contexto | Unicidad | `distinct-aggregates` |
-| Operaciones condicionadas al Service Domain | Dependencia | `operations.source = serviceDomain.operations` |
-| Operaciones de qualifier condicionadas al Service Domain | Dependencia | `qualifierOperations.source = serviceDomain.behaviorQualifiers` |
+| Operaciones elegidas entre los términos que la línea deriva | Dependencia | `operations.source = line/derivable-operations` |
+| Operaciones de subdivisión condicionadas al Service Domain | Dependencia | `qualifierOperations.source = capability.behaviorQualifiers` |
 | Agregado condicionado al Service Domain | Dependencia | `aggregateName.defaultFrom` |
 | Business Domain, nombre de capacidad y entidad gobernada, solo para una capacidad declarada | Dependencia | `declared-businessdomain`, `declared-capabilityname`, `declared-controlrecordname` |
 
@@ -455,7 +439,7 @@ La resolución del modelo produce un documento que el mecanismo de derivación c
 }
 ```
 
-**Recorrido de una resolución.** Los puntos se resuelven en el orden declarado. `projectName` se valida contra su patrón. `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad; a partir de ella, `aggregateName` toma su valor por defecto de `suggestedAggregate` y `operations` ofrece únicamente las operaciones que esa entrada declara. El resultado no conserva opciones ni valores por defecto pendientes: cada punto aparece con un valor único y normalizado.
+**Recorrido de una resolución.** Los puntos se resuelven en el orden declarado. `projectName` se valida contra su patrón. `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad; a partir de ella, `aggregateName` toma su valor por defecto de `suggestedAggregate` y `qualifierOperations` ofrece un término de acción por cada subdivisión que esa entrada nombra, mientras `operations` ofrece los cinco términos, que no dependen de la capacidad. El resultado no conserva opciones ni valores por defecto pendientes: cada punto aparece con un valor único y normalizado.
 
 Tres propiedades del recorrido, que son de la resolución y no de la pantalla:
 
@@ -490,8 +474,8 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 | API HTTP documentada | la raíz | obligatoria | — | al derivar | — |
 | Bounded context del producto | la raíz | obligatoria | — | al derivar | — |
 | Capacidad de negocio | el contexto | obligatoria | una o más | al derivar | El espacio de selección de dominio |
-| Operaciones de la capacidad | la capacidad | obligatoria | una o más | al derivar | Las operaciones de la capacidad elegida |
-| Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Los behavior qualifiers de la capacidad |
+| Operaciones de la capacidad | la capacidad | opcional | cualquier número | al derivar | Los cinco términos de acción que la línea deriva |
+| Operaciones de las subdivisiones | la capacidad | opcional | cualquier número | al derivar | Un término de acción sobre cada subdivisión que la capacidad nombra |
 | Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
 | Eventos de dominio | la raíz | obligatoria | — | al derivar | — |
 | Pruebas de ejemplo | la raíz | obligatoria | — | al derivar | — |
@@ -503,7 +487,7 @@ El archivo es `feature-model.json`, con su esquema al lado, y es el único que g
 
 **Hay dos ramas más que todo producto lleva y que no son del marco: los eventos de dominio y las pruebas de ejemplo.** Están en el árbol como obligatorias porque las dos plantillas las escriben en todo producto que derivan, y la razón de que no se pregunten es la de §11: lo que es barato de quitar y caro de agregar después viaja con el producto. Lo que un producto lleva lo dice el manifiesto de la plantilla de la que nace, y no una respuesta de quien deriva.
 
-**Por qué la capacidad tiene hijas y las demás no.** Las operaciones solo existen respecto de una capacidad: cuáles se ofrecen depende de cuál se eligió, y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas.
+**Por qué la capacidad tiene hijas y las demás no.** Una operación existe respecto de una capacidad: es la superficie que el producto abre sobre ella, su ruta cuelga del recurso de su agregado y sin capacidad la pregunta no tiene sentido. Esa dependencia es jerárquica y por eso se dibuja como tal, en lugar de quedar como una regla entre ramas. Lo que **no** depende de la capacidad son las opciones: los cinco términos de acción son los mismos para todas, y es el estándar el que los normaliza.
 
 ### 14.3 Las reglas entre ramas
 
@@ -511,7 +495,7 @@ Tres condiciones relacionan características de ramas distintas, y ninguna se le
 
 | Regla | Qué exige | Qué la hace cumplir |
 | :---- | :---- | :---- |
-| Las operaciones de subdivisión exigen subdivisiones | Que la capacidad elegida declare behavior qualifiers | El origen del punto de variación, que no ofrece nada cuando la capacidad no declara ninguno |
+| Las operaciones de subdivisión exigen subdivisiones | Que la capacidad elegida nombre subdivisiones de su control record | El origen del punto de variación, que no ofrece nada cuando la capacidad no nombra ninguna |
 | Dos capacidades no comparten el nombre de su agregado | Que cada capacidad del contexto nombre su agregado de una manera propia | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
 | Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
 
@@ -526,8 +510,8 @@ Una selección de características es válida cuando cumple tres condiciones a l
 | Característica | Selección |
 | :---- | :---- |
 | Capacidad de negocio | Term Deposit |
-| Operaciones de la capacidad | initiate, retrieve, control |
-| Operaciones de las subdivisiones | las dos de Interest |
+| Operaciones de la capacidad | Initiate, Retrieve, Control |
+| Operaciones de las subdivisiones | Retrieve y Execute sobre Interest |
 | Plantilla | la de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo |
 | Capacidades reutilizables | persistencia |
 
@@ -535,7 +519,7 @@ Una selección de características es válida cuando cumple tres condiciones a l
 
 | Selección | Por qué no vale |
 | :---- | :---- |
-| La misma de arriba, pero sin ninguna operación | La cardinalidad de las operaciones exige una o más, y la restricción del modelo la comprueba antes de derivar |
+| La misma de arriba, con una operación sobre una subdivisión que la capacidad no nombra | La primera regla entre ramas: el origen del punto no ofrece ninguna subdivisión, y un valor dado por bandera se rechaza contra lo ofrecido |
 | La misma de arriba, con la plantilla de funciones | La tercera regla entre ramas: ningún módulo del catálogo declara servir a esa forma de producto, y la composición lo rechaza antes de tocar un archivo |
 
 **Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos rechaza un árbol que no lo sea —una sola raíz, ningún padre inexistente, ninguna característica que no llegue a la raíz— y comprueba que ningún tiempo de ligado del árbol sea uno que el modelo de variabilidad no use. Las tres comprobaciones se probaron rompiéndolas.
@@ -555,7 +539,7 @@ El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 | Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
 | Operaciones de la capacidad | El punto de variación de las operaciones | `realisedBy` de la característica |
-| Operaciones de las subdivisiones | El punto de variación de los behavior qualifiers | `realisedBy` de la característica |
+| Operaciones de las subdivisiones | El punto de variación de las operaciones de subdivisión | `realisedBy` de la característica |
 | Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
 
 **Por qué el activo declara y la característica no lo lista.** Es la razón de §14.1 aplicada al mapeo: publicar un activo no toca el modelo. Si la característica nombrara sus activos, cada módulo publicado sería un cambio de este archivo, y el árbol pasaría a describir el estado del catálogo en una fecha. Un punto de variación, en cambio, sí es parte del modelo, y además ya declaraba en su campo `affects` qué archivos del producto toca: nombrar el punto alcanza para seguir el mapeo hasta el archivo.

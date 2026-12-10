@@ -88,9 +88,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-136 | El alcance del producto se declara antes de derivarlo, y el prompt nombra el formato que espera | Doc 5 | Revisada | — |
 | ADR-137 | Ante una discrepancia sobre la jerarquía del estándar, manda el portal y no el documento del marco | Doc 1 | Revisada | — |
 | ADR-138 | Una entrada del espacio de selección existe cuando sirve a un propósito escrito del proyecto | Doc 1 | Aceptada | — |
-| ADR-139 | El dato de una capacidad se transcribe del documento oficial de su Service Domain | Doc 1 | Revisada | — |
+| ADR-139 | El dato de una capacidad se transcribe del documento oficial de su Service Domain | Doc 1 | Revisada | **ADR-217**, **ADR-218** |
 | ADR-140 | El verbo y la ruta salen del action term; la forma de ruta es punto de variación | Doc 1 | Revisada | **ADR-154**, **ADR-155** |
-| ADR-141 | Los behavior qualifiers entran al espacio de selección como segundo nivel | Doc 1 | Aceptada | — |
+| ADR-141 | Los behavior qualifiers entran al espacio de selección como segundo nivel | Doc 1 | Revisada | **ADR-217**, **ADR-218** |
 | ADR-142 | Una operación de behavior qualifier produce superficie y andamio, nunca una entidad inventada | Doc 5 | Aceptada | — |
 | ADR-143 | Se admite declarar una capacidad fuera del catálogo, con la forma cerrada | Doc 1 | Revisada | — |
 | ADR-144 | El espacio de selección se presenta en lenguaje de negocio, con el nombre del estándar al lado | Doc 1 | Aceptada | **ADR-149** |
@@ -138,6 +138,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-214 | Realizar una capacidad no obliga a exponer sus operaciones | Doc 1 | Revisada | — |
 | ADR-215 | Una operación de andamio no guarda ni anuncia | Doc 1 | Revisada | — |
 | ADR-216 | Un subdominio alcanza lo suyo, y cruzar es trabajo del producto | Doc 1 | Revisada | — |
+| ADR-218 | La oferta de operaciones es de la línea y no de la entrada del espacio de selección | Doc 1 | Aceptada | — |
 
 ---
 
@@ -1455,7 +1456,7 @@ El criterio no es nuevo: es el que el doc 1 §5 ya había aplicado sin enunciarl
 
 ## ADR-139 · El dato de una capacidad se transcribe del documento oficial de su Service Domain
 
-**Estado:** Revisada · 2026-11-03 · Doc 1
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **revisada el 2026-12-10 por ADR-217 y ADR-218 en su alcance: la fuente sigue siendo el documento oficial del Service Domain, y lo que de él se transcribe son la definición de la capacidad y los nombres de sus subdivisiones, porque la superficie que un producto expone la decide el producto**
 
 **Contexto.** ADR-138 cerró P-06 dando por resuelto el acceso al dato del estándar, y el insumo de la transcripción declaraba un límite: las vistas del portal dan nombres y jerarquía, el detalle de cada Service Domain se arma con JavaScript y «hay que abrirla en un navegador». Bajo ese límite, la descripción, el control record y las operaciones de `Term Deposit` se habían escrito como paráfrasis de lo que se suponía que el estándar decía.
 
@@ -1524,7 +1525,7 @@ Las plantillas dejan de llevar el decorador escrito: el verbo, la ruta y el cód
 
 ## ADR-141 · Los behavior qualifiers entran al espacio de selección como segundo nivel
 
-**Estado:** Aceptada · 2026-11-03 · Doc 1
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **revisada el 2026-12-10 por ADR-217 y ADR-218 en su alcance: el segundo nivel del estándar se conserva por los nombres de las subdivisiones, y las operaciones que un producto expone sobre cada una se eligen entre los términos de acción que la línea deriva**
 
 **Contexto.** El estándar modela cada Service Domain en dos niveles: el control record y sus **behavior qualifiers**, que son subdivisiones de ese control record sobre las que publica operaciones propias. `Term Deposit` tiene diez —`Interest`, `Charge`, `Sweep`, `Deposit`, `DebitAndCredit`, `Payments`, `AmountBlock`, `IssuedDevice`, `Rollover`, `Booking`— con treinta operaciones entre todas. El espacio de selección conocía un solo nivel, y por eso `execute-interest-settlement` había terminado declarada donde no va (ADR-139).
 
@@ -3174,7 +3175,7 @@ comprobada rompiéndola con el import prohibido en su forma de alias.
 
 ## ADR-214 · Realizar una capacidad no obliga a exponer sus operaciones
 
-**Estado:** Revisada · 2026-12-10 · revisa el mínimo de la selección de operaciones
+**Estado:** Revisada · 2026-12-10 · revisa el mínimo de la selección de operaciones · **puesta en efecto el 2026-12-10 por ADR-218: la restricción del modelo y la cardinalidad de la característica declaraban al menos una, de modo que el camino de ninguna estaba cerrado**
 
 **Contexto.** El punto de variación de las operaciones exigía **al menos una** y ofrecía **todas**
 marcadas. El autor lo reportó al derivar: trae una capacidad del estándar y se lleva endpoints que
@@ -3287,6 +3288,66 @@ a ninguna capa, pasa. Más `check:push` en verde, los dos circuitos y el `verify
 plantillas.
 
 **Traza.** RF-03, RNF-03, ADR-205, ADR-213, Doc 1 §1 y §2, Doc 2 §6.
+
+## ADR-218 · La oferta de operaciones es de la línea y no de la entrada del espacio de selección
+
+**Estado:** Aceptada · 2026-12-10 · Doc 1 · **construye ADR-217 y revisa el alcance de ADR-139 y
+ADR-141**
+
+**Contexto.** ADR-217 reparte lo que el estándar aporta de una capacidad: identidad, frontera y
+nomenclatura. De ahí se sigue que la entrada del espacio de selección deja de enumerar operaciones
+en sus dos niveles, y queda la pregunta de dónde salen entonces las opciones de los dos puntos de
+variación de la etapa `Surface`.
+
+**La respuesta ya estaba construida y servía a un solo caso.** Para una capacidad declarada fuera
+del catálogo, el adaptador de la derivación ofrecía los cinco términos de acción que la línea
+deriva, con la razón escrita en su propio comentario: el estándar no publica esa capacidad, así que
+la oferta es lo que la línea sabe escribir. Lo que esta decisión hace es **borrar la distinción**:
+esa oferta pasa a ser la de toda capacidad.
+
+**Decisión.** La lista de operaciones derivables vive junto al resto de la nomenclatura, en
+`naming.ts`, con su identificador, su término de acción, si cambia estado y su descripción en
+lenguaje llano. El punto `operations` declara `line/derivable-operations` como origen y ofrece esos
+cinco. El punto `qualifierOperations` conserva su origen —`capability.behaviorQualifiers`— porque
+las subdivisiones sí son dato de la capacidad, y ofrece un término de acción sobre cada una.
+
+**El dato que lo hace barato.** `mutates` estaba medido constante por término en las cinco entradas,
+de modo que moverlo a la lista no pierde información. El `summary` de cada operación en el documento
+OpenAPI pasa a derivarse del término y del agregado, que es lo único que dependía del texto
+publicado por el estándar, y alcanzaba solo a las operaciones de subdivisión: las de control record
+ya derivaban su texto del término.
+
+**Qué comprueba lo que la entrada ya no puede decir.** La validación de artefactos rechaza una
+entrada que declare operaciones, en los dos niveles, y rechaza un punto cuyo origen el adaptador no
+sirva —comprobación que antes solo alcanzaba a los orígenes que terminan en `.json`, de modo que un
+origen inventado dejaba una pregunta sin opciones—. La derivación conserva su rechazo del término no
+derivable, que ahora cubre el archivo de entrada.
+
+**Y un hallazgo propio, de la clase que este proyecto ya registró.** ADR-214 puso `minItems` en 0
+ayer para que una capacidad pudiera realizarse sin exponer ninguna operación, y **dos declaraciones
+más decían lo contrario**: la restricción `at-least-one-operation` del modelo de variabilidad y la
+cardinalidad *una o más* de la característica en el árbol. Medido por ejecución, el camino estaba
+cerrado por las dos y ADR-214 no estaba en efecto; su verificación midió el rótulo de la pregunta y
+no el camino. Las dos quedan alineadas con ADR-214 —la restricción retirada y la característica
+declarada opcional con cualquier número— y lo cubre una prueba que deriva una capacidad sin
+operaciones.
+
+**Consecuencia.** El espacio de selección baja de 394 líneas de inventario a la identidad y los
+nombres. Las reglas del modelo pasan de siete a **seis** al retirarse la de obligatoriedad de
+operaciones. El árbol conserva sus once características y sus tres reglas entre ramas. Un producto
+derivado no cambia de forma: los identificadores de operación son los mismos, así que los dos
+circuitos derivan lo mismo con las mismas banderas.
+
+**Verificación (2026-12-10).** `check:push` en verde con código 0 y cero vulnerabilidades · **366
+pruebas** de la herramienta, con cuatro nuevas: la operación que el estándar no publica para esa
+capacidad, y la capacidad que no expone ninguna, con sus tres comprobaciones · las dos
+comprobaciones nuevas de la validación de artefactos **rotas a propósito** · los dos circuitos, con
+los cuatro productos de la generación y los **8 rechazos** de la composición · la herramienta
+ejecutada de verdad sobre `Savings Account` y sobre `Term Deposit` con dos operaciones de
+subdivisión.
+
+**Traza.** RF-01, RF-02, RF-05, ADR-139, ADR-141, ADR-200, ADR-214, ADR-217, Doc 1 §2, §7, §8, §10,
+§12, §13 y §14.
 
 ## Decisiones pendientes de esta fase
 

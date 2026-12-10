@@ -33,7 +33,7 @@
 <circle cx="176" cy="334" r="5.5" fill="#323232"/>
 <rect x="256" y="376" width="464" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="488" y="398" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operaciones de la capacidad</text>
-<text x="488" y="418" font-size="13" fill="#323232" text-anchor="middle">obligatoria · una o más · al derivar</text>
+<text x="488" y="418" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al derivar</text>
 <circle cx="248" cy="402" r="5.5" fill="#323232"/>
 <rect x="256" y="444" width="464" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="488" y="466" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operaciones de las subdivisiones</text>

@@ -5,11 +5,14 @@ que el contexto de aplicación necesita: de dónde sale cada dato, con qué se v
 
 **Lo que este insumo ya no dice.** Afirmaba que el detalle de cada Service Domain no se puede traer con
 una herramienta de lectura de páginas y que por eso la descripción, el control record y las operaciones
-son trabajo manual. La fuente que faltaba apareció después: el **documento OpenAPI publicado de cada
-Service Domain**, que trae los tres campos y además los **behavior qualifiers**, el segundo nivel del
-estándar. El documento oficial es hoy la única fuente admisible, y el segundo nivel ya está modelado.
-`Term Deposit` está transcrito así; las otras cuatro entradas siguen parafraseadas. La forma vigente de
-una entrada está en el doc 1 §7 de esta fase, transcrita del archivo real.
+son trabajo manual. Dos cosas cambiaron después. La fuente apareció: el **documento OpenAPI publicado
+de cada Service Domain**, que es su Semantic API, y es hoy la única fuente admisible de la definición
+de una capacidad y de los nombres de sus **behavior qualifiers**. Y el alcance se achicó: **una entrada
+no transcribe operaciones**, porque el estándar nombra una capacidad y la superficie que un producto
+expone la decide el producto, entre los cinco términos de acción que la línea deriva. `Term Deposit`
+tiene su definición transcrita así y sus diez subdivisiones nombradas; las otras cuatro entradas siguen
+parafraseadas y sin subdivisiones. La forma vigente de una entrada está en el doc 1 §7 de esta fase,
+transcrita del archivo real.
 
 **Lo que sigue vigente:** el método de extracción, la regla de que ante una discrepancia sobre la
 jerarquía manda el documento oficial, y el límite de los cinco action terms derivables.
@@ -58,7 +61,7 @@ insumo.
 
 ## Qué falta por entrada
 
-El esquema exige siete campos, y de los Service Domains del subconjunto solo se conoce el nombre.
+El esquema exige ocho campos, y de los Service Domains del subconjunto solo se conoce el nombre. Los dos de lenguaje llano, `plainName` y `plainDescription`, son redacción propia de la línea y no se consultan en el portal.
 
 | Campo | De dónde sale | Estado |
 | :-- | :-- | :-- |
@@ -68,26 +71,26 @@ El esquema exige siete campos, y de los Service Domains del subconjunto solo se 
 | `description` | Portal: el propósito del Service Domain, en lenguaje de negocio | **Falta** |
 | `controlRecord` | Portal: la entidad de información que el Service Domain gobierna | **Falta** |
 | `suggestedAggregate` | Se escribe del `serviceDomain` en PascalCase, sin espacios | Se deriva, pero conviene revisarlo cuando el nombre es largo |
-| `operations` | Portal: las service operations del Service Domain, con su action term | **Falta** |
+| `behaviorQualifiers` | Documento oficial: los nombres de las partes en que divide su control record | **Falta**, y una entrada se deriva sin ellos |
 
 **Qué da el portal y qué no, comprobado el 2026-11-02.** Las vistas del Service Landscape
 —`view_54081`, `view_54486` y `view_54054`— dan **solo nombres y la jerarquía**: ninguna trae
-descripción, control record ni operaciones. Ese detalle vive en la página de cada Service Domain
+descripción, control record ni subdivisiones. Ese detalle vive en la página de cada Service Domain
 (`servicelandscape-14-0-0/object_NN.html?object=<id>`), que se arma con JavaScript, así que no se
 puede traer con una herramienta de lectura de páginas: **hay que abrirla en un navegador**. Tampoco
-se encontró un export público de v14.0 con control records y operaciones. Por eso los tres campos de
-arriba son trabajo manual y no se pueden inferir: inferirlos es inventar contenido del estándar.
+se encontró un export público de v14.0 con control records. Por eso los campos marcados arriba son
+trabajo manual y no se pueden inferir: inferirlos es inventar contenido del estándar.
 
-## El límite que acota qué operaciones transcribir
+## El límite que acota qué operaciones ofrece la línea
 
-El esquema admite nueve action terms —`Initiate`, `Update`, `Retrieve`, `Execute`, `Request`,
-`Control`, `Exchange`, `Notify`, `Evaluate`—, y **esta release deriva cinco**: `Initiate`, `Update`,
-`Retrieve`, `Execute` y `Control`. Una operación declarada con uno de los otros cuatro queda
-ofrecida en el espacio de selección y la derivación la rechaza al elegirla.
+De los diecisiete action terms que el estándar normaliza, **esta release deriva cinco**: `Initiate`,
+`Update`, `Retrieve`, `Execute` y `Control`. Son los cinco que la pregunta de operaciones ofrece, los
+mismos para toda capacidad, y son los que tienen plantilla.
 
-**Consecuencia para la transcripción.** Por ahora se transcriben solo operaciones con los cinco
-términos derivables. Las demás se dejan fuera y se anotan, de modo que ampliar la derivación sea un
-trabajo con su lista ya hecha y no una búsqueda de nuevo en el portal.
+**Consecuencia para la transcripción.** Ninguna: una entrada no lleva operaciones, así que ampliar el
+juego de términos derivables no obliga a volver al portal por ningún dato. Lo que una capacidad usa en
+su propia superficie publicada queda anotado donde se la transcriba, como dato del estándar y no como
+contenido del espacio de selección.
 
 ## Forma de una entrada
 
@@ -99,24 +102,19 @@ Tomada del archivo real, que es la referencia que no se desalinea:
   "businessDomain": "Loans and Deposits",
   "serviceDomain": "Term Deposit",
   "description": "Handles the opening and servicing of term deposits, including the master agreements that set the standard conditions with the customer.",
-  "controlRecord": "Term Deposit Arrangement",
+  "controlRecord": "Term Deposit Facility",
   "suggestedAggregate": "TermDeposit",
-  "operations": [
-    { "id": "initiate", "actionTerm": "Initiate", "name": "Initiate Term Deposit", "mutates": true },
-    { "id": "retrieve", "actionTerm": "Retrieve", "name": "Retrieve Term Deposit", "mutates": false }
-  ]
+  "behaviorQualifiers": [{ "name": "Interest", "plainName": "Interest earned" }]
 }
 ```
 
 Reglas de forma que el esquema o el script de validación hacen cumplir:
 
 - Todo el contenido en inglés, con los términos del estándar tal como el estándar los publica.
-- `id` en kebab-case y único dentro de su Service Domain. Cuando la operación no lleva calificador,
-  el `id` es el action term en minúscula (`initiate`); cuando lo lleva, es el término más el
-  calificador (`execute-interest-settlement`).
-- `mutates` dice si la operación cambia el estado del control record. Decide si el producto publica
-  un evento de dominio para esa operación.
+- `name` de una subdivisión en PascalCase y único dentro de su Service Domain, porque nombra el
+  segmento de ruta y el calificador de toda operación derivada sobre ella.
 - `serviceDomain` tiene que ser único en todo el archivo.
+- Una entrada que declare operaciones se rechaza: la superficie es del producto.
 
 ## Cómo se comprueba
 
