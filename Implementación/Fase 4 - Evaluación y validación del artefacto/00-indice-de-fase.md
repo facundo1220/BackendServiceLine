@@ -54,7 +54,7 @@ Carpeta: `Documentos/`
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Línea base de proyectos existentes | Cuánto cuesta hoy, sin la herramienta, llevar un proyecto nuevo hasta que corre y queda desplegable; la definición operacional con que se mide el otro lado; el inventario de tareas con sus tres cubetas; y sus límites declarados | `01-linea-base-de-proyectos-existentes.md` | hecho |
-| 2 | Participantes y diseño de la evaluación | Los cuatro `PE-xx` con su distancia respecto del artefacto, qué sostiene cada participación y qué la sesga; y **el instrumento completo** con el plan de las tres llamadas: qué se le pide a cada uno, qué se cronometra, qué cuenta como evidencia, qué superficie usa la sesión y qué se hace si la tercera llamada no ocurre. Es la actividad 1 del anteproyecto, y **está escrito antes de la primera llamada** | `02-participantes-y-diseno-de-la-evaluacion.md` | hecho |
+| 2 | Participantes y diseño de la evaluación | Los cuatro `PE-xx` con su distancia respecto del artefacto, qué sostiene cada participación y qué la sesga; y **el instrumento completo** con el plan de las tres llamadas, **una por participante y a solas con el autor**: qué se le pide a cada uno, qué se cronometra, qué cuenta como evidencia, qué superficie usa la sesión y qué se hace si la llamada del desarrollador interno no ocurre. Es la actividad 1 del anteproyecto, y **está escrito antes de la primera llamada** | `02-participantes-y-diseno-de-la-evaluacion.md` | hecho |
 
 **Por qué la línea base es el documento 1 de esta fase y no de la Fase 1.** Es evidencia del problema, no
 materia prima de la especificación ni una regla del marco, y es la referencia contra la que esta fase compara:
@@ -143,7 +143,7 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
 | **Construir** | La fase evalúa. Si encuentra un defecto, lo registra como hallazgo con su severidad; corregirlo es otra ronda, con su ADR en el log de la fase cuyo artefacto toca, y esta fase declara que midió la versión anterior. Corregir y volver a medir en silencio convertiría la evaluación en una demostración |
 | **Reabrir las fases 2 y 3** | Sus documentos de trazabilidad están cerrados. Esta fase los cita |
 | **Medir construcción** | Que los 22 requerimientos estén construidos lo mide el seguimiento de mejoras, que es anterior a la evaluación. Esta fase mide **uso** |
-| **Adopción en el tiempo** | Tres llamadas de una hora no la miden. Es lo que el caso de estudio habría dado, y queda declarado como límite |
+| **Adopción en el tiempo** | Tres llamadas en sesión no la miden. Es lo que el caso de estudio habría dado, y queda declarado como límite |
 | **La narración en la tesis** | Se escribe al cerrar la fase, en `src/6-evaluacion-validacion.tex` |
 | **Publicar** | Es del autor. La evaluación corre sobre lo que el feed sirve el día de cada llamada, y el doc 3 declara qué versión fue |
 

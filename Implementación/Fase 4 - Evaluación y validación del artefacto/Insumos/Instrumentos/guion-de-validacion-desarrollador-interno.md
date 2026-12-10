@@ -1,6 +1,6 @@
 # Guion de validación con el desarrollador interno
 
-Sesión de una hora, con la misma forma que las entrevistas de agosto de 2026: preguntas abiertas, la herramienta en sus manos y un conjunto reducido de preguntas cerradas al cierre. Las cerradas son las de agosto, así que esa respuesta es el antes y la de esta sesión el después.
+Sesión de noventa minutos, a solas con el autor y con la misma forma que las entrevistas de agosto de 2026: preguntas abiertas, la herramienta en sus manos y un conjunto reducido de preguntas cerradas al cierre. Las cerradas son las de agosto, así que esa respuesta es el antes y la de esta sesión el después. Es la sesión que mide los tres criterios del objetivo 4, y la única donde el participante teclea.
 
 **Introduccion**
 

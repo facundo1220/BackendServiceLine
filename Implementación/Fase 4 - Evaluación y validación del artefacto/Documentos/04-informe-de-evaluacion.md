@@ -23,7 +23,7 @@ Se dice primero, porque condiciona todo lo que sigue.
 | Qué se evaluó | La línea de producto: la herramienta, el activo base y los dos módulos del catálogo, instalados del feed |
 | Versiones | *(pendiente)* |
 | Quiénes participaron | Cuatro `PE-xx`, caracterizados en el doc 2 §2: el autor, el desarrollador interno, el líder técnico con mirada de negocio y el desarrollador externo autor de la rúbrica |
-| Cómo | Tres llamadas de una hora, conversadas, con instrumento escrito al cierre, más una sesión de uso con las manos |
+| Cómo | Tres llamadas separadas, una por participante y a solas con el autor, conversadas y con instrumento escrito al cierre. La del desarrollador interno tiene la herramienta en sus manos y dura noventa minutos |
 | Qué **no** fue | El caso de estudio del laboratorio que el anteproyecto comprometía. El doc 2 declara por qué y qué se perdió con eso |
 
 ## 2. Los tres criterios del objetivo 4
@@ -128,7 +128,7 @@ Se responde contra lo que la Fase 1 documentó, no contra lo que el artefacto ha
 
 ## 9. Límites de este informe
 
-- **Tres llamadas de una hora no miden adopción.** Miden uso informado, en sesión.
+- **Tres llamadas en sesión no miden adopción.** Miden uso informado, una vez y con acompañamiento.
 - **Una persona por rol.** Ningún dato admite generalización.
 - **El autor construyó, condujo y escribe.** Lo que lo contiene está en el doc 2 —qué sesga cada
   participación, y el instrumento escrito e individual—, no en la buena voluntad de quien redacta.

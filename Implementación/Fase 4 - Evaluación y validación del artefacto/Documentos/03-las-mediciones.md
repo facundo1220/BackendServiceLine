@@ -28,10 +28,10 @@ Lo marcado *(pendiente)* se completa con el insumo de las llamadas. **Todo lo de
 | Instalada desde | *(pendiente: feed de la organización, o ruta local)* |
 | Quién ejecutó | *(pendiente)* |
 | Entorno | *(pendiente: equipo del participante, dentro o fuera de la organización)* |
-| Fecha de la medición | *(pendiente de la llamada 3)* |
+| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
 
 **Cuál de las tres formas ocurrió.** El diseño admite tres y valen distinto, así que se declara acá, en la
-primera línea de la medición y no al final: `PE-03` ejecuta observado en la llamada 3, que es la forma
+primera línea de la medición y no al final: `PE-03` ejecuta observado en su propia llamada, que es la forma
 prevista; `PE-03` ejecuta por su cuenta con la hoja de pasos, que pierde la observación de dónde se trabó; o el
 autor ejecuta y `PE-03` valida y estima, que es la más débil porque mide el artefacto en manos de quien lo
 construyó.
@@ -149,7 +149,7 @@ ejecución, más una declaración del participante.
 | Comprobación 2, el registro lo declara | *(pendiente)* |
 | Comprobación 3, el dato sobrevive al reinicio | *(pendiente)* |
 | Comprobación 4, era lo que esperaba | *(pendiente)* |
-| Fecha de la medición | *(pendiente de la llamada 3)* |
+| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
 
 ### 2.4 La actualización
 
@@ -239,7 +239,7 @@ inicio, y el propio artefacto se declara un habilitador técnico: la línea prod
 | Quién la escribió | *(pendiente)* |
 | Minutos hasta verla responder | *(pendiente)* |
 | Las cinco condiciones de la §3.1 | *(pendiente, una por una)* |
-| Fecha de la medición | *(pendiente de la llamada 3)* |
+| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
 
 ### 3.3 Qué entregó el andamio y qué hubo que escribir
 
@@ -286,7 +286,7 @@ Declararlo es lo que hace legítima la comparación. El evaluador de octubre no 
 
 | Qué | Primera aplicación | Segunda aplicación |
 | :---- | :---- | :---- |
-| Fecha | 2026-10-28 | *(pendiente de la llamada 2)* |
+| Fecha | 2026-10-28 | *(pendiente de la llamada del desarrollador externo)* |
 | Versión de la herramienta en el feed | `0.2.1`, publicada el 2026-10-21 | *(pendiente)* |
 | Versión de la plantilla | `0.1.0` | *(pendiente)* |
 | Plantillas en el catálogo | Una | **Dos**: la hexagonal —que es la de la primera aplicación, renombrada— y la de Azure Functions |
