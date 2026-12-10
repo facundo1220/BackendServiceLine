@@ -54,9 +54,9 @@ conjunto de productos, y la Fase 1 lo identificó como el **custodio natural del
 tiene titular. Conoce lo técnico, pero su lente es de producto.
 **Distancia.** Mirada de negocio.
 
-**Qué hace en la evaluación.** Participa en la primera llamada y **no usa la herramienta**: observa la
-demostración, reacciona, pregunta y recomienda. Al cierre completa el instrumento escrito y responde, con sus
-palabras, qué es esto, hasta dónde llega y qué le falta.
+**Qué hace en la evaluación.** Tiene **su propia llamada**, a solas con el autor, y **no usa la herramienta**:
+observa la demostración, reacciona, pregunta y recomienda. Al cierre completa el instrumento escrito y
+responde, con sus palabras, qué es esto, hasta dónde llega y qué le falta.
 
 **Qué sostiene su participación.**
 
@@ -80,9 +80,9 @@ andamio, porque no escribe el código.
 solución quiere reemplazar**, y quien usaría la herramienta en el día a día.
 **Distancia.** Usuario del contexto.
 
-**Qué hace en la evaluación.** Participa en la primera llamada con `PE-02`, y en la tercera, **solo y con las
-manos**: instala la herramienta desde el feed, deriva un proyecto, incorpora un módulo del catálogo y escribe
-la primera operación de negocio sobre lo derivado. Al cierre completa el instrumento.
+**Qué hace en la evaluación.** Tiene **su propia llamada**, a solas con el autor y **con las manos**: instala
+la herramienta desde el feed, deriva un proyecto, incorpora un módulo del catálogo y escribe la primera
+operación de negocio sobre lo derivado. Al cierre completa el instrumento.
 
 **Qué sostiene su participación.** **Los tres criterios del objetivo específico 4.** Es el único participante
 cuya ejecución los mide:
@@ -111,9 +111,9 @@ sobre la versión `0.2.1` de la herramienta. Ese informe gobernó dos rondas de 
 trabajo.
 **Distancia.** Par técnico externo.
 
-**Qué hace en la evaluación.** Participa en la segunda llamada: usa la herramienta, conversa y **vuelve a
-aplicar su propia rúbrica** sobre la versión publicada. Al cierre completa el instrumento y declara cómo la
-percibe hoy.
+**Qué hace en la evaluación.** Tiene **su propia llamada**, a solas con el autor: usa la herramienta, conversa
+y **vuelve a aplicar su propia rúbrica** sobre la versión publicada. Al cierre completa el instrumento y
+declara cómo la percibe hoy.
 
 **Qué sostiene su participación.**
 
@@ -226,27 +226,36 @@ Core Tools. Queda declarado como límite del informe y como trabajo futuro.
 
 ## 9. Las tres llamadas
 
-Una hora cada una. Conversadas, no guionadas: el autor introduce la herramienta, muestra la instalación, el uso
-y el mantenimiento, y se habla abiertamente. El rigor no está en el guion, está en el instrumento del cierre.
+**Una llamada por participante, cada una a solas con el autor.** Cada uno evalúa desde su propia perspectiva, y
+las tres perspectivas se recogen por separado: el desarrollador interno mide el uso con las manos, el
+desarrollador externo vuelve a aplicar su rúbrica, y el líder técnico aporta la mirada de negocio sobre lo que
+observa. El autor conduce las tres, introduce la herramienta, muestra lo que cada sesión necesita y cronometra
+lo que haya que cronometrar.
 
-### 9.1 Llamada 1 · `PE-03` desarrollador interno y `PE-02` líder técnico
+Conversadas, no guionadas. El rigor no está en el guion, está en el instrumento del cierre, y una hoja de
+conducción por participante vive en `Insumos/Instrumentos/`.
+
+**Por qué una llamada por persona.** Una sesión compartida hace que la respuesta del primero sea el marco en
+que el segundo escucha la pregunta, y con roles de distancia distinta el efecto es asimétrico: el líder técnico
+mide la claridad de lo que ve, y lo que ve incluiría las reacciones del desarrollador que trabaja a su lado.
+Separarlas cuesta una sesión más de agenda y es lo que hace que cada dato tenga una sola fuente.
+
+### 9.1 Llamada del desarrollador interno · `PE-03`, solo y con las manos
+
+Es la llamada que mide el objetivo 4, y la más larga: **unos noventa minutos**. No es una demostración, el
+participante teclea. **Él es el primero que recorre la herramienta**, así que lo que descubre lo descubre
+usándola: ver antes el camino hecho convertiría la medición de usabilidad en una copia de lo que acaba de
+mirar.
 
 | Tramo | Qué ocurre |
 | :---- | :---- |
-| 5 min | Para qué es la sesión, que se registra, qué se publica y qué no. Consentimiento |
-| 10 min | Qué es la línea: qué produce la herramienta y qué **no** produce. Se dice explícitamente que es un habilitador técnico y no un producto de negocio terminado |
-| 20 min | Demostración de punta a punta: instalación, **la lista de plantillas para que vea que el almacén es plural**, derivación de un proyecto con la plantilla hexagonal, lo que queda escrito, cómo se incorpora un módulo, cómo se actualiza y cómo se quita |
-| 20 min | Conversación abierta. Se deja hablar; lo que el participante trae sin que se le pregunte es el dato más valioso |
-| 5 min | Cierre y entrega del instrumento, que **cada uno completa por separado y en escrito**, no durante la llamada |
+| 10 min | Para qué es la sesión, que se registra, qué se publica y qué no. Consentimiento. Y qué es la línea en dos frases: un habilitador técnico que escribe la estructura de un servicio, no la lógica de negocio |
+| 10 min | Cómo se arranca un proyecto hoy, con sus palabras y antes de tocar la herramienta. Es el contraste directo con su propio dato de agosto |
+| 55 min | La herramienta en sus manos, cronometrada paso por paso |
+| 10 min | Conversación abierta sobre lo que acaba de hacer: qué dio por supuesto que estaría hecho, qué tuvo que buscar y qué no supo resolver |
+| 5 min | Cierre y entrega del instrumento, que completa **por separado y en escrito**, no durante la llamada |
 
-### 9.2 Llamada 2 · `PE-04` desarrollador externo
-
-Misma estructura, con dos diferencias: usa la herramienta durante la llamada, y en el instrumento se le agrega
-**la rúbrica de nueve criterios que él escribió** el 2026-10-28, para que la responda de nuevo.
-
-### 9.3 Llamada 3 · `PE-03`, solo y con las manos
-
-Es la llamada que mide el objetivo 4. No es una demostración: el participante teclea.
+Los pasos del tramo con las manos:
 
 | # | Paso | Qué se cronometra |
 | :-- | :---- | :---- |
@@ -255,12 +264,34 @@ Es la llamada que mide el objetivo 4. No es una demostración: el participante t
 | 3 | Levanta el proyecto y comprueba que responde: sondas, documento OpenAPI y la página de documentación | Minutos hasta la primera respuesta correcta |
 | 4 | Incorpora un módulo del catálogo | Minutos, y si el producto siguió arrancando |
 | 5 | Reinicia y comprueba que el dato sobrevive | Sí o no |
-| 6 | Pasa el producto por el analizador estático de la organización | Si pasó sin adaptación previa, que es el criterio textual de **RNF-03** |
-| 7 | Escribe la primera operación de negocio sobre lo derivado | Minutos, y qué le faltó para empezar |
-| 8 | Estima las seis tareas que la herramienta no cubre | Su estimación, en sus unidades |
+| 6 | Escribe la primera operación de negocio sobre lo derivado | Minutos, y qué le faltó para empezar |
 
-**Si la llamada 3 no ocurre**, los reemplazos quedan decididos de antemano, en este orden, y hay que declarar
-cuál se usó:
+**Dos cosas las reporta después de la sesión**, porque las dos dependen de recursos de la organización y de su
+propio criterio, y ninguna gana por hacerse con el cronómetro corriendo: pasar el producto por **el analizador
+estático de la organización** sin adaptarlo antes, que es el criterio textual de **RNF-03**, y **estimar las
+seis tareas que la herramienta no cubre**, en sus unidades. El paso 6 también admite terminarse así si la hora
+y media se agota, declarando cuánto llevaba hecho al cerrar la llamada.
+
+### 9.2 Llamada del desarrollador externo · `PE-04`
+
+Una hora. Usa la herramienta durante la llamada, con la misma apertura y la misma conversación abierta, y en el
+instrumento se le agrega **la rúbrica de nueve criterios que él escribió** el 2026-10-28, para que la responda
+de nuevo.
+
+### 9.3 Llamada del líder técnico · `PE-02`
+
+Una hora, y la única donde la herramienta la maneja el autor: lo que se mide es qué entiende quien mira.
+
+| Tramo | Qué ocurre |
+| :---- | :---- |
+| 5 min | Para qué es la sesión, que se registra, qué se publica y qué no. Consentimiento |
+| 10 min | Qué es la línea: qué produce la herramienta y hasta dónde llega. Se dice explícitamente que es un habilitador técnico y no un producto de negocio terminado |
+| 20 min | Demostración de punta a punta: instalación, **la lista de plantillas para que vea que el almacén es plural**, derivación de un proyecto con la plantilla hexagonal, lo que queda escrito, cómo se incorpora un módulo, cómo se actualiza y cómo se quita |
+| 20 min | Conversación abierta. Se deja hablar; lo que el participante trae sin que se le pregunte es el dato más valioso. Acá aparecen la adoptabilidad y el gobierno del catálogo, que es su función natural |
+| 5 min | Cierre y entrega del instrumento, con su pregunta de respuesta libre, que completa **por separado y en escrito** |
+
+**Si la llamada del desarrollador interno no ocurre**, los reemplazos quedan decididos de antemano, en este
+orden, y hay que declarar cuál se usó:
 
 1. **La misma tarea, asincrónica.** Se le entrega a `PE-03` la hoja de pasos y reporta sus tiempos. Se pierde
    la observación de dónde se trabó, que es lo más valioso.
@@ -336,7 +367,7 @@ Un criterio no se declara cumplido por una impresión favorable.
 
 | Criterio | Evidencia suficiente |
 | :---- | :---- |
-| **Tiempo de generación** | El cronómetro de la llamada 3, paso por paso, más la estimación de `PE-03` para las seis tareas no cubiertas. Se reporta en minutos para lo cubierto y en horas-persona para el total, contra la banda de la línea base |
+| **Tiempo de generación** | El cronómetro de la llamada del desarrollador interno, paso por paso, más la estimación de `PE-03` para las seis tareas no cubiertas. Se reporta en minutos para lo cubierto y en horas-persona para el total, contra la banda de la línea base |
 | **Correcta incorporación de un módulo** | Tres hechos comprobados en ejecución: el producto sigue arrancando, su registro declara el módulo y su versión, y el dato sobrevive al reinicio. Más la declaración de `PE-03` de si el resultado fue lo que esperaba. **RF-16** se evalúa aparte: si `PE-02` considera que el procedimiento de incorporación al catálogo le alcanza para ejercer el gobierno |
 | **Inicio de lógica de negocio** | La operación escrita por `PE-03`, corriendo, con su prueba. Y la lista de lo que tuvo que resolver él y esperaba encontrar hecho |
 | **RNF-03** | El producto generado pasa por el analizador de la organización **sin adaptación previa**. Si hubo que adaptarlo, se declara qué y el criterio se reporta como no cumplido |
@@ -347,11 +378,11 @@ Un criterio no se declara cumplido por una impresión favorable.
 
 | Amenaza | Qué la contiene |
 | :---- | :---- |
-| En la llamada 1 un participante ancla al otro | El instrumento se completa por separado, en escrito y después de la llamada |
+| Dos participantes del mismo equipo comparten entre sesiones lo que vieron | Cada uno tiene su propia llamada y completa su instrumento en escrito al cerrarla, antes de que ocurra la siguiente. El orden de las tres se declara en la medición, con su fecha |
 | El autor conduce y condiciona | Se registra como observación de método en cada entrada de la bitácora. El autor no responde ningún ítem del instrumento |
 | Cortesía hacia el autor | El instrumento es escrito e individual, y la tercera pregunta abierta obliga a nombrar un cambio: no admite «está todo bien» |
 | Los participantes no son ingenuos | Declarado participante por participante en la §2. Es el costo de que sean los mismos informantes de la Fase 1, que es lo mismo que hace válido el antes/después |
-| Una hora alcanza para ver, no para usar | Por eso existe la llamada 3, y por eso es la que carga el objetivo |
+| Una hora alcanza para ver, no para usar | Por eso la llamada del desarrollador interno dura noventa minutos y tiene la herramienta en sus manos: es la que carga el objetivo |
 | El artefacto se evalúa en una versión y se corrige después | La medición declara qué versión servía el feed el día de cada llamada. Corregir es otra ronda, no parte de esta medición |
 
 ## 13. Qué no se mide, y por qué
