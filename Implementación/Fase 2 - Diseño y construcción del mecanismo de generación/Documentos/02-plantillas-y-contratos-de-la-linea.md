@@ -131,9 +131,9 @@ Un módulo debe poder servir a más de un producto, y para eso alguien tiene que
 
 El **contract package** es ese artefacto neutral: un core asset que contiene las declaraciones de los puertos técnicos de la línea, del que dependen tanto los productos como los módulos, y del que ninguno de los dos depende del otro.
 
-**La propiedad que lo hace viable.** La dependencia de un producto hacia él es exclusivamente de tipos, y una importación de tipos se elimina durante la compilación. El producto declara el contrato y en ejecución no existe referencia alguna a él. Sin esa propiedad el contract package sería una dependencia real y la solución perdería la mitad de su valor.
+**La propiedad que lo hace viable.** El contrato es una dependencia de ejecución del producto, porque cada puerto exporta un símbolo y un símbolo existe en ejecución. Lo que lo vuelve inocuo es **lo que contiene**: declaraciones de tipo y símbolos, sin una línea que ejecute nada y sin una sola dependencia propia. Instalarlo no arrastra nada, no puede fallar al arrancar y no da a nadie una razón para importarlo fuera del punto de composición y de las firmas.
 
-**Regla de contenido.** No contiene implementación ni código ejecutable: únicamente declaraciones de tipo. La regla no es «solo interfaces», porque una interfaz necesita tipos para sus parámetros y retornos; es la ausencia de todo lo que sobreviva a la compilación.
+**Regla de contenido.** No contiene implementación ni lógica: únicamente declaraciones de tipo y el símbolo con que se identifica cada puerto. La regla no es «solo interfaces», porque una interfaz necesita tipos para sus parámetros y retornos, y porque el símbolo **tiene** que sobrevivir a la compilación para que el contenedor pueda pedir por él.
 
 **Datos específicos del producto.** Cuando un puerto opera sobre datos que pertenecen al dominio de un producto, el puerto se declara genérico y el producto aporta el tipo. Así el contrato nunca conoce el dominio de ningún producto, y el producto nunca depende del módulo.
 

@@ -41,12 +41,12 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-002 | Alcance declarado de la familia de productos | MR-01 | Revisada | **ADR-191**, **ADR-204** |
 | ADR-003 | Correspondencia entre fases y ciclo domain/application engineering | MR-01 | Aceptada | — |
 | ADR-004 | Un proyecto generado equivale a un bounded context | MR-02 | Revisada | **ADR-205** |
-| ADR-005 | TypeScript como lenguaje del marco y de los artefactos | MR-01 | Aceptada | — |
+| ADR-005 | TypeScript como lenguaje del marco y de los artefactos | MR-01 | Revisada | **ADR-213** |
 | ADR-006 | BIAN gobierna el dominio del proyecto, no el catálogo de módulos | MR-02 | Aceptada | — |
 | ADR-007 | Exclusión razonada de ISO 20022 | MR-02 | Aceptada | — |
 | ADR-008 | Marco tecnológicamente neutral respecto del framework destino | MR-02 | Aceptada | — |
 | ADR-009 | Entrega híbrida de módulos: paquete más wiring generado | MR-04 | Aceptada | — |
-| ADR-010 | Contract package como propietario de los technical ports | MR-04 | Aceptada | — |
+| ADR-010 | Contract package como propietario de los technical ports | MR-04 | Revisada | **ADR-213** |
 | ADR-011 | Dos clases de port: domain ports y technical ports | MR-04 | Revisada | — |
 | ADR-012 | Escala de adaptación de tres niveles | MR-05 | Revisada | — |
 | ADR-013 | Definición operativa de cambio incompatible | MR-05 | Revisada | — |
@@ -65,7 +65,7 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-026 | Criterio de alcance del marco | Transversal | Aceptada | — |
 | ADR-027 | Mecanismo de evolución del marco | MR-01 | Aceptada | — |
 | ADR-028 | Contract package organizado en submódulos por capacidad | MR-04 | Aceptada | — |
-| ADR-029 | El contract package contiene únicamente declaraciones de tipo | MR-04 | Aceptada | — |
+| ADR-029 | El contract package contiene únicamente declaraciones de tipo | MR-04 | Revisada | **ADR-213** |
 | ADR-030 | Criterio de clasificación de puertos por su firma | MR-04 | Aceptada | — |
 | ADR-031 | Condiciones de validez de un módulo | MR-04 | Aceptada | — |
 | ADR-032 | Reglas de composición de módulos | MR-04 | Aceptada | — |
@@ -83,6 +83,7 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-203 | La caracterización de los proyectos existentes se funda en la plantilla de la que descienden | Bloque A / MR-01 | Aceptada | — |
 | ADR-204 | El alcance declara el entorno del producto por sus cinco clases y por el borde donde vive | MR-01 | Revisada | — |
 | ADR-205 | Un producto es un bounded context que realiza una o más capacidades del estándar | MR-02 | Revisada | — |
+| ADR-213 | El contrato es una dependencia de ejecución, y lo que lo vuelve inocuo es lo que contiene | MR-04 | Aceptada | — |
 
 La numeración del proyecto es global continua y cada decisión va al log de la fase cuyo artefacto toca. ADR-165
 se escribe aquí, fuera del rango ADR-001..041 de esta fase, porque el artefacto que decide es el documento 7
@@ -174,7 +175,7 @@ de su Bloque A.
 
 **Decisión.** Los core assets y el mecanismo de derivación se construyen sobre Node.js y TypeScript, conforme al alcance declarado en la especificación de requerimientos.
 
-**Por qué.** Los contratos de integración se declaran como interfaces y tipos. Una importación exclusivamente de tipos se elimina en compilación, de modo que el dominio del producto derivado no adquiere dependencia en tiempo de ejecución hacia el contract package. El desacoplamiento arquitectónico pasa a ser verificable por el compilador en lugar de ser una convención documentada.
+**Por qué.** Los contratos de integración se declaran como interfaces y tipos. Una importación exclusivamente de tipos se elimina en compilación, de modo que el dominio del producto derivado no adquiere dependencia en tiempo de ejecución hacia el contract package. El desacoplamiento arquitectónico pasa a ser verificable por el compilador en lugar de ser una convención documentada. *(Revisado en ADR-213 el 2026-12-09: cada puerto exporta además un símbolo, que sobrevive a la compilación, así que el contrato es dependencia de ejecución. Este argumento cae; los demás de esta decisión se conservan.)*
 
 **Consecuencia.** ADR-010 y ADR-022 se apoyan en esta propiedad. El RNF-03 puede satisfacerse con el análisis estático estándar del ecosistema.
 
@@ -262,7 +263,7 @@ de su Bloque A.
 
 **Decisión.** Se introduce un *contract package* que contiene exclusivamente interfaces y tipos, sin implementación. El proyecto derivado depende de él y el módulo también; ninguno depende del otro. El contract package se define en el marco y se construye como parte del mecanismo en la Fase 2.
 
-**Por qué.** Invierte la dependencia en ambos sentidos hacia un artefacto neutral. En TypeScript (ADR-005) la dependencia del proyecto hacia el contract package es exclusivamente de tipos y desaparece en compilación, por lo que no existe acoplamiento en ejecución.
+**Por qué.** Invierte la dependencia en ambos sentidos hacia un artefacto neutral. En TypeScript (ADR-005) la dependencia del proyecto hacia el contract package es exclusivamente de tipos y desaparece en compilación, por lo que no existe acoplamiento en ejecución. *(Revisado en ADR-213 el 2026-12-09: el contrato es dependencia de ejecución. La inversión de dependencia, que es lo que esta decisión busca, no dependía de esa propiedad.)*
 
 **Consecuencia.** El contract package se versiona de forma independiente de los módulos. Un cambio en él es un cambio de contrato y se rige por ADR-013. Un módulo declara qué versión de contrato implementa. La regla de dependencia de ADR-022 admite el contract package como destino permitido desde la capa de aplicación.
 
@@ -587,7 +588,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Decisión.** El contract package no contiene implementación ni código ejecutable: contiene únicamente declaraciones de tipo.
 
-**Precisión de la regla.** La regla no es "solo interfaces", porque una interfaz necesita tipos para sus parámetros y retornos. Es la ausencia de todo lo que sobreviva a la compilación, que es lo que preserva la propiedad de ADR-005.
+**Precisión de la regla.** La regla no es "solo interfaces", porque una interfaz necesita tipos para sus parámetros y retornos. Es la ausencia de todo lo que sobreviva a la compilación, que es lo que preserva la propiedad de ADR-005. *(Revisado en ADR-213 el 2026-12-09: la regla pasa a admitir el símbolo de cada puerto, que tiene que sobrevivir para que el contenedor pueda pedir por él.)*
 
 **Tratamiento de los datos del producto.** Cuando un puerto opera sobre datos que pertenecen al dominio de un producto, el puerto se declara genérico y el producto aporta el tipo. Así el contrato nunca conoce el dominio de ningún producto, y el producto nunca depende del módulo.
 
@@ -904,6 +905,44 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 **Qué hay que ajustar fuera del marco.** El capítulo 3 de la tesis, que transcribe el alcance de la familia.
 
 **Traza.** RF-01, RF-04, RF-09, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §2 y §5, MR-02 §5, Fase 1 doc 01 §5.
+
+---
+
+## ADR-213 · El contrato es una dependencia de ejecución, y lo que lo vuelve inocuo es lo que contiene
+
+**Estado:** Aceptada · 2026-12-09 · MR-04 · revisa el fundamento de ADR-005, ADR-010 y ADR-029
+
+**Contexto.** Tres decisiones del marco afirman que la dependencia de un producto hacia el contract
+package es **exclusivamente de tipos** y desaparece al compilar, y ADR-005 usa esa propiedad entre
+sus razones para elegir TypeScript. **Medido sobre el producto compilado, es falsa:** `dist/` hace
+`require("@bsl/contracts")` en cinco archivos y el `package.json` del producto lo declara en
+`dependencies`. La causa está escrita desde el 2026-10-19 en **ADR-046**, que trata los tokens como
+`Symbol('NombreDelPuerto')`: un contenedor de inyección necesita un identificador que exista en
+ejecución, y un símbolo lo es. Nadie volvió sobre la afirmación.
+
+**Decisión.** El contrato se declara como lo que es: una **dependencia de ejecución** de todo
+producto de la línea.
+
+**Qué sostiene la propiedad ahora.** Lo que el marco quería garantizar es que depender del contrato
+no acople al producto con nada, y eso se sigue cumpliendo: lo sostiene **el contenido** en lugar del
+compilador. Declaraciones de tipo y un símbolo por puerto, sin una línea que ejecute nada y sin una
+sola dependencia propia. **Lo que se pierde es la verificación por el compilador**, y pasa a
+sostenerla la regla de contenido, que sí tiene mecanismo.
+
+**Alternativas.** (a) Retirar los símbolos. Lo descarta el contenedor: sin un identificador en
+ejecución, el producto tendría que acoplarse a clases concretas. (b) Mover los símbolos a otro
+paquete. Parte en dos artefactos que siempre viajan juntos, y el producto sigue dependiendo de uno
+de ellos en ejecución.
+
+**Consecuencia.** El fundamento de ADR-005 pierde uno de sus argumentos y conserva los demás;
+ADR-010 conserva la inversión de dependencia, que nunca dependió de esta propiedad; y la regla de
+contenido de ADR-029 pasa a admitir el símbolo de cada puerto.
+
+**Verificación (2026-12-09).** `require("@bsl/contracts")` en cinco archivos del `dist` del producto
+de referencia, y `"@bsl/contracts": "^0.3.0"` en sus `dependencies`. El paquete declara cero
+dependencias propias.
+
+**Traza.** ADR-005, ADR-010, ADR-029, ADR-046, MR-04, Fase 2 doc 2 §5.
 
 ---
 
