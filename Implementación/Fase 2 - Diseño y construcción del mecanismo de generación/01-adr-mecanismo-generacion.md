@@ -143,6 +143,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-220 | npm se inicia con el Node que corre la herramienta | Doc 4 | Aceptada | — |
 | ADR-222 | Un producto verifica sus tipos, pruebas incluidas | Doc 2 | Aceptada | — |
 | ADR-223 | La prueba de ejemplo se escribe de la operación que crea el agregado | Doc 2 | Aceptada | — |
+| ADR-224 | La plantilla de funciones califica su `operationId` por el agregado | Doc 2 | Aceptada | — |
 
 ---
 
@@ -3529,6 +3530,37 @@ capacidades** derivadas, compuestas con la persistencia, instaladas y pasando su
 verificación, y `check:push` en verde con código 0.
 
 **Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §13, Doc 5 §2.
+
+## ADR-224 · La plantilla de funciones califica su `operationId` por el agregado
+
+**Estado:** Aceptada · 2026-12-11 · Doc 2
+
+**Contexto.** Derivar las doce capacidades sobre la plantilla de funciones dejó a la vista que su
+documento OpenAPI escribe el **término de acción pelado** como identificador de operación. Con una
+capacidad por producto es único por casualidad; con dos que elijan el mismo término, el documento
+declara el mismo identificador dos veces, que es lo que la especificación de OpenAPI no admite y lo
+que hace que un generador de clientes sobrescriba una de las dos en silencio.
+
+**Decisión.** El identificador se califica por el agregado y por la subdivisión, igual que en la
+forma hexagonal, y la verificación de la plantilla **deriva dos capacidades** para que la unicidad
+sea una propiedad que se mide y no una que se argumenta.
+
+**Por qué no bastaba la decisión anterior.** La forma hexagonal ya calificaba su identificador desde
+que cuatro capacidades eligiendo `retrieve` lo repitieron; esa corrección no alcanzó a la segunda
+plantilla, y ninguna puerta lo veía porque su verificación derivaba **una** capacidad. Es el patrón
+que este expediente ya registró: una propiedad que solo se comprueba en el caso donde se cumple
+sola.
+
+**Consecuencia.** El producto que la verificación deriva pasa de una capacidad a dos, con lo que sus
+pruebas pasan de 5 a **10**, y el documento de todo producto de esta forma declara un identificador
+por operación. Lo que ata la operación al estándar sigue siendo el `tag` del control record.
+
+**Verificación (2026-12-11).** **Comprobada rompiéndola**, que es lo que ADR-126 pide: con el término
+pelado de vuelta, la verificación falla nombrando los dos identificadores repetidos. Más las **doce
+capacidades** derivadas sobre esta plantilla, instaladas y pasando su propia verificación, cada una
+con su documento sin un identificador repetido, y `check:push` en verde con código 0.
+
+**Traza.** RF-04, RF-15, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §9, Doc 5 §2.
 
 ## Decisiones pendientes de esta fase
 

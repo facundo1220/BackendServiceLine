@@ -142,7 +142,9 @@ Cinco puertas del repositorio, y cada una existe porque la anterior no puede pag
 
 **Dos huecos de puerta que aparecieron ejecutándolas**, los dos de la misma clase —la puerta lenta comprobaba **menos** que la rápida—: el lint de los scripts del repositorio, que la puerta de envío no corría, y el typecheck del monorepo, que tampoco, porque el `build` de cada `verify` usa una configuración que no incluye las pruebas y un error de tipos en una prueba pasaba la puerta y lo atrapaba solo el gancho de commit. Los dos entraron a la puerta de envío.
 
-**Una puerta que no arranca lo que verifica, declarado.** La verificación de la plantilla de Azure deriva un producto, comprueba que registre ese paquete y esa forma, lo instala y corre el `verify` que el producto trae, pero no lo arranca: correrlo exige una herramienta externa que ninguna puerta del repositorio puede dar por instalada. La superficie la ejercitan las pruebas que el producto trae, que invocan el handler de una función directamente con una request armada a mano.
+**Una puerta que no arranca lo que verifica, declarado.** La verificación de la plantilla de Azure deriva un producto de **dos capacidades**, comprueba que registre ese paquete y esa forma, que su documento OpenAPI declare un identificador por operación, lo instala y corre el `verify` que el producto trae, pero no lo arranca: correrlo exige una herramienta externa que ninguna puerta del repositorio puede dar por instalada. La superficie la ejercitan las pruebas que el producto trae, que invocan el handler de una función directamente con una request armada a mano.
+
+**Por qué esa verificación deriva dos capacidades.** Con una, el identificador de cada operación del documento es único aunque sea el término de acción pelado, así que la propiedad se cumple sola y no se mide. Con dos que elijan el mismo término, un identificador sin calificar se repite, que es lo que la especificación de OpenAPI no admite. Es la lección de medir una propiedad en el caso donde puede fallar y no en el que la satisface por construcción.
 
 ## 10. Evidencia obtenida
 
