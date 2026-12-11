@@ -140,6 +140,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-216 | Un subdominio alcanza lo suyo, y cruzar es trabajo del producto | Doc 1 | Revisada | — |
 | ADR-218 | La oferta de operaciones es de la línea y no de la entrada del espacio de selección | Doc 1 | Revisada | **ADR-219** |
 | ADR-219 | Cada capacidad declara la base con que un producto suyo arranca | Doc 1 | Aceptada | — |
+| ADR-220 | npm se inicia con el Node que corre la herramienta | Doc 4 | Aceptada | — |
 
 ---
 
@@ -3405,6 +3406,64 @@ regenerado desde la plantilla local y pasando su propia verificación.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8, §10,
 §12, §13 y §14, Doc 2 §13.
+
+## ADR-220 · npm se inicia con el Node que corre la herramienta
+
+**Estado:** Aceptada · 2026-12-10 · Doc 4
+
+**Contexto.** Un desarrollador instaló la herramienta del feed en Windows y `bsl new` se detuvo al
+leer la versión publicada de la plantilla, con `spawn npm ENOENT`. Los dos adaptadores que alcanzan
+el gestor de paquetes lo nombraban por su nombre, y lo que el PATH ofrece bajo ese nombre es un
+lanzador del sistema operativo: un script de shell en Unix, un archivo `.cmd` en Windows. Un
+lanzador de procesos inicia ejecutables, así que en Windows responde que `npm` falta.
+
+**El alcance medido es todo lo que toca el gestor**, y no la línea donde apareció: traer la
+plantilla y el catálogo del feed, leer la versión publicada de un activo, leer la dirección del
+registro del espacio de nombres —que además devuelve «sin configurar» en lugar del fallo—, el
+`npm install` posterior a derivar, y las tres operaciones de módulos. La propia salida del
+desarrollador lo mostraba dos líneas antes del error: el catálogo venía de la copia instalada con
+la herramienta, que es el piso sin red, porque las dos fuentes que consultan el registro fallaban.
+
+**Decisión.** El gestor se inicia con el Node que corre la herramienta, por la ruta absoluta de su
+punto de entrada, resuelto junto al ejecutable de Node en curso. Un comando que es un ejecutable,
+como git, se sigue iniciando por su nombre, que es lo que deja al PATH de quien ejecuta decidir
+cuál responde.
+
+**Por qué no un shell.** Pedir un shell hace que cada argumento pase por su analizador, y la
+herramienta le pasa directorios que eligió quien ejecuta: el reporte vino de una ruta con un
+espacio en el nombre. Iniciar el archivo `.cmd` sin shell tampoco sirve, porque Node se niega a
+iniciar un `.cmd` desde la 18.20 y la 20.12. La ruta absoluta del punto de entrada evita las dos
+cosas y conserva la propiedad que el doc 4 §4 ya exigía, que un comando viaje despiezado y nunca
+como una línea de shell.
+
+**Y el remedio estaba escrito en el expediente.** ADR-080 invoca el binario de Jest con `node`
+porque un prefijo de variable de entorno en un script de npm no corre en Windows, y dice que
+invocar el binario con `node` funciona en los tres sistemas. El mismo razonamiento no se aplicó al
+gestor, que es el programa que la herramienta más usa.
+
+**Por qué ninguna puerta lo vio.** Las pruebas y los dos circuitos corren en un solo sistema
+operativo, así que ningún camino automático pasa por el lanzador de Windows. Es la clase de hueco
+que este expediente ya registró —un camino que ninguna puerta recorre—, y acá el camino es el
+sistema operativo.
+
+**Consecuencia.** Un módulo de soporte resuelve el inicio de un comando y los dos adaptadores lo
+usan, con lo que la resolución es **el mismo código en los tres sistemas**: lo que una prueba en
+macOS ejercita es lo que Windows ejecuta. La herramienta pasa a `0.39.0`, porque el feed ya sirve
+`0.38.0`.
+
+**Límite asumido.** Donde el punto de entrada del gestor no esté junto al Node en curso, el comando
+se inicia por su nombre, que es lo que funciona hoy en Unix. Y ninguna puerta corre en Windows, así
+que la propiedad la sostiene que la resolución sea una sola.
+
+**Verificación (2026-12-10).** **Comprobada rompiéndola**, que es lo que ADR-126 pide, y con un
+oráculo que reproduce el mecanismo en cualquier sistema: con el PATH vaciado, pedir el gestor por su
+nombre responde `ENOENT` —la misma respuesta que da Windows— y la invocación resuelta corre e
+imprime su versión. Más `check:push` en verde con código 0 y cero vulnerabilidades · **354 pruebas**
+de la herramienta, con las cuatro nuevas, **106** del producto de referencia y **5** del de Azure ·
+los dos circuitos, con los cuatro productos en **57, 59, 57 y 80** archivos y los **8 rechazos** de
+la composición, que instala dependencias por este camino.
+
+**Traza.** RNF-01, ADR-074, ADR-080, ADR-126, Doc 4 §4, Doc 5 §3, §11, §12.
 
 ## Decisiones pendientes de esta fase
 
