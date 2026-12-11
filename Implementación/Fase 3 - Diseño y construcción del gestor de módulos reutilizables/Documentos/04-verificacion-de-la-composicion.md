@@ -20,7 +20,7 @@ Rige el mismo principio que el bloque de verificación de la Fase 2: **la verifi
 
 ## 2. El circuito
 
-Veintidós pasos, en este orden.
+Veintitrés pasos, en este orden.
 
 | Fase del circuito | Qué comprueba |
 | :-- | :-- |
@@ -35,10 +35,10 @@ Veintidós pasos, en este orden.
 | Edición del equipo | Agrega una línea al archivo generado, como haría el equipo, y pide el estado: informa el módulo por detrás y el archivo cambiado |
 | Actualización | Mueve la versión, conserva el archivo del equipo, agrega la configuración de la versión nueva, y el producto vuelve a superar su verificación |
 | Segundo módulo | Incorpora el segundo módulo al mismo producto y comprueba contra el colector que las señales salen y que la traza del llamador se continúa |
-| Segundo producto | Incorpora **el mismo módulo a otro producto, con otro agregado**, y comprueba que el cableado se nombra por el agregado de cada uno. Como el segundo se compone después de actualizar el primero, los dos quedan con **versiones distintas del mismo módulo a la vez**, que es el criterio literal de RNF-06 |
+| Segundo producto | Incorpora **el mismo módulo a otro producto, con otro agregado**, y comprueba que el cableado se nombra por el agregado de cada uno. Lo instala y lo compila, con lo que la capacidad que el estándar **registra** queda cubierta además del agregado. Como el segundo se compone después de actualizar el primero, los dos quedan con **versiones distintas del mismo módulo a la vez**, que es el criterio literal de RNF-06 |
 | Remoción | Quita los dos módulos del primer producto y comprueba que **vuelve a ser conforme sin ninguno** |
 
-**El segundo producto no corre su propia verificación**, y es un límite declarado: lo que ese paso prueba es que el cableado se nombra por cada producto, visible en los archivos que la operación escribió, y que un producto compuesto es conforme ya lo prueba el primero cuatro veces.
+**Por qué el segundo producto se compila.** El primero realiza una capacidad que el estándar **inicia**, así que componer sobre él acepta cualquier palabra de creación que el módulo traiga escrita; el segundo realiza una que el estándar **registra**, y ahí la palabra tiene que ser la que su entidad declara. Leer el archivo generado dice de qué se llama; solo el compilador dice que lo que llama existe, y el defecto que lo abrió era exactamente ese. De la verificación completa del producto compuesto responde el primero, cuatro veces.
 
 **Por qué el colector es del script y no un contenedor.** La misma razón por la que el motor de la persistencia es el embebido en la plataforma y por la que el circuito no depende del feed: una verificación que necesita infraestructura para correr no se puede exigir en una puerta del repositorio. Treinta líneas alcanzan para comprobar lo único que importa acá, que es que las señales salen y con qué forma.
 

@@ -141,6 +141,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-218 | La oferta de operaciones es de la línea y no de la entrada del espacio de selección | Doc 1 | Revisada | **ADR-219** |
 | ADR-219 | Cada capacidad declara la base con que un producto suyo arranca | Doc 1 | Aceptada | — |
 | ADR-220 | npm se inicia con el Node que corre la herramienta | Doc 4 | Aceptada | — |
+| ADR-222 | Un producto verifica sus tipos, pruebas incluidas | Doc 2 | Aceptada | — |
 
 ---
 
@@ -3464,6 +3465,38 @@ los dos circuitos, con los cuatro productos en **57, 59, 57 y 80** archivos y lo
 la composición, que instala dependencias por este camino.
 
 **Traza.** RNF-01, ADR-074, ADR-080, ADR-126, Doc 4 §4, Doc 5 §3, §11, §12.
+
+## ADR-222 · Un producto verifica sus tipos, pruebas incluidas
+
+**Estado:** Aceptada · 2026-12-10 · Doc 2
+
+**Contexto.** Al compilar por primera vez un producto con la persistencia incorporada, el
+compilador rechazó **los dobles de configuración de su propia carpeta de pruebas**: declaraban el
+esquema entero como literal, y el módulo le agrega una variable. El `verify` del producto no lo
+veía, porque corre el analizador, las pruebas y el build, y el build compila con el `tsconfig` que
+excluye `test/`.
+
+**Decisión.** El `verify` de las dos formas de producto corre `typecheck` entre el analizador y las
+pruebas, de modo que los tipos de todo el proyecto —pruebas incluidas— son parte de lo que un
+producto conforme pasa. La forma de funciones gana además el script, que no tenía.
+
+**Y los dobles declaran lo que leen.** Un doble de la configuración responde por las variables que
+su prueba consulta y no por el esquema completo, que es lo que lo deja compilando cuando un módulo
+incorporado después agrega la suya.
+
+**Por qué.** Es la lección que este expediente ya escribió sobre su propia puerta: la lenta
+comprobaba menos que la rápida porque el build no incluye las pruebas. El producto tenía el mismo
+hueco un nivel más abajo, y el costo lo paga quien incorpora un módulo.
+
+**Consecuencia.** Un producto cuyas pruebas no compilen deja de pasar su verificación, que es la
+propiedad que se quería. Las dos plantillas se mueven, y con ellas el readme que cada una escribe.
+
+**Verificación (2026-12-10).** El error que lo abrió, reproducido y resuelto: el segundo producto
+del circuito de composición se instala y corre `typecheck`, y pasa. Más `check:push` en verde con
+código 0, **355 pruebas** de la herramienta, **106** del producto de referencia y **5** del de
+Azure, y los cuatro productos del circuito de generación en **57, 59, 57 y 80** archivos.
+
+**Traza.** RNF-01, RF-07, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §14.
 
 ## Decisiones pendientes de esta fase
 

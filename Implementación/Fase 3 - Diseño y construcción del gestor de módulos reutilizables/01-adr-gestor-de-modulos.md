@@ -74,6 +74,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 | ADR-195 | Un solo tutorial, que viaja con la herramienta | `packages/cli/TUTORIAL.md` | Aceptada | — |
 | ADR-202 | El manifiesto del módulo declara qué característica realiza, y su entrada del catálogo qué formas sirve | Doc 2 / Doc 3 | Aceptada | — |
 | ADR-212 | La forma declara dónde escribe un módulo, y el módulo deja de adivinarlo | Doc 2 | Aceptada | — |
+| ADR-221 | Un módulo nombra la creación del agregado con el término que el producto declara | Doc 2 | Aceptada | — |
 
 ---
 
@@ -1061,6 +1062,48 @@ se nombra por **su** agregado. La comprobación cruzada entre la entrada del cat
 manifiesto atrapó la desalineación al primer intento, con la entrada todavía en `@1`.
 
 **Traza.** RF-07, RF-10, ADR-176, ADR-180, ADR-181, ADR-198, ADR-211, Doc 2 §4.
+
+## ADR-221 · Un módulo nombra la creación del agregado con el término que el producto declara
+
+**Estado:** Aceptada · 2026-12-10
+
+**Contexto.** Un desarrollador derivó un producto de `Underwriting`, le incorporó la persistencia y
+el compilador respondió que `initiatedAt` y `initiate` no existen en `UnderwritingAssessment`. El
+estándar evalúa esa capacidad, así que su agregado tiene `evaluate` y `evaluatedAt`: la plantilla
+del adaptador llevaba la palabra de una iniciación escrita a mano, y con una sola palabra de
+creación en toda la línea era verdad por casualidad.
+
+**Decisión.** El vocabulario del término de acción pasa al núcleo de la herramienta, y el wiring de
+un módulo escribe las palabras de la creación **leyéndolas de las operaciones que el registro del
+producto declara**: la fábrica de la entidad, el campo del momento, la columna con que la almacena
+y la palabra de su prosa. La plantilla del adaptador las nombra como marcadores.
+
+**Por qué el registro y no el catálogo.** Un módulo escribe sobre una entidad que ya existe, y lo
+que esa entidad declara lo decidió la derivación y quedó escrito en el producto. Una capacidad
+declarada fuera del catálogo no tiene entrada que consultar, y el producto sí la tiene. Es la
+lección de leer el producto en lugar de afirmarlo de memoria, un nivel más abajo.
+
+**Alternativas.** Que el módulo declarara el término en su manifiesto: un manifiesto puede mentir y
+el registro del producto es el hecho. Que la entidad expusiera un nombre de fábrica fijo: eso
+devuelve a un producto una palabra que el estándar no usa para esa capacidad, que es justo lo que
+la base de cada capacidad existe para evitar.
+
+**Por qué ninguna puerta lo veía, y qué sostiene ahora la propiedad.** El circuito componía sobre
+dos productos y **compilaba solo el primero**, que realiza una capacidad que el estándar inicia; del
+segundo leía el archivo generado, y leer dice de qué se llama y nunca que lo que llama exista. Ahora
+el segundo se instala y se compila, y su capacidad es una que el estándar **registra**, de modo que
+la palabra escrita a mano no vuelve a pasar.
+
+**Consecuencia.** Un identificador de operación que la versión instalada no escribe se deja fuera al
+leer el registro en lugar de rechazarlo, porque el registro pudo escribirlo una versión posterior o
+llevar una operación que el equipo agregó con un calificador propio.
+
+**Verificación (2026-12-10).** Comprobada rompiéndola, con la prueba del wiring en rojo al fijar la
+palabra de la iniciación. El circuito de composición con el segundo producto compilando. Y la
+reproducción del reporte: un producto de `Underwriting` derivado, compuesto y pasando su propia
+verificación, con `UnderwritingAssessment.evaluate`, `evaluatedAt` y `evaluated_at`.
+
+**Traza.** RF-07, RF-10, ADR-105, ADR-198, ADR-212, ADR-219, Doc 2 §4, Doc 2 §5.
 
 ## Decisiones pendientes de esta fase
 

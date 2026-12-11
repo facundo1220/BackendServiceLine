@@ -309,7 +309,7 @@ RF-10 exige que el producto declare qué activos incorpora y en qué versión. E
         "controlRecord": "Party Reference Data Directory Entry",
         "aggregate": "PartyReference",
         "declaredOutsideCatalog": false,
-        "operations": ["initiate", "retrieve"]
+        "operations": ["register", "retrieve", "update"]
       }
     ]
   },
@@ -399,7 +399,7 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 
 **Fuera del activo.** No incluye contenedorización ni definición de integración continua. Ambas son infraestructura de despliegue, excluida del alcance del marco, y su forma depende de la plataforma de cada equipo. Se declara explícitamente para que la ausencia no se lea como omisión.
 
-**El comando `verify`** del producto reúne las tres comprobaciones que debe superar: análisis estático, pruebas y compilación.
+**El comando `verify`** del producto reúne las cuatro comprobaciones que debe superar: análisis estático, tipos, pruebas y compilación. Los tipos se comprueban sobre el proyecto entero, `test/` incluido, y ahí está la razón de que sean un paso propio: la compilación corre con la configuración de build, que deja las pruebas fuera, así que un error de tipos en una prueba pasaba la verificación. Aparece al incorporar un módulo, que agrega una variable al esquema de configuración y deja incompleto cualquier doble que enumerara el esquema entero; por eso un doble de la configuración declara las variables que su prueba lee.
 
 ## 14. Frontera entre lo empaquetado y lo generado
 
