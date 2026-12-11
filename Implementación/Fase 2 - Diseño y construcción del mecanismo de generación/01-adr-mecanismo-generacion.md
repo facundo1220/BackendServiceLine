@@ -142,6 +142,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-219 | Cada capacidad declara la base con que un producto suyo arranca | Doc 1 | Aceptada | — |
 | ADR-220 | npm se inicia con el Node que corre la herramienta | Doc 4 | Aceptada | — |
 | ADR-222 | Un producto verifica sus tipos, pruebas incluidas | Doc 2 | Aceptada | — |
+| ADR-223 | La prueba de ejemplo se escribe de la operación que crea el agregado | Doc 2 | Aceptada | — |
 
 ---
 
@@ -3491,12 +3492,43 @@ hueco un nivel más abajo, y el costo lo paga quien incorpora un módulo.
 **Consecuencia.** Un producto cuyas pruebas no compilen deja de pasar su verificación, que es la
 propiedad que se quería. Las dos plantillas se mueven, y con ellas el readme que cada una escribe.
 
-**Verificación (2026-12-10).** El error que lo abrió, reproducido y resuelto: el segundo producto
-del circuito de composición se instala y corre `typecheck`, y pasa. Más `check:push` en verde con
-código 0, **355 pruebas** de la herramienta, **106** del producto de referencia y **5** del de
-Azure, y los cuatro productos del circuito de generación en **57, 59, 57 y 80** archivos.
+**Verificación (2026-12-10, ampliada el 2026-12-11).** El error que lo abrió, reproducido y
+resuelto: el segundo producto del circuito de composición se instala y corre `typecheck`, y pasa.
+Más `check:push` en verde con código 0, **355 pruebas** de la herramienta, **107** del producto de
+referencia y **5** del de Azure, y los cuatro productos del circuito de generación en **57, 60, 57 y
+80** archivos. Y las **doce capacidades del espacio de selección** derivadas una por una, con la
+persistencia incorporada, instaladas y pasando su propia verificación.
 
 **Traza.** RNF-01, RF-07, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §14.
+
+## ADR-223 · La prueba de ejemplo se escribe de la operación que crea el agregado
+
+**Estado:** Aceptada · 2026-12-11 · Doc 2
+
+**Contexto.** Derivar un producto por cada una de las doce capacidades del espacio de selección dejó
+una asimetría a la vista: dos capacidades con tres operaciones cada una producían **57 y 58**
+archivos. La diferencia era la prueba de ejemplo del caso de uso, que la plantilla elige con una
+selección atada al término de una iniciación, así que una capacidad que el estándar **registra** o
+**evalúa** derivaba un producto sin ella.
+
+**Decisión.** La selección pide la operación que **crea** el agregado, que es la condición que la
+base de cada capacidad declara, y se nombra por eso en lugar de por el término de una iniciación.
+
+**Por qué.** Es el criterio de ADR-219 aplicado donde faltaba. La plantilla del caso de uso de la
+creación ya se elegía así; la de su prueba era el único lugar que seguía nombrando un término
+concreto, y con un solo término de creación en toda la línea daba el mismo resultado por casualidad.
+
+**Consecuencia.** Las doce capacidades derivan su prueba de ejemplo. El producto de referencia gana
+la suya, con lo que pasa a **107** pruebas, y el segundo producto del circuito de generación a **60**
+archivos.
+
+**Verificación (2026-12-11).** Las dos puertas que existen para esto lo atraparon sin ayuda: el
+oráculo byte a byte exigió la prueba al producto de referencia, y el circuito de generación obligó a
+redeclarar el manifiesto del segundo producto con un solo archivo de diferencia. Más las **doce
+capacidades** derivadas, compuestas con la persistencia, instaladas y pasando su propia
+verificación, y `check:push` en verde con código 0.
+
+**Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §13, Doc 5 §2.
 
 ## Decisiones pendientes de esta fase
 

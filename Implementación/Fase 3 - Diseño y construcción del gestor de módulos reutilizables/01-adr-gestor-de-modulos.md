@@ -1098,10 +1098,13 @@ la palabra escrita a mano no vuelve a pasar.
 leer el registro en lugar de rechazarlo, porque el registro pudo escribirlo una versión posterior o
 llevar una operación que el equipo agregó con un calificador propio.
 
-**Verificación (2026-12-10).** Comprobada rompiéndola, con la prueba del wiring en rojo al fijar la
-palabra de la iniciación. El circuito de composición con el segundo producto compilando. Y la
-reproducción del reporte: un producto de `Underwriting` derivado, compuesto y pasando su propia
-verificación, con `UnderwritingAssessment.evaluate`, `evaluatedAt` y `evaluated_at`.
+**Verificación (2026-12-10, ampliada el 2026-12-11).** Comprobada rompiéndola, con la prueba del
+wiring en rojo al fijar la palabra de la iniciación. El circuito de composición con el segundo
+producto compilando. La reproducción del reporte: un producto de `Underwriting` derivado, compuesto y
+pasando su propia verificación, con `UnderwritingAssessment.evaluate`, `evaluatedAt` y
+`evaluated_at`. Y **las doce capacidades del espacio de selección**, cada una derivada, compuesta con
+la persistencia, instalada y pasando su propia verificación, con la fábrica que su base declara:
+`initiate` en nueve, `register` en `Party Reference Data Directory` y `evaluate` en `Underwriting`.
 
 **Traza.** RF-07, RF-10, ADR-105, ADR-198, ADR-212, ADR-219, Doc 2 §4, Doc 2 §5.
 
