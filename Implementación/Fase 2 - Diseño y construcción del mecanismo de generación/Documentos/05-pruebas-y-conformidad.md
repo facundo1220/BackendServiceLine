@@ -64,6 +64,7 @@ Lo que faltaba no era refinamiento: eran dos de las piezas con más decisiones d
 | La operación de lectura del catálogo | La operación, no el resolutor | La tabla que escribe, el guion de un activo que ninguna release fija, el origen que informa al resolver y los dos fallos que distingue |
 | Los nombres de la derivación | El módulo de nombres | Las siete reglas: nombre del caso de uso, del evento y de la ruta; que el calificador distingue dos operaciones del mismo término; el método y la ruta de cada uno de los siete términos; que las rutas cuelgan del agregado en plural; que los tres términos que crean el agregado responden `201` y el resto `200`; y qué términos derivan un caso de uso que carga su efecto de negocio |
 | El análisis de la invocación | El análisis de argumentos | Tres reglas que nada más prueba —una bandera global se lee donde aparezca, un booleano se apaga con el prefijo `no-`, una lista se escribe con comas o repitiendo la bandera— y los cuatro rechazos |
+| El inicio de un comando | El módulo que resuelve la invocación | Que el gestor de paquetes se inicia con el Node en curso por la ruta absoluta de su punto de entrada, que un comando que es un ejecutable se inicia por su nombre, y que la invocación resuelta corre allí donde el lanzador de procesos no encuentra ese nombre |
 
 **Por qué la operación de derivación era la más urgente.** Es la pieza con más ramas: mezcla valores de banderas, de archivo y de argumento posicional, resuelve la entrada contra el modelo, resuelve el activo contra el catálogo, obtiene la dirección del registro, deriva el plan y lo aplica, y recién entonces reporta, inicia el repositorio e instala. Antes de su suite, un fallo en cualquiera de esos pasos aparecía como una instalación rota en un directorio temporal, sin decir qué se había roto.
 
@@ -174,6 +175,7 @@ Una suite que pasa no dice si está mirando. Para cada pieza nueva se rompió a 
 | La tabla de activos sin el guion del activo no fijado | La prueba del guion |
 | El booleano negado dejando de apagarse | La prueba de la bandera negada |
 | La ruta que el arranque afirma haber registrado | El circuito: `The product served a request and did not log it.` |
+| La invocación resuelta del gestor, sustituida por su nombre pelado, con el PATH vaciado | La prueba del inicio del comando, con `ENOENT`, que es la respuesta que da el lanzador de Windows |
 
 La prueba negativa de la regla de dependencia no necesita esta comprobación: falla por construcción si el lint acepta la importación prohibida, y además exige que el fallo nombre la regla.
 
@@ -183,7 +185,8 @@ La prueba negativa de la regla de dependencia no necesita esta comprobación: fa
 | :-- | :-- |
 | RNF-02, que el producto modificado siga admitiendo operaciones de la herramienta | Requiere las operaciones que la Fase 3 construye. Esta fase comprueba la mitad que puede: que el producto es código del equipo desde que se escribe, y que lo que incorpora queda en su registro |
 | RNF-06, convivencia de versiones distintas entre productos | Requiere más de una versión publicada de un activo consumido por productos distintos. Se verifica cuando la Fase 3 publique la segunda |
-| El adaptador de consola y el del registro de paquetes | Cobertura indirecta declarada en §2: una regresión de formato de terminal y una del trato con el registro no las detecta ninguna puerta |
+| El adaptador de consola y el del registro de paquetes | Cobertura indirecta declarada en §2: una regresión de formato de terminal y una del trato con el registro no las detecta ninguna puerta. El inicio del comando sí queda cubierto, con su prueba y su oráculo del PATH vaciado |
+| Las puertas corren en un solo sistema operativo | Lo que depende del lanzador de procesos de otro sistema no lo recorre ningún camino automático. La propiedad la sostiene que la resolución del inicio de un comando sea una sola, de modo que lo que una prueba ejercita en un sistema es lo que los otros ejecutan |
 | El límite de pluralización | Cubre las terminaciones regulares del inglés y falla con un plural irregular. Viaja como aserción |
 | Alcance del barrido de configurabilidad | Atrapa direcciones con host y lecturas del entorno fuera de la configuración. No atrapa un número de puerto ni un parámetro de negocio escrito a mano. El juicio completo de RNF-05 sigue siendo de revisión |
 | El arranque necesita un puerto libre y poder señalar al grupo de procesos | En una máquina donde el grupo no pueda señalarse, la comprobación falla aunque el producto esté bien. Es el costo asumido de verificar un proceso real |
