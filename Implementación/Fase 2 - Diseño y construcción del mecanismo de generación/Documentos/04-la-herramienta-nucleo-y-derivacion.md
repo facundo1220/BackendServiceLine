@@ -106,7 +106,7 @@ Seis puertos, uno por clase de efecto. El criterio es el mismo que el marco apli
 
 **Y la forma de una pregunta también.** El adaptador de preguntas decide tres cosas por el mismo criterio:
 
-- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Los defaults del paquete del ecosistema son los contrarios —siete opciones visibles y lista circular— y sobre las dos preguntas más densas del recorrido, la revisión de una derivación con hasta quince opciones y las operaciones sobre las subdivisiones de una capacidad, que son cincuenta cuando el estándar le nombra diez, eso producía una lista sin primera ni última fila. Decidirlo en el adaptador corrige **todas** las preguntas del recorrido y no la pantalla donde apareció.
+- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Los defaults del paquete del ecosistema son los contrarios —siete opciones visibles y lista circular— y sobre las dos preguntas más densas del recorrido, la revisión de una derivación con hasta quince opciones y la elección de las capacidades del estándar, que ofrece las doce del espacio más la declarada, eso producía una lista sin primera ni última fila. Decidirlo en el adaptador corrige **todas** las preguntas del recorrido y no la pantalla donde apareció.
 - **El rechazo ocurre en su sitio.** Una pregunta de texto viaja con la condición que su respuesta debe satisfacer y una selección múltiple con el mínimo que acepta, de modo que el adaptador refresca la pregunta en su lugar cuando la respuesta no sirve. Antes el valor se validaba después de cerrarla, y una respuesta que rompía su patrón en la pregunta doce terminaba el comando entero y perdía las once anteriores, que es lo contrario de lo que RNF-01 pide. La condición no se escribe acá: es la que el modelo declara.
 - **Las dos teclas con que se abandona una pregunta son de la terminal.** La tecla de escape retrocede una pregunta y la interrupción sale; las dos se reportan al núcleo como señales y no como fallos, y el adaptador no escucha nada entre preguntas. La decodificación es de la plataforma, que ya distingue un escape solo del escape que abre la secuencia de una flecha.
 
@@ -314,7 +314,7 @@ export function render(template: string, context: RenderContext): string {
 | Clase del evento | `{Agregado}{Calificador}{TérminoEnParticipio}` | `TermDepositInterestExecuted` |
 | Base de la ruta | agregado en kebab, en plural | `/term-deposits` |
 
-El calificador es lo que queda del identificador de la operación después de quitar el término de acción, y una operación de behavior qualifier lo toma del qualifier que la publica. **Límite asumido:** la pluralización cubre las terminaciones regulares del inglés y falla con un plural irregular. El producto es del equipo que lo recibe y el segmento de ruta se corrige con una edición, que RNF-02 admite expresamente; se descartó preguntar el plural al derivar porque agrega una pregunta a todos los casos para cubrir unos pocos.
+El calificador es lo que queda del identificador de la operación después de quitar el término de acción, y la base no lo usa: lo gana una operación que el equipo agrega con un nombre propio. **Límite asumido:** la pluralización cubre las terminaciones regulares del inglés y falla con un plural irregular. El producto es del equipo que lo recibe y el segmento de ruta se corrige con una edición, que RNF-02 admite expresamente; se descartó preguntar el plural al derivar porque agrega una pregunta a todos los casos para cubrir unos pocos.
 
 ![][image1]
 

@@ -1,20 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="796" viewBox="0 0 760 796" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="760" height="796" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="660" viewBox="0 0 760 660" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="760" height="660" fill="#ffffff"/>
 <rect x="40" y="28" width="680" height="52" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
 <text x="380" y="60" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto de la línea</text>
-<polyline points="72,80 72,742" fill="none" stroke="#323232" stroke-width="1.6"/>
+<polyline points="72,80 72,606" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="72,130 112,130" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="72,198 112,198" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="72,266 112,266" fill="none" stroke="#323232" stroke-width="1.6"/>
+<polyline points="72,402 112,402" fill="none" stroke="#323232" stroke-width="1.6"/>
+<polyline points="72,470 112,470" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="72,538 112,538" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="72,606 112,606" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="72,674 112,674" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="72,742 112,742" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="144,292 144,334" fill="none" stroke="#323232" stroke-width="1.6"/>
 <polyline points="144,334 184,334" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="216,360 216,470" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="216,402 256,402" fill="none" stroke="#323232" stroke-width="1.6"/>
-<polyline points="216,470 256,470" fill="none" stroke="#323232" stroke-width="1.6"/>
 <rect x="112" y="104" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="416" y="126" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Arquitectura común</text>
 <text x="416" y="146" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
@@ -31,28 +28,20 @@
 <text x="452" y="330" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Capacidad de negocio</text>
 <text x="452" y="350" font-size="13" fill="#323232" text-anchor="middle">obligatoria · una o más · al derivar</text>
 <circle cx="176" cy="334" r="5.5" fill="#323232"/>
-<rect x="256" y="376" width="464" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="488" y="398" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operaciones de la capacidad</text>
-<text x="488" y="418" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al derivar</text>
-<circle cx="248" cy="402" r="5.5" fill="#323232"/>
-<rect x="256" y="444" width="464" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="488" y="466" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operaciones de las subdivisiones</text>
-<text x="488" y="486" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al derivar</text>
-<circle cx="248" cy="470" r="5.5" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<rect x="112" y="376" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="416" y="398" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantilla</text>
+<text x="416" y="418" font-size="13" fill="#323232" text-anchor="middle">obligatoria · exactamente una · antes de derivar</text>
+<circle cx="104" cy="402" r="5.5" fill="#323232"/>
+<rect x="112" y="444" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="416" y="466" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Pruebas de ejemplo</text>
+<text x="416" y="486" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
+<circle cx="104" cy="470" r="5.5" fill="#323232"/>
 <rect x="112" y="512" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="416" y="534" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantilla</text>
-<text x="416" y="554" font-size="13" fill="#323232" text-anchor="middle">obligatoria · exactamente una · antes de derivar</text>
+<text x="416" y="534" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Eventos de dominio</text>
+<text x="416" y="554" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
 <circle cx="104" cy="538" r="5.5" fill="#323232"/>
 <rect x="112" y="580" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="416" y="602" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Pruebas de ejemplo</text>
-<text x="416" y="622" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
-<circle cx="104" cy="606" r="5.5" fill="#323232"/>
-<rect x="112" y="648" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="416" y="670" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Eventos de dominio</text>
-<text x="416" y="690" font-size="13" fill="#323232" text-anchor="middle">obligatoria · al derivar</text>
-<circle cx="104" cy="674" r="5.5" fill="#323232"/>
-<rect x="112" y="716" width="608" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="416" y="738" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Capacidades reutilizables</text>
-<text x="416" y="758" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al componer</text>
-<circle cx="104" cy="742" r="5.5" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="416" y="602" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Capacidades reutilizables</text>
+<text x="416" y="622" font-size="13" fill="#323232" text-anchor="middle">opcional · cualquier número · al componer</text>
+<circle cx="104" cy="606" r="5.5" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
 </svg>

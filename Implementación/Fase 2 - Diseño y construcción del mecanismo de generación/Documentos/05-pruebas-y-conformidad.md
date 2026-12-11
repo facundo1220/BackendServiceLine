@@ -62,7 +62,7 @@ Lo que faltaba no era refinamiento: eran dos de las piezas con más decisiones d
 | :-- | :-- | :-- |
 | La operación de derivación | La operación completa | De dónde sale cada valor; qué escribe y qué no; qué reporta; la revisión enmendable; y los rechazos, incluido que **resuelve la plantilla antes que la entrada** |
 | La operación de lectura del catálogo | La operación, no el resolutor | La tabla que escribe, el guion de un activo que ninguna release fija, el origen que informa al resolver y los dos fallos que distingue |
-| Los nombres de la derivación | El módulo de nombres | Las siete reglas: nombre del caso de uso, del evento y de la ruta; que el calificador distingue dos operaciones del mismo término; el método y la ruta de cada término; el anidamiento de una operación de qualifier; que las rutas cuelgan del agregado en plural; que una iniciación responde `201` y el resto `200`; y qué términos derivan un caso de uso que carga su efecto de negocio |
+| Los nombres de la derivación | El módulo de nombres | Las siete reglas: nombre del caso de uso, del evento y de la ruta; que el calificador distingue dos operaciones del mismo término; el método y la ruta de cada uno de los siete términos; que las rutas cuelgan del agregado en plural; que los tres términos que crean el agregado responden `201` y el resto `200`; y qué términos derivan un caso de uso que carga su efecto de negocio |
 | El análisis de la invocación | El análisis de argumentos | Tres reglas que nada más prueba —una bandera global se lee donde aparezca, un booleano se apaga con el prefijo `no-`, una lista se escribe con comas o repitiendo la bandera— y los cuatro rechazos |
 
 **Por qué la operación de derivación era la más urgente.** Es la pieza con más ramas: mezcla valores de banderas, de archivo y de argumento posicional, resuelve la entrada contra el modelo, resuelve el activo contra el catálogo, obtiene la dirección del registro, deriva el plan y lo aplica, y recién entonces reporta, inicia el repositorio e instala. Antes de su suite, un fallo en cualquiera de esos pasos aparecía como una instalación rota en un directorio temporal, sin decir qué se había roto.
@@ -93,7 +93,7 @@ Nueve comprobaciones. Es una lista cerrada: lo que no está acá no se afirma de
 | 8 | No fija direcciones ni lee el entorno fuera de su configuración | Barrido de las fuentes del producto derivado (§8) | RNF-05 |
 | 9 | Registra cada request y no registra las sondas | Entradas que el producto escribió durante el arranque de §6 | RNF-02 |
 
-**Sobre qué producto corre cada una.** Las que no necesitan un proceso corren sobre todos los productos del circuito, que entre ellos ejercitan los cinco términos de acción, las dos variantes de piezas opcionales y una capacidad declarada fuera del catálogo. Las que necesitan un proceso en ejecución —1, 7 y 9— corren sobre el primero, por la razón de §6.
+**Sobre qué producto corre cada una.** Las que no necesitan un proceso corren sobre todos los productos del circuito, que entre ellos ejercitan las bases de cuatro capacidades, con sus dos términos de creación distintos, y una capacidad declarada fuera del catálogo. Las que necesitan un proceso en ejecución —1, 7 y 9— corren sobre el primero, por la razón de §6.
 
 ## 6. Comprobación del arranque y las sondas
 

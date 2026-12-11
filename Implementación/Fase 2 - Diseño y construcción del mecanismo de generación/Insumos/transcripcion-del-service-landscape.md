@@ -7,12 +7,12 @@ que el contexto de aplicación necesita: de dónde sale cada dato, con qué se v
 una herramienta de lectura de páginas y que por eso la descripción, el control record y las operaciones
 son trabajo manual. Dos cosas cambiaron después. La fuente apareció: el **documento OpenAPI publicado
 de cada Service Domain**, que es su Semantic API, y es hoy la única fuente admisible de la definición
-de una capacidad y de los nombres de sus **behavior qualifiers**. Y el alcance se achicó: **una entrada
-no transcribe operaciones**, porque el estándar nombra una capacidad y la superficie que un producto
-expone la decide el producto, entre los cinco términos de acción que la línea deriva. `Term Deposit`
-tiene su definición transcrita así y sus diez subdivisiones nombradas; las otras cuatro entradas siguen
-parafraseadas y sin subdivisiones. La forma vigente de una entrada está en el doc 1 §7 de esta fase,
-transcrita del archivo real.
+de una capacidad. Y el alcance se achicó: **una entrada no transcribe ni operaciones ni behavior
+qualifiers**, porque el estándar nombra una capacidad y lo que un producto expone sobre ella es suyo.
+Lo que la entrada declara además de la identidad es la **base** con que un producto arranca, que es una
+decisión de la línea. `Term Deposit` tiene su definición transcrita así; las once entradas restantes
+siguen parafraseadas. La forma vigente de una entrada está en el doc 1 §7 de esta fase, transcrita del
+archivo real.
 
 **Lo que sigue vigente:** el método de extracción, la regla de que ante una discrepancia sobre la
 jerarquía manda el documento oficial, y el límite de los cinco action terms derivables.
@@ -61,7 +61,7 @@ insumo.
 
 ## Qué falta por entrada
 
-El esquema exige ocho campos, y de los Service Domains del subconjunto solo se conoce el nombre. Los dos de lenguaje llano, `plainName` y `plainDescription`, son redacción propia de la línea y no se consultan en el portal.
+El esquema exige nueve campos. Los dos de lenguaje llano, `plainName` y `plainDescription`, son redacción propia de la línea, y `baseOperations` es una decisión de la línea: ninguno de los tres se consulta en el portal.
 
 | Campo | De dónde sale | Estado |
 | :-- | :-- | :-- |
@@ -71,7 +71,7 @@ El esquema exige ocho campos, y de los Service Domains del subconjunto solo se c
 | `description` | Portal: el propósito del Service Domain, en lenguaje de negocio | **Falta** |
 | `controlRecord` | Portal: la entidad de información que el Service Domain gobierna | **Falta** |
 | `suggestedAggregate` | Se escribe del `serviceDomain` en PascalCase, sin espacios | Se deriva, pero conviene revisarlo cuando el nombre es largo |
-| `behaviorQualifiers` | Documento oficial: los nombres de las partes en que divide su control record | **Falta**, y una entrada se deriva sin ellos |
+| `baseOperations` | Decisión de la línea, con el criterio del doc 1 §7: crear, leer y mover | Se escribe al agregar la entrada |
 
 **Qué da el portal y qué no, comprobado el 2026-11-02.** Las vistas del Service Landscape
 —`view_54081`, `view_54486` y `view_54054`— dan **solo nombres y la jerarquía**: ninguna trae
@@ -104,17 +104,16 @@ Tomada del archivo real, que es la referencia que no se desalinea:
   "description": "Handles the opening and servicing of term deposits, including the master agreements that set the standard conditions with the customer.",
   "controlRecord": "Term Deposit Facility",
   "suggestedAggregate": "TermDeposit",
-  "behaviorQualifiers": [{ "name": "Interest", "plainName": "Interest earned" }]
+  "baseOperations": ["initiate", "retrieve"]
 }
 ```
 
 Reglas de forma que el esquema o el script de validación hacen cumplir:
 
 - Todo el contenido en inglés, con los términos del estándar tal como el estándar los publica.
-- `name` de una subdivisión en PascalCase y único dentro de su Service Domain, porque nombra el
-  segmento de ruta y el calificador de toda operación derivada sobre ella.
 - `serviceDomain` tiene que ser único en todo el archivo.
-- Una entrada que declare operaciones se rechaza: la superficie es del producto.
+- `baseOperations` nombra solo operaciones que la línea escribe, declara **exactamente una** que cree
+  el agregado y declara `retrieve`, que es lo que vuelve comprobable un producto el primer día.
 
 ## Cómo se comprueba
 

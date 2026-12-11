@@ -6,7 +6,7 @@ Adopta los fundamentos sobre los que se construye la línea, y de cada uno decla
 
 | Fundamento | Elemento que llena | Qué se adopta | Qué queda fuera |
 | :---- | :---- | :---- | :---- |
-| BIAN | Delimitación y nomenclatura del dominio | Service Landscape como taxonomía, criterio de elementalidad, no solapamiento, control récord y behavior qualifiers como referencia de nombre, términos de acción como juego de verbos | Functional patterns, Semantic APIs, Business Object Model, catálogo de módulos técnicos |
+| BIAN | Delimitación y nomenclatura del dominio | Service Landscape como taxonomía, criterio de elementalidad, no solapamiento, control récord como referencia de nombre, términos de acción como juego de verbos | Functional patterns, behavior qualifiers, Semantic APIs, Business Object Model, catálogo de módulos técnicos |
 | Domain-Driven Design | Arquitectura común: organización interna del dominio | Nivel estratégico acotado a un contexto y seis patrones tácticos | Patrones tácticos diferidos, relación entre contextos de proyectos distintos |
 | Arquitectura hexagonal | Arquitectura común: relación entre el núcleo y el exterior | Separación núcleo-adaptadores y dirección de dependencia | - |
 
@@ -22,13 +22,15 @@ BIAN gobierna tres aspectos del proyecto generado.
 | :---- | :---- |
 | Identidad | Qué capacidad de negocio representa el proyecto, expresada como un Service Domain del Service Landscape [https\://bian.org/servicelandscape-14-0-0/views/view_54054.html](https://bian.org/servicelandscape-14-0-0/views/view_54054.html)  |
 | Frontera | Hasta dónde llega la responsabilidad del proyecto, según el criterio de elementalidad y no solapamiento |
-| Nomenclatura | El nombre del agregado raíz del esqueleto de dominio, orientado por el control record del Service Domain; el nombre de cada parte del agregado, orientado por los behavior qualifiers; y los nombres del caso de uso, del evento y de la ruta de una operación, derivados de su término de acción |
+| Nomenclatura | El nombre del agregado raíz del esqueleto de dominio, orientado por el control record del Service Domain, y los nombres del caso de uso, del evento y de la ruta de una operación, derivados de su término de acción. El término con que el estándar crea la capacidad nombra además la fábrica del agregado y el momento que registra |
 
 **Qué decide el producto, y por qué es suyo**
 
-Un Service Domain publica además una superficie de servicio: qué operaciones ofrece, con qué mensajes y bajo qué rutas. Esa superficie la describe su Semantic API, y **no entra**: lo que el estándar aporta de una operación es su término de acción, que es vocabulario, y de los diecisiete que normaliza la línea deriva cinco. Qué operaciones expone un producto sobre cada capacidad que realiza lo decide el producto al derivarse, eligiendo de esos cinco.
+Un Service Domain publica además una superficie de servicio: qué operaciones ofrece, con qué mensajes y bajo qué rutas. Esa superficie la describe su Semantic API, y **no entra**: lo que el estándar aporta de una operación es su término de acción, que es vocabulario, y de los diecisiete que normaliza la línea escribe siete. La superficie de un producto la escribe el equipo que lo recibe, sobre la base con que la línea lo hace arrancar.
 
 El reparto se sigue de qué es cada cosa. La identidad, la frontera y la nomenclatura son propiedades de la **capacidad**, y por eso el estándar las fija: dos productos que realicen la misma capacidad la nombran igual y gobiernan la misma información. La superficie es una propiedad del **producto**: qué endpoints necesita atender es una decisión de diseño de quien lo construye, y un producto que exponga una operación menos sigue realizando la capacidad. Fijarla desde el estándar obligaba además a transcribir la Semantic API de cada Service Domain para incorporar una capacidad al espacio de selección, con lo que delimitar un dominio costaba describir una superficie.
+
+Los **behavior qualifiers** quedan del mismo lado por la misma razón. El estándar divide el control record en partes y publica operaciones sobre cada una; eso es superficie, y cómo un producto divide su agregado por dentro es suyo. Lo que la correspondencia con Domain-Driven Design daba de ellos era analógico —entidades y objetos de valor internos del agregado— y es guía de nombre, no regla.
 
 **Lo que BIAN no gobierna**
 
@@ -44,9 +46,9 @@ De los 38 Business Domains del Service Landscape, nueve corresponden al tipo de 
 
 El subconjunto de Service Domains contenidos en ellos constituye el espacio de selección por defecto del mecanismo de derivación.
 
-**La cobertura, medida.** El subconjunto son **46 capacidades**, y el espacio de selección sirve **cinco** de ellas: cuatro con su descripción redactada a partir de las vistas del landscape, y `Term Deposit` con su **definición transcrita de su documento oficial** y sus **diez** subdivisiones nombradas. La diferencia entre una y otra forma de entrada es la fuente, y es la que el marco fija: el dato de una capacidad se transcribe del documento oficial de su Service Domain.
+**La cobertura, medida.** El subconjunto son **46 capacidades**, y el espacio de selección sirve **doce** de ellas, que son las que el contexto de aplicación necesita. De las doce, `Term Deposit` tiene su **definición transcrita de su documento oficial** y las once restantes la conservan redactada a partir de las vistas del landscape. La diferencia entre una y otra forma de entrada es la fuente, y es la que el marco fija: el dato de una capacidad se transcribe del documento oficial de su Service Domain.
 
-**Qué sostiene la alineación con cinco de cuarenta y seis.** Lo que el objetivo compromete es alineación con el estándar, y lo que la alineación exige es que la identidad, la frontera y la nomenclatura de un producto salgan del estándar, lo que cumple toda capacidad que el espacio sirve. Llevar una capacidad más al espacio es declarar su área, su grupo, su nombre y su control record, que es lo que las vistas del landscape publican, más los nombres de sus subdivisiones cuando se tenga su documento oficial. Lo que la cobertura declara es cuántas capacidades están servidas hoy, y las cuatro redactadas a partir del landscape lo dicen de sí mismas en el propio espacio de selección.
+**Qué sostiene la alineación con doce de cuarenta y seis.** Lo que el objetivo compromete es alineación con el estándar, y lo que la alineación exige es que la identidad, la frontera y la nomenclatura de un producto salgan del estándar, lo que cumple toda capacidad que el espacio sirve. Llevar una capacidad más al espacio es declarar su área, su grupo, su nombre, su control record y la base con que un producto suyo arranca, que es dato de landscape más una decisión de la línea. Lo que la cobertura declara es cuántas capacidades están servidas hoy, y las once redactadas a partir del landscape lo dicen de sí mismas en el propio espacio de selección.
 
 ## 3. Unidad de derivación y criterio de granularidad
 
@@ -123,7 +125,7 @@ Los tres fundamentos anteriores se aplican de forma conjunta en cada derivación
 | :---- | :---- |
 | Selección | El desarrollador identifica la capacidad del producto en el Service Landscape: Operations and Execution → Loans and Deposits → Consumer Loan |
 | Registro | El mecanismo escribe el metadato de dominio en el proyecto, junto al registro de versiones |
-| Elección de la superficie | El desarrollador elige qué operaciones expone el producto sobre la capacidad, entre los términos de acción que la línea deriva |
+| Base del subdominio | La entrada de la capacidad declara con qué operaciones arranca un producto suyo: la que crea el agregado, la que lo lee de vuelta y la que lo mueve cuando hace falta |
 | Derivación de nombres | El Service Domain da nombre al bounded context, el control record al agregado raíz, y el término de acción de cada operación nombra su caso de uso, su evento y su ruta |
 | Generación | Se produce la estructura de capas con los elementos del dominio nombrados y los contratos declarados |
 

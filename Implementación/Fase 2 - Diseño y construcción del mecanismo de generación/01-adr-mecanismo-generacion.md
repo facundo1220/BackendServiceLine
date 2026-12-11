@@ -138,7 +138,8 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-214 | Realizar una capacidad no obliga a exponer sus operaciones | Doc 1 | Revisada | — |
 | ADR-215 | Una operación de andamio no guarda ni anuncia | Doc 1 | Revisada | — |
 | ADR-216 | Un subdominio alcanza lo suyo, y cruzar es trabajo del producto | Doc 1 | Revisada | — |
-| ADR-218 | La oferta de operaciones es de la línea y no de la entrada del espacio de selección | Doc 1 | Aceptada | — |
+| ADR-218 | La oferta de operaciones es de la línea y no de la entrada del espacio de selección | Doc 1 | Revisada | **ADR-219** |
+| ADR-219 | Cada capacidad declara la base con que un producto suyo arranca | Doc 1 | Aceptada | — |
 
 ---
 
@@ -1525,7 +1526,7 @@ Las plantillas dejan de llevar el decorador escrito: el verbo, la ruta y el cód
 
 ## ADR-141 · Los behavior qualifiers entran al espacio de selección como segundo nivel
 
-**Estado:** Revisada · 2026-11-03 · Doc 1 · **revisada el 2026-12-10 por ADR-217 y ADR-218 en su alcance: el segundo nivel del estándar se conserva por los nombres de las subdivisiones, y las operaciones que un producto expone sobre cada una se eligen entre los términos de acción que la línea deriva**
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **revisada el 2026-12-10 por ADR-217 y ADR-218 en su alcance: el segundo nivel del estándar se conserva por los nombres de las subdivisiones, y las operaciones que un producto expone sobre cada una se eligen entre los términos de acción que la línea deriva** · **retirada el 2026-12-10 por ADR-219: con las operaciones de subdivisión fuera, el segundo nivel sale del espacio de selección**
 
 **Contexto.** El estándar modela cada Service Domain en dos niveles: el control record y sus **behavior qualifiers**, que son subdivisiones de ese control record sobre las que publica operaciones propias. `Term Deposit` tiene diez —`Interest`, `Charge`, `Sweep`, `Deposit`, `DebitAndCredit`, `Payments`, `AmountBlock`, `IssuedDevice`, `Rollover`, `Booking`— con treinta operaciones entre todas. El espacio de selección conocía un solo nivel, y por eso `execute-interest-settlement` había terminado declarada donde no va (ADR-139).
 
@@ -3175,7 +3176,7 @@ comprobada rompiéndola con el import prohibido en su forma de alias.
 
 ## ADR-214 · Realizar una capacidad no obliga a exponer sus operaciones
 
-**Estado:** Revisada · 2026-12-10 · revisa el mínimo de la selección de operaciones · **puesta en efecto el 2026-12-10 por ADR-218: la restricción del modelo y la cardinalidad de la característica declaraban al menos una, de modo que el camino de ninguna estaba cerrado**
+**Estado:** Revisada · 2026-12-10 · revisa el mínimo de la selección de operaciones · **puesta en efecto el 2026-12-10 por ADR-218: la restricción del modelo y la cardinalidad de la característica declaraban al menos una, de modo que el camino de ninguna estaba cerrado** · **sustituida el 2026-12-10 por ADR-219: la selección de operaciones se retiró, y cada capacidad declara la base con que arranca**
 
 **Contexto.** El punto de variación de las operaciones exigía **al menos una** y ofrecía **todas**
 marcadas. El autor lo reportó al derivar: trae una capacidad del estándar y se lleva endpoints que
@@ -3291,7 +3292,7 @@ plantillas.
 
 ## ADR-218 · La oferta de operaciones es de la línea y no de la entrada del espacio de selección
 
-**Estado:** Aceptada · 2026-12-10 · Doc 1 · **construye ADR-217 y revisa el alcance de ADR-139 y
+**Estado:** Aceptada · 2026-12-10 · Doc 1 · **construye ADR-217 y revisa el alcance de ADR-139 y · **revisada el 2026-12-10 por ADR-219 en su mecanismo: la oferta sigue siendo de la línea y deja de preguntarse, porque cada capacidad declara su base**
 ADR-141**
 
 **Contexto.** ADR-217 reparte lo que el estándar aporta de una capacidad: identidad, frontera y
@@ -3348,6 +3349,62 @@ subdivisión.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-139, ADR-141, ADR-200, ADR-214, ADR-217, Doc 1 §2, §7, §8, §10,
 §12, §13 y §14.
+
+## ADR-219 · Cada capacidad declara la base con que un producto suyo arranca
+
+**Estado:** Aceptada · 2026-12-10 · Doc 1 · **revisa el mecanismo de ADR-217 y ADR-218, sustituye
+ADR-214 y retira el segundo nivel de ADR-141**
+
+**Contexto.** ADR-218 dejó la superficie como una pregunta sobre los cinco términos que la línea
+derivaba. El autor la miró sobre un producto derivado y señaló dos cosas. Una, que preguntar las
+operaciones al principio pide lo que todavía no se sabe: el conjunto se conoce cuando el equipo
+escribe la lógica, no cuando crea el proyecto. Otra, que no toda capacidad arranca igual: medido
+sobre las doce capacidades que transcribió, `Party Reference Data Directory` crea con **`Register`**
+y `Underwriting` con **`Evaluate`**, términos que la línea no escribía.
+
+**Decisión.** La derivación **deja de preguntar** por las operaciones. Cada entrada del espacio de
+selección declara en `baseOperations` la base con que arranca un producto de esa capacidad, elegida
+entre las operaciones que la línea escribe. La línea escribe **siete**, y **tres crean** el agregado:
+`Initiate`, `Register` y `Evaluate`, más `Update`, `Retrieve`, `Execute` y `Control`.
+
+**El criterio de una base, escrito.** Crear con el término con que el estándar crea esa capacidad,
+leerla de vuelta, y el término que la mueve cuando lo que gobierna no es solo un registro que se
+abre. De ahí salen las doce: ocho arrancan con dos operaciones y cuatro con tres.
+
+**Por qué esto no contradice ADR-217.** La superficie sigue siendo del producto; lo que cambia es
+**cuándo** la decide. Antes se respondía una pregunta al derivar; ahora el producto nace con una base
+que corre y se comprueba, y el equipo la hace crecer en los cinco lugares que su readme nombra. Lo
+que el estándar aporta no se mueve: identidad, frontera y nomenclatura.
+
+**La palabra de la creación deja de estar escrita a mano.** El agregado nombra su fábrica, el campo
+del momento y su prosa con el término que lo crea, de modo que un directorio **se registra** y una
+evaluación **se evalúa**. Medido sobre el producto de referencia: `static register(...)`,
+`registeredAt`, `PartyReferenceRegistered` y `POST /party-references`.
+
+**Consecuencia sobre el modelo.** Los puntos pasan de doce a **diez** —seis del producto y cuatro de
+cada capacidad— y la variabilidad de la línea a **doce piezas**. Las restricciones quedan en
+**cinco**. El árbol pierde dos características y una regla entre ramas: **nueve** y **dos**. Los
+behavior qualifiers salen del espacio de selección, porque sin operaciones de subdivisión nada los
+lee, y con ellos las dos plantillas de caso de uso de ese nivel. Las banderas `--operations` y
+`--qualifier-operations` salen de la superficie del comando.
+
+**Qué comprueba una base.** La validación de artefactos exige que nombre solo operaciones que la
+línea escribe, que declare **exactamente una** que cree el agregado —con ninguna no habría nada
+guardado, y con dos la entidad tendría dos fábricas— y que incluya `retrieve`, que es lo que vuelve
+comprobable un producto el primer día.
+
+**Límite asumido.** Una capacidad del catálogo arranca con la base que la línea declaró para ella, y
+quien quiera otra la edita en el producto. El costo es el de ADR-214 medido al revés: agregar una
+operación cuesta los mismos cinco lugares que quitarla, y el readme los enseña.
+
+**Verificación (2026-12-10).** `check:push` en verde con código 0 y cero vulnerabilidades · **350
+pruebas** de la herramienta, **106** del producto de referencia y **5** del de Azure · las dos
+comprobaciones nuevas de la base **rotas a propósito** · los dos circuitos, con los cuatro productos
+en **57, 59, 57 y 80** archivos y los **8 rechazos** de la composición · el producto de referencia
+regenerado desde la plantilla local y pasando su propia verificación.
+
+**Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8, §10,
+§12, §13 y §14, Doc 2 §13.
 
 ## Decisiones pendientes de esta fase
 
