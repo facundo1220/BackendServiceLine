@@ -1,7 +1,5 @@
 # Identificación de stakeholders
 
-Identifica qué roles entrevistar y qué puede afirmar cada perspectiva, clasificados por su distancia respecto de la solución. De acá sale la población del protocolo de entrevistas, y de acá sale el peso que el análisis cualitativo le da a cada respuesta.
-
 ## 1. Criterio de identificación
 
 - **Uso:** Interactúa directamente con la herramienta.
@@ -16,7 +14,7 @@ Se adopta el modelo de capas (onion model) de Alexander para ingeniería de requ
 | Capa | Contenido |
 | :---- | :---- |
 | **Núcleo** Operadores y beneficiarios directos | Quienes usan la herramienta y quienes trabajan sobre lo que genera |
-| **Sistema contenedor** Laboratorio Digital | Quienes deciden, priorizan y se benefician dentro del equipo |
+| **Sistema contenedor** Equipo de desarrollo | Quienes deciden, priorizan y se benefician dentro del equipo |
 | **Entorno** Arquitectura | La función que establece las reglas a las que se subordina la forma de lo generado |
 | **Latentes** | Actores que aún no existen o no participan, pero condicionan el diseño |
 
@@ -24,56 +22,49 @@ Se adopta el modelo de capas (onion model) de Alexander para ingeniería de requ
 
 **ST-01 Desarrolladores backend**
 
-Son quienes ejecutan el proceso que la solución busca transformar y los únicos que operarían la herramienta. La caracterización establece que el arranque de un proyecto lo realiza una sola persona de este grupo y que las funcionalidades transversales se reutilizan mediante copiar y pegar entre proyectos.
-
-**Aporte esperado:** Desagregación del proceso de arranque, puntos de dolor concretos, criterio sobre qué debería y qué no debería estandarizarse, y validación de las convenciones propuestas.
+- **Operan la herramienta.** Son los únicos que la usarían, y hoy ejecutan el proceso que la solución busca transformar.
+- **Arrancan un proyecto de a uno.** Una sola persona del grupo lo pone en marcha, y las funcionalidades transversales se reutilizan copiando y pegando entre proyectos.
+- **Aporte esperado.** El arranque paso a paso, los puntos de dolor concretos, el criterio sobre qué estandarizar y la validación de las convenciones propuestas.
 
 **ST-02 Testers**
 
-El tester no operaría la herramienta, pero todo lo que la herramienta produce pasa por su trabajo. Realiza pruebas de caja negra en dos formas: sobre las interfaces de frontend como usuario real, y sobre las APIs como cliente que verifica su funcionamiento.
+- **Reciben lo que la herramienta produce.** Todo producto generado pasa por su trabajo, que es lo que los sitúa como beneficiarios funcionales.
+- **Prueban en caja negra, en dos formas.** Sobre las interfaces de frontend como usuario real, y sobre las APIs como cliente que verifica su funcionamiento.
+- **Aporte esperado.** Los requerimientos de consistencia externa de las APIs y las interfaces, y la evidencia de las diferencias que hoy hay entre productos, vistas desde un cliente.
 
-Esto lo sitúa como beneficiario funcional, recibe y usa lo generado sin manipular la herramienta. Una salida homogénea de la herramienta cambia directamente cómo prueba y qué puede dar por supuesto entre un producto y otro.
-
-**Aporte esperado:** Requerimientos sobre consistencia externa de las APIs y las interfaces, y evidencia de la heterogeneidad actual entre productos desde una perspectiva de cliente.
-
-## 4. Sistema contenedor - Laboratorio Digital
+## 4. Sistema contenedor - Equipo de desarrollo
 
 **ST-03 Líder Técnico**
 
-Es el único rol con visión horizontal del conjunto de productos. La caracterización establece que gestiona y organiza las prioridades del equipo técnico y que participa en la definición de proyectos e iniciativas con la dirección de la unidad y con los líderes de producto, trasladando el contexto al equipo técnico.
-
-Su visión transversal lo convierte en la fuente más completa sobre la divergencia entre proyectos y sobre qué tendría sentido estandarizar. Es, además, el candidato natural a custodio del catálogo de plantillas y módulos, función que hoy no tiene titular.
-
-**Aporte esperado:** Visión consolidada de la divergencia entre proyectos, criterio sobre qué debe estandarizarse, y consideraciones para el modelo de gobernanza del catálogo.
+- **Es el único rol con visión horizontal.** Ve el conjunto de los productos del equipo, lo que lo vuelve la fuente más completa sobre la divergencia entre proyectos y sobre qué tendría sentido estandarizar.
+- **Gestiona las prioridades del equipo técnico.** Participa en la definición de proyectos e iniciativas con la dirección del equipo y con producto, y traslada ese contexto a quienes construyen.
+- **Aporte esperado.** La visión consolidada de la divergencia entre proyectos, el criterio sobre qué estandarizar y las consideraciones para el modelo de gobernanza del catálogo.
 
 **ST-04 Líderes de Producto**
 
-Este rol es quien dispara el inicio de un proyecto, gestiona los productos de su equipo y percibe de forma directa tanto el costo de oportunidad del tiempo de arranque como el de la incorporación de nuevas funcionalidades transversales sobre productos ya en curso, ambos con impacto sobre la planeación.
-
-**Aporte esperado:** Impacto del tiempo de arranque y de la integración de funcionalidades a lo largo del ciclo de vida sobre la planeación de productos, y expectativas sobre el valor de reducir ambos.
+- **Disparan el inicio de un proyecto** y gestionan los productos de su línea.
+- **Perciben el costo de oportunidad de forma directa.** El del tiempo de arranque y el de incorporar funcionalidades transversales sobre productos en curso, y los dos pesan sobre la planeación.
+- **Aporte esperado.** El impacto del tiempo de arranque y de la integración de funcionalidades a lo largo del ciclo de vida sobre la planeación de productos, y las expectativas sobre el valor de reducir ambos.
 
 ## 5. Entorno: la función que define las restricciones
 
-Arquitectura no usa la herramienta ni pertenece al Laboratorio, y entra porque es la función cuyas definiciones condicionan la forma de lo generado: a qué se subordina la estructura de un proyecto y cómo se consume el core. Las demás funciones institucionales —ciberseguridad, seguridad de la información, soporte y despliegue— condicionan la aprobación y la operación, no la forma, y por eso quedan fuera del levantamiento: lo que imponen entra al proyecto como requerimiento no funcional y no como perspectiva entrevistada.
-
 **ST-05 Arquitectura**
 
-La función de arquitectura define las definiciones arquitectónicas, la taxonomía de dominios y la frontera de integración a las que el desarrollo se subordina, y establece la forma de consumir el core: reglas, protocolos y seguridad.
-
-**Aporte esperado:** Desde su función y principios, qué condiciona el diseño de un módulo de integración y la organización de dominios en una herramienta de generación de proyectos.
+- **Define el marco al que el desarrollo se subordina.** Las definiciones arquitectónicas, la taxonomía de dominios y la frontera de integración.
+- **Establece la forma de consumir el core de servicios.** Sus reglas, sus protocolos y su seguridad.
+- **Aporte esperado.** Qué condiciona, desde su función y sus principios, el diseño de un módulo de integración y la organización de dominios en una herramienta de generación de proyectos.
 
 ## 6. Stakeholders latentes
 
-Actores que hoy no existen o no participan, pero cuya consideración condiciona decisiones de diseño. No participan del levantamiento, pero se registran porque el diseño debe responder por ellos.
-
 **ST-06 Mantenedor del catálogo de plantillas y módulos**
 
-Su definición pertenece al modelo de gobernanza del marco de referencia y es una de las condiciones para que la solución no repita el fracaso que diagnostica.
+- **Custodia el catálogo de plantillas y módulos.** La función hoy espera titular, y su definición pertenece al modelo de gobernanza del marco de referencia, que es una de las condiciones para que los activos sigan vigentes después de publicarse.
 
 **ST-07 Desarrolladores que se incorporen al equipo**
 
-Toda solución que estandarice y documente el arranque actúa también como mecanismo de incorporación de nuevos desarrolladores. Se considera para que las convenciones queden expresadas de forma explícita y transferible, no solo ejecutable.
+- **Reciben el arranque ya estandarizado.** Toda solución que lo estandarice y lo documente actúa como mecanismo de incorporación, así que las convenciones quedan expresadas de forma explícita y transferible además de ejecutable.
 
 **ST-08 Otras organizaciones o equipos adoptantes**
 
-La solución busca ser replicable más allá del contexto de aplicación. Un equipo adoptante en otra organización tendría su propia función de arquitectura, de seguridad y de despliegue, con reglas distintas. Se considera a este actor para decidir qué elementos del artefacto se dejan configurables (contratos de integración, catálogos de dependencias, plantillas de empaquetado) y cuáles se atan al contexto observado.
+- **Adoptan el artefacto en otra organización.** Tendrían su propia función de arquitectura, de seguridad y de despliegue, con reglas distintas, porque la solución busca ser replicable más allá del contexto de aplicación.
+- **Deciden qué elementos quedan configurables.** Los contratos de integración, los catálogos de dependencias y las plantillas de empaquetado se dejan configurables, y el resto se ata al contexto observado.
