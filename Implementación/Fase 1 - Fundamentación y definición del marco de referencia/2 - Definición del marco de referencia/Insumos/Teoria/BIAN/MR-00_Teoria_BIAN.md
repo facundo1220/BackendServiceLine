@@ -104,7 +104,7 @@ BIAN modela capacidades de negocio bancario. No modela infraestructura técnica 
 
 ## 8. Service Domains candidatos para el contexto de aplicación
 
-El contexto de aplicación atiende principalmente a microempresarios y construye productos digitales que consumen servicios del core bancario. Sobre esa base, los Service Domains de la versión 14.0 con mayor probabilidad de corresponder a productos del laboratorio son los siguientes.
+El contexto de aplicación atiende principalmente a microempresarios y construye productos digitales que consumen los servicios que publica el core de servicios. Sobre esa base, los Service Domains de la versión 14.0 con mayor probabilidad de corresponder a productos del laboratorio son los siguientes.
 
 | Business Domain | Service Domains candidatos |
 | :---- | :---- |

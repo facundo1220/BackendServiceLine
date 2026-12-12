@@ -10,7 +10,7 @@ Cuatro fuentes, todas anteriores a esta fase. El inventario no agrega capacidade
 
 | Fuente | Qué aporta |
 | :-- | :-- |
-| Caracterización organizacional (Fase 1, doc 01 §3) | La lista de funcionalidades que se repiten entre soluciones: consumo del core bancario, manejo de errores, logging, eventos, autenticación y validación de identidad, manejo de tokens y cifrado, integración con almacenamiento, integración con proveedor de identidad, notificaciones y conexión a la base de datos del proyecto |
+| Caracterización organizacional (Fase 1, doc 01 §3) | La lista de funcionalidades que se repiten entre soluciones: consumo del core de servicios, manejo de errores, logging, eventos, autenticación y validación de identidad, manejo de tokens y cifrado, integración con almacenamiento, integración con proveedor de identidad, notificaciones y conexión a la base de datos del proyecto |
 | T-09, del análisis cualitativo | El orden de recurrencia según los entrevistados: primero autenticación y autorización, después observabilidad, trazabilidad de procesos, notificaciones al usuario, validación de identidad y capacidades de recaudo |
 | El marco | La agrupación que adoptó para el catálogo: registro de eventos, observabilidad, cifrado, identidad, persistencia y consumo de servicios corporativos |
 | El artefacto construido | Qué de todo eso ya está resuelto: los puertos del contrato con sus adaptadores en la plantilla, y las sondas de estado |
