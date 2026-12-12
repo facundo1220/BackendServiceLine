@@ -92,7 +92,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-140 | El verbo y la ruta salen del action term; la forma de ruta es punto de variación | Doc 1 | Revisada | **ADR-154**, **ADR-155** |
 | ADR-141 | Los behavior qualifiers entran al espacio de selección como segundo nivel | Doc 1 | Revisada | **ADR-217**, **ADR-218** |
 | ADR-142 | Una operación de behavior qualifier produce superficie y andamio, nunca una entidad inventada | Doc 5 | Aceptada | **ADR-219** |
-| ADR-143 | Se admite declarar una capacidad fuera del catálogo, con la forma cerrada | Doc 1 | Revisada | — |
+| ADR-143 | Se admite declarar una capacidad fuera del catálogo, con la forma cerrada | Doc 1 | Revisada | **ADR-229** |
 | ADR-144 | El espacio de selección se presenta en lenguaje de negocio, con el nombre del estándar al lado | Doc 1 | Aceptada | **ADR-149** |
 | ADR-145 | La derivación cierra con una revisión enmendable, no con una confirmación | Doc 5 | Aceptada | — |
 | ADR-147 | El punto de composición del activo son tres archivos, y ningún archivo de `src/` queda sin tipo de elemento | Doc 2 | Aceptada | — |
@@ -146,6 +146,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-224 | La plantilla de funciones califica su `operationId` por el agregado | Doc 2 | Aceptada | — |
 | ADR-227 | El piso de Node de la herramienta es el que la herramienta necesita | Doc 4 | Aceptada | — |
 | ADR-228 | Un producto declara la dependencia que lee su configuración de pruebas | Doc 2 | Aceptada | — |
+| ADR-229 | Declarar una capacidad cuesta su grupo y su nombre | Doc 1 | Aceptada | — |
 
 ---
 
@@ -1592,7 +1593,7 @@ Una consulta sobre un qualifier responde con el agregado que lo contiene, porque
 
 ## ADR-143 · Se admite declarar una capacidad fuera del catálogo, con la forma cerrada
 
-**Estado:** Revisada · 2026-11-03 · Doc 1 · **nota del 2026-12-11:** lo que esta decisión llama «desviación declarada en el estilo de MR-01 §6» se lee hoy como propiedad declarada del alcance de la familia, porque ADR-226 retiró de ese punto la medición contra el modelo de referencia
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **nota del 2026-12-11:** lo que esta decisión llama «desviación declarada en el estilo de MR-01 §6» se lee hoy como propiedad declarada del alcance de la familia, porque ADR-226 retiró de ese punto la medición contra el modelo de referencia · **Revisada en ADR-229** (2026-12-11): de los cinco campos de la tabla, el control record de una capacidad declarada deja de escribirse y es la capacidad misma, y el agregado se escribe de su nombre. El metadato sigue completo, que es la razón que esta decisión da; lo que cae es cuántos valores cuesta
 
 **Contexto.** La revisión externa del 2026-10-28 proponía «mantener BIAN como referencia avanzada, no como única entrada visible» (propuesta 3.3). El seguimiento de mejoras la había dejado **excluida con argumento**: «debilita la alineación con el estándar, que es el objetivo general del proyecto».
 
@@ -3605,6 +3606,34 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 **Verificación (2026-12-11).** **Atribuido midiendo**: con la bandera de vuelta el fallo es el mismo, de modo que la causa es la dependencia y no el script. Con `ts-node` declarado, la verificación de la plantilla en **v22.14.0** deriva su producto, lo instala y lo pasa entero —lint, typecheck, **10 pruebas** y build—, con lo que su `main` nombra resolviendo a cinco archivos construidos. `check:push` en verde con código 0.
 
 **Traza.** RF-16, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §13.
+
+---
+
+## ADR-229 · Declarar una capacidad cuesta su grupo y su nombre
+
+**Estado:** Aceptada · 2026-12-11 · Doc 1 · Revisa ADR-143
+
+**Contexto.** Lo abrió un reporte de uso del autor: la sección donde se declara una capacidad que el catálogo no ofrece pregunta cuatro cosas que al probarla se responden siempre con lo mismo. Medido sobre el producto que el circuito deriva, es un sustantivo escrito cuatro veces —`Savings Pocket` como capacidad del producto, como nombre de la capacidad y como entidad gobernada, y `SavingsPocket` como agregado—, y las dos primeras comparten validación: mismo patrón, mismo tope y mismo rótulo.
+
+**Por qué los tres campos existen, y por qué solo ahí se repiten.** Los publica el documento oficial de un Service Domain, y medidos sobre las doce entradas del espacio de selección **difieren en las doce**. Para una capacidad del catálogo el cuestionario ya pregunta **uno solo**, el agregado, precargado con la sugerencia de la entrada. La repetición es del camino declarado, donde quien declara la capacidad no tiene documento del que transcribir una entidad separada.
+
+**Decisión.** Declarar una capacidad cuesta **dos** valores: el grupo que la contiene y su nombre.
+
+La entidad gobernada deja de ser un punto de variación: para una capacidad declarada es la capacidad misma, derivada donde ya se deriva el Business Area a partir del grupo, de modo que el metadato que el marco exige sigue completo. Y el agregado declara en el modelo la condición bajo la cual su valor **se escribe en lugar de preguntarse**, con su forma en el doc 1 §8.c.
+
+**Un valor dado en la invocación gana sobre la derivación**, y es lo que hace que esto quite una pregunta y no la posibilidad de fijar el valor. Es el caso que lo vuelve necesario: la transformación escribe `BnplCheckout` a partir de `BNPL Checkout`.
+
+**Y la revisión que cierra el recorrido sí pregunta por un valor derivado**, que es el único lugar donde se pregunta. La derivación ahorra la pregunta porque la respuesta que escribe es casi siempre la correcta; la revisión es donde la persona dice que no lo es, y la pregunta se abre sobre el valor que la línea escribió.
+
+**Alternativas.** Dejar las dos preguntas precargadas conservaba la expresividad al precio de dos pantallas que se aceptan sin leer, y el reporte de uso es que esas pantallas no aportan. Derivar el nombre de la capacidad del de la capacidad de producto se descartó: coinciden cuando el producto realiza una sola, y un producto de varias las necesita distintas.
+
+**Consecuencia.** El modelo pasa de diez puntos a **nueve**, de cinco restricciones a **cuatro** y la variabilidad de la línea a **once piezas**. El producto del circuito se deriva con dos banderas de capacidad en lugar de cuatro y sale idéntico.
+
+**Límite asumido.** Una capacidad declarada que gobierne una entidad con nombre propio se consigue editando el registro que el producto lleva. Es el precio medido de las dos preguntas que se fueron.
+
+**Verificación (2026-12-11).** **Comprobadas rompiéndolas** las dos piezas, que es lo que ADR-126 pide: anulada la derivación, falla la prueba del camino declarado; con la revisión honrando la derivación, falla la de la enmienda. Más el producto derivado de verdad con los dos valores, en 57 archivos, y **vuelto a derivar desde su propio registro**, que lo reproduce. `check:push` en verde con código 0, cero vulnerabilidades, **363 pruebas** de la herramienta y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos.
+
+**Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8, §8.c, §14.5.
 
 ## Decisiones pendientes de esta fase
 
