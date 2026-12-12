@@ -146,9 +146,9 @@ La regla que gobierna un punto se encuentra por su expresión de oferta, y un pu
 
 **Lo que la operación aporta.** El núcleo no sabe de dónde salen las opciones de un punto de selección: eso lo resuelve una función que la operación implementa. La derivación la implementa contra el espacio de selección de dominio, y la Fase 3 contra el catálogo de módulos.
 
-**La selección cierra con las capacidades reutilizables.** Resueltos los doce puntos, la creación ofrece las capacidades del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto está escrito. La oferta se filtra con las formas que el catálogo declara de cada módulo, de modo que con una plantilla a la que ningún módulo sirve la pregunta no se hace: la tercera regla entre ramas del modelo de características pasa de rechazo a ausencia de oferta. El tiempo de ligado no se mueve —una capacidad liga al componer, sobre un producto que ya existe—, y la revisión final admite corregir la elección como corrige cualquier respuesta.
+**La selección cierra con las capacidades reutilizables.** Resueltos los diez puntos, la creación ofrece las capacidades del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto está escrito. La oferta se filtra con las formas que el catálogo declara de cada módulo, de modo que con una plantilla a la que ningún módulo sirve la pregunta no se hace: la segunda regla entre ramas del modelo de características pasa de rechazo a ausencia de oferta. El tiempo de ligado no se mueve —una capacidad liga al componer, sobre un producto que ya existe—, y la revisión final admite corregir la elección como corrige cualquier respuesta.
 
-**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características: toda característica obligatoria presente, cada cardinalidad respetada y las tres reglas entre ramas cumplidas. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta; esta comprobación decide si la selección completa es una configuración que la línea admite, y nombra la regla que la rechaza. Un producto se escribe cuando su configuración es válida y no antes.
+**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características: toda característica obligatoria presente, cada cardinalidad respetada y las dos reglas entre ramas cumplidas. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta; esta comprobación decide si la selección completa es una configuración que la línea admite, y nombra la regla que la rechaza. Un producto se escribe cuando su configuración es válida y no antes.
 
 ## 6. Evaluador de las reglas del modelo
 
@@ -200,6 +200,8 @@ Una operación no escribe en el disco: produce un plan y el núcleo lo aplica. E
 | `edit-at-marker` | Inserta texto en un marcador declarado de un archivo existente, o falla si el marcador no está | Fase 2 |
 | `rewrite` | Reemplaza el contenido completo de un archivo que ya existe | Fase 3 |
 | `replace-region` | Reemplaza lo que hay entre las marcas de apertura y cierre de una región | Fase 3 |
+| `delete` | Retira un archivo generado del producto, y solo mientras conserve la huella que la herramienta registró | Fase 3 |
+| `delete-region` | Retira una región generada entera, marcas incluidas, dejando el archivo sin rastro de ella | Fase 3 |
 
 Una operación no elige cómo se escribe: declara qué cambio quiere. Eso es lo que permite que la vista previa muestre el plan sin tocar el disco, y que un rechazo ocurra antes de abrir un archivo.
 
@@ -310,7 +312,7 @@ export function render(template: string, context: RenderContext): string {
 
 | Elemento | Regla | Ejemplo |
 | :---- | :---- | :---- |
-| Directorio de la capacidad | `src/capabilities/<agregado en kebab>/` | `src/capabilities/term-deposit/` |
+| Directorio del subdominio | `src/contexts/<agregado en kebab>/` | `src/contexts/term-deposit/` |
 | Clase del caso de uso | `{ActionTerm}{Agregado}{Calificador}UseCase` | `ExecuteTermDepositInterestUseCase` |
 | Archivo del caso de uso | kebab de la clase, sin el sufijo de rol | `execute-term-deposit-interest.use-case.ts` |
 | Clase del evento | `{Agregado}{Calificador}{TérminoEnParticipio}` | `TermDepositInterestExecuted` |
@@ -326,7 +328,7 @@ RF-05 exige que la misma entrada produzca el mismo resultado. Tres reglas lo sos
 
 | Regla | Qué evita |
 | :---- | :---- |
-| Las listas se ordenan por el orden en que la línea declara sus términos de acción, no por el orden en que se escribieron las operaciones | Que `--operations retrieve,initiate` y `--operations initiate,retrieve` produzcan archivos distintos |
+| Las listas se ordenan por el orden en que la línea declara sus términos de acción, no por el orden en que se escribieron las operaciones | Que dos bases que declaran los mismos términos en distinto orden produzcan archivos distintos |
 | Los fragmentos se componen en orden fijo y se unen con un separador fijo | Que el orden de los métodos dependa de la iteración |
 | Nada consulta el reloj ni el sistema de archivos durante el renderizado | Que el contenido dependa del momento o del entorno |
 
