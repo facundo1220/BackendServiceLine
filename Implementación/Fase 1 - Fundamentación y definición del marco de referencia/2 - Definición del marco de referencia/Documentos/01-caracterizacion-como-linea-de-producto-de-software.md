@@ -38,7 +38,7 @@ Lo que la línea de producto aporta sobre ese estado es el **vínculo** entre el
 
 ## 4. Organización general de la línea
 
-Los cuatro elementos del punto 2 describen qué debe existir, pero no cómo se articulan. Para eso se adopta el modelo de referencia de Apel, Batory, Kästner y Saake (2013), que cruza dos ejes: el espacio del problema frente al espacio de la solución, y la ingeniería de dominio frente a la ingeniería de aplicación.
+Los cuatro elementos del punto 2 describen qué debe existir, pero no cómo se articulan. Para eso se adopta el modelo de referencia de Apel, Batory, Kästner y Saake (2013), que cruza dos ejes: el espacio del problema frente al espacio de la solución —distinción que viene de Czarnecki y Eisenecker (2000)— y la ingeniería de dominio frente a la ingeniería de aplicación.
 
 ![][image1]
 
@@ -49,7 +49,9 @@ Los cuatro elementos del punto 2 describen qué debe existir, pero no cómo se a
 | Análisis de requerimientos | Selección de características al generar o al componer |
 | Derivación del producto | Ensamblaje y producción del proyecto |
 
-Cinco flujos conectan los cuadrantes: el mapeo entre características y activos, el uso del mismo modelo de variabilidad para configurar un producto, el retorno de nuevos requerimientos hacia el dominio, el consumo de activos comunes en cada derivación, y la selección de características que determina qué se ensambla.
+Cinco flujos conectan los cuadrantes: el mapeo entre características y activos, el uso del mismo modelo de variabilidad para configurar un producto, el retorno de nuevos requerimientos hacia el dominio, el consumo de activos comunes en cada derivación, y la selección de características que determina qué se ensambla. Una sexta flecha sale del modelo en lugar de conectar dos cuadrantes: el producto que la derivación entrega.
+
+**Para qué se adopta.** Para ubicar las actividades del trabajo y los artefactos que fluyen entre ellas, que es el uso que sus autores le dan: escriben de su modelo de proceso que el propósito es estructurar la exposición y no definir el proceso de desarrollo de una organización. Qué debe existir lo fijan los cuatro elementos del punto 2, y cómo opera cada pieza lo deciden las fases que construyen. El punto 6 declara qué se sigue de esa adopción.
 
 Los dos cuadrantes superiores son ingeniería de dominio y corresponden a las fases 1, 2 y 3. Los dos inferiores son ingeniería de aplicación y ocurren cada vez que un desarrollador usa la herramienta.
 
@@ -65,21 +67,25 @@ La exposición de al menos una API HTTP es la condición mínima de pertenencia.
 
 **El entorno de un producto.** Un producto de la familia se relaciona con un entorno de cinco clases: el transporte por el que le llegan las peticiones, la persistencia donde guarda su estado, la mensajería por la que publica o consume eventos, los servicios externos que llama para funcionar —entre ellos los corporativos, que es lo que toda solución del contexto consume—, y la observabilidad con que reporta de sí mismo. De las cinco, el transporte HTTP es el que todo producto tiene, por la condición mínima; las otras cuatro son capacidades admitidas, de modo que un producto que no publique eventos pertenece igual.
 
+**Hasta dónde llega el gobierno de la línea.** Un producto derivado pertenece al equipo que lo recibe, que conserva autonomía para modificarlo (RNF-02). Lo que la línea conserva sobre él es el **vínculo**: el registro que el producto lleva dice de qué activos nació, y las operaciones del gestor propagan una versión nueva preservando lo que el equipo cambió. Aceptar esa propagación es del equipo. Esa es la diferencia con clone-and-own, donde la copia pierde todo rastro de su origen, y es también el límite de lo que la línea promete.
+
 Lo que la familia exige de ellas es **dónde viven**: en el borde del producto y fuera de su lógica de negocio. Es la condición que hace posible que un activo de la línea se acople a un producto derivado, porque el acoplamiento ocurre exactamente ahí. Cómo se materializa ese borde —un puerto que el núcleo declara y un adaptador que lo satisface, con la dependencia apuntando siempre hacia el núcleo— lo fija la arquitectura común, que es un elemento distinto de este alcance.
 
 Quedan fuera de la familia las aplicaciones frontend, las aplicaciones sin API HTTP expuesta —procesos batch, workers agendados—, los scripts de propósito único, las aplicaciones con más de un bounded context, y los servicios sobre lenguajes o ecosistemas distintos de los declarados.
 
 **Qué no es la exclusión.** No excluye un modelo de ejecución. Un producto sin servidor propio —una función con trigger HTTP— cumple la condición mínima y pertenece a la familia; lo que no pertenece es lo que no expone API. Cuántas plantillas tiene la línea, y sobre qué modelo de ejecución deriva cada una, es decisión del mecanismo de derivación y no del alcance de la familia: dos plantillas derivan dos clases de producto que cumplen las mismas condiciones de pertenencia, y lo que las distingue es de qué está hecho su producto, que es lo que cada manifiesto declara.
 
-## 6. Desviaciones declaradas
+## 6. Hasta dónde llega el modelo adoptado
 
-El modelo de referencia presenta dos asunciones implícitas que el contexto no satisface. Se declaran como desviaciones en lugar de forzar el caso dentro de un esquema que no lo previó.
+El modelo de cuatro cuadrantes se adopta como **marco conceptual** que ubica las actividades del trabajo y los artefactos que fluyen entre ellas, que es el uso que sus autores declaran. Qué debe existir para que esto sea una línea de producto lo fijan los cuatro elementos del punto 2, y los cuatro se cumplen. Cómo opera cada pieza lo deciden las fases que construyen, empezando por el mecanismo de derivación, que la definición del campo exige que exista sin decir cuál es.
 
-Productos autónomos. El modelo no contempla flujo de retorno desde el producto derivado. Aquí el proyecto se entrega a un equipo que conserva autonomía para modificarlo (RNF-02). La línea no gobierna el producto después de derivado: mantiene un vínculo que permite propagar cambios, pero no impone su aceptación.
+De ahí se siguen dos cosas que el esquema deja fuera y que este trabajo resuelve, cada una donde corresponde.
 
-Derivación por etapas. En el modelo la selección de características ocurre una sola vez y precede a la derivación. Aquí la selección ocurre al crear el producto, como el modelo pide, y **además puede repetirse** sobre un producto ya derivado (RF-06), lo que convierte la derivación en una actividad recurrente. Lo que se repite es el acto de elegir una capacidad reutilizable y ligarla; lo que el modelo no contempla es que vuelva a ocurrir cuando el producto ya existe, y es lo que un producto que lleva un año corriendo necesita para incorporar una capacidad nueva.
+**La vida del producto después de derivado.** El esquema entrega el producto y su alcance termina ahí. Acá el producto pertenece al equipo que lo recibe, la línea conserva el vínculo que propaga una versión nueva y aceptarla es del equipo. Es una propiedad del gobierno de esta línea y vive en el punto 5, trazada a RNF-02.
 
-Ambas se originan en la misma condición: los productos pertenecen a equipos autónomos que trabajan en repositorios independientes.
+**La selección completada en varias etapas.** El esquema dibuja la selección una vez. Acá ocurre al crear el producto, en el cuadrante que el modelo le asigna, y **puede repetirse** sobre un producto ya derivado para incorporar o retirar una capacidad reutilizable (RF-06). El campo tiene ese caso documentado y bautizado como **configuración por etapas**, de modo que lo que corresponde es citarlo: la configuración por etapas se alcanza por especialización sucesiva del feature model o por configuración multinivel (Czarnecki, Helsen y Eisenecker, 2004, 2005). Lo que la línea construye encima es la **remoción**, que deshace un ligado y que ningún requerimiento pide.
+
+Las dos nacen de la misma condición del contexto: los productos pertenecen a equipos autónomos que trabajan en repositorios independientes.
 
 ## 7. Mecanismo de evolución del marco
 
@@ -110,7 +116,7 @@ Todo cambio se clasifica en una de cuatro categorías, y la categoría determina
 
 Un cambio sobre una de ellas se clasifica con la tabla de arriba y se aplica donde la regla vive. «Se cambia el documento correspondiente» es ese documento, no este.
 
-**Cómo ha operado, de hecho.** La sección se escribió al cerrar el marco, cuando el mecanismo era una previsión. Con las Fases 2 y 3 cerradas se puede mostrar funcionando. Catorce cambios lo han ejercido, y cada uno declara de dónde vino:
+**Cómo ha operado, de hecho.** La sección se escribió al cerrar el marco, cuando el mecanismo era una previsión. Con las Fases 2 y 3 cerradas se puede mostrar funcionando. Quince cambios lo han ejercido, y cada uno declara de dónde vino:
 
 | Qué cambió | Categoría | Quién lo originó | Dónde quedó |
 | :---- | :---- | :---- | :---- |
@@ -123,17 +129,18 @@ Un cambio sobre una de ellas se clasifica con la tabla de arriba y se aplica don
 | El catálogo admite más de una plantilla, y una plantilla se describe a sí misma | Refinamiento, con una revisión adentro | La auditoría del anteproyecto | El refinamiento es de MR-01 §5: la superficie común **hace viable** una plantilla única, que habilita y no obliga. La revisión alcanza a la decisión que sostenía la lectura contraria, que estaba diferida a la Fase 2 y se resolvió allí sin aceptarse. La tabla de tipos de activo gana la plantilla como cuarto tipo, en el doc 3 §1 de la Fase 2 |
 | La forma del producto es un contrato declarado, con nombre y versión, que el producto lleva y el módulo compara | Extensión | La construcción | Lo que antes se describía en prosa pasó a dato, y su supuesto implícito —«el producto derivó del activo base que escribió esas marcas»— pasó a comprobable |
 | La familia excluía «las aplicaciones serverless», y queda excluyendo las aplicaciones **sin API HTTP expuesta** | Revisión de una exclusión, más un refinamiento de MR-01 §5 | La auditoría del anteproyecto | Revisa un elemento constitutivo del encuadre y la exclusión del doc 06 del Bloque A. Lo construido es `@bsl/azure-functions-api`, una plantilla que deriva un producto sin servidor propio |
-| La selección de una capacidad reutilizable ocurre al crear el producto, y además puede repetirse sobre uno ya derivado | Revisión del alcance de la segunda desviación declarada | El seguimiento del encuadre contra el modelo de referencia | La desviación del punto 6 queda reescrita: la selección entra al cuadrante que el modelo le asigna y el ligado sigue ocurriendo en la composición |
+| La selección de una capacidad reutilizable ocurre al crear el producto, y además puede repetirse sobre uno ya derivado | Refinamiento | El seguimiento del encuadre contra el modelo de referencia | El punto 6 quedó reescrito: la selección entra al cuadrante que el modelo le asigna y el ligado sigue ocurriendo en la composición |
+| El modelo de cuatro cuadrantes se adoptaba midiéndose contra él, con dos desviaciones declaradas | Revisión | La verificación del marco contra sus fuentes | El modelo pasa a adoptarse como **marco conceptual** que ubica las actividades, que es el uso que sus autores declaran. El punto 6 deja de declarar desviaciones: la vida del producto después de derivado pasa al punto 5 como propiedad del gobierno de la línea, y la selección en varias etapas se cita por su nombre en el campo. El insumo de teoría gana las fuentes de la configuración por etapas y la atribución del eje del problema y la solución |
 | El alcance de la familia nombraba una práctica del contexto en lugar de una propiedad de forma | Refinamiento | La revisión del expediente | MR-01 §5 pasa a declarar las cinco clases del entorno de un producto y el borde donde se resuelven, que es lo que la mecánica de composición dice desde su propio lado |
 | Un producto equivalía a **una** capacidad del estándar, y pasa a realizar **una o más** | Revisión | El uso de la herramienta | La unidad se conserva —un producto aloja un bounded context— y lo que ese contexto realiza deja de ser una sola capacidad. Dentro de un producto, el no solapamiento lo hace cumplir la regla de agregados distintos |
 | El estándar aportaba un cuarto aspecto, el inventario de operaciones de una capacidad | Revisión | El uso de la herramienta | MR-02 vuelve a los tres aspectos que declaraba: identidad, frontera y nomenclatura. La superficie la decide el producto, y los behavior qualifiers quedan del lado de lo que el marco deja fuera |
 | Tres decisiones afirmaban que la dependencia hacia el contrato es exclusivamente de tipos y desaparece al compilar | Revisión | La revisión del expediente | Medido, el producto compilado sí lo requiere, porque cada puerto exporta un símbolo. La propiedad que esas decisiones buscaban se conserva y pasa a sostenerla el **contenido** del contrato, declarado en el doc 2 §5 de la Fase 2 |
 
-**Ninguno de los catorce es una Ruptura.** Los cuatro elementos constitutivos siguen en pie y el encuadre de MR-01 no se revisó. En el caso de la novena fila, que es el único que toca una exclusión del alcance, la condición mínima de pertenencia —exponer al menos una API HTTP documentada bajo OpenAPI— no se tocó, y el producto de la plantilla nueva la cumple entera. Lo revisado fue una exclusión cuya razón declarada era otra: «servidor propio». La exclusión que de verdad protege el encuadre, las aplicaciones sin API expuesta, sigue vigente, y es la que dejó fuera la tercera opción que esa ronda evaluó, un worker agendado.
+**Ninguno de los quince es una Ruptura.** Los cuatro elementos constitutivos siguen en pie y el encuadre de MR-01 no se revisó. En el caso de la novena fila, que es el único que toca una exclusión del alcance, la condición mínima de pertenencia —exponer al menos una API HTTP documentada bajo OpenAPI— no se tocó, y el producto de la plantilla nueva la cumple entera. Lo revisado fue una exclusión cuya razón declarada era otra: «servidor propio». La exclusión que de verdad protege el encuadre, las aplicaciones sin API expuesta, sigue vigente, y es la que dejó fuera la tercera opción que esa ronda evaluó, un worker agendado.
 
 **Cuatro orígenes, y el que más dice es el tercero.** Dos cambios los originó el uso de la herramienta y del producto derivado, en la evaluación que un desarrollador externo hizo sobre un producto que había derivado: es el flujo de nuevos requerimientos del modelo de referencia, que va desde el análisis de requerimientos hacia el análisis del dominio. Los mismos dos actos ampliaron además el espacio de selección del dominio, que es otro artefacto de ese cuadrante: se admitió declarar una capacidad que el catálogo no ofrece, y el espacio creció con el dato que una capacidad necesita para entrar. Lo que una necesidad de un producto concreto obligó a ampliar quedó disponible para todo producto futuro, que es exactamente lo que ese flujo describe.
 
-**Dos de las catorce no las motivó la construcción.** La de la segunda plantilla y la de la exclusión de serverless corrigen estrechamientos que el proyecto se puso a sí mismo y que el anteproyecto nunca pidió: no habla de una sola plantilla ni excluye serverless. Las dos aparecieron en una auditoría del anteproyecto, no al construir. El mecanismo de este punto las clasificó bien; lo que no existía era un paso que comparara lo construido contra el compromiso original antes de evaluarlo, y eso es un hueco del método, no del marco.
+**Dos de los quince no los motivó la construcción.** La de la segunda plantilla y la de la exclusión de serverless corrigen estrechamientos que el proyecto se puso a sí mismo y que el anteproyecto nunca pidió: no habla de una sola plantilla ni excluye serverless. Las dos aparecieron en una auditoría del anteproyecto, no al construir. El mecanismo de este punto las clasificó bien; lo que no existía era un paso que comparara lo construido contra el compromiso original antes de evaluarlo, y eso es un hueco del método, no del marco.
 
 [image1]: <../Insumos/Diagramas/MR-01_fig1_modelo_de_referencia.svg>
 [image2]: <../Insumos/Diagramas/MR-01_fig2_vista_por_capas.svg>

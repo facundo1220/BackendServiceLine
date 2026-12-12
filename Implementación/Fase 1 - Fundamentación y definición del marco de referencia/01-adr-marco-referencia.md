@@ -27,7 +27,7 @@ El marco se desarrolla en cinco documentos independientes.
 
 | Item | Documento | Contenido |
 | :---- | :---- | :---- |
-| MR-01 | Encuadre como línea de producto de software | Por qué la solución es una LPS, alcance de la familia, organización general en cuatro cuadrantes, desviaciones declaradas, mecanismo de evolución del marco |
+| MR-01 | Encuadre como línea de producto de software | Por qué la solución es una LPS, alcance de la familia con el límite de su gobierno, organización general en cuatro cuadrantes, hasta dónde llega el modelo adoptado, mecanismo de evolución del marco |
 | MR-02 | Fundamentos adoptados | Qué se toma y qué queda fuera de BIAN, DDD y hexagonal; unidad de derivación y metadato de dominio; exclusión de ISO 20022 |
 | MR-03 | Organización del código del proyecto generado | Estructura canónica, direcciones de dependencia y regla verificable, nomenclatura, frontera del contrato externo |
 | MR-04 | Puertos y contratos de integración | Las dos clases de puerto y su propiedad, contract package como core asset, qué es un módulo en términos arquitectónicos, caso de persistencia |
@@ -85,6 +85,7 @@ El marco se desarrolla en cinco documentos independientes.
 | ADR-205 | Un producto es un bounded context que realiza una o más capacidades del estándar | MR-02 | Revisada | — |
 | ADR-225 | El contrato es una dependencia de ejecución, y lo que lo vuelve inocuo es lo que contiene | MR-04 | Aceptada | — |
 | ADR-217 | El estándar nombra una capacidad y el producto decide su superficie | MR-02 | Aceptada | — |
+| ADR-226 | El modelo de cuatro cuadrantes se adopta como marco conceptual y no como criterio de conformidad | MR-01 | Revisada | — |
 
 La numeración del proyecto es global continua y cada decisión va al log de la fase cuyo artefacto toca. ADR-165
 se escribe aquí, fuera del rango ADR-001..041 de esta fase, porque el artefacto que decide es el documento 7
@@ -994,6 +995,43 @@ dependencias propias.
 **Verificación (2026-12-10).** El espacio de selección pierde el campo en los dos niveles y la validación de artefactos lo rechaza si vuelve, **comprobada rompiéndola** en los dos. `check:push` en verde con código 0.
 
 **Traza.** Objetivo específico 1, RF-01, RF-02, ADR-004, ADR-006, ADR-139, ADR-141, ADR-205, ADR-218, MR-02 §1, §2 y §6, Fase 2 doc 1 §7, §8, §10, §12, §13 y §14.
+
+---
+
+## ADR-226 · El modelo de cuatro cuadrantes se adopta como marco conceptual y no como criterio de conformidad
+
+**Estado:** Aceptada · 2026-12-11 · MR-01 · revisa el encuadre de MR-01 §6
+
+**Contexto.** MR-01 §6 declaraba **dos desviaciones** respecto del modelo de referencia: que el producto queda fuera del gobierno de la línea, y que la selección puede repetirse sobre un producto ya derivado. El marco se leía, entonces, como medido contra un esquema que operaba como norma.
+
+Verificado contra las fuentes, el encuadre era más débil de lo necesario en tres puntos.
+
+| Lo que se comprobó | Qué resultó |
+| :---- | :---- |
+| Si el modelo prescribe un proceso | Sus autores escriben que el propósito del modelo de proceso es estructurar la exposición y no definir el proceso de desarrollo de una organización, y describen el campo como un conglomerado de ideas, métodos y teorías en lugar de un método único |
+| Si el esquema afirma algo sobre el producto después de derivado | Guarda silencio: el panorama del campo no trata el mantenimiento ni la evolución de un producto derivado |
+| Si la selección en varias etapas es un caso propio | El campo lo tiene documentado y bautizado como configuración por etapas, con dos publicaciones de Czarnecki, Helsen y Eisenecker |
+
+**Decisión.** El modelo se adopta como **marco conceptual** que ubica las actividades del trabajo y los artefactos que fluyen entre ellas. Lo que decide si esto es una línea de producto son los **cuatro elementos constitutivos** del punto 2, que es lo que la definición del campo exige, y los cuatro se cumplen. El mecanismo de derivación es uno de ellos, y la definición pide que exista sin decir cuál es.
+
+El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el modelo adoptado, con lo que el esquema deja fuera repartido donde corresponde:
+
+| Lo que el esquema deja fuera | Dónde queda |
+| :---- | :---- |
+| La vida del producto después de derivado | MR-01 §5, como propiedad del gobierno de la línea: el producto pertenece al equipo, la línea conserva el vínculo que propaga y aceptar es del equipo. Trazado a RNF-02 |
+| La selección completada en varias etapas | MR-01 §6, citada por su nombre en el campo y con sus dos fuentes. Lo propio del trabajo es la remoción, que deshace un ligado |
+
+**Por qué.** Un marco de referencia descriptivo no genera incumplimientos. Llamar desviación a lo que el esquema no dibuja confunde un mapa con una norma, y en el caso de la configuración por etapas además presentaba como propio un concepto publicado del campo, que lo correcto es citar.
+
+**Alternativas.** (a) Conservar las dos desviaciones. Mantiene una medición contra un criterio que las fuentes no sostienen. (b) Retirar el punto 6 entero. Perdería la declaración del límite de gobierno, que un lector necesita para saber qué promete la línea, y movería la numeración de secciones que el expediente cita en prosa.
+
+**Consecuencia.** El insumo de teoría gana la atribución del eje del problema y la solución a Czarnecki y Eisenecker, la del cruce de los dos ejes a Kästner y otros, la declaración de los autores sobre qué clase de artefacto es el modelo, y las dos fuentes de la configuración por etapas. El seguimiento del encuadre pierde su sección de desviaciones y baja de treinta a veintiocho items.
+
+**Límite asumido.** Las fuentes nuevas entran al insumo de teoría del expediente. Llevarlas a la bibliografía de la tesis se hace al narrar la fase, que es la regla.
+
+**Verificación (2026-12-11).** Las cinco herramientas del expediente en verde con código 0, con las referencias de sección resueltas y la numeración de MR-01 intacta.
+
+**Traza.** ADR-003, ADR-027, RNF-02, RF-06, MR-01 §4, §5, §6 y §7, MR-00 Teoría LPS §5 y §11.
 
 ---
 
