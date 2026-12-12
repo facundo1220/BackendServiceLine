@@ -1,7 +1,5 @@
 # Especificación de requerimientos
 
-Traduce los temas del análisis cualitativo y lo que el estudio comparativo encontró sin resolver en veintidós requerimientos —dieciséis funcionales y seis no funcionales—, cada uno con su origen, su prioridad MoSCoW y su criterio de aceptación. Es la única salida del bloque de comprensión: lo que no llega a requerimiento no obliga a nada. Delimita además el alcance de la solución: qué entra, qué queda fuera y con qué razón.
-
 ## 1. Alcance de la solución
 
 La solución es una herramienta de línea de comandos que genera proyectos backend a partir de plantillas y permite incorporar y actualizar módulos reutilizables a lo largo del ciclo de vida de esos proyectos.
