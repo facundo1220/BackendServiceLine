@@ -164,7 +164,7 @@ Leído sobre un producto que realiza tres capacidades del estándar, el reparto 
 
 | Clase | Del producto | De cada capacidad |
 | :---- | :---- | :---- |
-| Identidad | `productCapability`, `projectName`, `description`, `owner`, `authorEmail` | `businessDomain`, `capabilityName`, `controlRecordName`, `aggregateName` |
+| Identidad | `productCapability`, `projectName`, `description`, `owner`, `authorEmail` | `businessDomain`, `capabilityName`, `aggregateName` |
 | Selección | `serviceDomains` | — |
 
 **La selección vive en la lista del producto y la identidad en las dos**: el producto se nombra y
@@ -231,15 +231,15 @@ El Business Area **no se pregunta**: se lee del grupo. Eso es lo que impide que 
 
 ## 8. Puntos de variación
 
-La variabilidad de la línea son **doce piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
+La variabilidad de la línea son **once piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
 
 | Lista | Cuántas | Qué agrupa |
 | :---- | :---- | :---- |
 | **Producto** | seis | Lo que se decide una vez, sobre el producto entero |
-| **Capacidad** | cuatro | Lo que se decide una vez por cada capacidad que el producto realiza |
+| **Capacidad** | tres | Lo que se decide una vez por cada capacidad que el producto realiza |
 | **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica, en §8.b |
 
-Las diez de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en dos etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y la superficie que el producto abre sobre ella: de ahí que las dos listas existan.
+Las nueve de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en dos etapas. Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y la superficie que el producto abre sobre ella: de ahí que las dos listas existan.
 
 **Los seis del producto.**
 
@@ -252,22 +252,23 @@ Las diez de las dos primeras son los puntos de variación que la derivación res
 | `owner` | Project | Identidad | Sí | Equipo responsable | — |
 | `authorEmail` | Project | Identidad | Sí | Dirección de correo | — |
 
-**Los cuatro de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Los cuatro son de identidad y toman su valor por defecto de la capacidad que se está resolviendo, que el modelo nombra `capability`. La superficie no está entre ellos: la base con que arranca un producto la declara la entrada de la capacidad, en §7.
+**Los tres de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Los tres son de identidad y toman su valor por defecto de la capacidad que se está resolviendo, que el modelo nombra `capability`. La superficie no está entre ellos: la base con que arranca un producto la declara la entrada de la capacidad, en §7.
 
 | Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | `businessDomain` | Capability | Identidad | Sí | Uno de los nueve Business Domains | — |
 | `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
-| `controlRecordName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
-| `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad |
+| `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o el nombre de la capacidad en PascalCase cuando se declara |
 
-**Tres de los diez no siempre se ofrecen**, y la condición vive en el modelo y no en el código.
+**Dos de los nueve se ofrecen bajo condición**, y la condición vive en el modelo y no en el código.
 
 | Punto | Se ofrece |
 | :---- | :---- |
-| `businessDomain`, `capabilityName`, `controlRecordName` | Solo si la capacidad se declara fuera del catálogo |
+| `businessDomain`, `capabilityName` | Solo si la capacidad se declara fuera del catálogo |
 
-**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y la base de operaciones que su entrada declara. Por eso los cuatro de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
+**Y un punto declara cuándo su valor se escribe en lugar de preguntarse**, que es la forma que §8.c desarrolla: `aggregateName` lo hace para una capacidad declarada fuera del catálogo, leyendo el nombre de la capacidad. De ahí que declarar una capacidad cueste **dos** valores —el grupo que la contiene y su nombre— y no cuatro.
+
+**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y la base de operaciones que su entrada declara. Por eso los tres de la segunda lista se resuelven una vez por capacidad: un solo valor de `aggregateName` describiría un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
 
 **Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola; un producto que realice varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor. El archivo tiene la forma del registro que el producto escribe, así que un producto derivado se vuelve a derivar desde su propio registro.
 
@@ -287,6 +288,11 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
   "stage": "Capability",
   "prompt": "Name of the aggregate of this capability",
   "defaultFrom": "capability.suggestedAggregate",
+  "derivedWhen": {
+    "when": "capability.some(s => s.declared)",
+    "from": "capabilityName",
+    "as": "pascal-case"
+  },
   "validation": {
     "pattern": "^[A-Z][A-Za-z0-9]*$",
     "maxLength": 40,
@@ -315,9 +321,9 @@ El campo `affects` es lo que convierte el modelo en evidencia: enumera qué prod
 
 ## 8.b. Los activos: la variabilidad que el catálogo sirve
 
-Diez puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
+Nueve puntos describen lo que el cuestionario de la derivación responde, y eso deja fuera dos diferencias que son reales entre dos productos de la línea: que uno corra con servidor propio y el otro sea una función en un host, y que uno persista en una base de datos y el otro en memoria. Las dos existen hoy —la línea publica dos plantillas y dos módulos— y ninguna se respondía en el cuestionario, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
 
-**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica: una plantilla, y las capacidades reutilizables. Es lo único que comparten, y es lo que las separa de los diez puntos, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
+**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica: una plantilla, y las capacidades reutilizables. Es lo único que comparten, y es lo que las separa de los nueve puntos, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
 
 **Y las dos ligan en un momento distinto de la derivación**, que es lo que cada una declara: la plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito. Las dos se eligen dentro del mismo comando que crea el producto; lo que ocurre en otro momento es el ligado.
 
@@ -330,13 +336,35 @@ Diez puntos describen lo que el cuestionario de la derivación responde, y eso d
 
 **Ninguna de las dos lista sus opciones.** Las dos declaran que su origen es el catálogo, igual que `operations` declara que el suyo es la capacidad elegida. La consecuencia es que publicar una plantilla o un módulo nuevo **no toca este archivo**, y que el modelo no puede quedar desactualizado respecto del catálogo por descuido.
 
-**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los diez puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de la lista de activos no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
+**El tiempo de ligado, declarado por fin.** Cada pieza del modelo dice ahora en qué momento se decide, con tres valores posibles: antes de la derivación, durante, y en la composición. Los nueve puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos: un punto de variación no puede declarar otro momento, y una pieza de la lista de activos no puede declarar la derivación. Es la distinción que permite que las dos piezas entren al modelo sin que nadie las confunda con una pregunta.
 
-**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **doce piezas**, diez que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
+**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea: **once piezas**, nueve que el cuestionario responde y dos que se ligan en otro momento. **Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible: una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una. Lo que el cuestionario responde, en cambio, queda escrito en los archivos, y corregirlo exige derivar otra vez.
 
-**Que una pieza ligue en otro momento no la hace menor.** Incorporar una capacidad reutilizable escribe archivos en el producto —un adaptador por agregado— y modifica varios más. Lo que la separa de los diez no es cuánto produce, sino que **parte de un producto que ya existe** en lugar de producirlo.
+**Que una pieza ligue en otro momento no la hace menor.** Incorporar una capacidad reutilizable escribe archivos en el producto —un adaptador por agregado— y modifica varios más. Lo que la separa de los nueve no es cuánto produce, sino que **parte de un producto que ya existe** en lugar de producirlo.
 
 **Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales: si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas. Y el arreglo de variabilidad diferida, que declaraba la selección de módulos como pendiente desde que el archivo se escribió, **queda vacío**.
+
+## 8.c. El valor que se escribe en lugar de preguntarse
+
+Declarar una capacidad fuera del catálogo costaba **cuatro** valores, y medidos sobre el producto que el circuito deriva eran el mismo sustantivo cuatro veces: `Savings Pocket` como capacidad del producto, `Savings Pocket` como nombre de la capacidad, `Savings Pocket` como entidad gobernada y `SavingsPocket` como agregado. Las dos primeras comparten validación —mismo patrón, mismo tope de sesenta, mismo rótulo— y las dos últimas son ese valor en otra escritura.
+
+**Lo que explica la repetición es de dónde sale cada campo.** Los tres los publica el documento oficial de un Service Domain, y medidos sobre las doce entradas del espacio de selección **los tres difieren en las doce**: el control record siempre agrega un sustantivo —`Term Deposit` gobierna `Term Deposit Facility`, `Underwriting` gobierna `Underwriting Assessment`— y el agregado es una contracción que no se deriva de ninguno de los dos, porque `Party Reference Data Directory` da `PartyReference` y `Transaction Engine` da `TransactionSchedule`. Para una capacidad del catálogo, entonces, los tres cargan información distinta y el cuestionario pregunta **uno solo**: el agregado, precargado con la sugerencia de la entrada. **La repetición vive únicamente en el camino declarado**, donde quien declara la capacidad no tiene documento del que transcribir una entidad separada.
+
+**Lo construido.** La entidad gobernada deja de ser un punto de variación: para una capacidad declarada es la capacidad misma, derivada donde ya se deriva el Business Area a partir del grupo. Y el agregado declara en el modelo la condición bajo la cual su valor **se escribe en lugar de preguntarse**.
+
+| Campo del punto | Qué dice |
+| :---- | :---- |
+| `when` | La condición, en la misma gramática que leen las restricciones, bajo la cual el valor se deriva |
+| `from` | El punto cuya respuesta se lee |
+| `as` | La transformación aplicada a esa respuesta: `pascal-case` o `as-is` |
+
+**El orden de los puntos en el modelo es lo que lo sostiene.** La respuesta de la que se lee tiene que estar resuelta, y un punto derivado de otro que viene después no encuentra nada y se pregunta, de modo que el recorrido degrada en la pregunta en lugar de escribir un valor vacío.
+
+**Un valor dado en la invocación gana sobre la derivación**, y por eso la derivación quita una pregunta y nunca la posibilidad de fijar el valor. Es el caso que lo hace necesario: la transformación escribe `BnplCheckout` a partir de `BNPL Checkout`, y quien quiera `BNPLCheckout` lo nombra.
+
+**Y la revisión que cierra el recorrido sí pregunta por un valor derivado**, que es el único lugar donde se pregunta. La derivación ahorra la pregunta porque la respuesta que escribe es casi siempre la correcta; la revisión es donde la persona dice que no lo es, y la pregunta se abre sobre el valor que la línea escribió, de modo que conservarlo cuesta una tecla.
+
+**Qué queda fijado por esto.** Una capacidad declarada gobierna una entidad con su propio nombre solo editando el registro que el producto lleva. Es el precio medido de las dos preguntas que se fueron, y lo paga el camino en que la información para responderlas no existe.
 
 ## 9. Validación y normalización
 
@@ -532,7 +560,7 @@ El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 | Eventos de dominio | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Bounded context del producto | Un punto de variación: la capacidad de producto que lo nombra | `realisedBy` de la característica |
-| Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
+| Capacidad de negocio | Cuatro puntos de variación: la capacidad, su dominio de negocio, su nombre y el agregado | `realisedBy` de la característica |
 | Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
 
 **Por qué el activo declara y la característica no lo lista.** Es la razón de §14.1 aplicada al mapeo: publicar un activo no toca el modelo. Si la característica nombrara sus activos, cada módulo publicado sería un cambio de este archivo, y el árbol pasaría a describir el estado del catálogo en una fecha. Un punto de variación, en cambio, sí es parte del modelo, y además ya declaraba en su campo `affects` qué archivos del producto toca: nombrar el punto alcanza para seguir el mapeo hasta el archivo.

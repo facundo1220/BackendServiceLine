@@ -20,8 +20,8 @@
 <text x="608" y="298" font-size="13" fill="#323232" text-anchor="middle">Cambian cuántos archivos</text>
 <rect x="180" y="386" width="500" height="108" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="430" y="412" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reglas que la selección cumple</text>
-<text x="430" y="434" font-size="13" fill="#323232" text-anchor="middle">Al menos una capacidad, con sus operaciones</text>
-<text x="430" y="452" font-size="13" fill="#323232" text-anchor="middle">El agregado parte del control record</text>
+<text x="430" y="434" font-size="13" fill="#323232" text-anchor="middle">Al menos una capacidad por producto</text>
+<text x="430" y="452" font-size="13" fill="#323232" text-anchor="middle">Lo declarado nombra grupo y nombre</text>
 <text x="430" y="470" font-size="13" fill="#323232" text-anchor="middle">Cada agregado con un nombre propio</text>
 <rect x="180" y="534" width="500" height="108" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="430" y="560" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Invariantes heredados del marco</text>
