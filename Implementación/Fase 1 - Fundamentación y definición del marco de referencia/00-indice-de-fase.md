@@ -46,7 +46,7 @@ el ADR es su registro.
 —la estructura canónica y las reglas de dependencia, el contract package y las dos clases de puerto, y
 el gobierno de los activos con su catálogo— viven en el documento de la fase que las construye y las
 verifica: los documentos 1, 2 y 3 de la Fase 2, y el documento 2 de la Fase 3 para lo que hace válido a
-un módulo. MR-01 §7 lo declara y clasifica un cambio sobre cualquiera de ellas. Una regla escrita en
+un módulo. MR-01 §6 lo declara y clasifica un cambio sobre cualquiera de ellas. Una regla escrita en
 abstracto y vuelta a escribir en concreto son dos fuentes de la misma verdad.
 
 ---
@@ -108,7 +108,7 @@ pase que movió los documentos, que es la regla: el mapeo se actualiza y la deud
 | Los guiones de entrevista por rol, el formato de consentimiento y las reglas de tratamiento del material | Es el instrumento y su protocolo ético, no el hallazgo, y el capítulo 1 ya declara la confidencialidad | Doc 03 del Bloque A |
 | Las citas textuales tema por tema | El capítulo cita lo que sostiene un hallazgo, no el corpus | Doc 04 del Bloque A |
 | La matriz de cada decisión hacia su origen | Es trazabilidad del expediente sobre sí mismo, y se construye al cerrar el proyecto | El documento de trazabilidad del cierre |
-| El mecanismo de evolución del marco | Es una regla de mantenimiento, no un argumento del capítulo | MR-01 §7 |
+| El mecanismo de evolución del marco | Es una regla de mantenimiento, no un argumento del capítulo | MR-01 §6 |
 | Las cuarenta y un capacidades extraídas del estándar | Es material de referencia, y cuatro de cinco entradas siguen siendo paráfrasis | El insumo de BIAN |
 | La línea base medida, con su banda y su inventario de tareas | Es la referencia contra la que se compara, y se narra donde se compara | Doc 1 de la Fase 4, y el capítulo 6 |
 | Los números de decisión y de documento | La tesis nombra lo que se decidió, no el registro que lo guarda | Los logs de cada fase |
@@ -123,8 +123,8 @@ soluciones, una por una, y el 3 las **evalúa** contra un marco derivado de los 
 actos distintos sobre el mismo objeto y ninguno de los dos repite al otro. El capítulo 3 no vuelve a
 describir ninguna herramienta: la nombra y la mide.
 
-**Lo que las rondas posteriores agregaron al capítulo**, registrado en MR-01 §7 y todavía no narrado:
-**MR-01 §5** quedó refinado, porque la superficie común hace viable una plantilla única sin obligarla, y
+**Lo que las rondas posteriores agregaron al capítulo**, registrado en MR-01 §6 y todavía no narrado:
+**MR-01 §4** quedó refinado, porque la superficie común hace viable una plantilla única sin obligarla, y
 cuántas plantillas tiene la línea es del mecanismo de derivación; la tabla de tipos de activo ganó la
 plantilla con sus condiciones verificables; y la exclusión de la familia pasó de «aplicaciones
 serverless» a «aplicaciones sin API HTTP expuesta». Los tres entran al capítulo cuando se reescriba.

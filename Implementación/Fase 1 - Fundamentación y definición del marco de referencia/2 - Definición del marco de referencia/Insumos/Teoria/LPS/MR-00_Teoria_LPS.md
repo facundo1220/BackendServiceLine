@@ -190,14 +190,14 @@ La regla de método que se sigue de esto: lo que el modelo no dibuja se declara 
 
 | Concepto | Fuente | Dónde se aplica |
 | :---- | :---- | :---- |
-| Definición y elementos constitutivos | Clements y Northrop (2001) | MR-01, punto 2 |
+| Definición y elementos constitutivos | Clements y Northrop (2001) | MR-01, punto 1 |
 | Enfoque frente a mecanismo | Clements y Northrop (2001) | MR-01, punto 1 |
-| Clone-and-own | Dubinsky et al. (2013) | MR-01, punto 3 |
-| Modelo de cuatro cuadrantes | Apel et al. (2013); Kästner et al. (2009) | MR-01, punto 4 |
-| Espacio del problema y espacio de la solución | Czarnecki y Eisenecker (2000) | MR-01, punto 4 |
-| Alcance de la línea | Clements (2002) | MR-01, punto 5 |
-| El modelo como marco conceptual, y qué deja fuera | Apel y Kästner (2009) | MR-01, punto 6 |
-| Configuración por etapas | Czarnecki, Helsen y Eisenecker (2004, 2005) | MR-01, punto 6 |
+| Clone-and-own | Dubinsky et al. (2013) | MR-01, punto 2 |
+| Modelo de cuatro cuadrantes | Apel et al. (2013); Kästner et al. (2009) | MR-01, punto 3 |
+| Espacio del problema y espacio de la solución | Czarnecki y Eisenecker (2000) | MR-01, punto 3 |
+| Alcance de la línea | Clements (2002) | MR-01, punto 4 |
+| El modelo como marco conceptual, y qué deja fuera | Apel y Kästner (2009) | MR-01, punto 5 |
+| Configuración por etapas | Czarnecki, Helsen y Eisenecker (2004, 2005) | MR-01, punto 5 |
 | Arquitectura común de la línea | Clements y Northrop (2001) | MR-02, MR-03, MR-04 |
 | Core assets | Clements y Northrop (2001) | MR-04, MR-05 |
 | Feature model y binding time | Kang et al. (1990); Apel et al. (2013) | MR-01 |

@@ -1593,7 +1593,7 @@ Una consulta sobre un qualifier responde con el agregado que lo contiene, porque
 
 ## ADR-143 · Se admite declarar una capacidad fuera del catálogo, con la forma cerrada
 
-**Estado:** Revisada · 2026-11-03 · Doc 1 · **nota del 2026-12-11:** lo que esta decisión llama «desviación declarada en el estilo de MR-01 §6» se lee hoy como propiedad declarada del alcance de la familia, porque ADR-226 retiró de ese punto la medición contra el modelo de referencia · **Revisada en ADR-229** (2026-12-11): de los cinco campos de la tabla, el control record de una capacidad declarada deja de escribirse y es la capacidad misma, y el agregado se escribe de su nombre. El metadato sigue completo, que es la razón que esta decisión da; lo que cae es cuántos valores cuesta
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **nota del 2026-12-11:** lo que esta decisión llama «desviación declarada en el estilo de MR-01 §5» se lee hoy como propiedad declarada del alcance de la familia, porque ADR-226 retiró de ese punto la medición contra el modelo de referencia · **Revisada en ADR-229** (2026-12-11): de los cinco campos de la tabla, el control record de una capacidad declarada deja de escribirse y es la capacidad misma, y el agregado se escribe de su nombre. El metadato sigue completo, que es la razón que esta decisión da; lo que cae es cuántos valores cuesta
 
 **Contexto.** La revisión externa del 2026-10-28 proponía «mantener BIAN como referencia avanzada, no como única entrada visible» (propuesta 3.3). El seguimiento de mejoras la había dejado **excluida con argumento**: «debilita la alineación con el estándar, que es el objetivo general del proyecto».
 
@@ -1615,9 +1615,9 @@ El Business Area no se pregunta a propósito: un producto que pudiera responder 
 
 **Por qué sigue siendo una línea de producto.** El «conjunto cerrado» del doc 1 §3 está acotado a una clase de variabilidad, y su justificación es estrecha y verificable: «la escritura libre dejaría el metadato de dominio sin validación posible». Una capacidad declarada **exige** su Business Domain y su control record, así que el metadato sigue validado: se cumple la justificación y cae la forma, no la razón. La derivación sigue siendo sistemática —misma estructura, mismas plantillas, mismos action terms— y no hay un camino de código que solo la capacidad declarada recorra.
 
-Queda como **desviación declarada**, en el estilo de MR-01 §6: la familia admite un producto cuya capacidad no está en el espacio por defecto, y el registro lo marca.
+Queda como **desviación declarada**, en el estilo de MR-01 §5: la familia admite un producto cuya capacidad no está en el espacio por defecto, y el registro lo marca.
 
-**Lo que esto habilita, y vale más que el atajo.** El registro escribe `declaredOutsideCatalog: true`, de modo que se puede preguntar al conjunto de productos del laboratorio **qué capacidades propias se repiten**. Tres productos declarando la misma es la evidencia que justifica una entrada nueva del catálogo. Es el flujo de retorno del dominio que MR-01 §4 declara y que hasta ahora no tenía por dónde ocurrir.
+**Lo que esto habilita, y vale más que el atajo.** El registro escribe `declaredOutsideCatalog: true`, de modo que se puede preguntar al conjunto de productos del laboratorio **qué capacidades propias se repiten**. Tres productos declarando la misma es la evidencia que justifica una entrada nueva del catálogo. Es el flujo de retorno del dominio que MR-01 §3 declara y que hasta ahora no tenía por dónde ocurrir.
 
 **Consecuencia.** Artefacto nuevo `business-domains.json` con los nueve Business Domains y su área. La opción centinela `(declared)` lleva `declared: true` y su propio arreglo de operaciones, con lo que la condición `serviceDomain.some(s => s.declared)` ofrece las tres preguntas extra **sin tocar la gramática de reglas** y la pregunta de operaciones no se duplica. El registro y el README del producto dicen que la capacidad fue declarada.
 
@@ -1629,7 +1629,7 @@ El doc 1 §3 queda por ajustar: su fila «Selección» dice «un subconjunto de 
 
 **Verificación (2026-11-03).** `verify:generation` deriva `pocket-api` para la capacidad declarada `Savings Pocket`, comprueba que el registro trae los cuatro campos con el área derivada del grupo, y el producto pasa su propia verificación. Tres roturas: sin Business Domain, con un Business Domain fuera de los nueve, y con un nombre en minúsculas. Y la inversa también se rechaza: declarar un Business Domain para una capacidad del catálogo falla.
 
-**Traza.** RF-01, RF-02, RNF-02, ADR-083, ADR-138, MR-01 §4 §6, MR-02 §3, Doc 1 §3 §5, `3-fundamentacion.tex` §espacio de selección, revisión externa 2026-10-28 propuesta 3.3.
+**Traza.** RF-01, RF-02, RNF-02, ADR-083, ADR-138, MR-01 §3 §6, MR-02 §3, Doc 1 §3 §5, `3-fundamentacion.tex` §espacio de selección, revisión externa 2026-10-28 propuesta 3.3.
 
 ---
 
@@ -2315,9 +2315,9 @@ evalúa contra los objetivos del anteproyecto y no contra los del expediente.
 **Lo que el marco ya permitía, y por eso esto no rompe nada.** **ADR-017**, «una sola plantilla base
 canónica», estaba **Diferida** y nunca se aceptó: su propio motivo dice que «qué es una plantilla y qué
 contiene pertenece al diseño del mecanismo de derivación». Esta decisión es ese diseño, y con ella
-ADR-017 pasa a **Revisada**. **MR-01 §5** dice que la superficie común «hace **viable**» una plantilla
+ADR-017 pasa a **Revisada**. **MR-01 §4** dice que la superficie común «hace **viable**» una plantilla
 única, que habilita y no obliga; **MR-05** define validez y propiedad **por tipo de activo, sin
-cardinalidad**. Lo único que no se toca es el alcance de la familia, que MR-01 §7 declara estable: lo
+cardinalidad**. Lo único que no se toca es el alcance de la familia, que MR-01 §6 declara estable: lo
 que cambia es dejar de deducir «una sola plantilla» de él.
 
 **Decisión.** Una plantilla es un activo del catálogo del mismo rango que un módulo, y **se describe a
@@ -2360,7 +2360,7 @@ y `verify:generation` los tres productos de la fase. Once pruebas nuevas, dos pa
 identificadores y nueve para la elección de plantilla y el rechazo a adivinar.
 
 **Traza.** Alcance del anteproyecto, OE2, RF-01, RF-02, RF-05, RF-16, RF-17, RF-18, ADR-002, ADR-017,
-ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §5, MR-05 §1, MR-01 §7, el índice de la fase, Doc 3 §6 y §7.
+ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §4, MR-05 §1, MR-01 §6, el índice de la fase, Doc 3 §6 y §7.
 
 ---
 

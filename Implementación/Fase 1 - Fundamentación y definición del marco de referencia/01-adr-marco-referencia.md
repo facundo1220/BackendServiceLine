@@ -133,7 +133,7 @@ de su Bloque A.
 
 **Qué se revisó (2026-11-22, ADR-204).** La cláusula «consumen servicios corporativos y pueden publicar o consumir eventos» nombraba una práctica del contexto en lugar de una propiedad de forma. Pasa a declarar **las cinco clases del entorno de un producto** —transporte, persistencia, mensajería, servicios externos y observabilidad— y **el borde donde se resuelven**, que es lo que delimita y lo que hace posible que un activo de la línea se acople. La condición mínima de pertenencia, la unidad de derivación y la dirección de dependencia se conservan.
 
-**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, ADR-204, MR-01 §5, MR-01 §7.
+**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, ADR-204, MR-01 §4, MR-01 §6.
 
 ---
 
@@ -395,9 +395,9 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Cómo se resolvió (2026-11-09, ADR-171).** El diferimiento se retomó en la fase destino, como la regla manda, y la decisión original **no se aceptó**: el catálogo admite más de una plantilla, y una plantilla es un activo del mismo rango que un módulo, que se describe a sí mismo en su propio manifiesto. La razón no es técnica sino de cumplimiento: el alcance del anteproyecto compromete el «desarrollo de un sistema de almacenamiento de plantillas», el objetivo específico 2 habla de «plantillas configurables» en plural, y RF-16 y RF-17 hablan del «catálogo de plantillas y módulos». Sostener un único activo base habría dejado esa parte del alcance sin construir.
 
-**Qué sobrevive de ella.** Los dos enunciados que la justificaban siguen vigentes y no se tocan. **ADR-002**, el alcance de la familia, queda intacto: MR-01 §7 lo declara estable por diseño, y lo que esta revisión cambia es dejar de **deducir** «una sola plantilla» de él. Y la variabilidad de un producto se sigue expresando con puntos de variación sobre su plantilla y con composición de módulos: lo que el almacén agrega es que puede haber más de una plantilla, no que la variabilidad se resuelva eligiendo entre ellas.
+**Qué sobrevive de ella.** Los dos enunciados que la justificaban siguen vigentes y no se tocan. **ADR-002**, el alcance de la familia, queda intacto: MR-01 §6 lo declara estable por diseño, y lo que esta revisión cambia es dejar de **deducir** «una sola plantilla» de él. Y la variabilidad de un producto se sigue expresando con puntos de variación sobre su plantilla y con composición de módulos: lo que el almacén agrega es que puede haber más de una plantilla, no que la variabilidad se resuelva eligiendo entre ellas.
 
-**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-16, RF-17, ADR-002, ADR-026, ADR-171, MR-01 §5, MR-01 §7.
+**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-16, RF-17, ADR-002, ADR-026, ADR-171, MR-01 §4, MR-01 §6.
 
 ---
 
@@ -834,11 +834,11 @@ Con ellas se fija la definición operacional que gobierna las dos mediciones, la
 | Fase 1, doc 06, «Fuera del alcance» | «Aplicaciones serverless. La herramienta se orienta a servicios backend **con servidor propio**» |
 | **ADR-002**, «Fuera de la familia» | «aplicaciones frontend; **aplicaciones serverless**; procesos batch o workers sin API expuesta; …» |
 
-MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excluidas del alcance de la solución**».
+MR-01 §4 lo repite nombrando su origen: «las aplicaciones serverless **ya excluidas del alcance de la solución**».
 
 **Lo primero que hay que decir, porque cambia la categoría.** **El anteproyecto no excluye serverless.** Sus tres exclusiones son el despliegue y la automatización DevOps, las funcionalidades específicas de negocio, y «lenguajes o ecosistemas distintos de Node.js» — y una Azure Function sobre el runtime de Node.js **es** Node.js. La exclusión es una restricción que el proyecto se puso y que el anteproyecto nunca pidió, igual que el «una sola plantilla» que **ADR-017** sostenía y que **ADR-171** revisó. Así que esto **no es una divergencia respecto del anteproyecto**: es el proyecto revisando su propio estrechamiento.
 
-**Por qué no es una Ruptura, que es la pregunta que el marco obliga a contestar.** MR-01 §7 declara estable por diseño el alcance de la familia, y una Ruptura «debe ser excepcional». La condición **mínima de pertenencia** que ADR-002 fija es «exponer al menos una API HTTP documentada bajo OpenAPI», y un producto de esta plantilla la cumple entera: sirve rutas HTTP con trigger HTTP, responde `GET /api/openapi.json` con su documento, es responsable de un único bounded context, está sobre Node.js y TypeScript, y puede consumir servicios corporativos. Lo que **no** tiene es *servidor propio*, que es la razón declarada de la exclusión y no la condición de pertenencia. La categoría es **Revisión** de una exclusión con criterio acotado, más un **Refinamiento** de MR-01 §5; el encuadre de MR-01, la unidad de derivación y la dirección de dependencia no se tocan.
+**Por qué no es una Ruptura, que es la pregunta que el marco obliga a contestar.** MR-01 §6 declara estable por diseño el alcance de la familia, y una Ruptura «debe ser excepcional». La condición **mínima de pertenencia** que ADR-002 fija es «exponer al menos una API HTTP documentada bajo OpenAPI», y un producto de esta plantilla la cumple entera: sirve rutas HTTP con trigger HTTP, responde `GET /api/openapi.json` con su documento, es responsable de un único bounded context, está sobre Node.js y TypeScript, y puede consumir servicios corporativos. Lo que **no** tiene es *servidor propio*, que es la razón declarada de la exclusión y no la condición de pertenencia. La categoría es **Revisión** de una exclusión con criterio acotado, más un **Refinamiento** de MR-01 §4; el encuadre de MR-01, la unidad de derivación y la dirección de dependencia no se tocan.
 
 **Y hay una razón más, que conviene no esconder.** La justificación de ADR-002 decía que la condición mínima «hace viable sostener **una plantilla base única**». Esa deducción ya cayó con ADR-171. Una exclusión cuya justificación se apoyaba en parte sobre una premisa revisada es, por lo menos, revisable.
 
@@ -854,9 +854,9 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Consecuencia asumida, declarada.** Ningún módulo del catálogo sirve la forma nueva: `@bsl/persistence` y `@bsl/observability` exportan un módulo de NestJS, que un host de funciones no sabe registrar, y los dos declaran servir `nestjs-hexagonal@1`. La composición los rechaza nombrando la causa, que es **ADR-180 funcionando** y no un hueco. Que la línea tenga una forma sin módulos es un estado legítimo del catálogo, y el orden de crecimiento del doc 1 de la Fase 3 sigue siendo el que manda sobre qué capacidad se construye después.
 
-**Qué hay que ajustar fuera del código.** La frase de la Fase 1 doc 06 y la de MR-01 §5, las dos con nota fechada. Y el **capítulo 3 de la tesis**, que narra el marco y transcribe el alcance de la familia: queda en **P-42**.
+**Qué hay que ajustar fuera del código.** La frase de la Fase 1 doc 06 y la de MR-01 §4, las dos con nota fechada. Y el **capítulo 3 de la tesis**, que narra el marco y transcribe el alcance de la familia: queda en **P-42**.
 
-**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, ADR-002, ADR-008, ADR-017, ADR-171, ADR-176, ADR-179, ADR-180, ADR-194, MR-01 §5 y §6, MR-01 §7, Fase 1 doc 06, el índice de la Fase 2 y su doc 7.
+**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, ADR-002, ADR-008, ADR-017, ADR-171, ADR-176, ADR-179, ADR-180, ADR-194, MR-01 §4 y §5, MR-01 §6, Fase 1 doc 06, el índice de la Fase 2 y su doc 7.
 
 ---
 
@@ -882,7 +882,7 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Verificación (2026-11-22).** Las cifras comprobadas contra el repositorio de la plantilla: 36 archivos de código, 2 módulos de negocio de ejemplo y 2 integraciones externas.
 
-**Traza.** T-02, T-09, RF-01, RF-05, RNF-02, ADR-001, ADR-002, ADR-020, ADR-022, ADR-024, Fase 1 doc 01 §5 y §6, MR-01 §2 y §3, MR-02.
+**Traza.** T-02, T-09, RF-01, RF-05, RNF-02, ADR-001, ADR-002, ADR-020, ADR-022, ADR-024, Fase 1 doc 01 §5 y §6, MR-01 §1 y §2, MR-02.
 
 ---
 
@@ -900,13 +900,13 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **La frontera con la arquitectura común, que es lo que esta decisión cuida.** El alcance declara **que** el entorno existe y vive en el borde. Cómo se materializa ese borde —un puerto que el núcleo declara, un adaptador que lo satisface, y la dependencia apuntando siempre hacia el núcleo— lo fija la arquitectura común. Son dos elementos constitutivos distintos y dos cuadrantes distintos del modelo de referencia, y mezclarlos metería la solución dentro del espacio del problema.
 
-**Por qué es un refinamiento.** La condición mínima de pertenencia se conserva, la unidad de derivación también, y todo producto conserva su lado: los dos que la línea deriva hoy cumplen la declaración nueva igual que cumplían la anterior. Es un refinamiento de MR-01 §5, de la misma categoría que el que ADR-191 hizo sobre el modelo de ejecución.
+**Por qué es un refinamiento.** La condición mínima de pertenencia se conserva, la unidad de derivación también, y todo producto conserva su lado: los dos que la línea deriva hoy cumplen la declaración nueva igual que cumplían la anterior. Es un refinamiento de MR-01 §4, de la misma categoría que el que ADR-191 hizo sobre el modelo de ejecución.
 
 **Consecuencia.** El alcance queda enunciado por propiedades de forma, con lo que es transferible a cualquier equipo que construya esta clase de producto. El consumo de servicios corporativos sigue registrado donde corresponde, como la funcionalidad con incidencia universal en el contexto.
 
 **Qué hay que ajustar fuera del marco.** El capítulo 3 de la tesis, que transcribe el alcance de la familia.
 
-**Traza.** RF-01, RF-04, RF-11, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §2 y §5, MR-02 §5, Fase 1 doc 01 §5.
+**Traza.** RF-01, RF-04, RF-11, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §1 y §4, MR-02 §5, Fase 1 doc 01 §5.
 
 ---
 
@@ -960,7 +960,7 @@ dependencias propias.
 
 **Qué lo delimita, para que el contexto no se vuelva un saco.** Dos condiciones. La primera es de negocio: lo que comparte el lenguaje ubicuo y el responsable pertenece al mismo contexto, y lo que no, es otro producto. La segunda es comprobable y la hace cumplir el mecanismo: **dos capacidades del mismo contexto no nombran su agregado de la misma manera**, porque escribirían los mismos archivos. La propiedad de no solapamiento sigue operando entre productos, de modo que una capacidad del estándar la realiza un solo producto.
 
-**Por qué no es una Ruptura.** El encuadre de línea de producto, el alcance de la familia, la unidad de derivación y la dirección de dependencia se conservan; lo que cambia es cuántas capacidades caben dentro de la unidad. Es una **Revisión** de ADR-004 más un refinamiento de MR-01 §5 y de MR-02 §3.
+**Por qué no es una Ruptura.** El encuadre de línea de producto, el alcance de la familia, la unidad de derivación y la dirección de dependencia se conservan; lo que cambia es cuántas capacidades caben dentro de la unidad. Es una **Revisión** de ADR-004 más un refinamiento de MR-01 §4 y de MR-02 §3.
 
 **Consecuencia sobre el modelo.** El modelo de variabilidad se parte en dos listas: ocho puntos por producto y **seis por cada capacidad que realiza**, con su tiempo de ligado intacto. El modelo de características gana el nivel **bounded context**, del que cuelga la capacidad con cardinalidad *una o más*, y una cuarta regla entre ramas por los agregados distintos. La variabilidad de la línea pasa a **dieciséis piezas**.
 
@@ -970,7 +970,7 @@ dependencias propias.
 
 **Verificación (2026-11-22).** `check:push` en verde con código 0. El circuito de generación deriva un cuarto producto, `bnpl-api`, con **63 archivos y tres agregados** —préstamo, transacción y cliente—, y pasa su propia verificación. Las 517 pruebas de la línea en verde.
 
-**Traza.** Alcance del anteproyecto, RF-01, RF-02, RF-05, ADR-002, ADR-004, ADR-006, ADR-019, ADR-020, ADR-191, ADR-204, MR-01 §5, MR-02 §3, Fase 2 doc 1 §8 y §14.
+**Traza.** Alcance del anteproyecto, RF-01, RF-02, RF-05, ADR-002, ADR-004, ADR-006, ADR-019, ADR-020, ADR-191, ADR-204, MR-01 §4, MR-02 §3, Fase 2 doc 1 §8 y §14.
 
 ---
 
@@ -1000,9 +1000,9 @@ dependencias propias.
 
 ## ADR-226 · El modelo de cuatro cuadrantes se adopta como marco conceptual y no como criterio de conformidad
 
-**Estado:** Aceptada · 2026-12-11 · MR-01 · revisa el encuadre de MR-01 §6
+**Estado:** Aceptada · 2026-12-11 · MR-01 · revisa el encuadre de MR-01 §5
 
-**Contexto.** MR-01 §6 declaraba **dos desviaciones** respecto del modelo de referencia: que el producto queda fuera del gobierno de la línea, y que la selección puede repetirse sobre un producto ya derivado. El marco se leía, entonces, como medido contra un esquema que operaba como norma.
+**Contexto.** MR-01 §5 declaraba **dos desviaciones** respecto del modelo de referencia: que el producto queda fuera del gobierno de la línea, y que la selección puede repetirse sobre un producto ya derivado. El marco se leía, entonces, como medido contra un esquema que operaba como norma.
 
 Verificado contra las fuentes, el encuadre era más débil de lo necesario en tres puntos.
 
@@ -1018,8 +1018,8 @@ El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el
 
 | Lo que el esquema deja fuera | Dónde queda |
 | :---- | :---- |
-| La vida del producto después de derivado | MR-01 §5, como propiedad del gobierno de la línea: el producto pertenece al equipo, la línea conserva el vínculo que propaga y aceptar es del equipo. Trazado a RNF-02 |
-| La selección completada en varias etapas | MR-01 §6, citada por su nombre en el campo y con sus dos fuentes. Lo propio del trabajo es la remoción, que deshace un ligado |
+| La vida del producto después de derivado | MR-01 §4, como propiedad del gobierno de la línea: el producto pertenece al equipo, la línea conserva el vínculo que propaga y aceptar es del equipo. Trazado a RNF-02 |
+| La selección completada en varias etapas | MR-01 §5, citada por su nombre en el campo y con sus dos fuentes. Lo propio del trabajo es la remoción, que deshace un ligado |
 
 **Por qué.** Un marco de referencia descriptivo no genera incumplimientos. Llamar desviación a lo que el esquema no dibuja confunde un mapa con una norma, y en el caso de la configuración por etapas además presentaba como propio un concepto publicado del campo, que lo correcto es citar.
 
@@ -1031,7 +1031,7 @@ El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el
 
 **Verificación (2026-12-11).** Las cinco herramientas del expediente en verde con código 0, con las referencias de sección resueltas y la numeración de MR-01 intacta.
 
-**Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §4, §5, §6 y §7, MR-00 Teoría LPS §5 y §11.
+**Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §3, §4, §5 y §6, MR-00 Teoría LPS §5 y §11.
 
 ---
 
@@ -1093,6 +1093,6 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 | MR-04 | Puertos y contratos de integración | Cerrado |
 | MR-05 | Gobierno de los core assets | Cerrado |
 
-El mecanismo de evolución que pide ADR-027 está en MR-01 §7. El walkthrough de los veintidós
+El mecanismo de evolución que pide ADR-027 está en MR-01 §6. El walkthrough de los veintidós
 requerimientos y la matriz de cada decisión hacia su origen, que pide ADR-018, se hacen al cerrar el
 proyecto en su documento de trazabilidad, porque la cobertura solo es medible contra lo construido.

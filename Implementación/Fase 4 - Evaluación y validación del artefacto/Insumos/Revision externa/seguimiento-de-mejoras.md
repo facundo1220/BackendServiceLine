@@ -316,11 +316,11 @@ son las mismas, y no hay un camino de código que solo la capacidad declarada re
 productos del circuito —dos capacidades del catálogo en las dos formas de ruta, y una declarada—
 pasan la misma verificación.
 
-Queda como **desviación declarada**, en el estilo de MR-01 §6: la familia admite un producto cuya
+Queda como **desviación declarada**, en el estilo de MR-01 §5: la familia admite un producto cuya
 capacidad no está en el espacio por defecto, y el registro lo marca para que la evaluación pueda
 contarlo.
 
-**Y agrega un flujo que el modelo pedía y no tenía.** MR-01 §4 declara entre sus cinco flujos «el
+**Y agrega un flujo que el modelo pedía y no tenía.** MR-01 §3 declara entre sus cinco flujos «el
 retorno de nuevos requerimientos hacia el dominio», que hasta ahora no tenía por dónde ocurrir:
 nada en un producto derivado decía que su capacidad no estuviera en el catálogo. Con
 `declaredOutsideCatalog` en el registro se puede preguntar al conjunto de productos del laboratorio
