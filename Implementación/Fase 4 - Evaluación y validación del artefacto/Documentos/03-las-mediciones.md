@@ -4,6 +4,13 @@ Los tres criterios del objetivo específico 4 medidos contra su referencia —el
 
 Lo marcado *(pendiente)* se completa con el insumo de las llamadas. **Todo lo demás —la referencia, la regla de comparación, el procedimiento, qué cuenta como correcto y los límites— está decidido antes de medir y no se cambia después de ver el resultado.**
 
+**El estado de las tres llamadas.** La primera ocurrió el **2026-12-10**: la del desarrollador interno, `PE-03`,
+con la herramienta en sus manos. Su registro completo vive en
+`Insumos/Resultados validación/validacion-desarrollador-interno.md`, y es la fuente de toda celda que esta
+versión del documento llena. Lo que sigue esperando insumo es la llamada del desarrollador externo, que trae la
+rúbrica de nueve criterios, y la del líder técnico, que trae el noveno criterio y el juicio sobre el gobierno del
+catálogo. Cada medición declara en su primera línea con qué llamada se midió.
+
 ---
 
 ## 1. Criterio 1 · El arranque
@@ -23,12 +30,12 @@ Lo marcado *(pendiente)* se completa con el insumo de las llamadas. **Todo lo de
 
 | Qué | Valor |
 | :---- | :---- |
-| Versión de la herramienta que servía el feed ese día | *(pendiente)* |
-| Versión de la plantilla | *(pendiente)* |
-| Instalada desde | *(pendiente: feed de la organización, o ruta local)* |
-| Quién ejecutó | *(pendiente)* |
-| Entorno | *(pendiente: equipo del participante, dentro o fuera de la organización)* |
-| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
+| Versión de la herramienta que servía el feed ese día | **`0.39.0`**, publicada durante la sesión para que la herramienta corriera en Windows. El primer tramo de la sesión corrió sobre **`0.38.0`** |
+| Versión de la plantilla | **`0.26.0`** de `nestjs-hexagonal-api`, con `@bsl/contracts` `0.3.0`, `@bsl/persistence` `0.7.0`, `@bsl/observability` `0.5.0` y el catálogo en `0.8.0` |
+| Instalada desde | El **feed de la organización**, con la versión fijada en el comando de instalación |
+| Quién ejecutó | `PE-03`. El autor condujo, resolvió dudas y cronometró |
+| Entorno | El equipo del participante, **dentro de la organización y sobre Windows** |
+| Fecha de la medición | **2026-12-10**, de las 20:34 a las 22:23, en tres grabaciones que suman 1 h 11 min |
 
 **Cuál de las tres formas ocurrió.** El diseño admite tres y valen distinto, así que se declara acá, en la
 primera línea de la medición y no al final: `PE-03` ejecuta observado en su propia llamada, que es la forma
@@ -36,17 +43,27 @@ prevista; `PE-03` ejecuta por su cuenta con la hoja de pasos, que pierde la obse
 autor ejecuta y `PE-03` valida y estima, que es la más débil porque mide el artefacto en manos de quien lo
 construyó.
 
-**Forma que ocurrió:** *(pendiente)*
+**Forma que ocurrió:** la **primera**, que es la prevista. `PE-03` ejecutó cada paso en su propia máquina,
+observado, y el autor conduciendo. El dato de dónde se trabó existe porque la sesión tuvo esa forma.
 
 ### 1.3 El cronómetro, paso por paso
 
+La sesión derivó **dos veces**, y las dos se reportan porque miden cosas distintas: la primera pasada incluye
+aprender el vocabulario del estándar mientras se responde, y la segunda es el mismo recorrido ya conocido. La
+segunda es la que vale como tiempo de la tarea; la primera es el costo de la primera vez.
+
 | # | Paso | Minutos | Observación |
 | :-- | :---- | :--: | :---- |
-| 1 | Instalar la herramienta desde el feed | *(pendiente)* | *(pendiente: si hizo falta ayuda)* |
-| 2 | Derivar el proyecto respondiendo las preguntas | *(pendiente)* | *(pendiente: cuántas respuestas corrigió en la revisión)* |
-| 3 | Levantar el proyecto y verlo responder: sondas, documento OpenAPI y página de documentación | *(pendiente)* | *(pendiente)* |
-| 4 | Correr la verificación propia del producto | *(pendiente)* | *(pendiente)* |
-| | **Total de lo cubierto por la herramienta** | *(pendiente)* | |
+| 1 | Instalar la herramienta desde el feed | **8** | La instalación la había hecho antes de la grabación y quedó sin cronometrar. Los ocho minutos son la corrección que hizo falta: la instalación por defecto trajo la `0.22` estando publicada la `0.38`, así que fijó la versión en el comando, y subió Node de la 22 a la 24 |
+| 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera vez · **2,5** la segunda | La primera pasada lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él. En la segunda corrigió una respuesta dentro de la misma pregunta, sin perder las anteriores |
+| 3 | Levantar el proyecto y verlo responder: sondas, documento OpenAPI y página de documentación | **5,5** hasta responder · **8,5** hasta comprobado | Desde la primera tecla de la segunda derivación: a los 5,5 min el producto arrancó con cero errores, y a los 8,5 había abierto la sonda de salud y el documento OpenAPI, y ejecutado la creación y la consulta del agregado contra el servidor |
+| 4 | Correr la verificación propia del producto | *(pendiente)* | El script de verificación del producto no se corrió en la sesión. Lo cubre el reporte posterior de `PE-03`, junto con el analizador de la organización de la §1.6 |
+| | **Total de lo cubierto por la herramienta** | **≈ 15** | Los 8 de la instalación corregida más los 8,5 de derivar, levantar y comprobar. Coincide con el valor que él declaró en el ítem C2 del instrumento: **15 minutos** |
+
+**Veintinueve minutos que no entran al cronómetro, y por qué.** Entre la segunda y la tercera grabación hay
+veintinueve minutos en los que `bsl new` se detuvo dos veces en Windows, se publicó la `0.39.0` con la
+corrección y el participante la instaló. Ese tiempo es el costo de un defecto, no el de la tarea: se declara
+acá, se reporta como hallazgo, y el cronómetro de la tabla mide el camino con la versión corregida.
 
 ### 1.4 Las tres cubetas
 
@@ -55,9 +72,9 @@ honesta la comparación.
 
 | Cubeta | Tareas | Cómo se obtiene su costo | Resultado |
 | :---- | :--: | :---- | :---- |
-| **Cubierta** por la herramienta | 23 | El cronómetro de la §1.3 | *(pendiente)* |
-| **Parcialmente cubierta** | 2 | El cronómetro de la incorporación del módulo, en la §2, más lo que quede manual | *(pendiente)* |
-| **Fuera del alcance** | 6 | Estimación de `PE-03`, que es quien las hace hoy: crear el repositorio y sus permisos, definir la integración continua, configurar el despliegue, crear la base de datos, enganchar las revisiones previas al push y resolver autenticación | *(pendiente)* |
+| **Cubierta** por la herramienta | 23 | El cronómetro de la §1.3 | **≈ 15 minutos** |
+| **Parcialmente cubierta** | 2 | El cronómetro de la incorporación del módulo, en la §2, más lo que quede manual | **≈ 2,5 minutos** de las dos incorporaciones, con lo que queda manual de C6 en la §2.3 |
+| **Fuera del alcance** | 6 | Estimación de `PE-03`, que es quien las hace hoy: crear el repositorio y sus permisos, definir la integración continua, configurar el despliegue, crear la base de datos, enganchar las revisiones previas al push y resolver autenticación | *(pendiente del reporte posterior de `PE-03`)* |
 | | **31** | | |
 
 ### 1.5 La comparación
@@ -65,12 +82,24 @@ honesta la comparación.
 Dos lecturas, y las dos se reportan. La primera responde al criterio del objetivo 4; la segunda evita que
 alguien lea un ahorro que no existe.
 
-**Lectura 1 — sobre lo cubierto.** Lo que la herramienta hace, contra lo que costaba hacerlo a mano: los
-minutos medidos en la §1.3, contra la porción de la banda de 52-98 horas-persona que corresponde a las 23
-tareas cubiertas. *(pendiente)*
+**Lectura 1 — sobre lo cubierto.** Lo que la herramienta hace, contra lo que costaba hacerlo a mano:
+**unos 15 minutos**, con el producto arrancando y respondiendo por HTTP, contra la porción de la banda de
+52-98 horas-persona que corresponde a las 23 tareas cubiertas.
+
+**La porción no se reporta como número, y la razón está en la propia referencia.** El inventario de las 31
+tareas cuenta sin ponderar por esfuerzo, que es el primero de sus límites declarados, así que repartir la banda
+entre las tres cubetas exigiría un peso por tarea que ninguna fuente del proyecto tiene. Lo que sí hay es el
+dato del mismo informante, dado en esta misma sesión y antes de tocar la herramienta: para el proyecto que
+arrancó en estos meses, **alrededor de una semana** entre definir la arquitectura y los patrones con el equipo,
+crear el repositorio y copiar estructuras de otro proyecto. En agosto había declarado **8 días**. La
+comparación que la medición sostiene es de **orden de magnitud sobre el subconjunto cubierto**: minutos donde
+antes había días, con el reparto exacto de la semana entre las tres cubetas no disponible.
 
 **Lectura 2 — sobre el total.** El arranque completo con la herramienta, contra el arranque completo sin ella,
-incluidas las seis tareas que la herramienta no toca y que siguen costando lo que costaban. *(pendiente)*
+incluidas las seis tareas que la herramienta no toca y que siguen costando lo que costaban.
+*(pendiente del reporte posterior de `PE-03`, que es quien estima esas seis)*. Lo que ya está medido del total
+es que las seis **siguen enteras**: el participante las nombró como parte de su semana, y ninguna la ejerció la
+sesión.
 
 **Cómo se reporta.** En minutos lo cubierto, en horas-persona el total, y la banda de la línea base al lado.
 Sin porcentajes de ahorro sobre el total: el porcentaje sugiere una precisión que un n=2 autoreportado no
@@ -81,6 +110,12 @@ tiene.
 Su criterio textual es *«el proyecto generado se analiza con las herramientas de la organización sin adaptación
 previa»*. Dos de los participantes tienen acceso a esas herramientas, y por eso el requerimiento dejó de ser
 inverificable.
+
+**Lo mide el reporte posterior de `PE-03`**, que es la forma que el diseño fijó: el analizador es un recurso de
+la organización y la medición gana por hacerse sin el cronómetro corriendo. Al cierre de la llamada del
+2026-12-10 queda abierto, con el producto derivado en manos del participante. Lo que la sesión sí dejó
+establecido es que el producto **arranca y responde** en su equipo, que es la condición previa para pasarlo por
+el analizador.
 
 | Qué | Resultado |
 | :---- | :---- |
@@ -138,23 +173,37 @@ ejecución, más una declaración del participante.
 
 ### 2.3 La incorporación
 
+La sesión incorporó **los dos** módulos del catálogo al mismo producto, en vivo y en ese orden.
+
 | Qué | Resultado |
 | :---- | :---- |
-| Módulo incorporado | *(pendiente: persistencia u observabilidad)* |
-| Versión | *(pendiente)* |
-| Quién ejecutó | *(pendiente)* |
-| Minutos | *(pendiente)* |
-| ¿Editó algún archivo del proyecto a mano? | *(pendiente: el criterio de **RF-06** es que no haga falta)* |
-| Comprobación 1, arranca | *(pendiente)* |
-| Comprobación 2, el registro lo declara | *(pendiente)* |
-| Comprobación 3, el dato sobrevive al reinicio | *(pendiente)* |
-| Comprobación 4, era lo que esperaba | *(pendiente)* |
-| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
+| Módulo incorporado | **Los dos**: `@bsl/observability` primero y `@bsl/persistence` después, al mismo producto |
+| Versión | `0.5.0` y `0.7.0` |
+| Quién ejecutó | `PE-03`, con un comando por módulo |
+| Minutos | **≈ 2,5** los dos, incluida la instalación de dependencias y la revisión del cambio archivo por archivo |
+| ¿Editó algún archivo del proyecto a mano? | **Ninguno**, que es el criterio de **RF-06**. Cada incorporación fue un comando y la instalación que el propio reporte indica |
+| Comprobación 1, arranca | *(pendiente: la sesión incorporó con el producto detenido y cerró el tramo con las manos sin volver a levantarlo)* |
+| Comprobación 2, el registro lo declara | **Sí.** `bsl status` dentro del proyecto mostró la forma de la que se derivó, sus ocho puntos de inserción, sus dos puertos, los módulos incorporados con su versión y si había versión nueva disponible |
+| Comprobación 3, el dato sobrevive al reinicio | *(pendiente de la continuación de la llamada)* |
+| Comprobación 4, era lo que esperaba | **Sí**, y es la declaración más fuerte de la sesión: *«me gustó mucho este módulo de persistencia. A veces es muy tedioso esa tarea de crear un repositorio, que también respete el contrato con base al puerto, y hacer esas funciones que se usan en todo lado, como encontrar, guardar. Eso es algo que siempre toma tiempo y que se usa en todos los proyectos»* |
+| Fecha de la medición | **2026-12-10** |
+
+**Lo que la sesión agregó sin que el diseño lo pidiera.** El participante revisó el cambio de cada
+incorporación **desde el control de versiones del editor**, archivo por archivo, y de ahí salió su lectura de
+qué es un módulo: el de observabilidad le resultó acotado y el de persistencia *«tangible»*. Eso es evidencia
+de la comprobación 4 obtenida por inspección del diff y no por una impresión sobre la salida del comando.
 
 ### 2.4 La actualización
 
 Es lo que distingue al gestor de una copia. El mecanismo compara una huella para saber qué tocó el equipo y qué
 no.
+
+**Lo que la llamada del 2026-12-10 dejó de la actualización** es la explicación del mecanismo y la reacción del
+participante a ella: el autor le mostró que un módulo se retira y se actualiza, y para qué sirve actualizarlo
+durante la vida del producto. Su respuesta fue que el ciclo de desarrollo queda intacto: *«correcto»* a la
+afirmación de que cambiar el adaptador de persistencia no obliga a ajustar nada si se sigue usando la API.
+Ejercer la actualización sobre un archivo que él hubiera modificado queda para la continuación de esa llamada,
+y hasta entonces las cuatro celdas que siguen esperan insumo.
 
 | Qué | Resultado |
 | :---- | :---- |
@@ -192,11 +241,17 @@ debe aplicarlo puede aplicarlo.
 
 | Dimensión | Hoy | Con el gestor | Resultado |
 | :---- | :---- | :---- | :---- |
-| Cómo llega la capacidad al proyecto | Copia de carpeta y ajuste manual | Un comando | *(pendiente)* |
-| Vínculo con el origen | Ninguno | El registro del producto declara módulo y versión | *(pendiente)* |
-| Propagar un cambio | Manual, proyecto por proyecto | Un comando de actualización que preserva lo propio | *(pendiente)* |
-| Costo percibido de propagar, 1 a 5 | 4 y 5 | *(pendiente: ítem C4 del instrumento)* | *(pendiente)* |
-| Frecuencia de copiar, 1 a 5 | 3 y 4 | *(pendiente: ítem C3)* | *(pendiente)* |
+| Cómo llega la capacidad al proyecto | Copia de carpeta y ajuste manual | Un comando | **Comprobado con `PE-03`**: dos capacidades llegaron con un comando cada una, sin editar un archivo |
+| Vínculo con el origen | Ninguno | El registro del producto declara módulo y versión | **Comprobado con `PE-03`**: `bsl status` lo mostró, con la versión y con si hay una nueva disponible |
+| Propagar un cambio | Manual, proyecto por proyecto | Un comando de actualización que preserva lo propio | *(pendiente de ejercer la actualización, §2.4)*. Lo que hay es su declaración de que el ciclo de desarrollo no se interrumpe |
+| Costo percibido de propagar, 1 a 5 | 4 y 5 | **2** (`PE-03`) | **Baja de 5 a 2** en el mismo informante y con la misma escala. Es el movimiento más grande del instrumento después del tiempo |
+| Frecuencia de copiar, 1 a 5 | 3 y 4 | *(el ítem C3 no se aplicó en esta llamada)* | *(pendiente)* |
+
+**Y la referencia del §2.1 quedó confirmada por el mismo informante en esta sesión**, antes de tocar la
+herramienta: la estrategia sigue siendo copiar lo que se pueda copiar, con sus palabras *«que no es una
+estrategia para nada profesional»*, y nada se ha implementado para reemplazarla. Lo único que ha cambiado desde
+agosto es el apoyo parcial de la IA para romper el arranque, con la salvedad que él mismo puso: *«la IA a veces
+hace lo que se le antoja»*.
 
 ### 2.7 Lo que esta medición no dice
 
@@ -231,38 +286,56 @@ inicio, y el propio artefacto se declara un habilitador técnico: la línea prod
 
 ### 3.2 Qué se implementó
 
+La llamada del 2026-12-10 llegó hasta la **capacidad elegida y derivada**, con su operación de creación
+respondiendo. Escribir una operación de negocio nueva sobre ese andamio queda para la continuación de esa
+llamada, que es la salida que el diseño ya tenía prevista para este paso.
+
 | Qué | Valor |
 | :---- | :---- |
-| Operación elegida | *(pendiente)* |
-| Por qué esa | *(pendiente: conviene que la elija el participante, no el autor)* |
-| Capacidad del producto sobre el que se escribió | *(pendiente)* |
-| Quién la escribió | *(pendiente)* |
-| Minutos hasta verla responder | *(pendiente)* |
-| Las cinco condiciones de la §3.1 | *(pendiente, una por una)* |
-| Fecha de la medición | *(pendiente de la llamada del desarrollador interno)* |
+| Operación elegida | La **creación de una evaluación de viabilidad** de un crédito preaprobado, dentro de un producto que además realiza el préstamo de consumo |
+| Por qué esa | **La eligió él**, y es trabajo suyo real: *«vamos a ver si esa persona es viable otra vez para darle un crédito; empezamos a ver si tiene moras, si ha tenido castigos»*. El catálogo del estándar no la ofrecía, así que la **declaró fuera del catálogo** y le puso su propio nombre de agregado |
+| Capacidad del producto sobre el que se escribió | La capacidad declarada fuera del catálogo, en su propio subdominio del producto |
+| Quién la escribió | La derivó la herramienta a partir de la capacidad que él declaró. **Escribir una operación propia queda para la continuación** |
+| Minutos hasta verla responder | **≈ 8,5** desde la primera tecla de la derivación hasta ver el producto responder, con la operación de la capacidad declarada publicada en su documento OpenAPI y la del préstamo ejecutada contra el servidor |
+| Las cinco condiciones de la §3.1 | Condición 1, **sí**: es de negocio. Condición 2, **sí**: el andamio derivado entra por su adaptador, pasa por su caso de uso y toca el dominio, y él lo recorrió archivo por archivo. Condición 3, **sí** para la operación del préstamo, ejecutada por HTTP con respuesta correcta y con la consulta devolviendo el agregado creado. Condición 4, **sí**: el producto llega con su suite y un caso de humo por ruta. Condición 5, **pendiente**: la operación que respondió la escribió la plantilla, y la quinta condición pide que la escriba él |
+| Fecha de la medición | **2026-12-10** |
 
 ### 3.3 Qué entregó el andamio y qué hubo que escribir
 
 Es el corazón del criterio: la plantilla deja un proyecto completo escrito, y la pregunta es cuáles de sus
 archivos sirvieron de punto de partida y cuáles hubo que crear.
 
+La columna de la izquierda está comprobada por la lectura que `PE-03` hizo del producto, archivo por archivo y
+nombrando cada pieza antes de que el autor la explicara. La de la derecha espera la operación propia.
+
 | Qué | Lo entregó el andamio | Lo escribió el participante |
 | :---- | :---- | :---- |
-| Estructura de carpetas por capas | Sí | — |
-| Entidad y repositorio del agregado | Sí, para la capacidad derivada | *(pendiente)* |
-| Caso de uso de la operación nueva | *(pendiente: si existía como andamio o hubo que crearlo)* | *(pendiente)* |
-| Adaptador de entrada y validación de la petición | *(pendiente)* | *(pendiente)* |
-| Evento de dominio | *(pendiente)* | *(pendiente)* |
-| Prueba de la operación | *(pendiente)* | *(pendiente)* |
-| Cableado en el punto de composición | *(pendiente)* | *(pendiente)* |
+| Estructura de carpetas por capas | Sí, y él la leyó sola: *«entiendo que entonces aquí funciona por módulos y cada uno tiene las tres capas»* | — |
+| Entidad y repositorio del agregado | Sí, para cada una de las dos capacidades, con `save` y `findById` | *(pendiente)* |
+| Caso de uso de la operación nueva | Sí, como andamio: la base de cada capacidad trae su creación y su consulta, y él vio la de la capacidad que declaró | *(pendiente)* |
+| Adaptador de entrada y validación de la petición | Sí, con su controlador, su petición validada y el documento OpenAPI publicado como página | *(pendiente)* |
+| Evento de dominio | Sí, en la carpeta de eventos del subdominio | *(pendiente)* |
+| Prueba de la operación | Sí, la suite del esqueleto con un caso de humo por ruta | *(pendiente)* |
+| Cableado en el punto de composición | Sí, y él lo ubicó por su cuenta: *«aquí, en el módulo, es donde deberíamos hacer toda la inyección»* | *(pendiente)* |
 
 ### 3.4 Qué esperaba encontrar y no estaba
 
 El dato más valioso, y el que el resultado esperado 4 del anteproyecto pide con el nombre de «hallazgos sobre
 su aplicación práctica». Se recoge con una pregunta abierta y se transcribe sin reinterpretar.
 
-*(pendiente: lo que el participante dio por supuesto que estaría hecho, lo que tuvo que buscar en la
-documentación, lo que resolvió copiando de otra parte del proyecto y lo que no supo cómo resolver)*
+De la llamada del 2026-12-10, con las cuatro cosas que la pregunta busca:
+
+| Qué | Lo que dijo `PE-03` |
+| :---- | :---- |
+| **Lo que dio por supuesto que estaría hecho** | Una operación que retire un producto derivado: *«¿hay como una forma de borrar el proyecto con comando?»*. Él mismo la relativizó enseguida, y el autor la reconoció como pieza útil que nadie había pensado |
+| **Lo que tuvo que buscar** | El vocabulario con que la herramienta pregunta. La primera pregunta la leyó como *«hablarle sobre lo que va a ser el producto»* y la capacidad de negocio es el proyecto; el agregado y el agregado raíz se los explicó el autor durante el recorrido. Su conclusión, cuando el autor nombró el supuesto: *«claro, sí, tenía razón»* |
+| **Lo que resolvió por otro camino** | La ubicación de la capacidad declarada fuera del catálogo. Recorrió las descripciones de los dominios de negocio que la herramienta imprime, probó dos y el dominio lo decidió con el autor, que propuso el de préstamos y depósitos por ser un preaprobado un préstamo |
+| **Lo que buscó y no encontró por su cuenta** | La documentación de uso. Pidió *«algún ejemplo visual usando la herramienta, ya sea en el repo, ya sea un video»*, y el tutorial completo existe y viaja dentro del paquete publicado desde la Fase 3. El autor se lo mostró al cierre, compartiendo pantalla, y él mantuvo el pedido sobre esa base |
+
+**Y lo que la pregunta no esperaba: el idioma.** Escribió el nombre de su capacidad en español y con tilde, y la
+herramienta lo rechazó pidiendo el nombre capitalizado. El rechazo llegó dentro de la pregunta, que es lo que la
+corrección del recorrido buscaba, y de ahí salió una fricción propia del contexto: quien usa la herramienta
+piensa el dominio en español y la línea nombra en inglés.
 
 ### 3.5 Lo que esta medición no dice
 
@@ -279,6 +352,10 @@ documentación, lo que resolvió copiando de otra parte del proyecto y lo que no
 Los nueve criterios de aceptación del informe externo del 2026-10-28, respondidos de nuevo sobre la versión
 publicada **por quien los escribió**. `PE-04` los redactó antes de que la Fase 3 construyera, así que su
 primera aplicación es un «antes» comparable y no la opinión de otro momento.
+
+**Esta medición la produce la llamada del desarrollador externo**, que al 2026-12-10 queda por ocurrir. La
+primera llamada aporta un dato a su §4.1: la versión sobre la que se mide subió otra vez, porque la del
+2026-12-10 se publicó durante la propia sesión del desarrollador interno.
 
 ### 4.1 Las dos aplicaciones no se hicieron sobre lo mismo
 
@@ -377,19 +454,52 @@ hallazgo, no como falla de un criterio que nadie había escrito.
 
 ## 5. Dónde se trabó
 
-De la bitácora de cada llamada. Es el material de las recomendaciones del informe, y vale tanto como los
+Del registro de cada llamada. Es el material de las recomendaciones del informe, y vale tanto como los
 tiempos: qué no entendió, qué tuvo que explicarse, qué resolvió por un camino distinto del previsto y qué
 abandonó.
 
-*(pendiente)*
+### 5.1 Desarrollador interno, `PE-03`, 2026-12-10
+
+En el orden en que ocurrió. El registro completo, con las marcas de tiempo, está en
+`Insumos/Resultados validación/validacion-desarrollador-interno.md`.
+
+| Dónde | Qué pasó | Cómo se resolvió |
+| :---- | :---- | :---- |
+| La instalación | El comando dejó la herramienta en la `0.22` estando publicada la `0.38`, y el entorno pedía Node 24 | Fijó la versión en el comando de instalación y subió Node. Ocho minutos, con el autor indicando el camino |
+| El primer `bsl new` | El comando se detuvo al leer la versión publicada de la plantilla, dos veces seguidas, sobre Windows | Se publicó la `0.39.0` durante la sesión y la instaló. Veintinueve minutos entre grabaciones |
+| La primera pregunta del recorrido | Leyó la capacidad de negocio como una descripción del producto y no como el proyecto del que la capacidad forma parte | El autor la explicó con un proyecto real de su propio equipo y con el frente del participante como ejemplo |
+| El nombre de la capacidad | Lo escribió en español y con tilde | La herramienta lo rechazó dentro de la pregunta, nombrando la forma esperada, y él lo reescribió en inglés |
+| El dominio de negocio de la capacidad declarada fuera del catálogo | Recorrió las descripciones de los nueve dominios y probó dos sin decidirse | Lo decidió con el autor, que propuso el de préstamos y depósitos |
+| El vocabulario del agregado | Preguntó qué era el agregado y en qué se diferencia del agregado raíz | Lo explicó el autor, y de ahí salió el supuesto que él confirmó: usar la herramienta pide conocer el estándar y el modelado de dominio |
+| La capacidad de evaluación de riesgo | El producto derivado con esa capacidad y la persistencia incorporada falló por una propiedad que el agregado no tiene | Se registró como defecto en vivo y se derivó un segundo producto sin esa capacidad. La corrección entró el mismo día, ya cerrado el tramo con las manos |
+| La ruta de trabajo | Quedó dentro de una carpeta que no esperaba al correr los comandos del reporte | El propio reporte de la herramienta le dijo dónde estaba y cómo seguir, porque lee la ruta actual |
+
+**Lo que no se trabó, y conviene decirlo junto a lo anterior.** La segunda derivación la hizo entera sin
+preguntar nada, en dos minutos y medio. La lectura del producto la hizo sola, nombrando las capas, el
+repositorio y el punto de inyección antes de que el autor los explicara. Y las dos incorporaciones de módulo
+las ejecutó sin ayuda.
+
+**Observación de método.** El autor condujo, resolvió las dudas del vocabulario y señaló el camino de la
+instalación, así que el tiempo de la primera pasada es el de un usuario acompañado. La segunda pasada es la que
+se reporta como tiempo de la tarea, y de ahí sale también la estimación que él mismo dio para quedar solo:
+*«unos dos o tres días de práctica»*.
 
 ## 6. Los veredictos
 
+Al 2026-12-10, con la primera de las tres llamadas hecha. Cada veredicto dice con qué se sostiene y qué le
+falta para quedar cerrado.
+
 | Qué | Veredicto |
 | :---- | :---- |
-| Criterio 1, tiempo de generación | *(pendiente)* |
-| Criterio 2, correcta incorporación de un módulo | *(pendiente)* |
-| Criterio 3, inicio de implementación de lógica de negocio | *(pendiente)* |
-| RNF-03, análisis con las herramientas de la organización | *(pendiente)* |
-| RF-16, procedimiento de incorporación al catálogo | *(pendiente)* |
-| La rúbrica externa, nueve criterios | *(pendiente)* |
+| Criterio 1, tiempo de generación | **Cumplido sobre la cubeta cubierta.** Quince minutos para las 23 tareas que la herramienta resuelve, con el producto arrancando y respondiendo por HTTP, contra una referencia de días en el mismo informante. Queda por cerrar la lectura sobre el total, que espera su estimación de las seis tareas de la tercera cubeta |
+| Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. La comprobación del dato sobreviviendo al reinicio y la actualización ejercida esperan la continuación de la llamada |
+| Criterio 3, inicio de implementación de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él, es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta condición pide que la operación la escriba él, y eso queda para la continuación |
+| RNF-03, análisis con las herramientas de la organización | *(pendiente del reporte posterior de `PE-03`)*. La condición previa está establecida: el producto arranca y responde en su equipo |
+| RF-16, procedimiento de incorporación al catálogo | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
+| La rúbrica externa, nueve criterios | *(pendiente de la llamada del desarrollador externo)* |
+
+**Y un veredicto que esta llamada agrega sin que la tabla lo pidiera.** La viabilidad de adopción, que el autor
+pidió que la fase respondiera, tiene su primera respuesta: **5 sobre 5** en el ítem de viabilidad, con el
+argumento de que la arquitectura hexagonal es el lineamiento al que el equipo ya apunta, y con las tres
+condiciones que el participante puso para que ocurra: aprenderla, promoverla con el equipo y mostrar la
+comparación de tiempos. El informe lo recoge en su §6.

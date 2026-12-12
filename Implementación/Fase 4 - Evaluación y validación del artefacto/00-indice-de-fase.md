@@ -11,7 +11,7 @@ quién mide y cómo, después se mide, y al final se interpreta.
 | **Capítulo de tesis** | `src/6-evaluacion-validacion.tex`, que se narra al cerrar la fase |
 | **Log de decisiones** | Ninguno. La fase no lleva log propio: lo que decide sobre el método de la evaluación vive en este índice y en el doc 2, y la corrección de un artefacto va al log de la fase que lo construyó |
 | **Código** | Ninguno nuevo. La fase ejerce lo publicado en el feed, no el repositorio de trabajo |
-| **Estado** | **abierta el 2026-11-06**. Los cuatro documentos existen: los dos del Bloque A en `hecho`, y el de las mediciones y el informe escritos y listos para recibir el insumo de las llamadas |
+| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con la primera de las tres llamadas dentro: la del desarrollador interno, que carga los tres criterios del objetivo 4. Esperan insumo la llamada del desarrollador externo y la del líder técnico |
 
 Estado posible por documento: `hecho` · `en curso` · `falta`
 
@@ -74,7 +74,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué mide | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la rúbrica externa contra su propia primera aplicación. Más RNF-03, RF-16, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **listo para recibir el insumo** |
+| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la rúbrica externa contra su propia primera aplicación. Más RNF-03, RF-16, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **en curso**: la primera llamada dentro |
 
 **Por qué las cuatro mediciones son un solo documento.** Son una sesión, un instrumento y un mismo conjunto de
 participantes, y cada una repetía el mismo esqueleto: su referencia, su procedimiento, lo que no dice y su
@@ -84,17 +84,18 @@ veredicto. Lo que cambia entre ellas es qué se mide, y eso son cuatro secciones
 
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 4 | Informe de evaluación | Los hallazgos, las recomendaciones y la pertinencia del artefacto. Es el resultado esperado 4 del anteproyecto | `04-informe-de-evaluacion.md` | **listo para recibir el insumo** |
+| 4 | Informe de evaluación | Los hallazgos, las recomendaciones y la pertinencia del artefacto. Es el resultado esperado 4 del anteproyecto | `04-informe-de-evaluacion.md` | **en curso**: la primera llamada dentro |
 
 ## Insumos de la fase
 
-Tres carpetas, una por naturaleza, en el mismo orden en que la fase las usa: contra qué se compara, con qué
-se conduce una sesión y qué juicio externo existía antes de evaluar.
+Cuatro carpetas, una por naturaleza, en el mismo orden en que la fase las usa: contra qué se compara, con qué
+se conduce una sesión, qué dejó cada sesión registrado y qué juicio externo existía antes de evaluar.
 
 | Carpeta | Insumo | Qué aporta |
 | :-- | :-- | :-- |
 | `Linea base/` | `01-inventario-de-tareas-de-arranque.md` y `02-datos-autoreportados.md` | Las dos fuentes del doc 1: el inventario de las 31 tareas de arranque con su cubeta, y el autoreporte recogido en las entrevistas de agosto de 2026, que es la única fuente anterior al artefacto |
 | `Instrumentos/` | Un guion por participante: `guion-de-validacion-desarrollador-interno.md`, `guion-de-validacion-lider-tecnico.md` y `guion-de-validacion-evaluador-externo.md` | Una hoja de conducción por participante, con la forma del protocolo de entrevistas de la Fase 1: introducción, preguntas abiertas, el tramo propio de la sesión, preguntas cerradas y lo que el participante reporta después. La del desarrollador interno tiene la herramienta en sus manos y cronometra; la del líder técnico anota qué entiende quien mira y recoge la adopción y el gobierno del catálogo; la del evaluador externo trae la transferibilidad y los nueve criterios de su propia rúbrica transcritos para responderlos de nuevo |
+| `Resultados validación/` | `validacion-desarrollador-interno.md` | El registro de cada sesión ejecutada, con la forma de los registros de entrevista de la Fase 1: el uso en vivo con sus marcas de tiempo, las preguntas abiertas, las cerradas y los hallazgos que la sesión produjo. Es la fuente de las celdas del doc 3 y de los `HE-xx` del doc 4, y lo que hace que una medición se pueda volver a leer en su contexto |
 | `Revision externa/` | `revision-externa-2026-10-28-original.md` | El informe externo tal como se recibió, con sus nueve criterios. Es el «antes» |
 | `Revision externa/` | `seguimiento-de-mejoras.md` | Qué se hizo con cada hallazgo, en diecisiete grupos, con el comando que lo prueba, y el estado de la rúbrica: ocho de nueve cumplidos |
 
