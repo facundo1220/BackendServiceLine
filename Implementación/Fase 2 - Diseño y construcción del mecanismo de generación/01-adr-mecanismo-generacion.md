@@ -63,7 +63,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-077 | Sondas de vida y de disponibilidad en el activo base | Doc 2 | Aceptada | — |
 | ADR-078 | Carpeta propia para el rol que multiplica dentro de la capa | Doc 2 / Doc 5 | Aceptada · revisa ADR-020 | — |
 | ADR-079 | Política de versión del framework: adoptar la estable vigente y permanecer en ella | Doc 2 | Aceptada · revisa ADR-042 | — |
-| ADR-080 | El producto permanece en CommonJS sobre los paquetes ESM de NestJS 12 | Doc 2 | Aceptada · revisa ADR-073 | — |
+| ADR-080 | El producto permanece en CommonJS sobre los paquetes ESM de NestJS 12 | Doc 2 | Aceptada · revisa ADR-073 | **ADR-227** |
 | ADR-081 | El rechazo de un valor nombra su formato y da un ejemplo | Doc 1 / Doc 4 | Aceptada | **ADR-136** |
 | ADR-082 | El producto declara su alcance | Doc 2 / Doc 5 | Aceptada | **ADR-136** |
 | ADR-083 | El registro del producto guarda la entrada resuelta | Doc 5 | Aceptada | **ADR-132** |
@@ -144,6 +144,8 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-222 | Un producto verifica sus tipos, pruebas incluidas | Doc 2 | Aceptada | — |
 | ADR-223 | La prueba de ejemplo se escribe de la operación que crea el agregado | Doc 2 | Aceptada | — |
 | ADR-224 | La plantilla de funciones califica su `operationId` por el agregado | Doc 2 | Aceptada | — |
+| ADR-227 | El piso de Node de la herramienta es el que la herramienta necesita | Doc 4 | Aceptada | — |
+| ADR-228 | Un producto declara la dependencia que lee su configuración de pruebas | Doc 2 | Aceptada | — |
 
 ---
 
@@ -744,7 +746,7 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 ## ADR-080 · El producto permanece en CommonJS sobre los paquetes ESM de NestJS 12
 
-**Estado:** Aceptada · 2026-10-28 · Doc 2 · Revisa ADR-073
+**Estado:** Aceptada · 2026-10-28 · Doc 2 · Revisa ADR-073 · **Revisada en ADR-227** (2026-12-11): de los tres ajustes, el tercero vale para el producto y no para la herramienta. El piso de 24.9 es el del producto de esta forma y de un solo script suyo; la herramienta vuelve a 22, que es el que ella necesita y la banda que el objetivo general compromete.
 
 **Contexto.** NestJS 12 publica todos sus paquetes como ESM. El producto de la línea es CommonJS: ningún `package.json` declara `"type": "module"` y la salida compilada se consume con `require`. La pregunta que abre ADR-079 es si adoptar la 12 obliga a convertir el producto.
 
@@ -3561,6 +3563,48 @@ capacidades** derivadas sobre esta plantilla, instaladas y pasando su propia ver
 con su documento sin un identificador repetido, y `check:push` en verde con código 0.
 
 **Traza.** RF-04, RF-15, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §9, Doc 5 §2.
+
+---
+
+## ADR-227 · El piso de Node de la herramienta es el que la herramienta necesita
+
+**Estado:** Aceptada · 2026-12-11 · Doc 4 · Revisa ADR-080
+
+**Contexto.** El objetivo general y el alcance del anteproyecto comprometen una herramienta CLI «para entornos Node.js (v22–v24)». El punto de entrada fijaba el piso en **24** y terminaba con código 2 ante cualquier versión anterior, de modo que dos tercios de la banda comprometida quedaban cerrados. El tercer ajuste de ADR-080 lo había subido con un argumento honesto —no entregar un producto que quien lo generó no pueda verificar— y sin ver que revisaba el objetivo.
+
+**Decisión.** El piso del punto de entrada y de `engines` de la herramienta y de las plantillas pasa a **22**. El del producto de la forma hexagonal permanece en `>=24.9.0`, y el de la raíz del monorepo pasa a `>=24.9.0`, que es el que su `test` necesita por correr las pruebas del producto de referencia. **Un paquete declara el piso que ese paquete necesita y nunca el de otro**, que es la distinción que faltaba: usar la herramienta y desarrollar la línea son dos actos con dos pisos.
+
+**Por qué el piso de 24 no era el de la herramienta.** Lo que pide 24.9 es **un solo script**: las pruebas del producto de esta forma, porque lleva NestJS 12 y el ejecutor alcanza esos paquetes ESM por el `require(esm)` nativo de Node. Todo lo demás corre en 22, medido.
+
+**Alternativas.** Jest ofrece dos salidas en su propio mensaje, y las dos se probaron: transformar `@nestjs` a CommonJS con `ts-jest`, y transformar todo `node_modules`. Las dos se detienen en `@nestjs/common/utils/load-package.util.js`, que usa **`import.meta.url`**, que CommonJS no puede expresar. Cambiar el ejecutor del producto al nativo de Node sí abriría la banda, y es la evaluación que ADR-080 dejó diferida con su costo intacto.
+
+**El reporte lo nombra, leído del producto.** El `engines.node` del manifiesto que el plan escribió se compara con la versión que corre, y cuando es anterior el reporte escribe el piso que el producto declaró y la versión en que se derivó, antes de la lista de pasos. Es el mecanismo de ADR-198 aplicado a un dato más: un manifiesto de plantilla puede declarar algo que su producto no cumple, y el producto escrito es el hecho. Un rango que dice más que un piso queda con su manifiesto y su readme.
+
+**Consecuencia.** La comparación de versiones deja de estar copiada en una operación y vive en el núcleo, donde la leen la que informa el estado de un módulo y la que informa el piso de un producto. El contexto de operación gana la versión del entorno, porque leerla es un efecto. La divergencia respecto del objetivo general **queda cerrada**.
+
+**Límite asumido.** La banda declarada es `>=22` y lo medido es v22.14.0, la 22 más antigua disponible en la máquina de trabajo.
+
+**Verificación (2026-12-11).** La misma invocación en **v22.14.0** y en **v24.22.0** deriva el mismo producto de **57 archivos byte a byte**, con la sola diferencia del momento de la derivación; el producto supera su lint, su typecheck y su build, arranca, sirve su documento de API y completa una ida y vuelta de crear y leer, en los dos. **Comprobada rompiéndola**, que es lo que ADR-126 pide: anulada la condición, la prueba del reporte falla; leído el piso de un rango que no lo declara, falla la del núcleo. Más `check:push` en verde con código 0 y cero vulnerabilidades, **361 pruebas** de la herramienta con seis nuevas, **107** del producto de referencia, **10** del de Azure, y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos y los **8 rechazos** de la composición.
+
+**Traza.** RNF-01, ADR-073, ADR-080, ADR-126, ADR-198, Doc 2 §13, Doc 4 §5.
+
+---
+
+## ADR-228 · Un producto declara la dependencia que lee su configuración de pruebas
+
+**Estado:** Aceptada · 2026-12-11 · Doc 2
+
+**Contexto.** Medir el piso de Node de la plantilla de funciones destapó que en v22.14.0 su producto no corre **ninguna** prueba: Jest responde que `ts-node` hace falta para leer un archivo de configuración en TypeScript. El producto lleva `jest.config.ts` y su manifiesto no declaraba `ts-node`, mientras el de la forma hexagonal sí lo declara.
+
+**Decisión.** El producto de la plantilla de funciones declara `ts-node` entre sus dependencias de desarrollo, igual que el de la hexagonal. Con eso su piso declarado pasa a `>=22` y su suite corre en toda la banda. Su script de pruebas pasa a invocar `jest`, porque nada de lo que carga es ESM: sus dependencias se resuelven como CommonJS, de modo que la bandera experimental que llevaba no habilitaba nada.
+
+**Por qué nadie lo veía.** Jest lee una configuración en TypeScript por `ts-node` **o** por el despojado de tipos nativo de Node, que está sin bandera desde la 22.18. La verificación de esta plantilla corría en Node 24, donde la segunda vía existe, así que la dependencia faltante quedaba suplida por el entorno y el defecto vivía entre 22.0 y 22.17 sin que nada lo mirara. Es el patrón que este expediente ya registró: una propiedad que solo se comprueba donde se cumple sola.
+
+**Consecuencia.** La dependencia es de desarrollo, así que la auditoría de RNF-04 con `--omit=dev` no cambia. El producto de esta forma deja de llevar una bandera experimental de Node, que ahora queda solo en la forma hexagonal, que es la única que la necesita.
+
+**Verificación (2026-12-11).** **Atribuido midiendo**: con la bandera de vuelta el fallo es el mismo, de modo que la causa es la dependencia y no el script. Con `ts-node` declarado, la verificación de la plantilla en **v22.14.0** deriva su producto, lo instala y lo pasa entero —lint, typecheck, **10 pruebas** y build—, con lo que su `main` nombra resolviendo a cinco archivos construidos. `check:push` en verde con código 0.
+
+**Traza.** RF-16, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §13.
 
 ## Decisiones pendientes de esta fase
 
