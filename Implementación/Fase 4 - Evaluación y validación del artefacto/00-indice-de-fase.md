@@ -11,7 +11,7 @@ quién mide y cómo, después se mide, y al final se interpreta.
 | **Capítulo de tesis** | `src/6-evaluacion-validacion.tex`, que se narra al cerrar la fase |
 | **Log de decisiones** | Ninguno. La fase no lleva log propio: lo que decide sobre el método de la evaluación vive en este índice y en el doc 2, y la corrección de un artefacto va al log de la fase que lo construyó |
 | **Código** | Ninguno nuevo. La fase ejerce lo publicado en el feed, no el repositorio de trabajo |
-| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con la primera de las tres llamadas dentro: la del desarrollador interno, que carga los tres criterios del objetivo 4. Esperan insumo la llamada del desarrollador externo y la del líder técnico |
+| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con la primera de las tres llamadas dentro: la del desarrollador interno, que carga los tres criterios del objetivo 4 y **cuya participación quedó cerrada con esa sesión**, de modo que los tres veredictos son los que esa sesión deja, con su alcance declarado. Esperan insumo la llamada del desarrollador externo y la del líder técnico |
 
 Estado posible por documento: `hecho` · `en curso` · `falta`
 

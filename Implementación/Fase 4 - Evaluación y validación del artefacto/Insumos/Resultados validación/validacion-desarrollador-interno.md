@@ -305,8 +305,8 @@ El participante: "okay, genial".
 | Derivar un proyecto con la plantilla hexagonal, respondiendo él las preguntas | Hecho dos veces: la primera con cinco capacidades, una de ellas declarada fuera del catálogo y otra que falló al compilar; la segunda con dos capacidades |
 | Levantar el proyecto y comprobar que responde: sondas, documento OpenAPI y página de documentación | Hecho. Sonda de salud y documento OpenAPI abiertos en el navegador, más la creación y la consulta del agregado ejecutadas contra el servidor |
 | Incorporar el módulo de persistencia del catálogo | Hecho en vivo, con el cambio revisado desde el control de versiones, y antes el de observabilidad |
-| Reiniciar y comprobar que el dato sigue ahí | Queda para una sesión posterior |
-| Elegir una capacidad que le tocaría construir de verdad y empezar su primera operación de negocio | Eligió la capacidad —la evaluación de viabilidad de un crédito preaprobado, declarada fuera del catálogo— y la derivó. Escribir su primera operación de negocio queda para una sesión posterior |
+| Reiniciar y comprobar que el dato sigue ahí | Sin ejercer. La sesión cerró el tramo con las manos con las dos incorporaciones hechas y el producto detenido |
+| Elegir una capacidad que le tocaría construir de verdad y empezar su primera operación de negocio | Eligió la capacidad —la evaluación de viabilidad de un crédito preaprobado, declarada fuera del catálogo— y la derivó, con su operación de creación publicada y la del préstamo ejecutada contra el servidor. Escribir una operación propia queda sin ejercer |
 
 ---
 
@@ -465,12 +465,20 @@ el wiring de un módulo lea el término de la creación del registro del product
 
 ---
 
-## Lo que el participante reporta después de la sesión
+## El alcance de este registro
 
-Lo que el guion le asigna fuera de la sesión conducida:
+**Esta sesión es la participación completa del desarrollador interno.** Fue una, de 1 h 11 min, y lo
+que quedó registrado acá es todo el insumo que aporta a la evaluación.
 
-- Pasar el producto generado por el analizador estático de la organización, sin adaptarlo antes, y
-  decir si pasó y qué reportó.
+Dos cosas que el guion le asignaba fuera de la sesión conducida quedan, por eso, sin ejercer, y las
+dos están declaradas como límite en las mediciones de la fase:
+
+- Pasar el producto generado por el analizador estático de la organización sin adaptarlo antes, que
+  es el criterio textual de RNF-03.
 - Estimar las seis tareas que la herramienta no cubre: crear el repositorio y sus permisos, definir
   la integración continua, configurar el despliegue, crear la base de datos, enganchar las revisiones
   previas al push y resolver autenticación.
+
+Y tres de los doce ítems cerrados del guion quedan con su respuesta de agosto sin par: la frecuencia
+con que habría que reutilizar por copia, la divergencia esperable entre productos generados y la
+suficiencia del andamio para empezar la lógica de negocio.

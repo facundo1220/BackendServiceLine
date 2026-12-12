@@ -17,6 +17,11 @@ y las reglas de interpretación están decididas antes, para que el resultado no
 informe dice de qué participante sale, y lo que depende del desarrollador externo o del líder técnico espera su
 llamada. Un informe de una sola fuente no es el informe de la fase: es su primer tercio, y se lee así.
 
+**La participación del desarrollador interno está cerrada.** Fue una sesión, de 1 h 11 min, y lo que quedó
+registrado en ella es su insumo completo. Los tres criterios del objetivo 4 se juzgan con eso, con el alcance
+que el doc 3 declara criterio por criterio, y lo que esa sesión no ejerció es **límite del informe** y no una
+medición en camino.
+
 ---
 
 ## 1. En qué condiciones se evaluó
@@ -35,9 +40,9 @@ Se dice primero, porque condiciona todo lo que sigue.
 
 | # | Criterio | Referencia | Resultado | Dónde está la evidencia |
 | :-- | :---- | :---- | :---- | :---- |
-| 1 | Tiempo requerido para la generación de un proyecto | 8 a 15 días · 52 a 98 horas-persona | **≈ 15 minutos** sobre las 23 tareas cubiertas, con el producto arrancando y respondiendo por HTTP. Cumplido sobre la cubeta cubierta; la lectura sobre el total espera la estimación de las seis tareas no cubiertas | Doc 3 §1 |
-| 2 | Correcta incorporación de un módulo reutilizable | Copia de carpetas sin vínculo con el origen | **Tres de las cuatro comprobaciones**: dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida esperan la continuación de la llamada | Doc 3 §2 |
-| 3 | Inicio de implementación de lógica de negocio | El andamio del producto derivado | **Cuatro de las cinco condiciones**: capacidad elegida por él y de su trabajo real, andamio que atraviesa las capas, responde por HTTP y trae su prueba. La operación escrita por él queda para la continuación | Doc 3 §3 |
+| 1 | Tiempo requerido para la generación de un proyecto | 8 a 15 días · 52 a 98 horas-persona | **≈ 15 minutos** sobre las 23 tareas cubiertas, con el producto arrancando y respondiendo por HTTP. Cumplido sobre la cubeta cubierta; la lectura sobre el total se reporta sin cifra, porque la estimación de las seis tareas no cubiertas era su único insumo | Doc 3 §1 |
+| 2 | Correcta incorporación de un módulo reutilizable | Copia de carpetas sin vínculo con el origen | **Tres de las cuatro comprobaciones**: dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida quedan sin medir con un tercero, y lo sostiene el circuito de composición de la Fase 3 | Doc 3 §2 |
+| 3 | Inicio de implementación de lógica de negocio | El andamio del producto derivado | **Cuatro de las cinco condiciones**: capacidad elegida por él y de su trabajo real, andamio que atraviesa las capas, responde por HTTP y trae su prueba. La operación escrita por él queda sin evidencia, así que la suficiencia del andamio se sostiene en su lectura del producto y en su declaración | Doc 3 §3 |
 
 **La comparación del criterio 1 se reporta en dos lecturas**, como lo exige la regla de las tres cubetas
 del doc 1: sobre las 23 tareas que la herramienta cubre, y sobre el arranque completo, que incluye las 6 que no
@@ -80,7 +85,7 @@ Once hallazgos de la primera llamada, ordenados por severidad.
 | `HE-08` | El tutorial de la herramienta viaja en el paquete publicado y no se encuentra sin que alguien lo señale | **Molesta** | `PE-03`, al cierre de la llamada | Pidió *«algún ejemplo visual usando la herramienta, ya sea en el repo, ya sea un video»* sobre un tutorial completo que existe desde la Fase 3 |
 | `HE-09` | La línea tiene operación para incorporar, actualizar y retirar un módulo, y quien deriva busca además una que retire el producto | **Molesta** | `PE-03`, sin que se le preguntara | *«¿Hay como una forma de borrar el proyecto con comando?»*, relativizada por él mismo enseguida |
 | `HE-10` | El autor condujo la sesión y resolvió las dudas del vocabulario dentro del tramo cronometrado | **Hallazgo de método** | El registro de la llamada | La primera derivación lleva dentro la explicación del estándar, por eso el tiempo de la tarea se reporta sobre la segunda |
-| `HE-11` | La llamada aplicó nueve de los doce ítems cerrados y ejerció cuatro de los seis pasos con las manos | **Hallazgo de método** | El registro de la llamada | Los tres ítems sin aplicar tienen «antes» de agosto, así que pierden su par; los dos pasos sin ejercer son los que dejan el criterio 2 y el 3 sin cerrar |
+| `HE-11` | La participación del participante que carga los tres criterios fue una sola sesión, que aplicó nueve de los doce ítems cerrados y ejerció cuatro de los seis pasos con las manos | **Hallazgo de método** | El registro de la llamada, y el cierre de su participación | Tres ítems quedan sin su «después» pese a tener «antes» de agosto; el reinicio con el dato, la actualización ejercida, la operación de negocio escrita por él y el analizador de la organización quedan sin evidencia de uso por un tercero. Es el límite que más acota lo que esta fase puede concluir |
 
 **Qué pasó con los dos que bloquean.** Los dos se corrigieron el mismo 2026-12-10, cada uno con su decisión en
 el log de la fase cuyo artefacto toca, y **este informe sigue diciendo que la medición se hizo con el defecto
@@ -112,7 +117,7 @@ Siete de la primera llamada, en orden de prioridad.
 | 4 | **Que la instalación traiga la versión vigente sin que haya que fijarla**, y que el piso de Node se diga antes de instalar y no al fallar | `HE-03`, `HE-04` | La línea | Bajo. Es un rango de versión y un mensaje previo |
 | 5 | **La muestra de comparación de tiempos** como palanca de adopción: cuánto cuesta el arranque sin la herramienta y cuánto con ella, con el dato de esta evaluación | Lo que el participante puso como condición de adopción | El equipo que adopta, con el dato de la línea | Bajo. El dato ya está medido |
 | 6 | **Una operación que retire un producto derivado** | `HE-09` | Trabajo futuro | Medio. Ningún requerimiento la pide, así que ampliar el alcance es decisión del autor |
-| 7 | **Completar la llamada del desarrollador interno** en sus dos pasos abiertos y sus tres ítems, y pasar el producto por el analizador de la organización | `HE-11` | Esta fase | Bajo. Una sesión corta de continuación |
+| 7 | **Una segunda vuelta de uso con el equipo que adopte**, que ejerza lo que esta evaluación dejó sin medir: el reinicio con el dato, la actualización de un módulo sobre un archivo ya editado, una operación de negocio escrita por el equipo y el analizador de la organización sobre el producto derivado | `HE-11` | El equipo que adopta, y trabajo futuro | Medio. Es una sesión de uso real, no de demostración |
 
 **La primera coincide con un compromiso del anteproyecto que la §9.1 declara incumplido**: la documentación
 accesible orientada a distintos niveles de experiencia. Que el pedido haya salido de un desarrollador que usó
@@ -149,9 +154,9 @@ comparación más directa del proyecto, porque es la misma escala y las mismas p
 | :---- | :--: | :--: | :--: | :--: |
 | Dificultad del arranque | 3 | *(pendiente)* | 5 | **2** |
 | Tiempo hasta que el proyecto corre | 15 días | *(pendiente)* | 8 días | **15 minutos** |
-| Frecuencia de reutilizar por copia | 3 | *(pendiente)* | 4 | *(el ítem no se aplicó)* |
+| Frecuencia de reutilizar por copia | 3 | *(pendiente)* | 4 | **sin tomar** |
 | Costo de propagar un cambio | 4 | *(pendiente)* | 5 | **2** |
-| Divergencia entre proyectos | 2 | *(pendiente)* | 3 | *(el ítem no se aplicó)* |
+| Divergencia entre proyectos | 2 | *(pendiente)* | 3 | **sin tomar** |
 | Utilidad: esperada antes, comprobada después | 5 | *(pendiente)* | 5 | **4** |
 
 **Los tres movimientos de `PE-03`, y el que baja.** La dificultad del arranque pasa de 5 a 2, el tiempo de 8
@@ -160,8 +165,9 @@ movimiento a la baja del instrumento, y el informe lo reporta como lo que es. Es
 la conversación —que la herramienta tiene *«más cosas de las que esperaba»* y que necesita práctica— y con los
 dos ítems de claridad en 3: el valor que descontó no es del resultado, es del camino hasta el resultado.
 
-**Tres ítems de los doce quedaron sin aplicar en esta llamada**, y los tres tienen «antes» de agosto, así que
-los tres pares se recuperan solo si se vuelven a preguntar. Está registrado como hallazgo de método.
+**Tres ítems de los doce quedaron sin aplicar**, y los tres tienen «antes» de agosto, así que sus pares quedan
+abiertos para siempre en la columna de `PE-03`: su participación está cerrada. Está registrado como hallazgo de
+método, y es la razón de que esta tabla se lea por los tres movimientos que sí tiene.
 
 ### 7.1 Los ítems nuevos, sobre el artefacto
 
@@ -172,7 +178,7 @@ Los seis que no existían en agosto, y por eso no tienen «antes».
 | N1 · Claridad de qué produce la herramienta y qué no | **3** |
 | N2 · Facilidad de la instalación y del primer uso | **4** |
 | N3 · Confianza en el proyecto generado frente a uno hecho a mano | **5** |
-| N4 · Suficiencia del andamio para empezar la lógica de negocio | *(el ítem no se aplicó)* |
+| N4 · Suficiencia del andamio para empezar la lógica de negocio | **sin tomar** |
 | N5 · Claridad del mantenimiento: cómo se actualiza y quién lo sostiene | **3** |
 | N6 · Viabilidad de adoptarlo en el equipo | **5** |
 
@@ -218,6 +224,11 @@ participante asignado. El juicio completo se escribe con las tres llamadas.
 - **La línea base es autoreporte con n=2.** La comparación del criterio 1 hereda esa debilidad, declarada en el
   doc 1 §9.
 - **Se evaluó una versión.** Lo que se corrija después no está evaluado.
+- **El participante que carga los tres criterios aportó una sesión.** La del 2026-12-10, de 1 h 11 min, es su
+  insumo completo. De ahí que el criterio 1 se reporte sobre la cubeta cubierta y sin cifra para el total, que
+  el criterio 2 traiga tres de sus cuatro comprobaciones, que el criterio 3 se sostenga en su lectura del
+  producto en lugar de en una operación escrita por él, y que **RNF-03 quede sin evidencia**: el analizador de
+  la organización estaba asignado a su reporte posterior.
 - **Se evaluó una de las dos plantillas.** Agregado el 2026-11-09. La sesión mide
   `nestjs-hexagonal-api`, que es la que la línea base compara y la única con módulos que la sirvan.
   **`azure-functions-api` se muestra y no se mide**, y su arranque no lo comprueba ninguna puerta del
@@ -257,4 +268,11 @@ de método: una auditoría de cumplimiento del anteproyecto es un paso de cierre
 
 ## 10. Qué queda como trabajo futuro
 
-*(pendiente: sale de las recomendaciones cuyo destino es «fuera del alcance», y se consolida en el índice de la fase)*
+De las recomendaciones cuyo destino queda fuera del alcance de este trabajo de grado. Con la primera llamada
+hecha son tres, y se consolidan en el índice de la fase al cerrarla.
+
+| Qué | De dónde sale |
+| :---- | :---- |
+| **Una segunda vuelta de uso con el equipo que adopte**, que ejerza el reinicio con el dato, la actualización de un módulo sobre un archivo ya editado, una operación de negocio escrita por el equipo y el analizador de la organización sobre el producto derivado | Recomendación 7, y el límite que `HE-11` declara |
+| **Una operación que retire un producto derivado** | `HE-09`. Ningún requerimiento la pide, así que ampliar el alcance de la línea es decisión del autor |
+| **La medición de la plantilla de funciones**, incluido su arranque, que ninguna puerta del repositorio comprueba | La decisión de medir una sola plantilla, declarada en la §9 |

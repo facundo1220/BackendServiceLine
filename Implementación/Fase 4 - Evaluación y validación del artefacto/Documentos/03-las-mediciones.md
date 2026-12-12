@@ -11,6 +11,13 @@ versión del documento llena. Lo que sigue esperando insumo es la llamada del de
 rúbrica de nueve criterios, y la del líder técnico, que trae el noveno criterio y el juicio sobre el gobierno del
 catálogo. Cada medición declara en su primera línea con qué llamada se midió.
 
+**La participación del desarrollador interno está cerrada, y esa sesión es todo su insumo.** Fue una sola, de
+1 h 11 min, y lo que quedó registrado en ella es la evidencia completa que `PE-03` aporta a esta fase: lo que no
+se ejerció ahí queda como **límite declarado de la medición** y no como celda a la espera. Los tres criterios
+del objetivo 4 se juzgan con eso, cada uno diciendo sobre qué se pronuncia y sobre qué no alcanza. **El diseño
+del doc 2 no se reescribe por este hecho:** se decidió antes de medir, y lo que se ajusta es lo que la medición
+puede afirmar.
+
 ---
 
 ## 1. Criterio 1 · El arranque
@@ -57,7 +64,7 @@ segunda es la que vale como tiempo de la tarea; la primera es el costo de la pri
 | 1 | Instalar la herramienta desde el feed | **8** | La instalación la había hecho antes de la grabación y quedó sin cronometrar. Los ocho minutos son la corrección que hizo falta: la instalación por defecto trajo la `0.22` estando publicada la `0.38`, así que fijó la versión en el comando, y subió Node de la 22 a la 24 |
 | 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera vez · **2,5** la segunda | La primera pasada lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él. En la segunda corrigió una respuesta dentro de la misma pregunta, sin perder las anteriores |
 | 3 | Levantar el proyecto y verlo responder: sondas, documento OpenAPI y página de documentación | **5,5** hasta responder · **8,5** hasta comprobado | Desde la primera tecla de la segunda derivación: a los 5,5 min el producto arrancó con cero errores, y a los 8,5 había abierto la sonda de salud y el documento OpenAPI, y ejecutado la creación y la consulta del agregado contra el servidor |
-| 4 | Correr la verificación propia del producto | *(pendiente)* | El script de verificación del producto no se corrió en la sesión. Lo cubre el reporte posterior de `PE-03`, junto con el analizador de la organización de la §1.6 |
+| 4 | Correr la verificación propia del producto | **Sin medir** | La sesión cerró el tramo con las manos con el producto arrancado y respondiendo. El script de verificación del producto queda sin cronometrar, y es un límite de esta medición: lo que sí consta es que el arranque imprimió cero errores y que el producto sirvió sus rutas |
 | | **Total de lo cubierto por la herramienta** | **≈ 15** | Los 8 de la instalación corregida más los 8,5 de derivar, levantar y comprobar. Coincide con el valor que él declaró en el ítem C2 del instrumento: **15 minutos** |
 
 **Veintinueve minutos que no entran al cronómetro, y por qué.** Entre la segunda y la tercera grabación hay
@@ -74,8 +81,13 @@ honesta la comparación.
 | :---- | :--: | :---- | :---- |
 | **Cubierta** por la herramienta | 23 | El cronómetro de la §1.3 | **≈ 15 minutos** |
 | **Parcialmente cubierta** | 2 | El cronómetro de la incorporación del módulo, en la §2, más lo que quede manual | **≈ 2,5 minutos** de las dos incorporaciones, con lo que queda manual de C6 en la §2.3 |
-| **Fuera del alcance** | 6 | Estimación de `PE-03`, que es quien las hace hoy: crear el repositorio y sus permisos, definir la integración continua, configurar el despliegue, crear la base de datos, enganchar las revisiones previas al push y resolver autenticación | *(pendiente del reporte posterior de `PE-03`)* |
+| **Fuera del alcance** | 6 | Estimación de `PE-03`, que es quien las hace hoy: crear el repositorio y sus permisos, definir la integración continua, configurar el despliegue, crear la base de datos, enganchar las revisiones previas al push y resolver autenticación | **Sin estimación propia.** Lo que la sesión dejó es su descripción del arranque completo —*«alrededor de una semana»*, con las definiciones de arquitectura, la creación del repositorio y la copia de estructuras dentro— y la constancia de que las seis siguen enteras |
 | | **31** | | |
+
+**Lo que la cubeta sin estimar cuesta a la comparación.** La tercera cubeta se queda sin número propio, así que
+el total no se reparte y la lectura 2 de la §1.5 se reporta sin cifra. La comparación del criterio 1 vale
+entonces **sobre las 23 tareas cubiertas**, que es exactamente el subconjunto que la regla de las tres cubetas
+existe para acotar.
 
 ### 1.5 La comparación
 
@@ -96,10 +108,11 @@ comparación que la medición sostiene es de **orden de magnitud sobre el subcon
 antes había días, con el reparto exacto de la semana entre las tres cubetas no disponible.
 
 **Lectura 2 — sobre el total.** El arranque completo con la herramienta, contra el arranque completo sin ella,
-incluidas las seis tareas que la herramienta no toca y que siguen costando lo que costaban.
-*(pendiente del reporte posterior de `PE-03`, que es quien estima esas seis)*. Lo que ya está medido del total
-es que las seis **siguen enteras**: el participante las nombró como parte de su semana, y ninguna la ejerció la
-sesión.
+incluidas las seis tareas que la herramienta no toca y que siguen costando lo que costaban. **Se reporta sin
+cifra**, porque la estimación de esas seis era el único insumo que la habría producido y la participación de
+`PE-03` quedó cerrada con la sesión. Lo que el informe puede afirmar del total es su forma: las seis tareas
+**siguen enteras**, el participante las nombró como parte de su semana de arranque, y el ahorro medido vive
+dentro de esa semana y no la reemplaza.
 
 **Cómo se reporta.** En minutos lo cubierto, en horas-persona el total, y la banda de la línea base al lado.
 Sin porcentajes de ahorro sobre el total: el porcentaje sugiere una precisión que un n=2 autoreportado no
@@ -111,19 +124,23 @@ Su criterio textual es *«el proyecto generado se analiza con las herramientas d
 previa»*. Dos de los participantes tienen acceso a esas herramientas, y por eso el requerimiento dejó de ser
 inverificable.
 
-**Lo mide el reporte posterior de `PE-03`**, que es la forma que el diseño fijó: el analizador es un recurso de
-la organización y la medición gana por hacerse sin el cronómetro corriendo. Al cierre de la llamada del
-2026-12-10 queda abierto, con el producto derivado en manos del participante. Lo que la sesión sí dejó
-establecido es que el producto **arranca y responde** en su equipo, que es la condición previa para pasarlo por
-el analizador.
+**El diseño lo asignó al reporte posterior de `PE-03`**, que es el participante con acceso a esas herramientas,
+y su participación quedó cerrada con la sesión del 2026-12-10. **Esta evaluación no produce esa medición**, y es
+el límite más grande que deja la primera llamada, porque es el único requerimiento cuyo criterio textual
+dependía de un recurso de la organización.
+
+Lo que la sesión sí estableció, y que es la condición previa del criterio: el producto derivado **se instaló,
+arrancó y respondió** por HTTP en un equipo dentro de la organización y sobre Windows, sin que el participante
+editara un archivo. Pasarlo por el analizador queda como trabajo futuro del informe, con el producto ya en
+manos del equipo.
 
 | Qué | Resultado |
 | :---- | :---- |
-| Herramienta de análisis que se usó | *(pendiente: se nombra por su función, no por su proveedor)* |
-| Corrió sin adaptación previa | *(pendiente: sí o no)* |
-| Si hubo que adaptar, qué | *(pendiente)* |
-| Hallazgos que reportó | *(pendiente)* |
-| **Veredicto de RNF-03** | *(pendiente)* |
+| Herramienta de análisis que se usó | **Ninguna de la organización.** El producto trae el suyo propio, que la plantilla configura con la regla de dependencia entre capas |
+| Corrió sin adaptación previa | **Sin medir** con el analizador de la organización |
+| Si hubo que adaptar, qué | **Nada se adaptó**: el participante no editó un archivo del producto, ni para arrancarlo ni para incorporarle los dos módulos |
+| Hallazgos que reportó | **Sin medir** |
+| **Veredicto de RNF-03** | **Sin evidencia en esta evaluación.** El criterio sigue siendo verificable y queda sin ejercer: su veredicto final lo levanta el documento de trazabilidad al cerrar el proyecto, con lo que haya entonces |
 
 Si hubo que adaptar el proyecto para que el analizador lo aceptara, el criterio **no se cumple**, aunque el
 análisis después pase: el criterio es sobre la adaptación, no sobre el resultado.
@@ -137,6 +154,9 @@ análisis después pase: el criterio es sobre la adaptación, no sobre el result
 - **No corrige el n=2 de la referencia.** La comparación hereda la debilidad de la línea base, declarada en el
   doc 1 §9.
 - **No mide adopción.** Que alguien pueda arrancar rápido una vez no dice que el equipo lo use.
+- **Dice lo que una sola sesión dice.** La participación del desarrollador interno fue una, de 1 h 11 min, y es
+  todo su insumo: el tiempo de la segunda derivación es la mejor aproximación al uso ya aprendido que esta
+  evaluación tiene, y la estimación de cuánto cuesta aprenderla es la del propio participante.
 
 ## 2. Criterio 2 · La incorporación y la actualización de un módulo
 
@@ -182,9 +202,9 @@ La sesión incorporó **los dos** módulos del catálogo al mismo producto, en v
 | Quién ejecutó | `PE-03`, con un comando por módulo |
 | Minutos | **≈ 2,5** los dos, incluida la instalación de dependencias y la revisión del cambio archivo por archivo |
 | ¿Editó algún archivo del proyecto a mano? | **Ninguno**, que es el criterio de **RF-06**. Cada incorporación fue un comando y la instalación que el propio reporte indica |
-| Comprobación 1, arranca | *(pendiente: la sesión incorporó con el producto detenido y cerró el tramo con las manos sin volver a levantarlo)* |
+| Comprobación 1, arranca | **Sin medir.** Las dos incorporaciones se hicieron con el producto detenido y el tramo con las manos cerró ahí. Lo que consta es que el producto arrancaba y servía sus rutas antes de incorporarlos, y que el cambio que cada módulo escribió lo revisó archivo por archivo |
 | Comprobación 2, el registro lo declara | **Sí.** `bsl status` dentro del proyecto mostró la forma de la que se derivó, sus ocho puntos de inserción, sus dos puertos, los módulos incorporados con su versión y si había versión nueva disponible |
-| Comprobación 3, el dato sobrevive al reinicio | *(pendiente de la continuación de la llamada)* |
+| Comprobación 3, el dato sobrevive al reinicio | **Sin medir** en manos del participante. Es la comprobación que el circuito de composición de la Fase 3 ejerce en cada corrida, y esta evaluación no la repite con un tercero |
 | Comprobación 4, era lo que esperaba | **Sí**, y es la declaración más fuerte de la sesión: *«me gustó mucho este módulo de persistencia. A veces es muy tedioso esa tarea de crear un repositorio, que también respete el contrato con base al puerto, y hacer esas funciones que se usan en todo lado, como encontrar, guardar. Eso es algo que siempre toma tiempo y que se usa en todos los proyectos»* |
 | Fecha de la medición | **2026-12-10** |
 
@@ -201,17 +221,23 @@ no.
 **Lo que la llamada del 2026-12-10 dejó de la actualización** es la explicación del mecanismo y la reacción del
 participante a ella: el autor le mostró que un módulo se retira y se actualiza, y para qué sirve actualizarlo
 durante la vida del producto. Su respuesta fue que el ciclo de desarrollo queda intacto: *«correcto»* a la
-afirmación de que cambiar el adaptador de persistencia no obliga a ajustar nada si se sigue usando la API.
-Ejercer la actualización sobre un archivo que él hubiera modificado queda para la continuación de esa llamada,
-y hasta entonces las cuatro celdas que siguen esperan insumo.
+afirmación de que cambiar el adaptador de persistencia no obliga a ajustar nada si se sigue usando la API. Y
+`bsl status` le mostró, dentro de su propio proyecto, los módulos con su versión y si había una nueva
+disponible, que es el punto por donde un equipo se enteraría.
+
+**Ejercer la actualización con un tercero queda sin medir, y es un límite de esta evaluación.** La sesión fue
+una sola y cerró con las dos incorporaciones. Lo que sostiene la propiedad sigue siendo el circuito de
+composición de la Fase 3, que la comprueba en cada corrida —incluida la preservación de lo que el equipo
+cambió—; lo que esta fase aporta es la declaración del participante sobre ese comportamiento, y no su
+ejecución. Las cuatro celdas que siguen lo dicen así.
 
 | Qué | Resultado |
 | :---- | :---- |
-| Se modificó a mano un archivo que el módulo había generado | *(pendiente: qué archivo)* |
-| Se actualizó el módulo a una versión posterior | *(pendiente)* |
-| ¿Se preservó lo que el equipo había cambiado? | *(pendiente)* |
-| ¿Lo informó, en lugar de sobrescribir en silencio? | *(pendiente)* |
-| Declaración del participante sobre ese comportamiento | *(pendiente)* |
+| Se modificó a mano un archivo que el módulo había generado | **Sin ejercer con `PE-03`** |
+| Se actualizó el módulo a una versión posterior | **Sin ejercer con `PE-03`**. Lo que vio fue el comando y el estado que lo anuncia |
+| ¿Se preservó lo que el equipo había cambiado? | **Sin medir con un tercero.** Lo comprueba el circuito de composición de la Fase 3 en cada corrida |
+| ¿Lo informó, en lugar de sobrescribir en silencio? | **Sin medir con un tercero**, por lo mismo |
+| Declaración del participante sobre ese comportamiento | **Sí, y es lo que esta fase aporta:** que un cambio de módulo no debería interrumpir su ciclo de desarrollo, y su *«correcto»* a que cambiar el adaptador de persistencia deja la API intacta |
 
 Si la actualización hubiera sobrescrito el cambio del equipo, el hallazgo sería grave y **se reporta como
 tal**, no se corrige antes de reportarlo: es la diferencia entre evaluar y demostrar.
@@ -243,9 +269,9 @@ debe aplicarlo puede aplicarlo.
 | :---- | :---- | :---- | :---- |
 | Cómo llega la capacidad al proyecto | Copia de carpeta y ajuste manual | Un comando | **Comprobado con `PE-03`**: dos capacidades llegaron con un comando cada una, sin editar un archivo |
 | Vínculo con el origen | Ninguno | El registro del producto declara módulo y versión | **Comprobado con `PE-03`**: `bsl status` lo mostró, con la versión y con si hay una nueva disponible |
-| Propagar un cambio | Manual, proyecto por proyecto | Un comando de actualización que preserva lo propio | *(pendiente de ejercer la actualización, §2.4)*. Lo que hay es su declaración de que el ciclo de desarrollo no se interrumpe |
+| Propagar un cambio | Manual, proyecto por proyecto | Un comando de actualización que preserva lo propio | **Sin ejercer con `PE-03`** (§2.4). Lo que hay es su declaración de que el ciclo de desarrollo no se interrumpe, y el estado del producto anunciando la versión nueva |
 | Costo percibido de propagar, 1 a 5 | 4 y 5 | **2** (`PE-03`) | **Baja de 5 a 2** en el mismo informante y con la misma escala. Es el movimiento más grande del instrumento después del tiempo |
-| Frecuencia de copiar, 1 a 5 | 3 y 4 | *(el ítem C3 no se aplicó en esta llamada)* | *(pendiente)* |
+| Frecuencia de copiar, 1 a 5 | 3 y 4 | **Sin tomar** a `PE-03`: el ítem C3 no se aplicó y su participación quedó cerrada | Queda la columna de `PE-02`, cuya llamada está por ocurrir |
 
 **Y la referencia del §2.1 quedó confirmada por el mismo informante en esta sesión**, antes de tocar la
 herramienta: la estrategia sigue siendo copiar lo que se pueda copiar, con sus palabras *«que no es una
@@ -287,17 +313,21 @@ inicio, y el propio artefacto se declara un habilitador técnico: la línea prod
 ### 3.2 Qué se implementó
 
 La llamada del 2026-12-10 llegó hasta la **capacidad elegida y derivada**, con su operación de creación
-respondiendo. Escribir una operación de negocio nueva sobre ese andamio queda para la continuación de esa
-llamada, que es la salida que el diseño ya tenía prevista para este paso.
+respondiendo, y ahí cerró la participación de `PE-03`. **Escribir una operación de negocio nueva sobre ese
+andamio queda sin ejercer**, y eso acota el criterio con precisión: lo que esta medición establece es que el
+andamio **llega hasta el punto de empezar** —estructura, capas, agregado, caso de uso, adaptador, documento y
+prueba, sobre la capacidad que el participante eligió— y lo que queda sin evidencia es la primera línea de
+negocio escrita por él. La suficiencia del andamio se juzga entonces por su lectura del producto y por su
+declaración, que es evidencia de otra naturaleza y se reporta como tal.
 
 | Qué | Valor |
 | :---- | :---- |
 | Operación elegida | La **creación de una evaluación de viabilidad** de un crédito preaprobado, dentro de un producto que además realiza el préstamo de consumo |
 | Por qué esa | **La eligió él**, y es trabajo suyo real: *«vamos a ver si esa persona es viable otra vez para darle un crédito; empezamos a ver si tiene moras, si ha tenido castigos»*. El catálogo del estándar no la ofrecía, así que la **declaró fuera del catálogo** y le puso su propio nombre de agregado |
 | Capacidad del producto sobre el que se escribió | La capacidad declarada fuera del catálogo, en su propio subdominio del producto |
-| Quién la escribió | La derivó la herramienta a partir de la capacidad que él declaró. **Escribir una operación propia queda para la continuación** |
+| Quién la escribió | La derivó la herramienta a partir de la capacidad que él declaró. **Una operación propia queda sin escribir** en esta evaluación |
 | Minutos hasta verla responder | **≈ 8,5** desde la primera tecla de la derivación hasta ver el producto responder, con la operación de la capacidad declarada publicada en su documento OpenAPI y la del préstamo ejecutada contra el servidor |
-| Las cinco condiciones de la §3.1 | Condición 1, **sí**: es de negocio. Condición 2, **sí**: el andamio derivado entra por su adaptador, pasa por su caso de uso y toca el dominio, y él lo recorrió archivo por archivo. Condición 3, **sí** para la operación del préstamo, ejecutada por HTTP con respuesta correcta y con la consulta devolviendo el agregado creado. Condición 4, **sí**: el producto llega con su suite y un caso de humo por ruta. Condición 5, **pendiente**: la operación que respondió la escribió la plantilla, y la quinta condición pide que la escriba él |
+| Las cinco condiciones de la §3.1 | Condición 1, **sí**: es de negocio. Condición 2, **sí**: el andamio derivado entra por su adaptador, pasa por su caso de uso y toca el dominio, y él lo recorrió archivo por archivo. Condición 3, **sí** para la operación del préstamo, ejecutada por HTTP con respuesta correcta y con la consulta devolviendo el agregado creado. Condición 4, **sí**: el producto llega con su suite y un caso de humo por ruta. Condición 5, **sin evidencia**: la operación que respondió la escribió la plantilla, y la quinta condición pide que la escriba él |
 | Fecha de la medición | **2026-12-10** |
 
 ### 3.3 Qué entregó el andamio y qué hubo que escribir
@@ -306,17 +336,18 @@ Es el corazón del criterio: la plantilla deja un proyecto completo escrito, y l
 archivos sirvieron de punto de partida y cuáles hubo que crear.
 
 La columna de la izquierda está comprobada por la lectura que `PE-03` hizo del producto, archivo por archivo y
-nombrando cada pieza antes de que el autor la explicara. La de la derecha espera la operación propia.
+nombrando cada pieza antes de que el autor la explicara. La de la derecha queda vacía con su razón: la sesión
+cerró con el andamio leído y ejercitado por HTTP, y ninguna pieza hizo falta escribirla para llegar hasta ahí.
 
 | Qué | Lo entregó el andamio | Lo escribió el participante |
 | :---- | :---- | :---- |
 | Estructura de carpetas por capas | Sí, y él la leyó sola: *«entiendo que entonces aquí funciona por módulos y cada uno tiene las tres capas»* | — |
-| Entidad y repositorio del agregado | Sí, para cada una de las dos capacidades, con `save` y `findById` | *(pendiente)* |
-| Caso de uso de la operación nueva | Sí, como andamio: la base de cada capacidad trae su creación y su consulta, y él vio la de la capacidad que declaró | *(pendiente)* |
-| Adaptador de entrada y validación de la petición | Sí, con su controlador, su petición validada y el documento OpenAPI publicado como página | *(pendiente)* |
-| Evento de dominio | Sí, en la carpeta de eventos del subdominio | *(pendiente)* |
-| Prueba de la operación | Sí, la suite del esqueleto con un caso de humo por ruta | *(pendiente)* |
-| Cableado en el punto de composición | Sí, y él lo ubicó por su cuenta: *«aquí, en el módulo, es donde deberíamos hacer toda la inyección»* | *(pendiente)* |
+| Entidad y repositorio del agregado | Sí, para cada una de las dos capacidades, con `save` y `findById` | — |
+| Caso de uso de la operación nueva | Sí, como andamio: la base de cada capacidad trae su creación y su consulta, y él vio la de la capacidad que declaró | — |
+| Adaptador de entrada y validación de la petición | Sí, con su controlador, su petición validada y el documento OpenAPI publicado como página | — |
+| Evento de dominio | Sí, en la carpeta de eventos del subdominio | — |
+| Prueba de la operación | Sí, la suite del esqueleto con un caso de humo por ruta | — |
+| Cableado en el punto de composición | Sí, y él lo ubicó por su cuenta: *«aquí, en el módulo, es donde deberíamos hacer toda la inyección»* | — |
 
 ### 3.4 Qué esperaba encontrar y no estaba
 
@@ -486,15 +517,16 @@ se reporta como tiempo de la tarea, y de ahí sale también la estimación que �
 
 ## 6. Los veredictos
 
-Al 2026-12-10, con la primera de las tres llamadas hecha. Cada veredicto dice con qué se sostiene y qué le
-falta para quedar cerrado.
+Los tres criterios del objetivo 4 los medía la llamada del desarrollador interno, y esa llamada está cerrada:
+los tres veredictos que siguen son **los que esta evaluación deja**, cada uno diciendo sobre qué se pronuncia y
+hasta dónde llega.
 
 | Qué | Veredicto |
 | :---- | :---- |
-| Criterio 1, tiempo de generación | **Cumplido sobre la cubeta cubierta.** Quince minutos para las 23 tareas que la herramienta resuelve, con el producto arrancando y respondiendo por HTTP, contra una referencia de días en el mismo informante. Queda por cerrar la lectura sobre el total, que espera su estimación de las seis tareas de la tercera cubeta |
-| Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. La comprobación del dato sobreviviendo al reinicio y la actualización ejercida esperan la continuación de la llamada |
-| Criterio 3, inicio de implementación de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él, es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta condición pide que la operación la escriba él, y eso queda para la continuación |
-| RNF-03, análisis con las herramientas de la organización | *(pendiente del reporte posterior de `PE-03`)*. La condición previa está establecida: el producto arranca y responde en su equipo |
+| Criterio 1, tiempo de generación | **Cumplido sobre la cubeta cubierta.** Quince minutos para las 23 tareas que la herramienta resuelve, con el producto arrancando y respondiendo por HTTP, contra una referencia de días en el mismo informante. La lectura sobre el total se reporta sin cifra, porque la estimación de las seis tareas no cubiertas era su único insumo |
+| Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida quedan sin medir con un tercero, y lo sostiene el circuito de composición de la Fase 3 |
+| Criterio 3, inicio de implementación de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él, es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta condición pide que la operación la escriba él, y queda sin evidencia: la suficiencia del andamio se sostiene en su lectura del producto y en su declaración |
+| RNF-03, análisis con las herramientas de la organización | **Sin evidencia en esta evaluación.** Su veredicto final lo levanta el documento de trazabilidad al cerrar el proyecto. Lo que consta es que el producto se instaló, arrancó y respondió en un equipo de la organización sin que se adaptara un archivo |
 | RF-16, procedimiento de incorporación al catálogo | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
 | La rúbrica externa, nueve criterios | *(pendiente de la llamada del desarrollador externo)* |
 
