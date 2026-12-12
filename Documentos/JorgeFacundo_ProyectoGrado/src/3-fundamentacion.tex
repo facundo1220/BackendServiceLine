@@ -240,15 +240,16 @@ experiencia de uso puede diferirse.
 \label{sec:especificacion-requerimientos}
 
 De los quince temas, que expresan qué espera resolver el equipo, y de las tres brechas, que
-delimitan lo que ninguna solución existente cubre, salieron veintidós requerimientos,
-dieciséis funcionales y seis no funcionales. Con ellos cierra el bloque de evidencia, porque
+delimitan lo que ninguna solución existente cubre, salieron veintiséis requerimientos,
+diecinueve funcionales y siete no funcionales. Dos de ellos tienen otra fuente, porque los
+fija la función de arquitectura y el alcance comprometido en el anteproyecto. Con ellos cierra el bloque de evidencia, porque
 son la forma verificable de todo lo que las subsecciones anteriores establecieron.
 
 A diferencia del tema, que describe lo que ocurre en la práctica, el requerimiento fija un
 alcance concreto y establece qué debe hacer la herramienta, sobre qué actúa y bajo qué
 condición se da por satisfecho. Por eso cada uno se acompaña de su criterio de aceptación,
 que es el que vuelve verificable aquello que el tema solo enunciaba, y la ficha de los
-veintidós, con su enunciado, su prioridad, su origen y su criterio, se conserva en el
+veintiséis, con su enunciado, su prioridad, su origen y su criterio, se conserva en el
 documento \emph{Especificación de requerimientos} de la Fase 1, disponible en el repositorio
 del trabajo de grado.
 
@@ -261,7 +262,7 @@ levantado; importante, el que responde a un tema documentado pero cuya ausencia 
 la solución en esta fase; y deseable, el que aporta valor comprobado y puede quedar fuera si
 el alcance lo exige.
 
-Los dieciséis requerimientos funcionales se enuncian sobre las dos capacidades centrales de
+Los diecinueve requerimientos funcionales se enuncian sobre las dos capacidades centrales de
 la herramienta, generar proyectos e incorporar módulos, y sobre las dos condiciones que las
 sostienen en el tiempo, la actualización y el catálogo. La Tabla~\ref{tab:rf} recoge qué
 exige cada una y de qué temas y brechas proviene.
@@ -273,34 +274,35 @@ exige cada una y de qué temas y brechas proviene.
 \toprule
 \textbf{Capacidad} & \textbf{Qué exige} & \textbf{Req.} & \textbf{Origen} \\
 \midrule
-Generación de proyectos & Producir un proyecto ejecutable y parametrizable, con la estructura y el entorno de trabajo del marco ya resueltos, su documentación de API automática y un resultado determinista ante la misma entrada & RF-01 a RF-05 & T-01, T-02, T-06, T-07, T-08, T-11 \\
+Generación de proyectos & Producir un proyecto ejecutable y parametrizable, con la estructura y el entorno de trabajo del marco ya resueltos, su documentación de API automática, el registro de sus eventos con la traza de cada request, la comprobación de sus propias convenciones y un resultado determinista ante la misma entrada & RF-01 a RF-07 & T-01, T-02, T-06, T-07, T-08, T-09, T-10, T-11 \\
 Composición de módulos & Incorporar un módulo a un proyecto existente sin que nadie edite archivos a mano, modificando lo que deba referenciarlo sin sobrescribir código propio, con consulta del estado y al menos un módulo real en el catálogo & RF-08 a RF-11 & T-04, T-09, T-15, B-01 \\
 Actualización y propagación & Registrar en el proyecto qué módulos incorporó y en qué versión, actualizarlos sin intervención manual, informar de los desactualizados y preservar el código del equipo al hacerlo & RF-12 a RF-15 & T-05, T-06, T-10, B-02 \\
-Catálogo y distribución & Declarar el catálogo de forma declarativa y versionada sin componentes de servidor, distribuir por el registro de paquetes de la organización y registrar la propiedad de cada activo & RF-16 a RF-18 & T-12, T-15, B-03 \\
+Catálogo y distribución & Declarar el catálogo de forma declarativa y versionada sin componentes de servidor, distribuir por el registro de paquetes de la organización, registrar la propiedad de cada activo y admitir más de una plantilla publicada por equipos distintos & RF-16 a RF-19 & T-12, T-15, B-03 y el alcance \\
 \bottomrule
 \end{tabular}
 }
-\caption{Los dieciséis requerimientos funcionales, por capacidad de la herramienta}
+\caption{Los diecinueve requerimientos funcionales, por capacidad de la herramienta}
 \label{tab:rf}
 \end{table}
 
-Los seis requerimientos no funcionales de la Tabla~\ref{tab:rnf} expresan los atributos de
+Los siete requerimientos no funcionales de la Tabla~\ref{tab:rnf} expresan los atributos de
 calidad que la herramienta y lo que produce deben satisfacer, con independencia de las
 operaciones concretas que ofrezca.
 
 \begin{table}[H]
 \centering
 {\footnotesize
-\begin{tabular}{p{1.4cm}p{2.9cm}p{8.9cm}p{1.3cm}}
+\begin{tabular}{p{1.4cm}p{2.7cm}p{8.5cm}p{1.9cm}}
 \toprule
 \textbf{ID} & \textbf{Atributo} & \textbf{Requerimiento} & \textbf{Origen} \\
 \midrule
 RNF-01 & Usabilidad & Las operaciones de la herramienta deben ejecutarse con un comando cada una & T-14 \\
-RNF-02 & Adaptabilidad & El código generado debe ser modificable sin que ello impida seguir usando la herramienta sobre el proyecto & T-10 \\
+RNF-02 & Adaptabilidad & El código generado debe ser modificable conservando el uso de la herramienta sobre el proyecto & T-10 \\
 RNF-03 & Verificabilidad & Lo generado debe poder someterse a análisis estático de código, incluidos aspectos de seguridad & T-13 \\
 RNF-04 & Verificabilidad & La herramienta debe poder someterse a auditoría de dependencias y vulnerabilidades, con resultado consultable & T-13 \\
-RNF-05 & Configurabilidad & El proyecto generado no debe contener valores fijos susceptibles de cambio, en particular direcciones de servicios y parámetros de negocio & T-11 \\
+RNF-05 & Configurabilidad & El proyecto generado debe mantener fuera del código los valores susceptibles de cambio, en particular direcciones de servicios y parámetros de negocio & T-11 \\
 RNF-06 & Evolución & La herramienta y sus módulos deben evolucionar por versiones, admitiendo la convivencia de versiones distintas entre proyectos & T-12 \\
+RNF-07 & Fiabilidad & Un módulo del catálogo debe incluir sus pruebas automatizadas y declarar el contrato por el que el proyecto lo consume & Arquitectura \\
 \bottomrule
 \end{tabular}
 }
@@ -308,7 +310,7 @@ RNF-06 & Evolución & La herramienta y sus módulos deben evolucionar por versio
 \label{tab:rnf}
 \end{table}
 
-Con la especificación queda cerrado el bloque de evidencia, y estos veintidós requerimientos
+Con la especificación queda cerrado el bloque de evidencia, y estos veintiséis requerimientos
 son el insumo del bloque siguiente, donde el marco de referencia tendrá que habilitar cada
 uno o declarar a qué fase de construcción se difiere. La comprobación de que cada uno quedó
 satisfecho se realiza al cierre del proyecto, cuando existe el artefacto contra el cual
@@ -610,7 +612,7 @@ Este capítulo convirtió una intuición en un problema delimitado y un problema
 encuadre. Al abrirlo existía la percepción de que arrancar un proyecto cuesta demasiado y de
 que las funcionalidades transversales se copian; al cerrarlo existen quince temas sostenidos
 por nueve entrevistas, tres brechas que ninguna de las ocho soluciones estudiadas cubre,
-veintidós requerimientos verificables y una arquitectura de la familia de productos que la
+veintiséis requerimientos verificables y una arquitectura de la familia de productos que la
 herramienta deberá materializar.
 
 Tres decisiones estructurales sostienen el resultado, y la primera es el encuadre como línea

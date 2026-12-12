@@ -378,7 +378,7 @@ producto que persiste y sobrevive al reinicio.
 | **Una capacidad sin `initiate`** en el espacio de selección | Ejercitaría una variabilidad que ninguna entrada cubre, y puede destapar un supuesto del activo base | Decisión abierta, anotada en el insumo de la Fase 1 |
 | **Las cinco capacidades sin operaciones de nivel CR** en v14.0 | Entrar al espacio les exigiría decidir qué operaciones publicar, que es diseño y no transcripción | Solo si alguna encuentra un propósito |
 | **Transcribir las otras cuatro entradas** de su documento oficial, con sus behavior qualifiers | fija la fuente y solo `Term Deposit` tiene su documento a la vista. Queda abierto, junto con la extracción de las cuarenta y una capacidades restantes | El autor, con el documento de cada Service Domain |
-| **La medición de los 22 requerimientos** sobre las fases 1, 2 y 3 completas | Levantada el 2026-11-03, y es el punto de partida de la evaluación y no su resultado. Se rehace una vez al cierre del proyecto, en el documento de trazabilidad | La Fase 4 |
+| **La medición de los 22 requerimientos de entonces** sobre las fases 1, 2 y 3 completas | Levantada el 2026-11-03, y es el punto de partida de la evaluación y no su resultado. Se rehace una vez al cierre del proyecto, en el documento de trazabilidad | La Fase 4 |
 
 **Nada de lo que queda es trabajo del mecanismo**, con una excepción de datos y no de diseño:
 transcribir las otras cuatro entradas de su documento oficial. Lo demás es publicar, medir, y
