@@ -531,6 +531,7 @@ El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
 | Pruebas de ejemplo | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Eventos de dominio | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
 | Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
+| Bounded context del producto | Un punto de variación: la capacidad de producto que lo nombra | `realisedBy` de la característica |
 | Capacidad de negocio | Cinco puntos de variación: la capacidad, su dominio de negocio, su nombre, su control record y el agregado | `realisedBy` de la característica |
 | Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
 
