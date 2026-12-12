@@ -88,7 +88,7 @@ Nueve comprobaciones. Es una lista cerrada: lo que no está acá no se afirma de
 | 2 | Supera su análisis estático con la regla de dependencia activa | El `verify` del producto, más la prueba negativa de la regla (§7) | RF-03, RNF-03 |
 | 3 | Supera sus propias pruebas | El `verify` del producto | RF-03 |
 | 4 | Compila, y sus tipos cierran con las pruebas dentro | El `typecheck` y el `build` del mismo `verify`, el primero sobre el proyecto entero y el segundo con la configuración de build | RF-03 |
-| 5 | Declara con qué versión del activo fue derivado | Su registro de versiones, comprobado en la prueba de la derivación y comparado en §4 | RF-10, RNF-06 |
+| 5 | Declara con qué versión del activo fue derivado | Su registro de versiones, comprobado en la prueba de la derivación y comparado en §4 | RF-12, RNF-06 |
 | 6 | Declara su alcance: persistencia, andamios, eventos y ejemplos | El resumen de la derivación y el README del producto | RF-03 |
 | 7 | Responde las dos sondas | Durante el arranque de §6 | RF-01 |
 | 8 | No fija direcciones ni lee el entorno fuera de su configuración | Barrido de las fuentes del producto derivado (§8) | RNF-05 |

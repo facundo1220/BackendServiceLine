@@ -73,16 +73,16 @@ El primero de los ocho, ejecutado sobre un producto derivado de la plantilla de 
 
 | Comprobación | Cómo se hace | Requerimiento |
 | :-- | :-- | :-- |
-| Supera su análisis estático con la regla de dependencia activa | El lint del producto, sin excepciones agregadas | RNF-03, RF-06 |
+| Supera su análisis estático con la regla de dependencia activa | El lint del producto, sin excepciones agregadas | RNF-03, RF-08 |
 | Supera sus pruebas y su compilación | El resto de su verificación | RF-03 |
-| Arranca sin que nadie edite un archivo | Se arranca con su script y solo se fija el puerto | RF-01, RF-06 |
-| El adaptador del módulo queda resuelto en ejecución | Una petición real guarda y otra lee | RF-06, RF-07 |
-| El producto declara qué tiene incorporado | Se lee su registro y se comprueban módulo, versión y cableado | RF-10 |
-| El dato sobrevive al reinicio | Se apaga, se arranca y se vuelve a leer | RF-09 |
-| La actualización preserva el código del equipo | Se compara el archivo antes y después | RF-13 |
-| Lo desactualizado se informa | Se lee la salida de la consulta | RF-08, RF-12 |
+| Arranca sin que nadie edite un archivo | Se arranca con su script y solo se fija el puerto | RF-01, RF-08 |
+| El adaptador del módulo queda resuelto en ejecución | Una petición real guarda y otra lee | RF-08, RF-09 |
+| El producto declara qué tiene incorporado | Se lee su registro y se comprueban módulo, versión y cableado | RF-12 |
+| El dato sobrevive al reinicio | Se apaga, se arranca y se vuelve a leer | RF-11 |
+| La actualización preserva el código del equipo | Se compara el archivo antes y después | RF-15 |
+| Lo desactualizado se informa | Se lee la salida de la consulta | RF-10, RF-14 |
 | Dos productos conviven con versiones distintas del mismo módulo | Se leen los rangos que **cada registro declara**, que es lo que una resolución posterior lee | RNF-06 |
-| El producto vuelve a ser conforme sin ningún módulo | Se corre su verificación otra vez después de la remoción | RF-06 |
+| El producto vuelve a ser conforme sin ningún módulo | Se corre su verificación otra vez después de la remoción | RF-08 |
 
 **Lo que el producto no hizo falta tocar.** Ninguna excepción de análisis estático, ninguna configuración extra, ningún archivo editado a mano. Si hubiera hecho falta, la condición de llegada no estaría cumplida, por más que el comando terminara bien.
 

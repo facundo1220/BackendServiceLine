@@ -161,7 +161,7 @@ análisis después pase: el criterio es sobre la adaptación, no sobre el result
 ## 2. Criterio 2 · La incorporación y la actualización de un módulo
 
 El criterio nombra la correcta incorporación. Se mide además la **actualización**, que el criterio no nombra
-pero los requerimientos sí: que actualizar no destruya lo que el equipo cambió es RF-13 y la razón de ser del gestor.
+pero los requerimientos sí: que actualizar no destruya lo que el equipo cambió es RF-15 y la razón de ser del gestor.
 
 ### 2.1 La referencia: cómo se reutiliza hoy
 
@@ -187,7 +187,7 @@ ejecución, más una declaración del participante.
 | # | Comprobación | Cómo se verifica |
 | :-- | :---- | :---- |
 | 1 | El producto sigue arrancando después de incorporar el módulo | Se levanta y responde |
-| 2 | El producto declara qué módulo tiene y en qué versión | Su registro lo dice, que es el criterio de **RF-10** |
+| 2 | El producto declara qué módulo tiene y en qué versión | Su registro lo dice, que es el criterio de **RF-12** |
 | 3 | La capacidad del módulo funciona de verdad | El dato persiste y **sobrevive al reinicio** |
 | 4 | El resultado es el que el participante esperaba | Su declaración, en sus palabras |
 
@@ -201,7 +201,7 @@ La sesión incorporó **los dos** módulos del catálogo al mismo producto, en v
 | Versión | `0.5.0` y `0.7.0` |
 | Quién ejecutó | `PE-03`, con un comando por módulo |
 | Minutos | **≈ 2,5** los dos, incluida la instalación de dependencias y la revisión del cambio archivo por archivo |
-| ¿Editó algún archivo del proyecto a mano? | **Ninguno**, que es el criterio de **RF-06**. Cada incorporación fue un comando y la instalación que el propio reporte indica |
+| ¿Editó algún archivo del proyecto a mano? | **Ninguno**, que es el criterio de **RF-08**. Cada incorporación fue un comando y la instalación que el propio reporte indica |
 | Comprobación 1, arranca | **Sin medir.** Las dos incorporaciones se hicieron con el producto detenido y el tramo con las manos cerró ahí. Lo que consta es que el producto arrancaba y servía sus rutas antes de incorporarlos, y que el cambio que cada módulo escribió lo revisó archivo por archivo |
 | Comprobación 2, el registro lo declara | **Sí.** `bsl status` dentro del proyecto mostró la forma de la que se derivó, sus ocho puntos de inserción, sus dos puertos, los módulos incorporados con su versión y si había versión nueva disponible |
 | Comprobación 3, el dato sobrevive al reinicio | **Sin medir** en manos del participante. Es la comprobación que el circuito de composición de la Fase 3 ejerce en cada corrida, y esta evaluación no la repite con un tercero |
@@ -242,7 +242,7 @@ ejecución. Las cuatro celdas que siguen lo dicen así.
 Si la actualización hubiera sobrescrito el cambio del equipo, el hallazgo sería grave y **se reporta como
 tal**, no se corrige antes de reportarlo: es la diferencia entre evaluar y demostrar.
 
-### 2.5 RF-16, que se evalúa acá
+### 2.5 RF-18, que se evalúa acá
 
 El requerimiento pide que *«cada entrada del catálogo declare su responsable, y exista un procedimiento
 documentado de incorporación»*. La primera mitad está comprobada por inspección. La segunda quedó abierta desde
@@ -258,7 +258,7 @@ mantener el catálogo, y la pregunta es directa:
 | :---- | :---- |
 | Juicio de `PE-02` | *(pendiente)* |
 | Qué le faltaría | *(pendiente)* |
-| **Veredicto de RF-16** | *(pendiente)* |
+| **Veredicto de RF-18** | *(pendiente)* |
 
 Es mejor evidencia que cualquier comprobación automática: un procedimiento de gobierno se valida por si quien
 debe aplicarlo puede aplicarlo.
@@ -527,7 +527,7 @@ hasta dónde llega.
 | Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos incorporados con un comando cada uno y sin editar un archivo, el registro del producto declarándolos con su versión, y la declaración del participante de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida quedan sin medir con un tercero, y lo sostiene el circuito de composición de la Fase 3 |
 | Criterio 3, inicio de implementación de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él, es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta condición pide que la operación la escriba él, y queda sin evidencia: la suficiencia del andamio se sostiene en su lectura del producto y en su declaración |
 | RNF-03, análisis con las herramientas de la organización | **Sin evidencia en esta evaluación.** Su veredicto final lo levanta el documento de trazabilidad al cerrar el proyecto. Lo que consta es que el producto se instaló, arrancó y respondió en un equipo de la organización sin que se adaptara un archivo |
-| RF-16, procedimiento de incorporación al catálogo | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
+| RF-18, procedimiento de incorporación al catálogo | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
 | La rúbrica externa, nueve criterios | *(pendiente de la llamada del desarrollador externo)* |
 
 **Y un veredicto que esta llamada agrega sin que la tabla lo pidiera.** La viabilidad de adopción, que el autor

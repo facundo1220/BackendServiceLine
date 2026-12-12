@@ -10,14 +10,14 @@ La composición es la primera operación de la herramienta que **modifica** en l
 
 | Comando | Qué hace | Requerimientos |
 | :-- | :-- | :-- |
-| `bsl modules add <módulo>[@versión]` | Incorpora un módulo del catálogo al producto | RF-06, RF-07, RF-10 |
-| `bsl modules list` · `bsl status` | Qué módulos ofrece el catálogo, cuáles tiene el producto, en qué versión, cuáles quedaron atrás, y qué archivo generado cambió el equipo | RF-08, RF-12 |
-| `bsl modules update <módulo>[@versión]` | Mueve un módulo incorporado a otra versión, reescribiendo solo lo que la herramienta escribió | RF-11, RF-13 |
+| `bsl modules add <módulo>[@versión]` | Incorpora un módulo del catálogo al producto | RF-08, RF-09, RF-12 |
+| `bsl modules list` · `bsl status` | Qué módulos ofrece el catálogo, cuáles tiene el producto, en qué versión, cuáles quedaron atrás, y qué archivo generado cambió el equipo | RF-10, RF-14 |
+| `bsl modules update <módulo>[@versión]` | Mueve un módulo incorporado a otra versión, reescribiendo solo lo que la herramienta escribió | RF-13, RF-15 |
 | `bsl modules remove <módulo>` | Saca un módulo incorporado, restituyendo lo que reemplazó | Ninguno: §10 |
 
 Las cuatro aceptan el directorio del producto y la vista previa del plan; `add` y `update` aceptan además instalar las dependencias al terminar. Las tres primeras se montaron sobre el núcleo de la Fase 2 **sin modificarlo en su interfaz**: agregar una operación es escribirla y registrarla.
 
-**Por qué una sola operación responde lo disponible y lo desactualizado.** RF-08 pide consultar lo disponible y lo incorporado; RF-12 pide informar lo desactualizado. Las tres cosas se responden con la misma lectura —catálogo, registro del producto y versión disponible— y separarlas obligaría a leer dos veces lo mismo y a que quien consulta cruzara dos salidas a mano.
+**Por qué una sola operación responde lo disponible y lo desactualizado.** RF-10 pide consultar lo disponible y lo incorporado; RF-14 pide informar lo desactualizado. Las tres cosas se responden con la misma lectura —catálogo, registro del producto y versión disponible— y separarlas obligaría a leer dos veces lo mismo y a que quien consulta cruzara dos salidas a mano.
 
 ## 2. Qué hace la composición al invocarse
 
@@ -181,7 +181,7 @@ equipo lo había cambiado. Con el archivo intacto son diez, los mismos que al in
 
 **Ninguna inserción.** La actualización no inserta en marcadores: reemplaza regiones. Insertar otra vez dejaría dos copias del cableado del mismo módulo, y buscar la copia anterior por su contenido sería adivinar sobre un archivo que el equipo pudo tocar.
 
-**El criterio de preservación.** RF-13 pide que la actualización preserve el código propio del proyecto que lo consume, y la herramienta lo resuelve con la huella que la incorporación guardó: antes de reescribir un archivo que generó, compara la huella de lo que hay en disco con la que registró.
+**El criterio de preservación.** RF-15 pide que la actualización preserve el código propio del proyecto que lo consume, y la herramienta lo resuelve con la huella que la incorporación guardó: antes de reescribir un archivo que generó, compara la huella de lo que hay en disco con la que registró.
 
 | Caso | Qué hace | Por qué |
 | :-- | :-- | :-- |

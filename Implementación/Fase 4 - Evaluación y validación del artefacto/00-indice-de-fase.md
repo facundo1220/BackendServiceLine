@@ -24,7 +24,7 @@ Comprobable, parte por parte. La fase está completa cuando:
 1. Existe un **informe de evaluación** que, para cada uno de los tres criterios del objetivo específico 4,
    declara su medición con la fecha y el comando o el registro que la produjo, comparada contra la línea base
    del doc 1.
-2. Los **veintidós requerimientos** de la Fase 1 tienen veredicto final, cada uno con su evidencia o con su
+2. Los **veintiséis requerimientos** de la Fase 1 tienen veredicto final, cada uno con su evidencia o con su
    límite declarado.
 3. La **rúbrica de nueve criterios** del informe externo del 2026-10-28 está medida sobre la versión publicada,
    con su «antes» y su «después», aplicada por quien escribió esos criterios. Los nueve entran: el noveno lo
@@ -40,7 +40,7 @@ Comprobable, parte por parte. La fase está completa cuando:
 
 | Qué hereda | De dónde | Para qué le sirve |
 | :-- | :-- | :-- |
-| El veredicto de los 22 requerimientos | Los campos `Traza` de los logs, y la bitácora del seguimiento de mejoras | Al 2026-11-06 estaban cerrados veinte con evidencia. Esta fase cierra los que faltan; el veredicto de los veintidós se levanta una sola vez, al cerrar el proyecto, en el documento de trazabilidad |
+| El veredicto de los 26 requerimientos | Los campos `Traza` de los logs, y la bitácora del seguimiento de mejoras | Al 2026-11-06 estaban cerrados veinte con evidencia. Esta fase cierra los que faltan; el veredicto de los veintiséis se levanta una sola vez, al cerrar el proyecto, en el documento de trazabilidad |
 | La rúbrica de nueve criterios, escrita por alguien ajeno **antes** de que la Fase 3 construyera | `Insumos/Revision externa/revision-externa-2026-10-28-original.md` y `Insumos/Revision externa/seguimiento-de-mejoras.md` | Es el instrumento de medición del juicio externo, y su primera aplicación es el «antes» |
 | Los circuitos reproducibles: `verify:generation` y `verify:composition` | Fases 2 y 3 | La evaluación parte de un estado verificado y no de una demostración |
 | Los activos publicados en el feed | El registro de paquetes privado | Lo que se evalúa se instala como lo instalaría cualquiera, no se compila del repositorio. La evaluación corre sobre lo que el feed sirve el día de cada llamada, y el doc 3 declara qué versión fue |
@@ -74,7 +74,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué mide | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la rúbrica externa contra su propia primera aplicación. Más RNF-03, RF-16, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **en curso**: la primera llamada dentro |
+| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la rúbrica externa contra su propia primera aplicación. Más RNF-03, RF-18, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **en curso**: la primera llamada dentro |
 
 **Por qué las cuatro mediciones son un solo documento.** Son una sesión, un instrumento y un mismo conjunto de
 participantes, y cada una repetía el mismo esqueleto: su referencia, su procedimiento, lo que no dice y su
@@ -108,7 +108,7 @@ Se enumeran para que su ausencia no se lea como olvido. Ninguna se resuelve en e
 | Cómo se evalúa sin el caso de estudio del laboratorio, y qué se pierde con ello | este índice |
 | Qué sostiene la medición hecha por quien construyó el artefacto, y cómo se acota su sesgo | Doc 2 §2 |
 | Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §7 |
-| **RF-16**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §11 y doc 3 §2.5. El custodio natural del catálogo participa en la evaluación |
+| **RF-18**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §11 y doc 3 §2.5. El custodio natural del catálogo participa en la evaluación |
 | **RNF-03**: con qué herramientas se analiza el producto generado | Doc 2 §11 y doc 3 §1.6 |
 | El noveno criterio de la rúbrica, que pide un rol no técnico | Lo sostiene la mirada de negocio del líder técnico, que no usa la herramienta sino que observa y reacciona. Se mide en el doc 3 §4.4 |
 | El hito `1.0.0` de la línea, que retira las tres cláusulas de lectura | este índice, al cerrar |
@@ -122,7 +122,7 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
   esta fase registra que la medición se hizo sobre la versión anterior. Lo contrario —corregir y volver a
   medir en silencio— convierte la evaluación en una demostración.
 - **No se reabren las fases 2 y 3.** Sus documentos de trazabilidad están cerrados. Esta fase los cita.
-- **No se mide lo ya medido.** Que los 22 requerimientos estén construidos es trabajo del insumo de medición,
+- **No se mide lo ya medido.** Que los 26 requerimientos estén construidos es trabajo del insumo de medición,
   anterior a la evaluación. Esta fase mide **uso**, no construcción.
 - **Lo que quede sin cerrar no se esconde**: va al índice de la Fase 4 como trabajo futuro, con el motivo.
 
@@ -143,7 +143,7 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
 | :---- | :---- |
 | **Construir** | La fase evalúa. Si encuentra un defecto, lo registra como hallazgo con su severidad; corregirlo es otra ronda, con su ADR en el log de la fase cuyo artefacto toca, y esta fase declara que midió la versión anterior. Corregir y volver a medir en silencio convertiría la evaluación en una demostración |
 | **Reabrir las fases 2 y 3** | Sus documentos de trazabilidad están cerrados. Esta fase los cita |
-| **Medir construcción** | Que los 22 requerimientos estén construidos lo mide el seguimiento de mejoras, que es anterior a la evaluación. Esta fase mide **uso** |
+| **Medir construcción** | Que los 26 requerimientos estén construidos lo mide el seguimiento de mejoras, que es anterior a la evaluación. Esta fase mide **uso** |
 | **Adopción en el tiempo** | Tres llamadas en sesión no la miden. Es lo que el caso de estudio habría dado, y queda declarado como límite |
 | **La narración en la tesis** | Se escribe al cerrar la fase, en `src/6-evaluacion-validacion.tex` |
 | **Publicar** | Es del autor. La evaluación corre sobre lo que el feed sirve el día de cada llamada, y el doc 3 declara qué versión fue |
@@ -166,6 +166,6 @@ El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita
 | Hallazgos y recomendaciones | Doc 4 §4 y §5 |
 | Pertinencia del artefacto | Doc 4 §8 |
 | Límites de la evaluación | Doc 4 §9 |
-| Cobertura de los veintidós requerimientos | El documento de trazabilidad del cierre |
+| Cobertura de los veintiséis requerimientos | El documento de trazabilidad del cierre |
 | Trabajos futuros, para el capítulo 7 | Doc 4 §6 |
 | Lecciones aprendidas, para el capítulo 7 | La §9 del doc 1 —la ventana de medición que se venció— y los hallazgos de método del doc 4 |

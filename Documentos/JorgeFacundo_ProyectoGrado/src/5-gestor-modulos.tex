@@ -373,7 +373,7 @@ Fase 2 construyó una operación de lectura antes que la de derivación, ya que 
 del entorno tiene que poder ejercitarse sin efectos.
 
 La actualización mueve un módulo incorporado a una versión posterior sin intervención manual,
-y su problema real es qué hacer con lo que el equipo cambió. El requerimiento RF-13 pide que
+y su problema real es qué hacer con lo que el equipo cambió. El requerimiento RF-15 pide que
 la operación preserve el código propio del proyecto que consume el módulo, y la herramienta
 lo resuelve con la huella \texttt{sha256} que la incorporación guardó en el registro del
 producto. Antes de reescribir un archivo que generó, compara la huella de lo que hay en disco
@@ -408,7 +408,7 @@ queda en el equipo.
 \section{Módulos construidos frente al alcance}
 \label{sec:modulos-construidos}
 
-El requerimiento RF-09 exige un módulo funcional y declara en su criterio de aceptación que
+El requerimiento RF-11 exige un módulo funcional y declara en su criterio de aceptación que
 las demás capacidades identificadas quedan como catálogo por construir. La línea tiene dos, y
 el segundo no se construyó para ampliar el catálogo sino para probar el mecanismo, porque con
 un solo caso no hay manera de distinguir un contrato de composición de una solución escrita a

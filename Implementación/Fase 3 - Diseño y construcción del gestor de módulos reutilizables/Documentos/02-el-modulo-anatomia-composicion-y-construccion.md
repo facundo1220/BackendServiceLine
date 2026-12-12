@@ -157,13 +157,13 @@ Se comprueban **antes de producir un solo cambio**, así que un rechazo deja el 
 | :-- | :-- | :-- | :-- |
 | 1 | El módulo sirve a la forma del producto | El contrato de forma | Rechaza nombrando las dos formas. Va primero porque es la más general: si el módulo no cabe en esta clase de producto, las demás responden preguntas que no vienen al caso |
 | 2 | El destino es un producto derivado: existe y su registro lo declara producto | Esta fase | Rechaza nombrando el archivo que buscó |
-| 3 | El activo pedido está en el catálogo y es de tipo módulo | RF-14 | Rechaza y lista los módulos que el catálogo tiene |
+| 3 | El activo pedido está en el catálogo y es de tipo módulo | RF-16 | Rechaza y lista los módulos que el catálogo tiene |
 | 4 | El activo está activo | El estado de su entrada | Rechaza diciendo en qué estado está |
-| 5 | El módulo no está ya incorporado | RF-06 | Rechaza diciendo qué versión tiene el producto y cuál es la del catálogo, y nombra la operación de actualización |
+| 5 | El módulo no está ya incorporado | RF-08 | Rechaza diciendo qué versión tiene el producto y cuál es la del catálogo, y nombra la operación de actualización |
 | 6 | Ningún puerto que el módulo provee tiene ya un adaptador de otro módulo | Un adaptador por puerto | Rechaza nombrando el puerto y el módulo que lo provee hoy |
 | 7 | La versión de contrato del módulo coincide con la versión mayor que el producto declara | El versionado del marco | Rechaza nombrando las dos versiones y qué habría que actualizar primero |
 | 8 | Están los puntos de inserción que el cableado necesita, **y los declara la forma del producto** | La forma del producto | Rechaza nombrando la marca y el archivo. Y rechaza también el caso inverso: un módulo que reemplaza una región que la forma del producto no declara, donde el producto y el módulo no están de acuerdo sobre de qué está hecho el producto y la herramienta no adivina cuál tiene razón |
-| 9 | Ningún archivo que el módulo genera existe ya en el producto | RF-07 | Rechaza nombrando el archivo. Lo que el equipo escribió no se pisa |
+| 9 | Ningún archivo que el módulo genera existe ya en el producto | RF-09 | Rechaza nombrando el archivo. Lo que el equipo escribió no se pisa |
 
 Hay una condición más, del producto y no del módulo: su registro tiene que declarar el agregado, porque de ahí salen los nombres del cableado. Un producto derivado antes de que el registro lo guardara se rechaza diciéndolo.
 
@@ -200,11 +200,11 @@ El registro del producto reserva su arreglo de módulos desde la Fase 2, con el 
 
 | Campo | Para qué sirve después |
 | :-- | :-- |
-| `version` y `contractVersion` | La consulta informa qué hay incorporado y la comparación con el catálogo detecta lo desactualizado (RF-08, RF-12) |
+| `version` y `contractVersion` | La consulta informa qué hay incorporado y la comparación con el catálogo detecta lo desactualizado (RF-10, RF-14) |
 | `provides` | Permite comprobar la regla del adaptador único en la siguiente incorporación sin volver a resolver el módulo que ya está |
 | `incorporatedAt` | Desde cuándo el producto tiene la capacidad. No participa de ninguna comparación |
 | `wiring.edits` y `wiring.regions` | La actualización y la remoción saben dónde quedó el cableado, en lugar de volver a buscarlo |
-| `wiring.files` con su huella | La actualización compara la huella antes de tocar un archivo generado. Si el equipo lo editó, no lo pisa: lo informa (RF-13) |
+| `wiring.files` con su huella | La actualización compara la huella antes de tocar un archivo generado. Si el equipo lo editó, no lo pisa: lo informa (RF-15) |
 | `wiring.configuration` | Enumera las variables que el producto necesita por causa del módulo |
 
 **Por qué se guarda la huella y no una copia.** Una copia del archivo generado duplicaría código del producto dentro de su propio registro, y envejecería con cada edición. La huella responde la única pregunta que importa al actualizar: ¿esto sigue siendo lo que la herramienta escribió?

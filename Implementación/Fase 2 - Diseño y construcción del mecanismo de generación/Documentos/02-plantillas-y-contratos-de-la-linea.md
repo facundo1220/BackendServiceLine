@@ -96,7 +96,7 @@ La compatibilidad de un módulo se decide contra el producto, y la plantilla que
 | El producto | `shape` de su `project.json` | La misma forma, copiada al derivar |
 | El módulo | `serves` de su `bsl-module.json` | A qué formas sirve |
 
-Es la misma razón por la que el producto registra con qué versión del activo fue derivado (RF-10): lo que el producto es tiene que poder leerse del producto.
+Es la misma razón por la que el producto registra con qué versión del activo fue derivado (RF-12): lo que el producto es tiene que poder leerse del producto.
 
 **La forma de la plantilla hexagonal: `nestjs-hexagonal@4`**, con ocho puntos de inserción.
 
@@ -283,7 +283,7 @@ El punto de composición es el único lugar que conoce todas las capas a la vez.
 
 ## 11. Registro de versiones del producto
 
-RF-10 exige que el producto declare qué activos incorpora y en qué versión. El archivo reside en la raíz, la plantilla lo lleva como parte de su estructura y el mecanismo de derivación lo rellena. Se define acá, y no en el documento de la herramienta, porque es contenido del producto y no del mecanismo. Su formato se fija completo desde el principio, incluidas las secciones que la Fase 3 utiliza: un cambio posterior de formato invalidaría los productos ya derivados.
+RF-12 exige que el producto declare qué activos incorpora y en qué versión. El archivo reside en la raíz, la plantilla lo lleva como parte de su estructura y el mecanismo de derivación lo rellena. Se define acá, y no en el documento de la herramienta, porque es contenido del producto y no del mecanismo. Su formato se fija completo desde el principio, incluidas las secciones que la Fase 3 utiliza: un cambio posterior de formato invalidaría los productos ya derivados.
 
 *Archivo: `project.json` del activo de la plantilla*
 

@@ -137,7 +137,7 @@ Es lo que el autor pidió que esta fase respondiera, y no está en el objetivo 4
 | ¿Es viable usarla en el equipo? | **`PE-03`: 5 de 5.** Su argumento es de encaje: *«el hecho de que estés implementando arquitectura hexagonal hace de plano que sí sea algo viable para implementar en los proyectos de banco, ya que es a lo que le apuntamos en cada uno de los desarrollos backend»*. Y pone la condición del contexto: *«uno no inicia proyectos todos los días»*, con el laboratorio como el lugar donde sí, porque *«solemos sacar proyectos constantemente»*. *(faltan `PE-02` y `PE-04`)* | Ítem N6 del instrumento, de los tres participantes |
 | ¿Qué habría que resolver antes de adoptarla? | **Tres cosas, en sus palabras:** aprenderla —estima *«dos o tres días de práctica»* para que sea de uso diario—, promoverla con el equipo, y mostrar la comparación de tiempos como argumento. Más las dos primeras recomendaciones de la §5, que atienden la fricción del primer uso | Hallazgos que **bloquean**, y la pregunta 2 del bloque 3 |
 | ¿Se entiende qué produce y qué no? | **`PE-03`: 3 de 5** en claridad, que es el valor más bajo que dio junto con el del mantenimiento. Es coherente con `HE-05`: entendió el resultado después de verlo, no al responder las preguntas. *(el noveno criterio lo responde `PE-02`)* | Ítem N1 y el noveno criterio de la rúbrica |
-| ¿Hay quien sostenga el catálogo? | *(pendiente de la llamada del líder técnico)* | El juicio de `PE-02` sobre RF-16, en el doc 3 §2.5 |
+| ¿Hay quien sostenga el catálogo? | *(pendiente de la llamada del líder técnico)* | El juicio de `PE-02` sobre RF-18, en el doc 3 §2.5 |
 | ¿Se sostiene fuera de este contexto? | *(pendiente de la llamada del desarrollador externo)* | `PE-04`, y su ítem de transferibilidad |
 
 **Dos valores de 3 que el informe no suaviza.** `PE-03` puntuó con 3 la claridad de qué produce la herramienta y
@@ -240,7 +240,7 @@ participante asignado. El juicio completo se escribe con las tres llamadas.
 
 Agregada el 2026-11-09. Un informe que reporta tres criterios cumplidos y calla que el piso de
 Node no es el prometido no es un informe honesto, así que el informe las lleva. Ninguna invalida un
-requerimiento de la Fase 1: los 22 se miden contra su propio criterio de aceptación y ese veredicto no se toca.
+requerimiento de la Fase 1: los 26 se miden contra su propio criterio de aceptación y ese veredicto no se toca.
 Lo que esta tabla reporta es el **cumplimiento del anteproyecto**, que es otra cosa.
 
 | Qué promete el anteproyecto | Qué pasó |
@@ -248,7 +248,7 @@ Lo que esta tabla reporta es el **cumplimiento del anteproyecto**, que es otra c
 | Objetivo general y alcance: «entornos Node.js (v22–v24)» | **Cumplido desde el 2026-12-11.** El piso de la herramienta estuvo en 24 mientras llevó el piso del script de pruebas de un producto; hoy es **22**, medido sobre v22.14.0 y v24.22.0 derivando el mismo producto archivo por archivo, con el producto pasando su lint, su typecheck, su build y una ida y vuelta en los dos. Lo que pide 24.9 es un solo script del producto de la forma hexagonal, y el reporte de la derivación lo nombra leyéndolo de ese producto |
 | Objetivo general y objetivo 1: «alineados con … BIAN e **ISO 20022**» | ISO 20022 **no se cumple**: opera en la capa de mensajería, que el artefacto no produce. BIAN sí, en **5 de las 46** capacidades extraídas, y solo `Term Deposit` transcrita de su documento oficial |
 | Alcance: «documentación openAPI **basada en los módulos**» | **Incumplible por diseño**, porque un módulo no aporta adaptadores de entrada. Lo que se cumple es la cláusula de la metodología del propio anteproyecto: «basada en la estructura del proyecto generado» |
-| Alcance: «**desarrollo** de un sistema de almacenamiento de plantillas» | Cumplido **por adopción y no por desarrollo**: el almacén existe —catálogo con tipo `template`, manifiesto por plantilla, `bsl templates list`— y el servicio que guarda los bytes es el registro de la organización, porque RF-15 pide que no haya canal propio de distribución |
+| Alcance: «**desarrollo** de un sistema de almacenamiento de plantillas» | Cumplido **por adopción y no por desarrollo**: el almacén existe —catálogo con tipo `template`, manifiesto por plantilla, `bsl templates list`— y el servicio que guarda los bytes es el registro de la organización, porque RF-17 pide que no haya canal propio de distribución |
 | Objetivo 4: «en el contexto del **Laboratorio Digital del Banco W**» | La evaluación se hizo **con las personas de ese contexto y en sus entornos**, no como caso de estudio institucional, porque el autor salió del laboratorio |
 | Riesgo ético 3: «documentación accesible orientada a **distintos niveles de experiencia**» | **No se construyó.** Se rechazó en la Fase 3 por un argumento de oportunidad, sin ver que era un compromiso ético. Pasa a ser la primera recomendación de adopción de §5 |
 | Riesgo ético 4: «modelo de gobernanza **distribuido** con procesos participativos» | **El mecanismo está, el ejercicio no**: responsable por activo, `CODEOWNERS`, procedimiento de incorporación con condiciones verificables… y un solo participante. La documentación exhaustiva que el mismo compromiso pide **sí** está: 190 decisiones registradas |

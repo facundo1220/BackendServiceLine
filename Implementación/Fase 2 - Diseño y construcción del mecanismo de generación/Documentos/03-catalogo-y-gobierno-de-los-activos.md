@@ -4,7 +4,7 @@ Fija qué hace válido a un activo cualquiera sea su tipo, hasta dónde puede un
 
 ---
 
-Sin gestión los activos derivan, nadie responde por ellos y el catálogo se convierte en una lista de cosas que alguien publicó alguna vez. Es también lo único que responde a **RF-14 y RF-16**, que piden un catálogo declarativo con propiedad y reglas de incorporación sin componentes de servidor, que es lo que el estudio comparativo encontró que ninguna solución existente ofrece a un costo razonable.
+Sin gestión los activos derivan, nadie responde por ellos y el catálogo se convierte en una lista de cosas que alguien publicó alguna vez. Es también lo único que responde a **RF-16 y RF-18**, que piden un catálogo declarativo con propiedad y reglas de incorporación sin componentes de servidor, que es lo que el estudio comparativo encontró que ninguna solución existente ofrece a un costo razonable.
 
 ## 1. Tipos de activo y condiciones de validez
 
@@ -136,7 +136,7 @@ El catálogo se materializa en dos capas: el repositorio bajo control de version
 | Repositorio | La incorporación de una entrada es una propuesta de cambio sujeta a revisión, y la propiedad declarada se hace exigible mediante políticas sobre las rutas del manifiesto |
 | Distribución | Resolución versionada, inmutabilidad y uso del mismo canal, credenciales y red que los demás activos |
 
-Esta combinación reproduce el patrón de catálogo con modelo de propiedad identificado en el estudio comparativo, sin desplegar ni operar una aplicación, que es precisamente lo que RF-14 exige.
+Esta combinación reproduce el patrón de catálogo con modelo de propiedad identificado en el estudio comparativo, sin desplegar ni operar una aplicación, que es precisamente lo que RF-16 exige.
 
 **Regla de incorporación.** Agregar o modificar una entrada exige una propuesta de cambio sobre el manifiesto, aprobada por el rol responsable del gobierno de la línea. La política se declara sobre la ruta del archivo, con un `CODEOWNERS` que nombra a ese rol. El marco define la existencia del rol y la obligatoriedad de la revisión; su asignación concreta dentro de la organización corresponde a cada instanciación.
 

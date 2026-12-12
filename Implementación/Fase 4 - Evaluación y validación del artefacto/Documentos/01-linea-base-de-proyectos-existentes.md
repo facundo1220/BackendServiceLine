@@ -180,7 +180,7 @@ estos impactos, 5. Eso es T-03 medido en percepción: el costo técnico se paga 
 **Qué se compara.** Contra esta fila, no contra un tiempo: hoy incorporar una capacidad ya resuelta
 es copiar y ajustar a mano, sin vínculo con el origen y sin propagación; la herramienta ofrece una operación de
 un comando que la incorpora y otra que la actualiza preservando lo que el equipo cambió. La comparación es de
-mecanismo y de costo de propagación, y es exactamente lo que RF-06 y RF-11 piden.
+mecanismo y de costo de propagación, y es exactamente lo que RF-08 y RF-13 piden.
 
 ## 8. Cómo se mide el otro lado
 
@@ -227,7 +227,7 @@ aprendidas de la tesis.
 | El mecanismo que la §7 describe | T-04, T-05 |
 | Los temas que la sostienen | T-01, T-02, T-03, T-14 |
 | Lo que ninguna solución existente resuelve | Incorporar una capacidad a un proyecto en curso, y propagar el cambio de un módulo |
-| Los requerimientos que se evalúan contra esta referencia | RF-01, RF-06, RNF-01 |
+| Los requerimientos que se evalúan contra esta referencia | RF-01, RF-08, RNF-01 |
 | El compromiso del anteproyecto | Objetivo específico 4, criterios 1 y 2 |
 
 **Condición de llegada de este documento**, comprobable: existe una definición operacional única que las dos

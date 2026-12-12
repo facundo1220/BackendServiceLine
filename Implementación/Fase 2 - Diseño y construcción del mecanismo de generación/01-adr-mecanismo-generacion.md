@@ -262,7 +262,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 3 / Doc 4
 
-**Contexto.** El doc 3 §8 resolvió cómo la herramienta obtiene el catálogo: como dependencia propia con versión fija, lo que sostiene el determinismo de RF-05. No resolvió cómo obtiene el contenido de un activo. Una entrada del catálogo declara el paquete, no su versión. A ello se suma que la Fase 3 debe incorporar y actualizar módulos publicados después que la herramienta (RF-11, RF-12), que por definición no pueden viajar dentro de ella.
+**Contexto.** El doc 3 §8 resolvió cómo la herramienta obtiene el catálogo: como dependencia propia con versión fija, lo que sostiene el determinismo de RF-05. No resolvió cómo obtiene el contenido de un activo. Una entrada del catálogo declara el paquete, no su versión. A ello se suma que la Fase 3 debe incorporar y actualizar módulos publicados después que la herramienta (RF-13, RF-14), que por definición no pueden viajar dentro de ella.
 
 **Decisión.** El núcleo resuelve cualquier activo del catálogo contra el registro en tiempo de ejecución, mediante el propio gestor de paquetes, con caché local por paquete y versión. La versión que esta versión de la herramienta ofrece se declara en un artefacto propio, `asset-pins.json`, con su esquema. Un segundo modo, de ruta local a un directorio o a un tarball, permite desarrollar y probar sin red y sin publicar.
 
@@ -272,7 +272,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El doc 3 §8 incorpora la nota del pin. El doc 4 construye el resolutor genérico con los dos modos, indiferente a si el activo es `base-asset` o `module`. La Fase 3 lo reutiliza sin modificarlo.
 
-**Traza.** el índice de la fase (frontera con la Fase 3), Doc 3 §6 y §8, RF-05, RF-10, RF-11, RF-12, RF-15.
+**Traza.** el índice de la fase (frontera con la Fase 3), Doc 3 §6 y §8, RF-05, RF-12, RF-13, RF-14, RF-17.
 
 ---
 
@@ -288,7 +288,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El doc 4 construye la lectura y el fallo con nombre. El producto derivado queda instalable sin configuración previa en el entorno de quien lo derivó.
 
-**Traza.** Doc 3 §3, RF-15, RNF-05.
+**Traza.** Doc 3 §3, RF-17, RNF-05.
 
 ---
 
@@ -386,7 +386,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El escritor no agrega marcas de tiempo ni rutas absolutas y aplica los cambios en el orden declarado, que es lo que hace comprobable el determinismo de RF-05.
 
-**Traza.** Doc 2 §9 (marcador `bsl:modules`), Doc 4 §10, RF-05, RF-07.
+**Traza.** Doc 2 §9 (marcador `bsl:modules`), Doc 4 §10, RF-05, RF-09.
 
 ---
 
@@ -414,7 +414,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** La selección múltiple con descripciones y el manejo de una terminal interrumpida son varios cientos de líneas sin valor para el trabajo. Invocar al gestor de paquetes deja además la credencial del registro fuera de la herramienta. RNF-04 se satisface con que la auditoría corra y pase, no con no tener dependencias.
 
-**Traza.** Doc 4 §5 y §15, RNF-04, RF-15.
+**Traza.** Doc 4 §5 y §15, RNF-04, RF-17.
 
 ---
 
@@ -428,9 +428,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El resolutor de activos es la pieza con más probabilidad de fallar por causas ajenas al diseño: autenticación contra el feed, nombre del paquete, extracción, caché y rutas. Sin una operación que lo ejercite desde la terminal, el primer fallo aparecería al derivar el primer proyecto y habría que depurar resolución y derivación a la vez.
 
-**Alcance declarado.** No es RF-08: ese requerimiento lista módulos del catálogo y los incorporados en un proyecto, y pertenece a la Fase 3.
+**Alcance declarado.** No es RF-10: ese requerimiento lista módulos del catálogo y los incorporados en un proyecto, y pertenece a la Fase 3.
 
-**Traza.** Doc 4 §13, RF-14, RF-15.
+**Traza.** Doc 4 §13, RF-16, RF-17.
 
 ---
 
@@ -444,7 +444,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Sin esto, cada operación de la Fase 3 reimplementaría la misma lectura. El campo `kind` del registro existe para distinguir plantilla y producto, y este es su primer consumidor.
 
-**Traza.** el índice de la fase, Doc 2 §10, Doc 4 §9, RF-10.
+**Traza.** el índice de la fase, Doc 2 §10, Doc 4 §9, RF-12.
 
 ---
 
@@ -580,7 +580,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El rango es lo que la política de versionado del marco prevé y lo que RNF-06 necesita para que dos proyectos convivan con versiones distintas de un mismo activo. La trazabilidad no se pierde porque vive en el registro del producto, que es su lugar.
 
-**Traza.** Doc 2 §10 y §11, Doc 3 §4, Doc 5 §10, RNF-06, RF-10.
+**Traza.** Doc 2 §10 y §11, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
 
 ---
 
@@ -829,7 +829,7 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Consecuencia.** `ProjectRecord` declara los dos campos como opcionales por esa misma razón. El doc 2 §10 y el doc 5 deben recoger los campos nuevos.
 
-**Traza.** RF-02, RF-05, RF-10, ADR-025, Doc 2 §10, Doc 5 §9.
+**Traza.** RF-02, RF-05, RF-12, ADR-025, Doc 2 §10, Doc 5 §9.
 
 ---
 
@@ -1187,7 +1187,7 @@ La lectura tolera las dos formas. `derivedOperations` normaliza la lista: un ide
 
 **Verificación (2026-11-02).** `check:push` en verde. Tres pruebas nuevas en `status.operation.spec.ts`: una cuenta e informa, una comprueba que un producto sin `derivation` no dice nada de operaciones, y una lee un registro con la forma anterior y lo declara como tal.
 
-**Traza.** RF-02, RF-05, RF-08, RF-10, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §13, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
+**Traza.** RF-02, RF-05, RF-10, RF-12, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §13, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
 
 ---
 
@@ -2090,7 +2090,7 @@ Una entrada nueva cuesta desde ahora **una** publicación.
 informa `from the copy installed with the tool` y lista lo mismo. Seis pruebas nuevas cubren las tres
 fuentes, el reuso del caché y los dos rechazos.
 
-**Traza.** RF-05, RF-10, RF-11, RF-12, RF-14, RF-15, ADR-050, ADR-100, ADR-104, ADR-120, ADR-156,
+**Traza.** RF-05, RF-12, RF-13, RF-14, RF-16, RF-17, ADR-050, ADR-100, ADR-104, ADR-120, ADR-156,
 ADR-160, P-30, Doc 3 §8, Doc 4, Fase 3 doc 2 §11.
 
 ---
@@ -2115,7 +2115,7 @@ Quién decide si un rango está satisfecho es el gestor de paquetes —se le pre
 
 **Verificación (2026-11-06).** Los cinco activos pasan la comprobación con el feed de hoy, nombrando qué satisface cada rango. Comprobado rompiéndolo, como pide **ADR-126**: apuntado el rango de la plantilla a `^0.9.0`, el `publish` se rechaza con `@bsl/base-template@0.19.0 cannot be published yet: nothing in the registry satisfies what it declares on the line.` y nombra el rango; restaurado, vuelve a pasar.
 
-**Traza.** RF-15, RNF-06, ADR-126, ADR-160, ADR-162, P-50, P-52, Doc 3 §5, Doc 6.
+**Traza.** RF-17, RNF-06, ADR-126, ADR-160, ADR-162, P-50, P-52, Doc 3 §5, Doc 6.
 
 ---
 
@@ -2305,7 +2305,7 @@ que es el riesgo que la separación de `required` y `asked` tenía.
 
 **Contexto.** El alcance del anteproyecto compromete el «desarrollo de un sistema de almacenamiento de
 plantillas, asegurando su disponibilidad para los equipos»; el objetivo específico 2 habla de
-«plantillas configurables», en plural; RF-14 y RF-15, del «catálogo de plantillas y módulos». Lo
+«plantillas configurables», en plural; RF-16 y RF-17, del «catálogo de plantillas y módulos». Lo
 construido tenía **una** plantilla y no tenía dónde poner una segunda: los 51 archivos `.tpl` vivían
 dentro de `@bsl/cli`, el catálogo la describía como `base-asset` sin decir que era una plantilla, y la
 herramienta sabía por su nombre cuál era. No es una mejora: es cerrar algo que el anteproyecto prometió
@@ -2344,7 +2344,7 @@ seguiría costando una versión de `@bsl/cli`.
 
 **Consecuencia.** El catálogo deja de describir un activo base y pasa a describir **un almacén**. El día
 que un equipo publique su plantilla, aparece en `bsl templates list` **sin una versión de la
-herramienta** (RF-14, RF-16). RF-05 no se toca: lo que determina la estructura de un producto sigue
+herramienta** (RF-16, RF-18). RF-05 no se toca: lo que determina la estructura de un producto sigue
 siendo el contenido del activo, fijado en `asset-pins.json`. El cambio de tipo cuesta publicar el
 catálogo y **no** una versión de la herramienta, que es la propiedad que **ADR-162** persigue: el piso
 instalado queda en `0.3.0` y no rompe nada porque `templateEntries` lee los dos tipos durante todo
@@ -2359,7 +2359,7 @@ contra el catálogo del repositorio; `bsl new --template base-template` deriva e
 y `verify:generation` los tres productos de la fase. Once pruebas nuevas, dos para la comprobación de
 identificadores y nueve para la elección de plantilla y el rechazo a adivinar.
 
-**Traza.** Alcance del anteproyecto, OE2, RF-01, RF-02, RF-05, RF-14, RF-15, RF-16, ADR-002, ADR-017,
+**Traza.** Alcance del anteproyecto, OE2, RF-01, RF-02, RF-05, RF-16, RF-17, RF-18, ADR-002, ADR-017,
 ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §5, MR-05 §1, MR-01 §7, el índice de la fase, Doc 3 §6 y §7.
 
 ---
@@ -2380,7 +2380,7 @@ ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §5, MR-05 §1, MR-01 §7, el índice 
 
 **Un hallazgo al empaquetar.** El manifiesto **no se estaba publicando**: el `files` del `package.json` de la plantilla seguía listando solo lo de antes, así que el tarball salía sin `bsl-template.json` y una instalación desde el feed no habría podido derivar nada. Lo encontró el punto 5 de la lista de verificación del estándar de código, `npm pack --dry-run`, y no lo habría encontrado ninguna prueba: las dos corren contra el directorio del repositorio.
 
-**Traza.** RF-02, RF-14, ADR-050, ADR-065, ADR-066, ADR-171, Doc 5 §3 a §8.
+**Traza.** RF-02, RF-16, ADR-050, ADR-065, ADR-066, ADR-171, Doc 5 §3 a §8.
 
 ---
 
@@ -2496,7 +2496,7 @@ La forma de esta línea es `nestjs-hexagonal@1`: cuatro marcas —`bsl:module-im
 
 **Lo que no cambia.** `schemaVersion` del registro **no sube**: `shape` es un campo agregado, y el registro ya tolera campos agregados para `aggregate` y `derivation`. Lo que sí tuvo que cambiar es cómo se compara esa versión, que es ADR-177.
 
-**Traza.** RF-06, RF-07, RF-14, ADR-057, ADR-101, ADR-102, ADR-130, ADR-157, ADR-171, ADR-180, MR-04 §4, Doc 7, Doc 2 §6 de la Fase 3.
+**Traza.** RF-08, RF-09, RF-16, ADR-057, ADR-101, ADR-102, ADR-130, ADR-157, ADR-171, ADR-180, MR-04 §4, Doc 7, Doc 2 §6 de la Fase 3.
 
 ---
 
@@ -2512,7 +2512,7 @@ La forma de esta línea es `nestjs-hexagonal@1`: cuatro marcas —`bsl:module-im
 
 **Por qué esto es un ADR y no una corrección silenciosa.** Porque cambia qué acepta la herramienta, y porque la razón por la que el defecto existió está escrita: la prosa del registro decía la regla correcta y nadie la comparó con el código que la aplicaba. Es el mismo tipo de hallazgo que ADR-169 dejó registrado —una condición declarada en un lugar y comprobada en otro— y el expediente gana más teniéndolo escrito que teniéndolo arreglado.
 
-**Traza.** RF-12, RF-13, ADR-057, ADR-176, ADR-180, Doc 4 §8.
+**Traza.** RF-14, RF-15, ADR-057, ADR-176, ADR-180, Doc 4 §8.
 
 ---
 
@@ -2538,9 +2538,9 @@ Hay dos razones distintas para estar en esa lista, y se tratan distinto. `add` y
 
 **`bsl status` conserva su nombre.** No es una operación sobre módulos: es lo que el producto es y en qué estado está. Lo que ganó es la respuesta a «qué es este producto»: de qué plantilla se derivó, qué forma tiene y qué clase de módulo acepta.
 
-**Qué queda fuera, y quién lo decide.** El reporte del autor incluía quitar un módulo, que **ningún requerimiento pide**: RF-06 a RF-13 cubren incorporar, consultar y actualizar. Construirlo es ampliar el alcance de la línea, y esa decisión es del autor; la tomó, y está en ADR-183.
+**Qué queda fuera, y quién lo decide.** El reporte del autor incluía quitar un módulo, que **ningún requerimiento pide**: RF-08 a RF-15 cubren incorporar, consultar y actualizar. Construirlo es ampliar el alcance de la línea, y esa decisión es del autor; la tomó, y está en ADR-183.
 
-**Traza.** T-14, RF-14, RF-16, RNF-01, ADR-052, ADR-129, ADR-170, P-59, Doc 4 §5, `packages/cli/TUTORIAL.md`.
+**Traza.** T-14, RF-16, RF-18, RNF-01, ADR-052, ADR-129, ADR-170, P-59, Doc 4 §5, `packages/cli/TUTORIAL.md`.
 
 ---
 
@@ -2556,7 +2556,7 @@ Hay dos razones distintas para estar en esa lista, y se tratan distinto. `add` y
 
 **Lo que el fixture no prueba.** No prueba que una plantilla de otro equipo pase la verificación de su propio paquete, ni que se publique bien, ni que un módulo de otra forma se incorpore a un producto de ella. La primera y la segunda son las mismas comprobaciones que esta plantilla ya pasa; la tercera queda cubierta por el rechazo de ADR-180, que se comprueba en el circuito rompiéndolo.
 
-**Traza.** RF-02, RF-14, ADR-171, ADR-173, ADR-174, ADR-175, el índice de la fase, Doc 6 §4, Doc 7.
+**Traza.** RF-02, RF-16, ADR-171, ADR-173, ADR-174, ADR-175, el índice de la fase, Doc 6 §4, Doc 7.
 
 ---
 
@@ -2591,7 +2591,7 @@ Hay dos razones distintas para estar en esa lista, y se tratan distinto. `add` y
 
 **Lo que el renombre descubrió, y vale la pena por sí solo.** Al mover la carpeta fallaron cuatro rutas que se calculaban por posición relativa y que ninguna prueba cubría: el `contractsDir` del script de verificación de la plantilla, sus dos rutas a `scripts/` de la raíz, el `assetDir` de los dos circuitos, y las rutas de tres pruebas y un doble. Las atrapó `check:push` una por una, lo que dice dos cosas: que la puerta vale, y que **una ruta relativa por posición es una dependencia que nadie declara**. Quedan como están, porque convertirlas en resolución por nombre de workspace es trabajo de otra ronda.
 
-**Traza.** RF-14, RF-16, RNF-01, ADR-035, ADR-171, ADR-172, ADR-191, ADR-194, MR-05 §1, P-60, Doc 3 §7, Doc 7 §3 y §8.
+**Traza.** RF-16, RF-18, RNF-01, ADR-035, ADR-171, ADR-172, ADR-191, ADR-194, MR-05 §1, P-60, Doc 3 §7, Doc 7 §3 y §8.
 
 ---
 
@@ -2599,7 +2599,7 @@ Hay dos razones distintas para estar en esa lista, y se tratan distinto. `add` y
 
 **Estado:** Aceptada · 2026-11-09 · Doc 2 / Doc 7 · corrige un defecto de ADR-171
 
-**Contexto.** El registro de todo producto declara los activos que incorporó, que es lo que **RF-10** exige y lo que **ADR-040** fijó. La plantilla del registro lo escribía así:
+**Contexto.** El registro de todo producto declara los activos que incorporó, que es lo que **RF-12** exige y lo que **ADR-040** fijó. La plantilla del registro lo escribía así:
 
 ```json
 { "name": "@bsl/base-template", "version": "{{baseTemplateVersion}}", "role": "base" }
@@ -2622,7 +2622,7 @@ Es un defecto de **ADR-171**: esa decisión abrió el almacén y no revisó qué
 
 **Completado el 2026-11-09, después de ADR-196.** Un `grep` de `base-template` sobre `Codigo/` encontró que los **tres archivos de identidad del producto de referencia** —`template/package.json`, `template/README.md` y `template/project.json`— seguían nombrando `@bsl/base-template`, que es exactamente la afirmación falsa que esta decisión corrigió en todo producto derivado. La razón de que nada lo viera es la misma que vuelve el caso instructivo: **son los tres archivos que `reference-aggregate.spec.ts` excluye a propósito** de la comparación byte a byte, porque son la identidad privada del activo y no la de un producto, y el oráculo que vigila todo lo demás no los mira. Quedaron en `bsl-nestjs-hexagonal-api` / `@bsl/nestjs-hexagonal-api`, y `npx jest reference-aggregate` sigue en verde, que es lo que prueba que el renombre no mueve un byte de lo comparado. En el mismo pase se alinearon la tabla de scopes de `Codigo/ESTANDAR-DE-COMMITS.md` —declaraba un `scope-enum` de tres entradas cuando el real tiene seis— y los dos `examples` del esquema del catálogo.
 
-**Traza.** RF-10, RF-12, ADR-040, ADR-171, ADR-176, ADR-192, Doc 2 §10, Doc 7 §4 y §8.
+**Traza.** RF-12, RF-14, ADR-040, ADR-171, ADR-176, ADR-192, Doc 2 §10, Doc 7 §4 y §8.
 
 ---
 
@@ -2687,7 +2687,7 @@ el rodeo de hoy es agrupar por el calificador y quedarse con un grupo. Queda com
 primitiva en el doc 7. La entrada del catálogo nace `proposed`, que es la verdad mientras el paquete no
 esté publicado, y su verificación trabaja sobre una copia con las plantillas en `active`.
 
-**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, RF-14, RF-15, ADR-066,
+**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, RF-16, RF-17, ADR-066,
 ADR-100, ADR-139, ADR-171, ADR-173, ADR-176, ADR-179, ADR-180, ADR-191, ADR-192, ADR-193, P-60,
 el índice de la fase, Doc 7.
 
@@ -2732,7 +2732,7 @@ circuito: lo que verifica es **esa**. Lo encontró `check:push` y nada antes, po
 catálogo no es insumo de ninguna prueba unitaria y activar una entrada es un cambio de **un** campo en
 otro repositorio que cambió el comportamiento de un comando.
 
-**Consecuencia.** Ningún requerimiento cambia de veredicto. RF-15 y RNF-06 se miden contra el feed de
+**Consecuencia.** Ningún requerimiento cambia de veredicto. RF-17 y RNF-06 se miden contra el feed de
 hoy y pasan a cumplidos con las seis publicaciones; lo que queda sin publicar es el catálogo `0.6.0`
 (**P-63**), y hasta entonces la segunda plantilla **se lista y no se puede usar** desde el feed.
 
@@ -2741,7 +2741,7 @@ deriva la plantilla de Azure, cero vulnerabilidades, los tres productos de la ge
 plantilla, y los 22 pasos y 8 rechazos de la composición. `npm view` confirma los seis paquetes
 servidos.
 
-**Traza.** RF-14, RF-15, RF-16, RNF-06, ADR-035, ADR-100, ADR-162, ADR-163, ADR-171, ADR-195, P-63,
+**Traza.** RF-16, RF-17, RF-18, RNF-06, ADR-035, ADR-100, ADR-162, ADR-163, ADR-171, ADR-195, P-63,
 Doc 3 §7, Doc 4 §5, Doc 6 §10.
 
 ---
@@ -3019,7 +3019,7 @@ retira con esos manifiestos en `1.0.0`.
 inexistente, una característica sin nada que la realice y un `realises` que no nombra una
 característica. Las tres fallan con código 1 nombrando la causa.
 
-**Traza.** RF-14, RF-16, ADR-171, ADR-180, Doc 1 §14, Doc 2 §2.
+**Traza.** RF-16, RF-18, ADR-171, ADR-180, Doc 1 §14, Doc 2 §2.
 
 ## ADR-200 · Las capacidades reutilizables se eligen en el recorrido de creación
 
@@ -3045,7 +3045,7 @@ dibujar una lista. La entrada del catálogo lo declara como pista —igual que y
 mayor del contrato—, y lo que decide una incorporación sigue siendo el manifiesto. La validación de
 artefactos compara los dos.
 
-**Consecuencia.** Incorporar sobre un producto en curso queda exactamente como estaba, que es RF-06
+**Consecuencia.** Incorporar sobre un producto en curso queda exactamente como estaba, que es RF-08
 y el requerimiento que ninguna solución existente satisface. Los dos caminos pasan por una sola
 función de incorporación, con un solo juego de reglas y de rechazos. Una incorporación que falle
 después de escrito el producto deja el producto —que es válido por sí mismo— y nombra la causa.
@@ -3055,7 +3055,7 @@ comando y comprueba que es, archivo por archivo y registro por registro, el que 
 dejan. Tres pruebas más: la elección por bandera, el rechazo de una capacidad que no sirve a la
 forma antes de escribir nada, y la pregunta que se hace cuando el catálogo ofrece una.
 
-**Traza.** RF-06, RF-08, RF-09, RNF-01, ADR-166, ADR-169, ADR-180, ADR-197, Doc 1 §8.b, Doc 4 §2.
+**Traza.** RF-08, RF-10, RF-11, RNF-01, ADR-166, ADR-169, ADR-180, ADR-197, Doc 1 §8.b, Doc 4 §2.
 
 ## ADR-201 · La validez de una configuración se decide contra el árbol, antes de derivar
 
@@ -3503,7 +3503,7 @@ referencia y **5** del de Azure, y los cuatro productos del circuito de generaci
 80** archivos. Y las **doce capacidades del espacio de selección** derivadas una por una, con la
 persistencia incorporada, instaladas y pasando su propia verificación.
 
-**Traza.** RNF-01, RF-07, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §14.
+**Traza.** RNF-01, RF-09, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §14.
 
 ## ADR-223 · La prueba de ejemplo se escribe de la operación que crea el agregado
 
@@ -3563,7 +3563,7 @@ pelado de vuelta, la verificación falla nombrando los dos identificadores repet
 capacidades** derivadas sobre esta plantilla, instaladas y pasando su propia verificación, cada una
 con su documento sin un identificador repetido, y `check:push` en verde con código 0.
 
-**Traza.** RF-04, RF-15, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §9, Doc 5 §2.
+**Traza.** RF-04, RF-17, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §9, Doc 5 §2.
 
 ---
 
@@ -3605,7 +3605,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Verificación (2026-12-11).** **Atribuido midiendo**: con la bandera de vuelta el fallo es el mismo, de modo que la causa es la dependencia y no el script. Con `ts-node` declarado, la verificación de la plantilla en **v22.14.0** deriva su producto, lo instala y lo pasa entero —lint, typecheck, **10 pruebas** y build—, con lo que su `main` nombra resolviendo a cinco archivos construidos. `check:push` en verde con código 0.
 
-**Traza.** RF-16, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §13.
+**Traza.** RF-18, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §13.
 
 ---
 

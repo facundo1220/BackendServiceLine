@@ -105,7 +105,7 @@ de su Bloque A.
 
 **Por qué.** La práctica actual documentada en T-04, reutilizar copiando código entre proyectos, corresponde a lo que la literatura de LPS denomina *clone-and-own*. El problema que la literatura atribuye de manera característica a ese enfoque, la divergencia progresiva entre productos clonados, coincide con lo que el estudio comparativo identificó de forma independiente: que ninguna herramienta propaga el cambio de una capacidad compartida. El encuadre explica el problema, no solo lo describe.
 
-**Matices declarados.** El encaje no es el de una LPS clásica en dos aspectos que el marco reconoce explícitamente. Primero, los productos derivados quedan bajo control autónomo del equipo que los recibe y pueden modificarse libremente (RNF-02), a diferencia de la derivación gobernada permanentemente por la línea. Segundo, la derivación no ocurre en un solo acto: el RF-06 exige incorporar capacidades a un proyecto ya derivado, lo que corresponde a configuración por etapas (*staged configuration*).
+**Matices declarados.** El encaje no es el de una LPS clásica en dos aspectos que el marco reconoce explícitamente. Primero, los productos derivados quedan bajo control autónomo del equipo que los recibe y pueden modificarse libremente (RNF-02), a diferencia de la derivación gobernada permanentemente por la línea. Segundo, la derivación no ocurre en un solo acto: el RF-08 exige incorporar capacidades a un proyecto ya derivado, lo que corresponde a configuración por etapas (*staged configuration*).
 
 **Consecuencia.** El marco teórico incorpora siete términos: línea de producto de software, core asset, alcance de la línea, domain engineering y application engineering, variabilidad y punto de variación, feature model, binding time y clone-and-own. Bibliografía base: Clements y Northrop (2001); Clements (2002); Pohl, Böckle y van der Linden (2005); Apel et al. (2013); Kang et al. (1990); Dubinsky et al. (2013).
 
@@ -239,7 +239,7 @@ de su Bloque A.
 
 **Estado:** Aceptada · 2026-09-11 · Item MR-04 · Remapeado desde MR-05 el 2026-09-14
 
-**Contexto.** Un módulo puede entregarse como dependencia consumida en ejecución, como código copiado dentro del proyecto, o como combinación de ambos. La decisión determina cómo se satisfacen RF-06 y RF-11.
+**Contexto.** Un módulo puede entregarse como dependencia consumida en ejecución, como código copiado dentro del proyecto, o como combinación de ambos. La decisión determina cómo se satisfacen RF-08 y RF-13.
 
 **Decisión.** Entrega híbrida. La implementación del módulo, es decir sus adapters, reside en un paquete versionado distribuido por el registro. El mecanismo de derivación genera únicamente el *wiring* específico del proyecto: el registro en el punto de composición, la entrada correspondiente en el esquema de configuración, las variables de entorno de ejemplo y, cuando aplique, la declaración del port en el proyecto.
 
@@ -247,13 +247,13 @@ de su Bloque A.
 
 **Alternativas.** (a) Solo paquete: resuelve la propagación de forma trivial pero elimina toda capacidad de adaptación, lo que choca con T-10 y RNF-02. (b) Solo código inyectado: maximiza la adaptabilidad pero convierte la propagación en un problema de fusión a tres vías con conflictos, reproduciendo la limitación que el estudio comparativo identificó en Copier y Cruft.
 
-**Por qué.** La lógica se propaga por versionado del paquete, lo que satisface RF-11 sin merges. La incorporación a un proyecto en curso es real porque el mecanismo modifica código existente, patrón que el estudio comparativo identificó en los generadores de Nx. La adaptación se canaliza por sustitución de adapter (ADR-012) en lugar de edición de fuentes.
+**Por qué.** La lógica se propaga por versionado del paquete, lo que satisface RF-13 sin merges. La incorporación a un proyecto en curso es real porque el mecanismo modifica código existente, patrón que el estudio comparativo identificó en los generadores de Nx. La adaptación se canaliza por sustitución de adapter (ADR-012) en lugar de edición de fuentes.
 
 **Por qué pertenece al marco.** Dos equipos que diseñaran el mecanismo por separado y eligieran formas de entrega distintas producirían líneas con garantías de propagación incompatibles: en una, un cambio alcanza a los productos existentes; en la otra, no. Es una regla, no una decisión de diseño.
 
-**Consecuencia.** La Fase 3 construye dos artefactos por módulo: el paquete y el generador de wiring, versionados de forma coordinada. La forma concreta del wiring corresponde a la Fase 3. El RF-13 se satisface por construcción, dado que el código del módulo no reside en el proyecto consumidor.
+**Consecuencia.** La Fase 3 construye dos artefactos por módulo: el paquete y el generador de wiring, versionados de forma coordinada. La forma concreta del wiring corresponde a la Fase 3. El RF-15 se satisface por construcción, dado que el código del módulo no reside en el proyecto consumidor.
 
-**Traza.** T-04, T-05, T-09, RF-06, RF-07, RF-11, RF-13, RNF-02.
+**Traza.** T-04, T-05, T-09, RF-08, RF-09, RF-13, RF-15, RNF-02.
 
 ---
 
@@ -269,7 +269,7 @@ de su Bloque A.
 
 **Consecuencia.** El contract package se versiona de forma independiente de los módulos. Un cambio en él es un cambio de contrato y se rige por ADR-013. Un módulo declara qué versión de contrato implementa. La regla de dependencia de ADR-022 admite el contract package como destino permitido desde la capa de aplicación.
 
-**Traza.** T-04, T-09, RF-06, RF-07, RNF-02.
+**Traza.** T-04, T-09, RF-08, RF-09, RNF-02.
 
 ---
 
@@ -287,7 +287,7 @@ de su Bloque A.
 
 **Regla adicional.** Un producto válido de la familia no puede tener domain ports sin adapter. La realización concreta de esta regla en los artefactos generados corresponde a la Fase 2.
 
-**Traza.** RF-01, RF-06, RNF-02, ADR-010, ADR-012, ADR-020.
+**Traza.** RF-01, RF-08, RNF-02, ADR-010, ADR-012, ADR-020.
 
 ---
 
@@ -295,7 +295,7 @@ de su Bloque A.
 
 **Estado:** Revisada · 2026-09-11 · revisada el 2026-09-16 · Item MR-05
 
-**Contexto.** El RNF-02 exige que el código generado sea modificable sin perder la capacidad de seguir usando la herramienta; el RF-11 exige poder actualizar un módulo sin intervención manual. Ambos entran en tensión si la adaptación se entiende como edición de los fuentes del módulo.
+**Contexto.** El RNF-02 exige que el código generado sea modificable sin perder la capacidad de seguir usando la herramienta; el RF-13 exige poder actualizar un módulo sin intervención manual. Ambos entran en tensión si la adaptación se entiende como edición de los fuentes del módulo.
 
 **Decisión.** La adaptación se define como una escala de tres niveles con consecuencias declaradas.
 
@@ -307,9 +307,9 @@ de su Bloque A.
 
 **Reversión y señal (añadido el 2026-09-16).** La marca de bifurcación se retira cuando el producto vuelve a consumir el activo del catálogo. El marco no garantiza que eso sea posible, porque depende de que el activo llegue a cubrir lo que motivó la bifurcación. Por esa razón, una bifurcación se interpreta como señal de que al activo le falta un punto de configuración o de sustitución, y alimenta el flujo de nuevos requerimientos hacia el análisis del dominio.
 
-**Por qué.** Resuelve la tensión RNF-02 / RF-11 sin sacrificar ninguno de los dos. La adaptabilidad se satisface como propiedad arquitectónica derivada de la arquitectura hexagonal, no como permiso de edición de archivos.
+**Por qué.** Resuelve la tensión RNF-02 / RF-13 sin sacrificar ninguno de los dos. La adaptabilidad se satisface como propiedad arquitectónica derivada de la arquitectura hexagonal, no como permiso de edición de archivos.
 
-**Traza.** T-10, RF-11, RF-13, RNF-02, ADR-027.
+**Traza.** T-10, RF-13, RF-15, RNF-02, ADR-027.
 
 ---
 
@@ -335,7 +335,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Por qué.** Convierte el RNF-06 de una afirmación de diseño en una propiedad comprobable, aunque por lectura del contrato y no por ejecución.
 
-**Traza.** T-12, RNF-06, RF-11, RF-12, ADR-022, ADR-041.
+**Traza.** T-12, RNF-06, RF-13, RF-14, ADR-022, ADR-041.
 
 ---
 
@@ -349,7 +349,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Carácter provisional conservado.** Si la Fase 3 evidencia que la regeneración de wiring produce conflictos con frecuencia, la decisión se revisa e incorpora un mecanismo de fusión acotado al wiring.
 
-**Traza.** T-05, RF-11, RF-13, ADR-009, ADR-026.
+**Traza.** T-05, RF-13, RF-15, ADR-009, ADR-026.
 
 ---
 
@@ -365,7 +365,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Consecuencia.** El formato concreto del manifiesto corresponde a la Fase 3.
 
-**Traza.** T-14, T-15, RF-14, RF-16.
+**Traza.** T-14, T-15, RF-16, RF-18.
 
 ---
 
@@ -373,15 +373,15 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Estado:** Aceptada · 2026-09-11 · Item MR-05 · Remapeado desde MR-06 el 2026-09-14
 
-**Contexto.** El RF-15 asume la existencia de un registro de paquetes en la organización. Al momento de definir el marco no existe tal registro y su creación está fuera del control del autor.
+**Contexto.** El RF-17 asume la existencia de un registro de paquetes en la organización. Al momento de definir el marco no existe tal registro y su creación está fuera del control del autor.
 
 **Decisión.** El marco define que módulos, activos base y contract package se distribuyen mediante un registro de paquetes compatible con el gestor de paquetes del ecosistema, sin acoplarse a un proveedor concreto. La Fase 2 instancia la distribución con un registro privado propio. La migración al registro de la organización queda definida como cambio de configuración, sin impacto en el artefacto.
 
-**Ajuste de requerimiento.** El criterio de aceptación del RF-15 se reformula: la herramienta obtiene los activos del registro configurado, sin canal propio de distribución.
+**Ajuste de requerimiento.** El criterio de aceptación del RF-17 se reformula: la herramienta obtiene los activos del registro configurado, sin canal propio de distribución.
 
 **Riesgo asociado.** Se documenta como riesgo del trabajo la dependencia de una capacidad organizacional no disponible al inicio, junto con la mitigación adoptada.
 
-**Traza.** T-12, RF-15, ADR-015.
+**Traza.** T-12, RF-17, ADR-015.
 
 ---
 
@@ -393,11 +393,11 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Motivo del diferimiento.** Qué es una plantilla y qué contiene pertenece al diseño del mecanismo de derivación. Lo que sí pertenece al marco es el alcance de la familia (ADR-002), que es lo que hace viable sostener un único activo base.
 
-**Cómo se resolvió (2026-11-09, ADR-171).** El diferimiento se retomó en la fase destino, como la regla manda, y la decisión original **no se aceptó**: el catálogo admite más de una plantilla, y una plantilla es un activo del mismo rango que un módulo, que se describe a sí mismo en su propio manifiesto. La razón no es técnica sino de cumplimiento: el alcance del anteproyecto compromete el «desarrollo de un sistema de almacenamiento de plantillas», el objetivo específico 2 habla de «plantillas configurables» en plural, y RF-14 y RF-15 hablan del «catálogo de plantillas y módulos». Sostener un único activo base habría dejado esa parte del alcance sin construir.
+**Cómo se resolvió (2026-11-09, ADR-171).** El diferimiento se retomó en la fase destino, como la regla manda, y la decisión original **no se aceptó**: el catálogo admite más de una plantilla, y una plantilla es un activo del mismo rango que un módulo, que se describe a sí mismo en su propio manifiesto. La razón no es técnica sino de cumplimiento: el alcance del anteproyecto compromete el «desarrollo de un sistema de almacenamiento de plantillas», el objetivo específico 2 habla de «plantillas configurables» en plural, y RF-16 y RF-17 hablan del «catálogo de plantillas y módulos». Sostener un único activo base habría dejado esa parte del alcance sin construir.
 
 **Qué sobrevive de ella.** Los dos enunciados que la justificaban siguen vigentes y no se tocan. **ADR-002**, el alcance de la familia, queda intacto: MR-01 §7 lo declara estable por diseño, y lo que esta revisión cambia es dejar de **deducir** «una sola plantilla» de él. Y la variabilidad de un producto se sigue expresando con puntos de variación sobre su plantilla y con composición de módulos: lo que el almacén agrega es que puede haber más de una plantilla, no que la variabilidad se resuelva eligiendo entre ellas.
 
-**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-14, RF-15, ADR-002, ADR-026, ADR-171, MR-01 §5, MR-01 §7.
+**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-16, RF-17, ADR-002, ADR-026, ADR-171, MR-01 §5, MR-01 §7.
 
 ---
 
@@ -413,7 +413,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Consecuencia.** El walkthrough y la matriz se hacen en el documento de trazabilidad con que se cierra el proyecto, no dentro del marco: la cobertura de un requerimiento solo es medible contra lo construido, y medirla al definir el marco obliga a reescribirla en cada fase.
 
-**Traza.** RF-01 a RF-16, RNF-01 a RNF-06.
+**Traza.** RF-01 a RF-19, RNF-01 a RNF-07.
 
 ---
 
@@ -429,9 +429,9 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Por qué.** La asimetría entre la excepción admitida y la prohibición es lo que convierte la alineación con BIAN en una propiedad comprobable en lugar de una afirmación declarativa. Un espacio de selección cerrado sería inaplicable; la ausencia de metadato haría inverificable la delimitación.
 
-**Consecuencia.** El formato concreto del metadato corresponde a la Fase 2. Sostiene RF-10 y habilita la verificación del RF-16.
+**Consecuencia.** El formato concreto del metadato corresponde a la Fase 2. Sostiene RF-12 y habilita la verificación del RF-18.
 
-**Traza.** ADR-004, ADR-006, RF-10, RF-16.
+**Traza.** ADR-004, ADR-006, RF-12, RF-18.
 
 ---
 
@@ -684,7 +684,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Consecuencia.** La exigibilidad de la propiedad mediante políticas sobre las rutas del manifiesto requiere que el equipo exista como entidad nombrable en la plataforma de control de versiones.
 
-**Traza.** ADR-015, ADR-034, RF-16.
+**Traza.** ADR-015, ADR-034, RF-18.
 
 ---
 
@@ -732,7 +732,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Consecuencia.** *En desuso* es el estado terminal de esta versión del marco: el activo permanece en el catálogo indefinidamente. El retiro acompañado de un procedimiento de migración se registra como trabajo futuro.
 
-**Traza.** ADR-015, ADR-039, RF-16.
+**Traza.** ADR-015, ADR-039, RF-18.
 
 ---
 
@@ -760,7 +760,7 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Consecuencia.** El formato del registro y el mecanismo que lo lee y actualiza corresponden a las fases posteriores. El metadato de dominio de ADR-019 se escribe junto a este registro.
 
-**Traza.** ADR-012, ADR-019, RF-10, RF-12.
+**Traza.** ADR-012, ADR-019, RF-12, RF-14.
 
 ---
 
@@ -906,7 +906,7 @@ MR-01 §5 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Qué hay que ajustar fuera del marco.** El capítulo 3 de la tesis, que transcribe el alcance de la familia.
 
-**Traza.** RF-01, RF-04, RF-09, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §2 y §5, MR-02 §5, Fase 1 doc 01 §5.
+**Traza.** RF-01, RF-04, RF-11, RNF-02, ADR-002, ADR-009, ADR-010, ADR-011, ADR-032, ADR-191, MR-01 §2 y §5, MR-02 §5, Fase 1 doc 01 §5.
 
 ---
 
@@ -1031,7 +1031,7 @@ El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el
 
 **Verificación (2026-12-11).** Las cinco herramientas del expediente en verde con código 0, con las referencias de sección resueltas y la numeración de MR-01 intacta.
 
-**Traza.** ADR-003, ADR-027, RNF-02, RF-06, MR-01 §4, §5, §6 y §7, MR-00 Teoría LPS §5 y §11.
+**Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §4, §5, §6 y §7, MR-00 Teoría LPS §5 y §11.
 
 ---
 
@@ -1078,7 +1078,7 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 
 | Pendiente | Item | Estado |
 | :---- | :---- | :---- |
-| Módulo comprometido para el RF-09 | MR-04, MR-05 | **Resuelto el 2026-10-31 por la Fase 3.** El candidato que esta fase había identificado —el cliente de servicios corporativos, por T-05— no fue el elegido. El doc 1 de la Fase 3 comparó doce capacidades con cinco criterios y **ADR-097** eligió la **persistencia relacional**, construida como `@bsl/persistence`. El marco aportó lo que le correspondía: las condiciones de validez y la frontera entre lo empaquetado y lo generado. La fila de RF-09 de la trazabilidad de cierre del proyecto quedó corregida el 2026-11-04, porque daba la decisión por tomada aquí |
+| Módulo comprometido para el RF-11 | MR-04, MR-05 | **Resuelto el 2026-10-31 por la Fase 3.** El candidato que esta fase había identificado —el cliente de servicios corporativos, por T-05— no fue el elegido. El doc 1 de la Fase 3 comparó doce capacidades con cinco criterios y **ADR-097** eligió la **persistencia relacional**, construida como `@bsl/persistence`. El marco aportó lo que le correspondía: las condiciones de validez y la frontera entre lo empaquetado y lo generado. La fila de RF-11 de la trazabilidad de cierre del proyecto quedó corregida el 2026-11-04, porque daba la decisión por tomada aquí |
 | Framework de aplicación destino | Fase 2 | Instanciación al inicio de la fase |
 | Listado acotado de Service Domains con nombre exacto | MR-02 | **Resuelto el 2026-11-02.** El espacio queda delimitado a nueve Business Domains —`Party` salió por ADR-137— y los Service Domains del subconjunto están extraídos del portal en `Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`, con su control record. Cuántos entran al espacio de selección es decisión de la Fase 2 y la toma ADR-138: una entrada existe cuando sirve a un propósito escrito, y hoy son cinco |
 | Modelo de variabilidad y puntos de variación concretos | Fase 2 | Depende del diseño del mecanismo |

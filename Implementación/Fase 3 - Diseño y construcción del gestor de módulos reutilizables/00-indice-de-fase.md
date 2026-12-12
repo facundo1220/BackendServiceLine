@@ -25,8 +25,8 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Requisitos | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 1 | Capacidades transversales y la capacidad elegida | Identifica y categoriza las doce capacidades transversales, fija su relación con BIAN y su límite, y **elige la que esta fase construye** con sus alternativas descartadas y el orden de crecimiento del catálogo | RF-09 | `01-capacidades-transversales.md` | hecho |
-| 2 | El módulo: anatomía, reglas de composición y construcción | El módulo como artefacto —paquete, manifiesto, frontera entre lo empaquetado y lo generado, puntos de inserción, las nueve reglas y la entrada del registro del producto— y el módulo real construido, con su puerto técnico, su adaptador y su plantilla | RF-07, RF-09, RF-10, RF-14, RF-16 | `02-el-modulo-anatomia-composicion-y-construccion.md` | hecho |
+| 1 | Capacidades transversales y la capacidad elegida | Identifica y categoriza las doce capacidades transversales, fija su relación con BIAN y su límite, y **elige la que esta fase construye** con sus alternativas descartadas y el orden de crecimiento del catálogo | RF-11 | `01-capacidades-transversales.md` | hecho |
+| 2 | El módulo: anatomía, reglas de composición y construcción | El módulo como artefacto —paquete, manifiesto, frontera entre lo empaquetado y lo generado, puntos de inserción, las nueve reglas y la entrada del registro del producto— y el módulo real construido, con su puerto técnico, su adaptador y su plantilla | RF-09, RF-11, RF-12, RF-16, RF-18 | `02-el-modulo-anatomia-composicion-y-construccion.md` | hecho |
 
 ## Bloque B. Las operaciones del gestor
 
@@ -36,7 +36,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Requisitos | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 3 | Las operaciones del gestor | Incorporar, consultar, actualizar y quitar: resolución del activo, análisis del producto, plan de cambios, ediciones que no sobrescriben código propio, escritura en el registro, criterio de preservación y mensajes de rechazo | RF-06, RF-07, RF-08, RF-10, RF-11, RF-12, RF-13 | `03-las-operaciones-del-gestor.md` | hecho |
+| 3 | Las operaciones del gestor | Incorporar, consultar, actualizar y quitar: resolución del activo, análisis del producto, plan de cambios, ediciones que no sobrescriben código propio, escritura en el registro, criterio de preservación y mensajes de rechazo | RF-08, RF-09, RF-10, RF-12, RF-13, RF-14, RF-15 | `03-las-operaciones-del-gestor.md` | hecho |
 
 ## Bloque C. Verificación y cierre de la fase
 
@@ -64,7 +64,7 @@ Cuatro insumos, todos existentes. Ninguno se vuelve a producir acá.
 | Frontera funcional entre las fases | El índice de la Fase 2 | El núcleo y el punto de extensión son de la Fase 2; las operaciones de composición, consulta, actualización y remoción son de acá |
 | Puntos de extensión construidos y verificados | Los documentos de la Fase 2 | Contrato de operación y registro estático, los seis puertos del núcleo, los puertos técnicos del producto, el arreglo de módulos del registro, el tipo de activo del catálogo y la resolución de activos por identificador |
 | Revisión externa del artefacto | `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` | Nueve temas con su triage, separados en comprometidos y candidatos. No es un backlog: un candidato entra solo si un requisito lo sostiene |
-| Requerimientos diferidos a esta fase | Fase 1, doc 06 | RF-06 a RF-09 y RF-11 a RF-13, más la mitad pendiente de RF-10, RNF-02 y RNF-06 |
+| Requerimientos diferidos a esta fase | Fase 1, doc 06 | RF-08 a RF-11 y RF-13 a RF-15, más la mitad pendiente de RF-12, RNF-02 y RNF-06 |
 
 ---
 
@@ -76,11 +76,11 @@ el artefacto.
 | Elemento | Fase | Criterio |
 | :-- | :-- | :-- |
 | Operaciones de composición, consulta, actualización y remoción | 3 | Son el objeto de la fase |
-| El módulo de RF-09 y el crecimiento del contract package | 3 | Sin un módulo real la composición no es verificable |
+| El módulo de RF-11 y el crecimiento del contract package | 3 | Sin un módulo real la composición no es verificable |
 | Evidencia ejecutable de que la composición funciona | 3 | Es la condición de llegada, no un resultado de la evaluación |
 | Línea base medida de proyectos existentes | 4 | Es evidencia del problema y la referencia contra la que se compara, no del artefacto: vive donde se usa, como doc 1 de la Fase 4 |
 | Medición del tiempo de incorporación de un módulo | 4 | Requiere el gestor terminado |
-| Catálogo poblado con las demás capacidades identificadas | Trabajo futuro | RF-09 exige un módulo, no el catálogo completo, y está declarado así en su criterio de aceptación |
+| Catálogo poblado con las demás capacidades identificadas | Trabajo futuro | RF-11 exige un módulo, no el catálogo completo, y está declarado así en su criterio de aceptación |
 
 ---
 
@@ -126,7 +126,7 @@ módulo a un segundo producto.
 
 | Queda fuera | Razón |
 | :-- | :-- |
-| Construir el resto del catálogo de capacidades transversales | RF-09 pide un módulo y declara el resto como crecimiento. El doc 1 deja la categorización escrita, que es lo que permite construirlas después sin volver a decidir |
+| Construir el resto del catálogo de capacidades transversales | RF-11 pide un módulo y declara el resto como crecimiento. El doc 1 deja la categorización escrita, que es lo que permite construirlas después sin volver a decidir |
 | Un módulo de dominio alineado a BIAN | Declarado trabajo futuro en la Fase 1. El catálogo de esta línea agrupa capacidades técnicas |
 | Retiro de un activo del catálogo y migración de sus consumidores | Declarado trabajo futuro en la Fase 1. Retirar un **módulo incorporado de un producto** es otra cosa, y sí está construido |
 | Resolución automática de un conflicto sobre cableado modificado | La herramienta detecta e informa; decidir qué prevalece es del equipo dueño del producto (RNF-02) |

@@ -54,7 +54,7 @@ abstracto y vuelta a escribir en concreto son dos fuentes de la misma verdad.
 ## Cierre de la fase
 
 Está completa cuando los ocho documentos están en `hecho`, cada tema tiene su origen en una fuente
-citable, y los veintidós requerimientos tienen criterio de aceptación.
+citable, y los veintiséis requerimientos tienen criterio de aceptación.
 
 **Cumplida el 2026-11-06.** Los documentos están en `hecho`, las decisiones del marco tienen su
 origen declarado y comprobado por cierre transitivo.
@@ -100,7 +100,7 @@ pase que movió los documentos, que es la regla: el mapeo se actualiza y la deud
 
 | Qué queda fuera | Por qué | Dónde vive |
 | :---- | :---- | :---- |
-| El catálogo completo de los veintidós requerimientos | El cuerpo necesita el conteo y el criterio, no la ficha de cada uno | Doc 06 del Bloque A |
+| El catálogo completo de los veintiséis requerimientos | El cuerpo necesita el conteo y el criterio, no la ficha de cada uno | Doc 06 del Bloque A |
 | La matriz comparativa de las ocho soluciones, celda por celda | El argumento es lo que ninguna resuelve, no la evaluación de cada eje | Doc 05 del Bloque A |
 | Los patrones de referencia que cuatro soluciones aportaron al marco | El argumento del capítulo es lo que ninguna resuelve; de dónde salió cada mecanismo es historia del diseño | Doc 05 §4 del Bloque A |
 | Las tablas de reglas del marco: nomenclatura, campos y estados del catálogo, condiciones de validez | Son especificación verificable, no argumento | Los documentos 1, 2 y 3 de la Fase 2 |

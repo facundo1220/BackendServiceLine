@@ -368,7 +368,7 @@ Un criterio no se declara cumplido por una impresión favorable.
 | Criterio | Evidencia suficiente |
 | :---- | :---- |
 | **Tiempo de generación** | El cronómetro de la llamada del desarrollador interno, paso por paso, más la estimación de `PE-03` para las seis tareas no cubiertas. Se reporta en minutos para lo cubierto y en horas-persona para el total, contra la banda de la línea base |
-| **Correcta incorporación de un módulo** | Tres hechos comprobados en ejecución: el producto sigue arrancando, su registro declara el módulo y su versión, y el dato sobrevive al reinicio. Más la declaración de `PE-03` de si el resultado fue lo que esperaba. **RF-16** se evalúa aparte: si `PE-02` considera que el procedimiento de incorporación al catálogo le alcanza para ejercer el gobierno |
+| **Correcta incorporación de un módulo** | Tres hechos comprobados en ejecución: el producto sigue arrancando, su registro declara el módulo y su versión, y el dato sobrevive al reinicio. Más la declaración de `PE-03` de si el resultado fue lo que esperaba. **RF-18** se evalúa aparte: si `PE-02` considera que el procedimiento de incorporación al catálogo le alcanza para ejercer el gobierno |
 | **Inicio de lógica de negocio** | La operación escrita por `PE-03`, corriendo, con su prueba. Y la lista de lo que tuvo que resolver él y esperaba encontrar hecho |
 | **RNF-03** | El producto generado pasa por el analizador de la organización **sin adaptación previa**. Si hubo que adaptarlo, se declara qué y el criterio se reporta como no cumplido |
 | **Rúbrica externa** | Los nueve criterios respondidos por `PE-04`, salvo el noveno, que lo responde `PE-02` |

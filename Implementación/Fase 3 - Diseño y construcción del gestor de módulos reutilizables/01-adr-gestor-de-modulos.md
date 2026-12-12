@@ -27,7 +27,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 | :---- | :---- | :---- | :---- | :---- |
 | ADR-095 | Un solo módulo construido; el resto del catálogo queda declarado como crecimiento | el índice de la fase | Aceptada | **ADR-156** |
 | ADR-096 | El uso del gestor no lleva documento propio: README más sección en `packages/cli/TUTORIAL.md` | el índice de la fase | Aceptada | — |
-| ADR-097 | La capacidad del RF-09 es la persistencia relacional del producto | Doc 1 | Aceptada | — |
+| ADR-097 | La capacidad del RF-11 es la persistencia relacional del producto | Doc 1 | Aceptada | — |
 | ADR-098 | La categorización de capacidades técnicas no se apoya en BIAN | Doc 1 | Aceptada | — |
 | ADR-099 | El motor de persistencia es un adaptador interno del módulo, no una entrada de catálogo por motor | Doc 1 | Aceptada | — |
 | ADR-100 | Una entrada de catálogo se abre en estado `proposed` antes de que su paquete exista | Doc 1 | Aceptada | — |
@@ -82,7 +82,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Estado:** Aceptada · 2026-10-31 · el índice de la fase
 
-**Contexto.** El triage de la revisión externa dejó dos módulos marcados como comprometidos —persistencia (#11) y observabilidad (#9)— y los dos invocan RF-09 como requisito que los sostiene. RF-09 pide otra cosa: «al menos un módulo transversal construido conforme al marco de referencia, que permita validar la composición y la actualización», y su criterio de aceptación cierra diciendo que las demás capacidades identificadas en el análisis quedan como catálogo a construir posteriormente.
+**Contexto.** El triage de la revisión externa dejó dos módulos marcados como comprometidos —persistencia (#11) y observabilidad (#9)— y los dos invocan RF-11 como requisito que los sostiene. RF-11 pide otra cosa: «al menos un módulo transversal construido conforme al marco de referencia, que permita validar la composición y la actualización», y su criterio de aceptación cierra diciendo que las demás capacidades identificadas en el análisis quedan como catálogo a construir posteriormente.
 
 **Decisión.** La fase construye un módulo. El doc 1 elige cuál entre las capacidades categorizadas, y las demás quedan declaradas como crecimiento del catálogo con su categorización escrita, que es lo que permite construirlas después sin volver a decidir.
 
@@ -90,7 +90,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** Dos reglas del marco quedan sin ejercitar con un módulo solo: que un producto admite un único adaptador por puerto, y que dos productos conviven con versiones distintas del mismo activo (RNF-06). La primera se comprueba con una prueba negativa de la operación de composición, que rechaza incorporar un segundo adaptador del mismo puerto. La segunda se comprueba con dos versiones publicadas del mismo módulo, que la operación de actualización necesita de todos modos. Ninguna de las dos exige un módulo más.
 
-**Traza.** RF-09, RNF-06, ADR-006, ADR-038, el índice de la fase, Doc 1, Doc 6, Doc 7, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md`.
+**Traza.** RF-11, RNF-06, ADR-006, ADR-038, el índice de la fase, Doc 1, Doc 6, Doc 7, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md`.
 
 ---
 
@@ -110,11 +110,11 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 ---
 
-## ADR-097 · La capacidad del RF-09 es la persistencia relacional del producto
+## ADR-097 · La capacidad del RF-11 es la persistencia relacional del producto
 
 **Estado:** Aceptada · 2026-10-31 · Doc 1
 
-**Contexto.** RF-09 exige al menos un módulo transversal construido, y la elección de la capacidad nunca se cerró. La validación del marco afirmaba que quedaba decidida —«cifrado y manejo de tokens»— mientras la tabla de decisiones pendientes del log de la Fase 1 nombra otro candidato, el cliente de servicios corporativos, y mantiene ese item en `Pendiente`. El triage de la revisión externa, por su parte, compromete persistencia y observabilidad. Cuatro capacidades distintas propuestas por cuatro documentos, sin criterio escrito que permita comparar.
+**Contexto.** RF-11 exige al menos un módulo transversal construido, y la elección de la capacidad nunca se cerró. La validación del marco afirmaba que quedaba decidida —«cifrado y manejo de tokens»— mientras la tabla de decisiones pendientes del log de la Fase 1 nombra otro candidato, el cliente de servicios corporativos, y mantiene ese item en `Pendiente`. El triage de la revisión externa, por su parte, compromete persistencia y observabilidad. Cuatro capacidades distintas propuestas por cuatro documentos, sin criterio escrito que permita comparar.
 
 **Decisión.** El módulo de la fase es la persistencia de datos del producto (C-06 del inventario), con un motor relacional en proceso. Se identifica como `persistence` en el catálogo y se publica como `@bsl/persistence`.
 
@@ -124,9 +124,9 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué no el cifrado, que es lo que la validación del marco afirmaba.** El módulo aportaría el adaptador completo y el producto no escribiría nada, así que el mecanismo de composición queda ejercitado en su caso más simple. Además ningún producto derivado exhibe hoy ese hueco, mientras la persistencia en memoria sí es un hueco declarado en el resumen y el README del producto (ADR-082) y señalado por la revisión externa. La parte difícil del cifrado —dónde viven las claves— es institucional.
 
-**Consecuencia sobre un documento anterior.** La fila de RF-09 de la validación del marco quedaba incorrecta y debe decir que el marco aporta las condiciones de validez y la frontera entre lo empaquetado y lo generado, y que la elección de la capacidad es de esta fase. La corrección se aplica al cerrar ese documento, que sigue abierto por P-02, y queda anotada en `PENDIENTES.md`.
+**Consecuencia sobre un documento anterior.** La fila de RF-11 de la validación del marco quedaba incorrecta y debe decir que el marco aporta las condiciones de validez y la frontera entre lo empaquetado y lo generado, y que la elección de la capacidad es de esta fase. La corrección se aplica al cerrar ese documento, que sigue abierto por P-02, y queda anotada en `PENDIENTES.md`.
 
-**Traza.** RF-09, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8, §11.
+**Traza.** RF-11, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8, §11.
 
 ---
 
@@ -160,7 +160,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** Un producto que necesite un motor que el módulo todavía no trae espera una versión del módulo, o escribe su propio adaptador del puerto técnico y lo registra en lugar del que el módulo provee. La segunda salida ya está admitida por el gobierno de activos: sustituir el adaptador no tiene efecto sobre el producto más allá de su punto de composición (MR-05 §3).
 
-**Traza.** RF-14, MR-04 §3, MR-05 §3, Doc 1 §8, §9, Doc 3.
+**Traza.** RF-16, MR-04 §3, MR-05 §3, Doc 1 §8, §9, Doc 3.
 
 ---
 
@@ -176,7 +176,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia para la herramienta.** La operación de composición debe rechazar un activo que no esté `active`, con un mensaje que diga en qué estado está. Es una regla de la operación, y se construye en el doc 5 con su prueba negativa.
 
-**Traza.** RF-14, RF-16, ADR-048, MR-05 §5, Doc 1 §8, Doc 5.
+**Traza.** RF-16, RF-18, ADR-048, MR-05 §5, Doc 1 §8, Doc 5.
 
 ---
 
@@ -192,11 +192,11 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Límite deliberado.** El manifiesto no admite condicionales, bucles ni expresiones evaluables. Las únicas sustituciones son los nombres del producto que la derivación ya resuelve. Un manifiesto capaz de ejecutar lógica sería código del módulo corriendo dentro de la herramienta, y la herramienta dejaría de poder mostrar en `--dry-run` qué va a cambiar.
 
-**Consecuencia.** Incorporar un módulo nuevo al catálogo no exige publicar una versión de la herramienta, que es la dependencia que el catálogo existe para evitar (RF-14, RF-16).
+**Consecuencia.** Incorporar un módulo nuevo al catálogo no exige publicar una versión de la herramienta, que es la dependencia que el catálogo existe para evitar (RF-16, RF-18).
 
 **Qué se extendió (2026-11-09, ADR-180 y ADR-171).** Dos cosas, ninguna de las cuales toca lo decidido aquí. **ADR-180** agrega al manifiesto la declaración de a qué formas de producto sirve el módulo, que es lo que faltaba para que la línea pudiera tener más de una forma. Y **ADR-171** aplica esta misma decisión donde faltaba: una plantilla de la línea también se describe a sí misma, en un `bsl-template.json` dentro de su paquete, con el mismo argumento de por qué va en el paquete y no en el catálogo. El límite deliberado de esta decisión —sin condicionales, bucles ni expresiones evaluables en el manifiesto de un **módulo**— sigue vigente tal cual; el manifiesto de una plantilla sí los admite, con la gramática cerrada de ADR-173 y la frontera escrita de ADR-174, y la razón de la diferencia es que una plantilla declara **el producto entero** y un módulo declara **un injerto** en un producto que ya existe.
 
-**Traza.** RF-06, RF-07, RF-14, RF-16, ADR-052, ADR-056, ADR-057, ADR-171, ADR-180, MR-04 §4, Doc 2 §4, Doc 5.
+**Traza.** RF-08, RF-09, RF-16, RF-18, ADR-052, ADR-056, ADR-057, ADR-171, ADR-180, MR-04 §4, Doc 2 §4, Doc 5.
 
 ---
 
@@ -214,7 +214,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Qué cambió (2026-11-09, ADR-176).** Los puntos de inserción dejaron de ser constantes del código de la herramienta y pasaron a ser un dato: la plantilla los declara en su `productShape`, el producto los copia en su `project.json` al derivarse, y el módulo declara a qué forma sirve. Lo que esta decisión describía en prosa quedó **comprobable**, incluido el supuesto que dejaba implícito —«el producto derivó del activo base que escribió esas marcas»—, que nadie verificaba y que ahora se comprueba por los dos lados: la composición rechaza un módulo que reemplaza una región que la forma del producto no declara, y rechaza un producto al que le falta un punto que su propia forma declara. Sobreviven intactas las dos razones de esta decisión: la región delimitada para no adivinar sobre código que el equipo pudo tocar, y el rechazo nombrando la marca que falta en vez de insertar marcas en código ajeno. **El conteo de este título quedó histórico**: eran cinco aquí, seis cuando las regiones absorbieron los `imports` de una ligadura, siete con ADR-130 y **ocho** desde la ronda del segundo módulo, que es lo que `nestjs-hexagonal@1` declara.
 
-**Traza.** RF-06, RF-07, ADR-057, ADR-066, ADR-067, ADR-130, ADR-176, Doc 2 §6, Doc 5, Doc 7 de la Fase 2.
+**Traza.** RF-08, RF-09, ADR-057, ADR-066, ADR-067, ADR-130, ADR-176, Doc 2 §6, Doc 5, Doc 7 de la Fase 2.
 
 ---
 
@@ -230,7 +230,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué no bastaba `edit-at-marker`.** Declarar la dependencia del módulo y escribir la entrada del registro son reemplazos de archivos JSON completos, no inserciones en un marcador. Forzarlos como inserción obligaría a marcar archivos de datos con comentarios, que JSON no admite.
 
-**Traza.** RF-06, RF-07, RF-11, ADR-057, Doc 2 §7, Doc 5, Doc 6.
+**Traza.** RF-08, RF-09, RF-13, ADR-057, Doc 2 §7, Doc 5, Doc 6.
 
 ---
 
@@ -238,15 +238,15 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Estado:** Aceptada · 2026-10-31 · Doc 2
 
-**Contexto.** El registro del producto reserva `modules: []` desde la Fase 2 con su formato fijado (ADR-070), pero el contenido de una entrada quedó sin definir. La actualización necesita saber dónde quedó el cableado y si el equipo editó lo que la herramienta escribió, porque RF-13 exige preservar el código propio del producto.
+**Contexto.** El registro del producto reserva `modules: []` desde la Fase 2 con su formato fijado (ADR-070), pero el contenido de una entrada quedó sin definir. La actualización necesita saber dónde quedó el cableado y si el equipo editó lo que la herramienta escribió, porque RF-15 exige preservar el código propio del producto.
 
 **Decisión.** Cada entrada guarda identificador, paquete, versión, versión de contrato, fecha de incorporación en UTC y un bloque `wiring` con los marcadores editados, las regiones reemplazadas, los archivos generados con su huella `sha256` y las variables de configuración agregadas.
 
 **Por qué la huella y no una copia.** Una copia duplicaría código del producto dentro de su propio registro y envejecería con cada edición. La huella responde la única pregunta que importa al actualizar: si el archivo sigue siendo el que la herramienta escribió. Si no lo es, la actualización informa y no lo toca.
 
-**Consecuencia.** La consulta responde qué hay incorporado y en qué versión sin leer el código (RF-08), y la comparación contra el catálogo detecta lo desactualizado (RF-12). Retirar un módulo, que no es de esta fase, queda construible más adelante porque el cableado quedó escrito entero.
+**Consecuencia.** La consulta responde qué hay incorporado y en qué versión sin leer el código (RF-10), y la comparación contra el catálogo detecta lo desactualizado (RF-14). Retirar un módulo, que no es de esta fase, queda construible más adelante porque el cableado quedó escrito entero.
 
-**Traza.** RF-08, RF-10, RF-11, RF-12, RF-13, ADR-070, ADR-083, Doc 2 §8, Doc 6.
+**Traza.** RF-10, RF-12, RF-13, RF-14, RF-15, ADR-070, ADR-083, Doc 2 §8, Doc 6.
 
 ---
 
@@ -254,15 +254,15 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Estado:** Aceptada · 2026-10-31 · Doc 2
 
-**Contexto.** El adaptador del repositorio de un agregado realiza un puerto de dominio, que es del producto, apoyándose en la capacidad técnica que el módulo provee. Si el equipo tiene que escribirlo entero a mano, incorporar el módulo deja al producto sin persistir hasta que alguien escriba código, y RF-06 pide que el módulo quede integrado con un comando.
+**Contexto.** El adaptador del repositorio de un agregado realiza un puerto de dominio, que es del producto, apoyándose en la capacidad técnica que el módulo provee. Si el equipo tiene que escribirlo entero a mano, incorporar el módulo deja al producto sin persistir hasta que alguien escriba código, y RF-08 pide que el módulo quede integrado con un comando.
 
 **Decisión.** Un módulo puede traer plantillas en su paquete, declaradas en su manifiesto, que la herramienta renderiza con el contexto del producto. Lo que producen es código del producto desde ese momento: el equipo lo edita sin pedir permiso, y la herramienta lo sabe porque guardó su huella.
 
 **Por qué no una clase base del módulo.** La herencia entre un activo del catálogo y el código del producto crea un acoplamiento que ninguna de las dos partes controla por completo, y que la escala de adaptación no puede regular (MR-04 §5). Una plantilla renderizada corta el vínculo en el momento de la composición.
 
-**Consecuencia.** Un cambio en la plantilla de una versión posterior del módulo no llega sola al producto. La actualización propone el archivo nuevo y, si la huella cambió, no lo pisa: lo informa. Es el precio de que el código generado sea del equipo, y es lo que RF-13 exige.
+**Consecuencia.** Un cambio en la plantilla de una versión posterior del módulo no llega sola al producto. La actualización propone el archivo nuevo y, si la huella cambió, no lo pisa: lo informa. Es el precio de que el código generado sea del equipo, y es lo que RF-15 exige.
 
-**Traza.** RF-06, RF-09, RF-13, MR-04 §4, §5, MR-05 (escala de adaptación), Doc 2 §5, Doc 3, Doc 6.
+**Traza.** RF-08, RF-11, RF-15, MR-04 §4, §5, MR-05 (escala de adaptación), Doc 2 §5, Doc 3, Doc 6.
 
 ---
 
@@ -298,7 +298,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Efecto en la versión.** El puerto entra como submódulo nuevo, que es un cambio menor: `@bsl/contracts` pasa a `0.2.0` y el módulo declara `contractVersion: 0`, la versión mayor que implementa. Como consecuencia, el rango del activo base sube a `^0.2.0` y el pin de la herramienta al contrato también, porque un rango de intervalo sobre `0.x` no incluye la menor siguiente.
 
-**Traza.** RF-09, MR-04 §5, MR-05, ADR-070, Doc 2 §10, Doc 3 §3, Doc 3 §11.
+**Traza.** RF-11, MR-04 §5, MR-05, ADR-070, Doc 2 §10, Doc 3 §3, Doc 3 §11.
 
 ---
 
@@ -314,7 +314,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Límite asumido.** `node:sqlite` es una interfaz de la plataforma y su estabilidad la fija Node, no este proyecto. Es el mismo tipo de dependencia que P-22 sigue para la bandera de Jest. El riesgo está contenido: si la interfaz cambia, el cambio alcanza un archivo —el adaptador— y no al puerto, al módulo ni a ningún producto.
 
-**Traza.** RF-09, RNF-04, ADR-099, Anteproyecto §4 (fuera de alcance: infraestructura), MR-04 §5, Doc 3 §4, P-22.
+**Traza.** RF-11, RNF-04, ADR-099, Anteproyecto §4 (fuera de alcance: infraestructura), MR-04 §5, Doc 3 §4, P-22.
 
 ---
 
@@ -332,7 +332,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** Lo generado es del producto y la herramienta no lo pisa después: guarda su huella al incorporarlo y, si cambió, informa en lugar de sobrescribir (ADR-104, ADR-105).
 
-**Traza.** RF-06, RF-13, ADR-082, ADR-101, ADR-104, ADR-105, Doc 3 §9, Doc 6.
+**Traza.** RF-08, RF-15, ADR-082, ADR-101, ADR-104, ADR-105, Doc 3 §9, Doc 6.
 
 ---
 
@@ -474,7 +474,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia.** El orden de los cambios de un plan pasa a ser significativo cuando varios tocan el mismo archivo, y la operación lo declara en su documento. Para la derivación nada cambia: un plan que crea no repite rutas.
 
-**Traza.** ADR-057, RF-07, Doc 5 §5, Doc 5 §6, `plan-writer.spec.ts`.
+**Traza.** ADR-057, RF-09, Doc 5 §5, Doc 5 §6, `plan-writer.spec.ts`.
 
 ---
 
@@ -490,7 +490,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué no relajar el lint del producto.** El producto compuesto tiene que superar su propia verificación sin excepciones añadidas: es la condición de llegada de la fase, y una excepción puesta para que el gestor funcione sería el gestor degradando el producto.
 
-**Traza.** RF-06, RF-07, RNF-03, ADR-102, ADR-103, Doc 2 §6, Doc 5 §7.
+**Traza.** RF-08, RF-09, RNF-03, ADR-102, ADR-103, Doc 2 §6, Doc 5 §7.
 
 ---
 
@@ -502,11 +502,11 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Decisión.** No. La versión de un módulo viene de la invocación —`persistence@0.1.0`— o, si no se nombra, de la última publicada que el registro de paquetes informa. La versión resuelta queda escrita en el registro del producto.
 
-**Por qué.** Pinar cada módulo obligaría a publicar una versión de la herramienta por cada versión de cada módulo del catálogo, que es la dependencia que el catálogo existe para evitar (RF-14, RF-16). La reproducibilidad que RF-05 exige es la de la derivación, y esa no cambia: el esqueleto del producto sigue saliendo de activos pinados.
+**Por qué.** Pinar cada módulo obligaría a publicar una versión de la herramienta por cada versión de cada módulo del catálogo, que es la dependencia que el catálogo existe para evitar (RF-16, RF-18). La reproducibilidad que RF-05 exige es la de la derivación, y esa no cambia: el esqueleto del producto sigue saliendo de activos pinados.
 
 **Consecuencia.** El puerto del registro de paquetes gana una operación: leer la última versión publicada. El adaptador la delega en el gestor de paquetes, así que ninguna credencial pasa por la herramienta.
 
-**Traza.** RF-05, RF-11, RF-14, RF-16, ADR-050, ADR-104, Doc 5 §8.
+**Traza.** RF-05, RF-13, RF-16, RF-18, ADR-050, ADR-104, Doc 5 §8.
 
 ---
 
@@ -522,7 +522,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia de código.** Lo que la composición y la actualización comparten —los archivos del producto, los marcadores, el nombre de una región, los nombres del producto y la huella— pasó a `src/core/modules/wiring.ts`. Dos operaciones hermanas no se importan entre sí: lo común es del núcleo, como ya ocurrió con el renderizador (ADR-116).
 
-**Traza.** RF-07, RF-11, RF-13, ADR-102, ADR-103, ADR-104, ADR-116, Doc 5 §7, Doc 6 §7.
+**Traza.** RF-09, RF-13, RF-15, ADR-102, ADR-103, ADR-104, ADR-116, Doc 5 §7, Doc 6 §7.
 
 ---
 
@@ -530,7 +530,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Estado:** Aceptada · 2026-10-31 · Doc 6
 
-**Contexto.** RF-13 pide que actualizar un módulo preserve el código propio del proyecto que lo consume. El módulo genera un archivo en el producto —el adaptador de repositorio— que desde ese momento es del equipo (ADR-105), y una versión nueva del módulo trae una versión nueva de esa plantilla.
+**Contexto.** RF-15 pide que actualizar un módulo preserve el código propio del proyecto que lo consume. El módulo genera un archivo en el producto —el adaptador de repositorio— que desde ese momento es del equipo (ADR-105), y una versión nueva del módulo trae una versión nueva de esa plantilla.
 
 **Decisión.** Antes de reescribir un archivo que generó, la herramienta compara la huella `sha256` de lo que hay en disco con la que registró al incorporarlo. Si coincide, lo reescribe. Si no, no lo toca, lo informa y conserva en el registro la huella anterior. El resto del cableado —dependencia, regiones, configuración y registro— se reescribe siempre, porque es lo que la herramienta escribió y nadie más mantiene.
 
@@ -538,7 +538,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Dónde cae en la escala de adaptación.** Editar el adaptador generado es *sustituir el adaptador* según MR-05: el equipo se queda con su mantenimiento y el módulo sigue propagándose, porque lo que llega por el paquete es la capacidad técnica y no el archivo editado. No es una bifurcación, así que nada se marca como bifurcado.
 
-**Traza.** RF-11, RF-13, ADR-104, ADR-105, MR-05 §2, Doc 6 §5, Doc 6 §6.
+**Traza.** RF-13, RF-15, ADR-104, ADR-105, MR-05 §2, Doc 6 §5, Doc 6 §6.
 
 ---
 
@@ -546,7 +546,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Estado:** Aceptada · 2026-10-31 · Doc 6
 
-**Contexto.** RF-08 pide consultar qué módulos están disponibles y cuáles están incorporados; RF-12 pide informar si un proyecto tiene módulos desactualizados respecto del catálogo. Podían ser dos comandos.
+**Contexto.** RF-10 pide consultar qué módulos están disponibles y cuáles están incorporados; RF-14 pide informar si un proyecto tiene módulos desactualizados respecto del catálogo. Podían ser dos comandos.
 
 **Decisión.** Una sola operación, `bsl status`, que lee el catálogo, el registro del producto y la versión disponible de cada módulo, y responde las tres cosas en una tabla. Debajo informa cada archivo generado que ya no es el que la herramienta escribió, y cada uno que desapareció.
 
@@ -554,7 +554,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué informa los archivos cambiados.** Es exactamente lo que la actualización va a respetar, y quien decide actualizar necesita saberlo antes de hacerlo, no después.
 
-**Traza.** RF-08, RF-12, ADR-060, ADR-122, Doc 6 §3.
+**Traza.** RF-10, RF-14, ADR-060, ADR-122, Doc 6 §3.
 
 ---
 
@@ -568,7 +568,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué.** Lo disponible es lo que la resolución va a entregar. Así la consulta, la incorporación y la actualización dan la misma respuesta, y la verificación de la fase puede ejercitar el circuito completo sin depender del feed, como ya hacía la de la Fase 2 con el contrato empaquetado.
 
-**Traza.** RF-08, RF-11, RF-12, ADR-050, ADR-120, Doc 6 §4, Doc 7.
+**Traza.** RF-10, RF-13, RF-14, ADR-050, ADR-120, Doc 6 §4, Doc 7.
 
 ---
 
@@ -584,7 +584,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Qué queda sin verificar por esta decisión.** Que la resolución desde el registro funcione para un módulo, y que dos productos convivan con versiones publicadas distintas (RNF-06). Las dos se comprueban al publicar, y están declaradas como límite en el doc 7 §9 y seguidas por P-28.
 
-**Traza.** RF-14, RNF-06, ADR-100, ADR-124, Doc 7 §4, Doc 7 §9, P-28.
+**Traza.** RF-16, RNF-06, ADR-100, ADR-124, Doc 7 §4, Doc 7 §9, P-28.
 
 ---
 
@@ -600,7 +600,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Cómo se consigue el quinto caso.** El rechazo de un segundo adaptador para el mismo puerto necesita otro módulo. La verificación lo fabrica copiando el real y cambiándole identificador y paquete, y no lo agrega al catálogo de la línea: existe mientras dura la comprobación, porque lo que se prueba es la regla.
 
-**Traza.** RF-06, RF-07, ADR-086, ADR-081, Doc 2 §9, Doc 7 §5.
+**Traza.** RF-08, RF-09, ADR-086, ADR-081, Doc 2 §9, Doc 7 §5.
 
 ---
 
@@ -640,7 +640,7 @@ El marcador admite una tercera forma de comentario, la de Markdown —`<!-- bsl:
 
 **Verificación (2026-11-02).** `verify:composition` corre el circuito completo y agrega tres comprobaciones sobre el producto compuesto: que el aviso de pérdida de datos ya no está, que el README dice que los registros sobreviven al reinicio, y que nombra el adaptador que el módulo generó. La incorporación pasó de nueve a diez cambios aplicados. Comprobado rompiéndolo, como pide **ADR-126**: quitado el binding del manifiesto, el circuito falla con `The readme still claims the product stores nothing after the module went in.`
 
-**Traza.** RF-06, RF-07, RF-13, RNF-02, ADR-082, ADR-101, ADR-102, ADR-117, ADR-121, ADR-122, ADR-126, Doc 2 §6, Doc 5 §6, Doc 5 §7, Doc 7 §5, MR-04 §4, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-a.
+**Traza.** RF-08, RF-09, RF-15, RNF-02, ADR-082, ADR-101, ADR-102, ADR-117, ADR-121, ADR-122, ADR-126, Doc 2 §6, Doc 5 §6, Doc 5 §7, Doc 7 §5, MR-04 §4, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-a.
 
 ---
 
@@ -680,7 +680,7 @@ El circuito de generación gana una comprobación por producto: cada operación 
 
 **Estado:** Revisada · 2026-11-05 · Doc 1 · revisa ADR-095
 
-**Contexto.** ADR-095 construyó un módulo y dejó el resto del catálogo declarado como crecimiento, con el orden del doc 1 §10. RF-09 pide un módulo funcional y su criterio de aceptación declara que las demás capacidades quedan como catálogo a construir después, así que un segundo módulo no es deuda: es alcance que el autor abre.
+**Contexto.** ADR-095 construyó un módulo y dejó el resto del catálogo declarado como crecimiento, con el orden del doc 1 §10. RF-11 pide un módulo funcional y su criterio de aceptación declara que las demás capacidades quedan como catálogo a construir después, así que un segundo módulo no es deuda: es alcance que el autor abre.
 
 La primera de ese orden es **C-02, observabilidad**, y lo que le faltaba, según la tabla, era «decidir qué parte es independiente de la plataforma corporativa». Entre el cierre de la fase y hoy esa decisión se tomó tres veces desde el otro lado: **ADR-151** metió la traza del estándar W3C al activo base, **ADR-152** fijó lo que dice cada asiento con el modelo de datos de OpenTelemetry, y **ADR-153** puso todo fallo en un solo lugar. Las tres dejaron escrito, con el mismo argumento, qué queda del lado del módulo: exportar, el muestreo y las métricas.
 
@@ -696,7 +696,7 @@ Lo que **no** entra, y la razón es del marco: un endpoint para que la plataform
 
 **Verificación (2026-11-05).** `verify:composition` incorpora `@bsl/observability` al mismo producto que ya tenía `@bsl/persistence`, con el registro del producto declarando los dos módulos, y el producto pasa su propia verificación con ambos.
 
-**Traza.** RF-09, RF-14, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §10, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
+**Traza.** RF-11, RF-16, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §10, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
 
 ---
 
@@ -718,7 +718,7 @@ Había dos formas de entregarle esas tres cosas. La primera era que el módulo *
 
 **Verificación (2026-11-05).** Las 98 pruebas del activo base incluyen que el logger reporta cada entrada escrita y ninguna que el nivel descartó, que el span de una request fallida sale con `failed` solo en un `5xx`, y que un producto sin módulo no falla al reportar.
 
-**Traza.** RF-09, RNF-02, ADR-105, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-161, Doc 2 §10, Doc 2 §12, MR-04 §2.
+**Traza.** RF-11, RNF-02, ADR-105, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-161, Doc 2 §10, Doc 2 §12, MR-04 §2.
 
 ---
 
@@ -746,7 +746,7 @@ El fallo de una exportación se informa por el logger y el lote se descarta. La 
 
 **Verificación (2026-11-05).** 36 pruebas del módulo, y el circuito contra un colector de verdad: el producto exportó sus entradas, tres spans y la duración de sus requests, continuando la traza del llamador y sin responder bajo el span de quien lo llamó.
 
-**Traza.** RF-09, RNF-01, RNF-02, C-02, ADR-108, ADR-139, ADR-151, ADR-156, Doc 1 §6, Doc 3, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
+**Traza.** RF-11, RNF-01, RNF-02, C-02, ADR-108, ADR-139, ADR-151, ADR-156, Doc 1 §6, Doc 3, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
 
 ---
 
@@ -768,7 +768,7 @@ La causa es un ciclo que solo existe con este módulo: el logger del producto re
 
 **Verificación (2026-11-05).** Las dos pruebas pasan en el activo base, y el módulo prueba además que no pide el logger mientras se construye. El circuito, que antes terminaba sin una sola señal y sin un solo aviso, exporta.
 
-**Traza.** RF-09, ADR-110, ADR-156, ADR-157, ADR-161, Doc 2 §2, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11-a.
+**Traza.** RF-11, ADR-110, ADR-156, ADR-157, ADR-161, Doc 2 §2, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11-a.
 
 ---
 
@@ -838,7 +838,7 @@ La comprobación **nunca necesita la plantilla**: la forma la lleva el producto 
 
 **Verificación.** Un paso nuevo del circuito de composición incorpora un módulo cuyo `serves` no coincide con el `shape` del producto, **construido rompiéndolo** como pide ADR-126: una copia del módulo donde lo único que cambia es su manifiesto, lo que hace el rechazo atribuible a la declaración y a nada más. El producto queda idéntico. Son dos pruebas más en `compose.spec.ts` —otra forma y otra versión de la misma forma— y cuatro en `product-shape.spec.ts`.
 
-**Traza.** RF-06, RF-07, RF-14, ADR-101, ADR-102, ADR-126, ADR-171, ADR-176, Doc 2 §4 y §9, Doc 7 §5.
+**Traza.** RF-08, RF-09, RF-16, ADR-101, ADR-102, ADR-126, ADR-171, ADR-176, Doc 2 §4 y §9, Doc 7 §5.
 
 ---
 
@@ -868,7 +868,7 @@ El mensaje del rechazo por forma dice lo que pasó, que es distinto de lo que di
 
 **Lo que la actualización empezó a recordar.** Con `bsl modules remove` (ADR-183), lo que una región del producto decía **antes** de que el módulo la reemplazara pasó a ser dato del registro. La actualización lo **conserva del registro y no lo vuelve a leer del archivo**: a esa altura la región contiene lo que el módulo escribió, así que leerla otra vez grabaría al módulo como la cosa a restaurar cuando se lo quite. Es un detalle de una línea y es la diferencia entre que quitar un módulo funcione y que deje el producto ligado a sí mismo.
 
-**Traza.** RF-12, RF-13, ADR-105, ADR-122, ADR-176, ADR-180, ADR-183, Doc 6 §4, Doc 7 §5.
+**Traza.** RF-14, RF-15, ADR-105, ADR-122, ADR-176, ADR-180, ADR-183, Doc 6 §4, Doc 7 §5.
 
 ---
 
@@ -876,7 +876,7 @@ El mensaje del rechazo por forma dice lo que pasó, que es distinto de lo que di
 
 **Estado:** Aceptada · 2026-11-09 · Doc 6 / Doc 7 · amplía el alcance de la línea
 
-**Contexto.** La línea sabía incorporar un módulo, consultarlo y actualizarlo, y no sabía quitarlo. **Ningún requerimiento lo pide**: RF-06 a RF-13 cubren las tres primeras. Lo pidió el autor al revisar la superficie de comandos (P-59), y la decisión de construirlo es de alcance y es suya, declarada como tal. El argumento que la sostiene es de método y no de comodidad: **una decisión que no se puede deshacer no es una decisión, es un compromiso**, e incorporar un módulo lo era. Para una línea de productos cuyo valor depende de que los equipos prueben sus activos, el costo de probar uno tiene que estar acotado.
+**Contexto.** La línea sabía incorporar un módulo, consultarlo y actualizarlo, y no sabía quitarlo. **Ningún requerimiento lo pide**: RF-08 a RF-15 cubren las tres primeras. Lo pidió el autor al revisar la superficie de comandos (P-59), y la decisión de construirlo es de alcance y es suya, declarada como tal. El argumento que la sostiene es de método y no de comodidad: **una decisión que no se puede deshacer no es una decisión, es un compromiso**, e incorporar un módulo lo era. Para una línea de productos cuyo valor depende de que los equipos prueben sus activos, el costo de probar uno tiene que estar acotado.
 
 **Decisión.** `bsl modules remove <módulo>` deshace lo que la herramienta escribió, leyendo **solo el `project.json` del producto**: no resuelve el módulo, no lo descarga y no exige que siga existiendo en el catálogo. Quitar algo no debería depender de que la cosa esté ahí, y de paso es lo que hace que la operación funcione en un producto cuyo módulo quedó deprecado.
 
@@ -895,7 +895,7 @@ El mensaje del rechazo por forma dice lo que pasó, que es distinto de lo que di
 
 **Verificación.** El circuito de composición pasó de 19 a 21 pasos y de 6 a **8 rechazos**. Los dos pasos nuevos quitan los dos módulos de un producto que los tiene, y el último comprueba lo que esto tiene que probar: que el producto **pasa su propia verificación otra vez sin ningún módulo incorporado**, que es la forma de decir que quitar un módulo deja un producto de la línea y no un producto a medias. Los dos rechazos nuevos son el de ADR-180 y el de este: un `remove` sin memoria de lo que el módulo reemplazó, construido borrando ese campo del registro. Ocho pruebas en `remove.spec.ts`, incluidas la restauración del README, el archivo conservado y el puerto que nadie liga.
 
-**Traza.** RF-06, RF-07, RF-13, RNF-02, ADR-103, ADR-105, ADR-122, ADR-126, ADR-176, ADR-178, ADR-182, P-59, Doc 6 §5, Doc 7.
+**Traza.** RF-08, RF-09, RF-15, RNF-02, ADR-103, ADR-105, ADR-122, ADR-126, ADR-176, ADR-178, ADR-182, P-59, Doc 6 §5, Doc 7.
 
 ---
 
@@ -926,7 +926,7 @@ La brecha la encontró la auditoría de cumplimiento del anteproyecto, y su caus
 
 **Consecuencia.** El circuito pasa de 21 a **22 pasos**, y los 8 rechazos siguen siendo 8. El objetivo específico 3 y el resultado esperado 3 quedan cumplidos **con evidencia por ejecución** y no por argumento, y RNF-06 queda comprobado en su criterio literal.
 
-**Traza.** Objetivo específico 3, resultado esperado 3, RF-06, RF-07, RF-09, RNF-06, ADR-101, ADR-105, ADR-122, ADR-126, Doc 2 §8, Doc 7 §4 y §6.
+**Traza.** Objetivo específico 3, resultado esperado 3, RF-08, RF-09, RF-11, RNF-06, ADR-101, ADR-105, ADR-122, ADR-126, Doc 2 §8, Doc 7 §4 y §6.
 
 ---
 
@@ -984,7 +984,7 @@ activo base del que todo producto se deriva». Ningún requerimiento cambia de v
 estaba cumplido y queda mejor sostenido, porque la documentación de una operación dejó de depender de
 saber dónde buscarla.
 
-**Traza.** RF-02, RF-06, RF-12, RF-13, RNF-01, T-14, ADR-082, ADR-093, ADR-094, ADR-096, ADR-178, ADR-183, ADR-192, ADR-194, `packages/cli/TUTORIAL.md`, `packages/cli/TUTORIAL.md`.
+**Traza.** RF-02, RF-08, RF-14, RF-15, RNF-01, T-14, ADR-082, ADR-093, ADR-094, ADR-096, ADR-178, ADR-183, ADR-192, ADR-194, `packages/cli/TUTORIAL.md`, `packages/cli/TUTORIAL.md`.
 
 ---
 
@@ -1021,7 +1021,7 @@ con esas palabras en lugar de afirmar que no sirve: lo que ocurre es que nadie l
 las dos. El circuito de composición sigue con sus ocho rechazos, el cuarto de ellos comparando la
 forma contra el manifiesto.
 
-**Traza.** RF-08, RF-09, RF-14, RF-16, ADR-101, ADR-180, ADR-199, ADR-200, Doc 2 §2, Doc 3 §2.
+**Traza.** RF-10, RF-11, RF-16, RF-18, ADR-101, ADR-180, ADR-199, ADR-200, Doc 2 §2, Doc 3 §2.
 
 ## ADR-212 · La forma declara dónde escribe un módulo, y el módulo deja de adivinarlo
 
@@ -1061,7 +1061,7 @@ adaptador escrito en la carpeta de la capacidad y el segundo producto comproband
 se nombra por **su** agregado. La comprobación cruzada entre la entrada del catálogo y el
 manifiesto atrapó la desalineación al primer intento, con la entrada todavía en `@1`.
 
-**Traza.** RF-07, RF-10, ADR-176, ADR-180, ADR-181, ADR-198, ADR-211, Doc 2 §4.
+**Traza.** RF-09, RF-12, ADR-176, ADR-180, ADR-181, ADR-198, ADR-211, Doc 2 §4.
 
 ## ADR-221 · Un módulo nombra la creación del agregado con el término que el producto declara
 
@@ -1106,7 +1106,7 @@ pasando su propia verificación, con `UnderwritingAssessment.evaluate`, `evaluat
 la persistencia, instalada y pasando su propia verificación, con la fábrica que su base declara:
 `initiate` en nueve, `register` en `Party Reference Data Directory` y `evaluate` en `Underwriting`.
 
-**Traza.** RF-07, RF-10, ADR-105, ADR-198, ADR-212, ADR-219, Doc 2 §4, Doc 2 §5.
+**Traza.** RF-09, RF-12, ADR-105, ADR-198, ADR-212, ADR-219, Doc 2 §4, Doc 2 §5.
 
 ## Decisiones pendientes de esta fase
 

@@ -67,7 +67,7 @@ La fase construye un módulo. Cinco criterios, en orden de peso.
 | 2 | Ejercita el mecanismo de composición en su caso más exigente | El objeto de la fase es el mecanismo, no el catálogo. Vale más la capacidad que obliga a repartir trabajo entre el paquete y el producto que la que se resuelve enteramente dentro del paquete |
 | 3 | Cierra un hueco que el artefacto exhibe hoy | Un módulo que resuelve algo que el producto derivado ya no tiene como problema no agrega evidencia para la Fase 4 |
 | 4 | No fija un contrato que pertenece a la organización | Las reglas institucionales de integración y permisos son de la institución (T-08). Un trabajo de grado que fije ese contrato impone una decisión que no le corresponde |
-| 5 | Admite una segunda versión publicable con un cambio real | RF-11 a RF-13 exigen actualizar un módulo incorporado. Sin un cambio con sentido entre dos versiones, la actualización se prueba contra una versión inventada |
+| 5 | Admite una segunda versión publicable con un cambio real | RF-13 a RF-15 exigen actualizar un módulo incorporado. Sin un cambio con sentido entre dos versiones, la actualización se prueba contra una versión inventada |
 
 ## 6. Evaluación de los candidatos
 
@@ -112,7 +112,7 @@ Un producto que necesite otro motor relacional no incorpora otro módulo: recibe
 
 ## 9. Qué queda como crecimiento del catálogo
 
-RF-09 pide un módulo funcional y declara en su criterio de aceptación que las demás capacidades identificadas quedan como catálogo a construir posteriormente. Quedan seis, con su categorización ya escrita, en el orden que los criterios de §5 sugieren.
+RF-11 pide un módulo funcional y declara en su criterio de aceptación que las demás capacidades identificadas quedan como catálogo a construir posteriormente. Quedan seis, con su categorización ya escrita, en el orden que los criterios de §5 sugieren.
 
 | Orden | Capacidad | Qué falta para construirla |
 | :-- | :-- | :-- |
