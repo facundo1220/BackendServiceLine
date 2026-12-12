@@ -91,7 +91,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-139 | El dato de una capacidad se transcribe del documento oficial de su Service Domain | Doc 1 | Revisada | **ADR-217**, **ADR-218** |
 | ADR-140 | El verbo y la ruta salen del action term; la forma de ruta es punto de variación | Doc 1 | Revisada | **ADR-154**, **ADR-155** |
 | ADR-141 | Los behavior qualifiers entran al espacio de selección como segundo nivel | Doc 1 | Revisada | **ADR-217**, **ADR-218** |
-| ADR-142 | Una operación de behavior qualifier produce superficie y andamio, nunca una entidad inventada | Doc 5 | Aceptada | — |
+| ADR-142 | Una operación de behavior qualifier produce superficie y andamio, nunca una entidad inventada | Doc 5 | Aceptada | **ADR-219** |
 | ADR-143 | Se admite declarar una capacidad fuera del catálogo, con la forma cerrada | Doc 1 | Revisada | — |
 | ADR-144 | El espacio de selección se presenta en lenguaje de negocio, con el nombre del estándar al lado | Doc 1 | Aceptada | **ADR-149** |
 | ADR-145 | La derivación cierra con una revisión enmendable, no con una confirmación | Doc 5 | Aceptada | — |
@@ -1554,7 +1554,7 @@ El script de validación gana tres comprobaciones que el esquema no puede expres
 
 ## ADR-142 · Una operación de behavior qualifier produce superficie y andamio, nunca una entidad inventada
 
-**Estado:** Aceptada · 2026-11-03 · Doc 5
+**Estado:** Aceptada · 2026-11-03 · Doc 5 · **retirada el 2026-12-10 por ADR-219: con el segundo nivel fuera del espacio de selección, ninguna configuración produce una operación de subdivisión, y las plantillas de ese nivel salieron con ella. El criterio que la sostiene se conserva en ADR-215, que lo aplica a toda operación de andamio: carga el agregado, responde y deja escrito qué falta**
 
 **Contexto.** Decidido que los behavior qualifiers entran al espacio de selección (ADR-141), queda qué produce en el producto una operación de qualifier. La respuesta por defecto era generar una sub-entidad por qualifier —un `Charge`, un `Interest`— con su identidad y sus atributos, sostenida por el agregado.
 
