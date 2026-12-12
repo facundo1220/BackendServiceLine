@@ -61,7 +61,15 @@ Los cuatro elementos describen qué debe existir, y los dos ciclos describen qui
 
 *Figura 3. Modelo de referencia de cuatro cuadrantes. Elaboración propia a partir de Apel, Batory, Kästner y Saake (2013).*
 
-El espacio del problema representa qué características existen y cuáles requiere un producto. El espacio de la solución contiene el código o artefacto que implementa cada característica. Del cruce resultan cuatro cuadrantes.
+**De dónde viene cada eje.** El eje vertical es el de los dos ciclos del punto 4. El eje horizontal es anterior y de otros autores: la distinción entre espacio del problema y espacio de la solución la introducen **Czarnecki y Eisenecker (2000)**, y Apel y Kästner la citan como suya al clasificar las definiciones de característica. El espacio del problema reúne los conceptos que describen los requerimientos sobre un sistema y el comportamiento que se espera de él; el espacio de la solución reúne los conceptos que definen cómo se satisfacen esos requerimientos y cómo se implementa ese comportamiento.
+
+**Dónde aparece el cruce.** El esquema que cruza los dos ejes y produce las cuatro áreas lo dibujan **Kästner, Thüm, Saake y otros (2009)** al presentar su entorno de desarrollo, con análisis del dominio e implementación arriba y análisis de requerimientos y composición abajo. La obra de referencia del campo lo consolida y lo desarrolla.
+
+**Fuente:** Czarnecki, K. y Eisenecker, U. (2000). *Generative Programming: Methods, Tools, and Applications.* Addison-Wesley.
+
+**Fuente:** Kästner, C., Thüm, T., Saake, G., Feigenspan, J., Leich, T., Wielgorz, F. y Apel, S. (2009). *FeatureIDE: A Tool Framework for Feature-Oriented Software Development.* ICSE 2009, pp. 611-614. IEEE.
+
+Del cruce resultan cuatro cuadrantes.
 
 | Cuadrante | Qué ocurre en él |
 | :---- | :---- |
@@ -80,7 +88,15 @@ Cinco flujos conectan los cuadrantes y definen el procedimiento completo.
 | Activos comunes | Implementación del dominio → Derivación del producto | Los activos construidos una vez alimentan cada derivación |
 | Selección de características | Análisis de requerimientos → Derivación del producto | La configuración elegida determina qué activos se ensamblan |
 
+Una sexta flecha sale del modelo en lugar de conectar dos cuadrantes: el **producto**, que es lo que la derivación entrega.
+
 Este modelo es el que fundamenta la exigencia de un feature model formal: el flujo de selección de características solo puede automatizarse si existe un árbol del que seleccionar.
+
+**Qué clase de artefacto es este modelo.** Un marco conceptual que ordena el campo, y sus propios autores lo declaran. Apel y Kästner escriben, sobre su modelo de proceso, que «uno podría decir que el modelo de proceso es demasiado simple para las circunstancias del mundo real. Es cierto, pero **su propósito es estructurar nuestra exposición y no definir el proceso de desarrollo de una empresa**». Y describen el campo entero como un conglomerado de ideas, métodos, herramientas, lenguajes, formalismos y teorías, en lugar de un método único.
+
+De ahí se sigue cómo se usa: para **ubicar** las actividades de un trabajo y los artefactos que fluyen entre ellas. Lo que el modelo no dibuja es materia que cada trabajo resuelve y declara, no una regla que se incumpla.
+
+**Fuente:** Apel, S. y Kästner, C. (2009). *An Overview of Feature-Oriented Software Development.* Journal of Object Technology, 8(5), pp. 49-84.
 
 ## 6. Las tres actividades esenciales
 
@@ -156,15 +172,19 @@ El problema que la literatura documenta de manera característica es uno solo: *
 
 Conviene precisar el alcance de esta afirmación. La divergencia progresiva está documentada en la literatura. Otras limitaciones que pueden observarse en un contexto concreto, como la imposibilidad de incorporar una capacidad a un producto ya construido, no forman parte del diagnóstico canónico del clone-and-own y, de aparecer, constituyen hallazgos propios del trabajo de campo, no consecuencias derivables de la teoría.
 
-## 11. Límites del modelo clásico
+## 11. Qué deja fuera el modelo de cuatro cuadrantes, y qué dice la literatura de ello
 
-La teoría clásica opera sobre dos asunciones implícitas que conviene hacer explícitas, porque no todo contexto las satisface.
+El modelo ordena el campo y termina ahí, según sus propios autores (punto 5). Hay dos situaciones que su esquema no dibuja, y el trato que cada una recibe en la literatura es distinto.
 
-**El producto permanece bajo el gobierno de la línea.** En el modelo de cuatro cuadrantes no existe ningún flujo de retorno desde el producto derivado: una vez producido, queda fuera del diagrama. La teoría no contempla un producto que se entregue a un equipo autónomo que lo modifique libremente después.
+**La vida del producto después de derivado.** El esquema entrega el producto y lo deja fuera del diagrama: su alcance llega hasta la derivación. El panorama del campo que Apel y Kästner escriben tampoco trata el mantenimiento, la evolución ni la edición de un producto ya derivado. Es materia sobre la que el modelo guarda silencio, de modo que un trabajo cuyo producto se entregue a un equipo que lo modifica declara eso como **propiedad del gobierno de su línea**, en el alcance, y no como un incumplimiento.
 
-**La derivación ocurre en un acto único.** El flujo de selección de características precede a la derivación y sucede una sola vez. La teoría no contempla que la selección se complete en varios momentos separados en el tiempo sobre un producto ya derivado, situación que la literatura denomina configuración por etapas.
+**La configuración en varias etapas.** El flujo de selección se dibuja una vez, y de ahí se lee que precede a la derivación. Lo que el esquema no muestra, la literatura sí lo estudia y lo nombra: **configuración por etapas**, que Czarnecki, Helsen y Eisenecker introducen y desarrollan. Su formulación es que la configuración por etapas se alcanza por especialización sucesiva del feature model, o por configuración multinivel, donde las opciones de cada etapa las define un modelo propio. Un trabajo que complete la selección en varios momentos separados en el tiempo está en un caso **que el campo tiene documentado y bautizado**, y lo que hace es citarlo.
 
-Un trabajo cuyo contexto no satisfaga alguna de estas asunciones debe declararla como desviación explícita, en lugar de forzar el caso dentro de un esquema que no lo previó.
+**Fuente:** Czarnecki, K., Helsen, S. y Eisenecker, U. (2004). *Staged Configuration Using Feature Models*, en *Software Product Lines (SPLC 2004)*, LNCS 3154, pp. 266-283. Springer.
+
+**Fuente:** Czarnecki, K., Helsen, S. y Eisenecker, U. (2005). *Staged configuration through specialization and multilevel configuration of feature models.* Software Process: Improvement and Practice, 10(2), pp. 143-169.
+
+La regla de método que se sigue de esto: lo que el modelo no dibuja se declara como propiedad del trabajo, con la fuente del campo que lo trate cuando exista. Medirse contra el esquema como si fuera un criterio de conformidad confunde un marco conceptual con una norma.
 
 ## 12. Correspondencia con los documentos del marco
 
@@ -173,9 +193,11 @@ Un trabajo cuyo contexto no satisfaga alguna de estas asunciones debe declararla
 | Definición y elementos constitutivos | Clements y Northrop (2001) | MR-01, punto 2 |
 | Enfoque frente a mecanismo | Clements y Northrop (2001) | MR-01, punto 1 |
 | Clone-and-own | Dubinsky et al. (2013) | MR-01, punto 3 |
-| Modelo de cuatro cuadrantes | Apel et al. (2013) | MR-01, punto 4 |
+| Modelo de cuatro cuadrantes | Apel et al. (2013); Kästner et al. (2009) | MR-01, punto 4 |
+| Espacio del problema y espacio de la solución | Czarnecki y Eisenecker (2000) | MR-01, punto 4 |
 | Alcance de la línea | Clements (2002) | MR-01, punto 5 |
-| Límites del modelo clásico | Apel et al. (2013) | MR-01, punto 6 |
+| El modelo como marco conceptual, y qué deja fuera | Apel y Kästner (2009) | MR-01, punto 6 |
+| Configuración por etapas | Czarnecki, Helsen y Eisenecker (2004, 2005) | MR-01, punto 6 |
 | Arquitectura común de la línea | Clements y Northrop (2001) | MR-02, MR-03, MR-04 |
 | Core assets | Clements y Northrop (2001) | MR-04, MR-05 |
 | Feature model y binding time | Kang et al. (1990); Apel et al. (2013) | MR-01 |
@@ -187,7 +209,17 @@ Clements, P. y Northrop, L. (2001). *Software Product Lines: Practices and Patte
 
 Clements, P. (2002). *On the Importance of Product Line Scope*, en *Software Product-Family Engineering.* Springer.
 
+Czarnecki, K. y Eisenecker, U. (2000). *Generative Programming: Methods, Tools, and Applications.* Addison-Wesley.
+
+Czarnecki, K., Helsen, S. y Eisenecker, U. (2004). *Staged Configuration Using Feature Models*, en *Software Product Lines (SPLC 2004)*, LNCS 3154, pp. 266-283. Springer.
+
+Czarnecki, K., Helsen, S. y Eisenecker, U. (2005). *Staged configuration through specialization and multilevel configuration of feature models.* Software Process: Improvement and Practice, 10(2), pp. 143-169.
+
 Pohl, K., Böckle, G. y van der Linden, F. (2005). *Software Product Line Engineering: Foundations, Principles and Techniques.* Springer.
+
+Apel, S. y Kästner, C. (2009). *An Overview of Feature-Oriented Software Development.* Journal of Object Technology, 8(5), pp. 49-84.
+
+Kästner, C., Thüm, T., Saake, G., Feigenspan, J., Leich, T., Wielgorz, F. y Apel, S. (2009). *FeatureIDE: A Tool Framework for Feature-Oriented Software Development.* ICSE 2009, pp. 611-614. IEEE.
 
 Apel, S., Batory, D., Kästner, C. y Saake, G. (2013). *Feature-Oriented Software Product Lines: Concepts and Implementation.* Springer.
 
