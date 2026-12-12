@@ -1629,7 +1629,7 @@ El doc 1 §3 queda por ajustar: su fila «Selección» dice «un subconjunto de 
 
 **Verificación (2026-11-03).** `verify:generation` deriva `pocket-api` para la capacidad declarada `Savings Pocket`, comprueba que el registro trae los cuatro campos con el área derivada del grupo, y el producto pasa su propia verificación. Tres roturas: sin Business Domain, con un Business Domain fuera de los nueve, y con un nombre en minúsculas. Y la inversa también se rechaza: declarar un Business Domain para una capacidad del catálogo falla.
 
-**Traza.** RF-01, RF-02, RNF-02, ADR-083, ADR-138, MR-01 §3 §6, MR-02 §3, Doc 1 §3 §5, `3-fundamentacion.tex` §espacio de selección, revisión externa 2026-10-28 propuesta 3.3.
+**Traza.** RF-01, RF-02, RNF-02, ADR-083, ADR-138, MR-01 §3, MR-02 §3, Doc 1 §3 §5, `3-fundamentacion.tex` §espacio de selección, revisión externa 2026-10-28 propuesta 3.3.
 
 ---
 
@@ -2317,7 +2317,7 @@ canónica», estaba **Diferida** y nunca se aceptó: su propio motivo dice que �
 contiene pertenece al diseño del mecanismo de derivación». Esta decisión es ese diseño, y con ella
 ADR-017 pasa a **Revisada**. **MR-01 §4** dice que la superficie común «hace **viable**» una plantilla
 única, que habilita y no obliga; **MR-05** define validez y propiedad **por tipo de activo, sin
-cardinalidad**. Lo único que no se toca es el alcance de la familia, que MR-01 §6 declara estable: lo
+cardinalidad**. Lo único que no se toca es el alcance de la familia, que MR-01 §4 declara: lo
 que cambia es dejar de deducir «una sola plantilla» de él.
 
 **Decisión.** Una plantilla es un activo del catálogo del mismo rango que un módulo, y **se describe a
@@ -2360,7 +2360,7 @@ y `verify:generation` los tres productos de la fase. Once pruebas nuevas, dos pa
 identificadores y nueve para la elección de plantilla y el rechazo a adivinar.
 
 **Traza.** Alcance del anteproyecto, OE2, RF-01, RF-02, RF-05, RF-16, RF-17, RF-18, ADR-002, ADR-017,
-ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §4, MR-05 §1, MR-01 §6, el índice de la fase, Doc 3 §6 y §7.
+ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §4, MR-05 §1, el índice de la fase, Doc 3 §6 y §7.
 
 ---
 

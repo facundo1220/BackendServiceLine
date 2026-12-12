@@ -133,7 +133,7 @@ de su Bloque A.
 
 **Qué se revisó (2026-11-22, ADR-204).** La cláusula «consumen servicios corporativos y pueden publicar o consumir eventos» nombraba una práctica del contexto en lugar de una propiedad de forma. Pasa a declarar **las cinco clases del entorno de un producto** —transporte, persistencia, mensajería, servicios externos y observabilidad— y **el borde donde se resuelven**, que es lo que delimita y lo que hace posible que un activo de la línea se acople. La condición mínima de pertenencia, la unidad de derivación y la dirección de dependencia se conservan.
 
-**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, ADR-204, MR-01 §4, MR-01 §6.
+**Traza.** Alcance del proyecto, RF-01, RF-04, ADR-017, ADR-171, ADR-191, ADR-204, MR-01 §4.
 
 ---
 
@@ -395,9 +395,9 @@ Constituye **parche**: corregir comportamiento sin alterar el contrato.
 
 **Cómo se resolvió (2026-11-09, ADR-171).** El diferimiento se retomó en la fase destino, como la regla manda, y la decisión original **no se aceptó**: el catálogo admite más de una plantilla, y una plantilla es un activo del mismo rango que un módulo, que se describe a sí mismo en su propio manifiesto. La razón no es técnica sino de cumplimiento: el alcance del anteproyecto compromete el «desarrollo de un sistema de almacenamiento de plantillas», el objetivo específico 2 habla de «plantillas configurables» en plural, y RF-16 y RF-17 hablan del «catálogo de plantillas y módulos». Sostener un único activo base habría dejado esa parte del alcance sin construir.
 
-**Qué sobrevive de ella.** Los dos enunciados que la justificaban siguen vigentes y no se tocan. **ADR-002**, el alcance de la familia, queda intacto: MR-01 §6 lo declara estable por diseño, y lo que esta revisión cambia es dejar de **deducir** «una sola plantilla» de él. Y la variabilidad de un producto se sigue expresando con puntos de variación sobre su plantilla y con composición de módulos: lo que el almacén agrega es que puede haber más de una plantilla, no que la variabilidad se resuelva eligiendo entre ellas.
+**Qué sobrevive de ella.** Los dos enunciados que la justificaban siguen vigentes y no se tocan. **ADR-002**, el alcance de la familia que MR-01 §4 declara, queda intacto, y lo que esta revisión cambia es dejar de **deducir** «una sola plantilla» de él. Y la variabilidad de un producto se sigue expresando con puntos de variación sobre su plantilla y con composición de módulos: lo que el almacén agrega es que puede haber más de una plantilla, no que la variabilidad se resuelva eligiendo entre ellas.
 
-**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-16, RF-17, ADR-002, ADR-026, ADR-171, MR-01 §4, MR-01 §6.
+**Traza.** Alcance del proyecto, OE2, RF-01, RF-02, RF-16, RF-17, ADR-002, ADR-026, ADR-171, MR-01 §4.
 
 ---
 
@@ -838,7 +838,7 @@ MR-01 §4 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Lo primero que hay que decir, porque cambia la categoría.** **El anteproyecto no excluye serverless.** Sus tres exclusiones son el despliegue y la automatización DevOps, las funcionalidades específicas de negocio, y «lenguajes o ecosistemas distintos de Node.js» — y una Azure Function sobre el runtime de Node.js **es** Node.js. La exclusión es una restricción que el proyecto se puso y que el anteproyecto nunca pidió, igual que el «una sola plantilla» que **ADR-017** sostenía y que **ADR-171** revisó. Así que esto **no es una divergencia respecto del anteproyecto**: es el proyecto revisando su propio estrechamiento.
 
-**Por qué no es una Ruptura, que es la pregunta que el marco obliga a contestar.** MR-01 §6 declara estable por diseño el alcance de la familia, y una Ruptura «debe ser excepcional». La condición **mínima de pertenencia** que ADR-002 fija es «exponer al menos una API HTTP documentada bajo OpenAPI», y un producto de esta plantilla la cumple entera: sirve rutas HTTP con trigger HTTP, responde `GET /api/openapi.json` con su documento, es responsable de un único bounded context, está sobre Node.js y TypeScript, y puede consumir servicios corporativos. Lo que **no** tiene es *servidor propio*, que es la razón declarada de la exclusión y no la condición de pertenencia. La categoría es **Revisión** de una exclusión con criterio acotado, más un **Refinamiento** de MR-01 §4; el encuadre de MR-01, la unidad de derivación y la dirección de dependencia no se tocan.
+**Por qué no es una Ruptura, que es la pregunta que el marco obliga a contestar.** El alcance de la familia que MR-01 §4 declara se conserva entero. La condición **mínima de pertenencia** que ADR-002 fija es «exponer al menos una API HTTP documentada bajo OpenAPI», y un producto de esta plantilla la cumple entera: sirve rutas HTTP con trigger HTTP, responde `GET /api/openapi.json` con su documento, es responsable de un único bounded context, está sobre Node.js y TypeScript, y puede consumir servicios corporativos. Lo que **no** tiene es *servidor propio*, que es la razón declarada de la exclusión y no la condición de pertenencia. La categoría es **Revisión** de una exclusión con criterio acotado, más un **Refinamiento** de MR-01 §4; el encuadre de MR-01, la unidad de derivación y la dirección de dependencia no se tocan.
 
 **Y hay una razón más, que conviene no esconder.** La justificación de ADR-002 decía que la condición mínima «hace viable sostener **una plantilla base única**». Esa deducción ya cayó con ADR-171. Una exclusión cuya justificación se apoyaba en parte sobre una premisa revisada es, por lo menos, revisable.
 
@@ -856,7 +856,7 @@ MR-01 §4 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Qué hay que ajustar fuera del código.** La frase de la Fase 1 doc 06 y la de MR-01 §4, las dos con nota fechada. Y el **capítulo 3 de la tesis**, que narra el marco y transcribe el alcance de la familia: queda en **P-42**.
 
-**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, ADR-002, ADR-008, ADR-017, ADR-171, ADR-176, ADR-179, ADR-180, ADR-194, MR-01 §4 y §5, MR-01 §6, Fase 1 doc 06, el índice de la Fase 2 y su doc 7.
+**Traza.** Alcance del anteproyecto, objetivo específico 2, RF-01, RF-02, RF-04, ADR-002, ADR-008, ADR-017, ADR-171, ADR-176, ADR-179, ADR-180, ADR-194, MR-01 §4 y §5, Fase 1 doc 06, el índice de la Fase 2 y su doc 7.
 
 ---
 
@@ -1031,7 +1031,7 @@ El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el
 
 **Verificación (2026-12-11).** Las cinco herramientas del expediente en verde con código 0, con las referencias de sección resueltas y la numeración de MR-01 intacta.
 
-**Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §3, §4, §5 y §6, MR-00 Teoría LPS §5 y §11.
+**Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §3, §4 y §5, MR-00 Teoría LPS §5 y §11.
 
 ---
 
@@ -1093,6 +1093,6 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 | MR-04 | Puertos y contratos de integración | Cerrado |
 | MR-05 | Gobierno de los core assets | Cerrado |
 
-El mecanismo de evolución que pide ADR-027 está en MR-01 §6. El walkthrough de los veintidós
+El walkthrough de los veintiséis
 requerimientos y la matriz de cada decisión hacia su origen, que pide ADR-018, se hacen al cerrar el
 proyecto en su documento de trazabilidad, porque la cobertura solo es medible contra lo construido.
