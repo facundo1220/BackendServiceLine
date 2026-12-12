@@ -220,7 +220,7 @@ cambió de nombre desde la última vez que un participante la vio.
 le cuenta al participante antes de empezar— cambian el resultado. Decidirlas después de medir sería elegir la
 lectura que convenga.
 
-**La consecuencia que hay que aceptar.** La forma `azure-functions@2` **no queda medida** por esta evaluación,
+**La consecuencia que hay que aceptar.** La forma `azure-functions@4` **no queda medida** por esta evaluación,
 y eso incluye su propio arranque, que ninguna puerta del repositorio comprueba porque exige las Azure Functions
 Core Tools. Queda declarado como límite del informe y como trabajo futuro.
 

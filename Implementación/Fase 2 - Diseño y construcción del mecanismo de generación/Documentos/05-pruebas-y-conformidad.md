@@ -195,5 +195,5 @@ La prueba negativa de la regla de dependencia no necesita esta comprobación: fa
 | La prueba del interceptor en un producto mínimo | Viaja con las pruebas de ejemplo, que todo producto de la línea lleva, y el comportamiento se verifica además en ejecución (§8) |
 | El adaptador del registro en el circuito | El verificador resuelve el activo por ruta local, que es lo que permite verificar sin red. El camino del registro se verifica con el circuito del feed |
 | La comprobación 3 sobre un producto de una sola consulta | Las pruebas de ejemplo viajan con todo producto, de modo que la comprobación siempre corre sobre algo escrito. Lo que varía con las operaciones elegidas es cuántos casos hay: un producto de una sola consulta lleva la prueba de su agregado y la de humo de su ruta |
-| El espacio de selección con cinco entradas | No afecta al mecanismo: la variabilidad se resuelve igual con cinco entradas que con veinte |
+| El espacio de selección con doce entradas | No afecta al mecanismo: la variabilidad se resuelve igual con doce entradas que con cuarenta y seis |
 | La bandera experimental en las pruebas del producto | El producto invoca su ejecutor de pruebas con una bandera experimental para poder cargar un paquete ESM. Se retira cuando el ejecutor deje de exigirla |

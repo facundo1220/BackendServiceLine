@@ -190,7 +190,7 @@ El registro del producto reserva su arreglo de módulos desde la Fase 2, con el 
       "wiring": {
         "edits": [{ "path": "src/app.module.ts", "marker": "bsl:module-imports", "region": "bsl:module:persistence:module-imports" }],
         "regions": [{ "path": "src/app.module.ts", "region": "bsl:repository-binding" }],
-        "files": [{ "path": "src/capabilities/party-reference/infrastructure/persistence/sql-party-reference.repository.ts", "digest": "sha256:4f1c0d8b…" }],
+        "files": [{ "path": "src/contexts/party-reference/infrastructure/persistence/sql-party-reference.repository.ts", "digest": "sha256:4f1c0d8b…" }],
         "configuration": ["DATABASE_FILE"]
       }
     }
