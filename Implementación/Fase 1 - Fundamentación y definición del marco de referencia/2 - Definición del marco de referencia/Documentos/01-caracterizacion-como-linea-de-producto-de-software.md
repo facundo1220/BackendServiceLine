@@ -1,7 +1,5 @@
 # Caracterización como Línea de Producto de Software
 
-Encuadra la solución como una línea de producto de software y declara sus cuatro elementos constitutivos: el alcance de la familia, su arquitectura común, el conjunto de activos y el procedimiento de derivación. Los requerimientos que ninguna solución existente satisface no se cumplen eligiendo otra herramienta sino definiendo el enfoque que gobierna su uso.
-
 ## 1. Enfoque adoptado
 
 Se opta por una línea de producto de software: un enfoque de ingeniería que declara un alcance, una arquitectura común, un conjunto de activos y un procedimiento de derivación.
