@@ -4,36 +4,33 @@
 
 La solución es una herramienta de línea de comandos que genera proyectos backend a partir de plantillas y permite incorporar y actualizar módulos reutilizables a lo largo del ciclo de vida de esos proyectos.
 
-**Naturaleza de la solución**
+Su naturaleza:
 
-Se implementa como CLI únicamente, sin componentes de servidor. El catálogo de plantillas y módulos se resuelve de forma declarativa mediante un manifiesto versionado, y la distribución se apoya en el registro de paquetes existente en la organización.
+- **Es una CLI**, y toda su operación corre en la máquina de quien la ejecuta.
+- **El catálogo de plantillas y módulos se resuelve de forma declarativa**, con un manifiesto versionado, y la distribución se apoya en el registro de paquetes existente en la organización.
+- **La razón está medida.** Las soluciones que ofrecen catálogo gobernado exigen desplegar y operar una plataforma, costo desproporcionado para el contexto, y T-14 fija el umbral de uso en un comando.
 
-Esta decisión responde a lo que el estudio comparativo encontró sin resolver —las soluciones que ofrecen catálogo gobernado exigen desplegar y operar una plataforma, costo desproporcionado para el contexto— y al tema T-14, que fija el umbral de uso en un comando.
+Lo que la herramienta resuelve:
 
-**Dentro del alcance**
+- **Generación de proyectos backend** sobre Node.js y TypeScript, con NestJS como framework de referencia.
+- **Incorporación de módulos transversales** a proyectos nuevos y a proyectos ya en curso.
+- **Propagación de cambios de un módulo** hacia los proyectos que lo consumen.
+- **Documentación de API** generada bajo el estándar OpenAPI.
+- **Catálogo declarativo** de plantillas y módulos, con su versión y su distribución sobre el registro de paquetes de la organización.
+- **Configuración externalizada** en los proyectos generados.
 
-- Generación de proyectos backend sobre Node.js y TypeScript, con NestJS como framework de referencia.
-- Incorporación de módulos transversales a proyectos nuevos y a proyectos ya en curso.
-- Propagación de cambios de un módulo hacia los proyectos que lo consumen.
-- Generación automática de documentación de API bajo el estándar OpenAPI.
-- Catálogo declarativo de plantillas y módulos, con versión y distribución sobre el registro de paquetes de la organización.
-- Configuración externalizada en los proyectos generados.
+Dónde termina su alcance:
 
-**Fuera del alcance**
+- **El despliegue, la infraestructura y la entrega continua** los gobierna la organización.
+- **La familia la integra todo producto que expone una API HTTP documentada bajo OpenAPI.** Un producto cuyo host invoca una función por ruta cumple esa condición y pertenece a ella.
+- **La lógica de negocio** la escribe el equipo sobre el proyecto generado.
+- **El ecosistema es Node.js y TypeScript.**
+- **La distribución va sobre el registro de paquetes de la organización**, de modo que la línea publica paquetes y nada más.
 
-- Despliegue, infraestructura y automatización de entrega continua.
-- Aplicaciones serverless. La herramienta se orienta a servicios backend con servidor propio. **Revisado el 2026-11-09:** lo que queda fuera son las aplicaciones **sin API HTTP expuesta**. Un producto cuyo host invoca una función por ruta pertenece a la familia, porque cumple la condición mínima de pertenencia; lo que no tiene es servidor propio, que era la razón de esta exclusión y no la condición. El anteproyecto no excluye serverless, así que esto corrige un estrechamiento del propio proyecto.
-- Implementación de funcionalidades específicas de negocio.
-- Lenguajes o ecosistemas distintos de Node.js y TypeScript.
-- Componentes de servidor propios, incluido cualquier portal o servicio de catálogo alojado.
+Dos condiciones de diseño que la fase conserva:
 
-**Consideración sobre otros frameworks**
-
-El diseño no debe atarse a NestJS. Aunque es el framework del contexto de aplicación y el que se soportará en esta fase, la herramienta debe admitir la incorporación posterior de otros frameworks backend no serverless. Es una condición de diseño, no una capacidad a implementar en esta fase.
-
-**Consideración sobre la inteligencia artificial**
-
-El análisis registró la inteligencia artificial como tema emergente, con la conclusión de reservar el determinismo para la generación de estructura y la asistencia para el contenido. No se especifica como requerimiento de la herramienta. Su eventual aplicación pertenece al proceso de construcción de la solución y no al comportamiento especificado.
+- **Otros frameworks.** El diseño admite incorporar después otros frameworks backend. NestJS es el del contexto de aplicación y el que esta fase soporta, y abrir esa puerta es condición de diseño antes que capacidad a implementar acá.
+- **Inteligencia artificial.** El determinismo queda para la generación de estructura y la asistencia para el contenido. Su aplicación pertenece al proceso de construcción de la solución, así que el comportamiento especificado se sostiene sin ella.
 
 ## 2. Criterios de priorización
 
@@ -45,8 +42,6 @@ Se adopta la escala MoSCoW.
 | S - Should have | Importante | Responde a una necesidad documentada, pero la solución sigue siendo válida sin él en esta fase |
 | C - Could have | Deseable | Aporta valor comprobado y puede quedar fuera si el alcance lo exige |
 | W - Won't have | Excluido de esta fase | Reconocido como valioso, pero explícitamente diferido |
-
-**Ocho requerimientos que ninguna solución existente satisface.** RF-06 y RF-07 recogen la incorporación de un módulo a un proyecto en curso; RF-10, RF-11 y RF-13 la propagación del cambio de un módulo sin destruir lo que el equipo modificó; y RF-14, RF-16 y RNF-01 el catálogo con propiedad y reglas de incorporación sin que eso encarezca el uso diario. El estudio comparativo los evaluó contra las ocho herramientas y ninguna los cubre. Son los que justifican construir en lugar de adoptar, y por eso ninguno puede bajar de prioridad sin cambiar la razón de ser del trabajo.
 
 ## 3. Requerimientos funcionales
 
