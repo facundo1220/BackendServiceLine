@@ -1,7 +1,5 @@
 # Protocolo de entrevistas y guiones por rol
 
-Fija el método de las entrevistas y los seis guiones por rol. El método es una entrevista semiestructurada de diseño mixto: conversación abierta y, al cierre, un conjunto reducido de ítems cerrados que producen datos agregables. Esos ítems son los que la Fase 4 vuelve a preguntar para tener un antes y un después con la misma escala.
-
 ## 1. Tipo de entrevista
 
 Entrevista semiestructurada con diseño mixto. Cada entrevista tiene dos partes:
@@ -12,7 +10,7 @@ Entrevista semiestructurada con diseño mixto. Cada entrevista tiene dos partes:
 ## 2. Población
 
 - **Desarrolladores internos:** 2
-- **Desarrolladores externos:** 3
+- **Desarrolladores externos:** 2
 - **Tester:** 1
 - **Líder Técnico:** 1
 - **Líderes de Producto:** 1
@@ -20,37 +18,24 @@ Entrevista semiestructurada con diseño mixto. Cada entrevista tiene dos partes:
 
 ## 3. Cobertura
 
-Se relaciona cada guión con la información que debe cerrar. Garantiza que ningún vacío quede sin fuente y que ninguna pregunta exista sin propósito.
+Cada guion se relaciona con la información que busca validar, de modo que toda información tiene fuente y toda pregunta tiene propósito.
 
-| Información a cerrar | Guion responsable |
+| Información a validar | Guion responsable |
 | :---- | :---- |
-| Desagregación del proceso de arranque por actividad y tiempos | Desarrolladores internos, externos |
-| Puntos de dolor del arranque | Desarrolladores internos, externos |
-| Proceso e incidencia de integración de módulos a lo largo del ciclo de vida | Desarrolladores internos, externos |
-| Costo de propagación cuando un módulo o servicio cambia | Desarrolladores internos, Líder Técnico |
-| Criterio sobre qué debería y qué no debería estandarizarse | Desarrolladores internos, Líder Técnico |
-| Consistencia externa de APIs e interfaces | Tester |
-| Heterogeneidad entre productos desde la perspectiva de cliente | Tester |
-| Visión consolidada de la divergencia entre proyectos | Líder Técnico |
-| Consideraciones para el modelo de gobernanza del catálogo | Líder Técnico |
-| Impacto del tiempo de arranque e integración sobre la planeación | Líderes de Producto |
-| Condiciones de diseño de un módulo de integración y organización de dominios | Arquitectura |
-| Contraste sobre qué problemas son generales de la industria | Desarrolladores externos |
+| El arranque paso a paso, con el tiempo de cada actividad | Desarrolladores internos, externos |
+| Los puntos de dolor del arranque | Desarrolladores internos, externos |
+| Cómo se integra un módulo, y cada cuánto, a lo largo del ciclo de vida | Desarrolladores internos, externos |
+| El costo de propagar un cambio de un módulo o de un servicio | Desarrolladores internos, Líder Técnico |
+| El criterio sobre qué estandarizar | Desarrolladores internos, Líder Técnico |
+| Qué tan parejas son las APIs y las interfaces entre productos | Tester |
+| Las diferencias entre productos, vistas desde un cliente | Tester |
+| La divergencia entre proyectos, vista en conjunto | Líder Técnico |
+| Qué tener en cuenta para gobernar el catálogo | Líder Técnico |
+| El peso del arranque y de la integración sobre la planeación | Líderes de Producto |
+| Qué condiciona el diseño de un módulo de integración y la organización de dominios | Arquitectura |
+| Qué problemas son generales de la industria | Desarrolladores externos |
 
-**Parte 2 - Guiones por rol**
-
-**Introduccion**
-
-Este proyecto es un trabajo de grado de maestría que busca desarrollar una herramienta para agilizar el desarrollo de proyectos backend. La idea es atender dos momentos: el arranque de un proyecto nuevo, que hoy suele consumir bastante tiempo en configuración antes de escribir la primera línea de negocio, y la integración de funcionalidades comunes que se repiten entre proyectos (como autenticación, notificaciones o el consumo de servicios compartidos) que hoy se suelen resolver copiando de un proyecto a otro.
-
-Lo que investigo en esta etapa es cómo se hace ese trabajo hoy, qué cuesta, qué duele y qué condiciones debería cumplir una solución para que realmente ayude y no se quede sin usar. No vengo con la herramienta hecha a que la valides: vengo a entender el problema desde tu experiencia y tu rol.
-
-Por eso me interesa tu punto de vista concreto: lo que ves, lo que vives y lo que esperarías. No hay respuestas correctas ni incorrectas.
-
-## 4. Guiones por rol
-
-Seis guiones, con las preguntas abiertas y los ítems cerrados que cada uno cierra. La tabla de
-cobertura de la §3 dice qué información cierra cada uno.
+## 4. Entrevistas por rol
 
 ### 4.1 Desarrolladores internos
 
@@ -66,7 +51,6 @@ cobertura de la §3 dice qué información cierra cada uno.
 - ¿Qué se configura manualmente cada vez que se arranca un proyecto?
 - ¿Qué suele descubrirse tarde, ya avanzado el proyecto, que hubiera convenido resolver al inicio?
 - ¿Cuántas personas intervienen en el arranque y qué pasa con el resto del equipo mientras tanto?
-- ¿Pregunta sobre adaptación de BIAN o estandares?
 
 **Flujo de integración de módulos**
 
@@ -98,21 +82,19 @@ cobertura de la §3 dice qué información cierra cada uno.
 **Arranque**
 
 - En tu experiencia, ¿cómo suele iniciarse un proyecto backend nuevo en los equipos donde has trabajado?
+- ¿Ese proceso de configuración suele hacerse copiando y pegando la estructura base de proyectos similares?
 - ¿Cuánto tiempo suele tomar dejar un proyecto listo para escribir lógica de negocio, y qué lo consume?
-- ¿Qué se configura una y otra vez en cada proyecto nuevo?
 - ¿Has visto formas de reducir ese costo de arranque? ¿Cuáles funcionaron y cuáles no?
 
 **Reutilización de funcionalidades**
 
-- ¿Cómo se reutilizan las funcionalidades comunes (autenticación, logging, integraciones) entre proyectos en tu experiencia?
-- ¿Qué problemas has visto cuando esas funcionalidades compartidas cambian?
-- ¿Has trabajado con librerías internas, plantillas o generadores para esto? ¿Qué tal resultó?
-
+- ¿Has trabajado con librerías internas, plantillas o generadores para esto? ¿Qué tal resultó? ¿Has visto otros tipos de herramientas o generadores que se estén utilizando hoy?
 
 **Criterio**
 
 - ¿Qué de un proyecto backend crees que vale la pena estandarizar y qué no?
 - Desde tu experiencia, ¿qué debería tener una herramienta que genere proyectos e integre módulos reutilizables para que realmente se use y no se abandone?
+- ¿Qué podría implementar o tener en cuenta la herramienta para que su curva de aprendizaje y su adopción sean permanentes?
 
 **Parte B - Preguntas cerradas**
 
@@ -150,20 +132,21 @@ cobertura de la §3 dice qué información cierra cada uno.
 - ¿Qué se configura manualmente cada vez que se arranca un proyecto?
 - ¿Qué suele descubrirse tarde, ya avanzado el proyecto, que hubiera convenido resolver al inicio?
 - ¿Cuántas personas intervienen en el arranque y qué pasa con el resto del equipo mientras tanto?
-- ¿A qué atribuyes esas diferencias?
-- ¿Qué consecuencias tienen esas diferencias en el día a día del equipo?
+- ¿El arranque técnico ha afectado la planeación o las fechas del proyecto?
 - ¿Qué del arranque de proyectos y de la reutilización de funcionalidades consideras que debería estandarizarse?
-- ¿Qué riesgos ves en estandarizar? ¿Qué debería quedar a criterio de cada equipo?
+- ¿Qué riesgos ves en estandarizar?
+- ¿Qué haría que un esfuerzo de estandarización perdurara en lugar de quedar desactualizado?
 - Si existiera un catálogo compartido de plantillas y módulos, ¿quién debería mantenerlo y bajo qué reglas debería incorporarse o cambiarse algo?
-- ¿Qué haría que un esfuerzo de estandarización perdurará en lugar de quedar desactualizado?
 - Desde tu rol, ¿qué esperarías de una herramienta que apoye estos dos flujos?
 
 **Parte B - Preguntas cerradas**
 
-- Grado de divergencia estructural entre los productos. 1-5
-- Impacto de esa divergencia sobre el trabajo del equipo. 1-5
-- Conveniencia de estandarizar el arranque. 1-5
-- Conveniencia de estandarizar la reutilización de módulos. 1-5
+- Dificultad percibida del arranque de un proyecto hoy. 1-5
+- Tiempo aproximado de un arranque hasta que el proyecto corre. horas / días
+- Frecuencia con que se reutiliza código por copia entre proyectos. 1-5
+- Costo percibido de propagar un cambio de una funcionalidad compartida. 1-5
+- Grado de divergencia que percibes entre los proyectos del equipo. 1-5
+- Utilidad esperada de una herramienta que automatice arranque e integración. 1-5
 - Importancia de un rol que mantenga el catálogo para que perdure. 1-5
 
 ### 4.5 Líderes de Producto
@@ -178,6 +161,8 @@ cobertura de la §3 dice qué información cierra cada uno.
 - Si sumas el tiempo que el equipo dedicó a montar bases y reintegrar cosas comunes, ¿qué funcionalidad de negocio se queda sin hacer por eso?
 - ¿Has tenido que ajustar un compromiso o una fecha por costos de arranque o de integración que no eran de negocio? Cuéntame.
 - Desde tu rol, ¿qué esperarías de una herramienta que quitara ese costo, y qué te haría desconfiar de que funcione?
+- ¿Qué funcionalidades suelen repetirse a lo largo de los proyectos del equipo?
+- ¿Qué riesgos ves en estandarizar o en hacer un proceso más rígido?
 
 **Parte B - Preguntas cerradas**
 
@@ -206,15 +191,15 @@ Las preguntas van dirigidas a la función de arquitectura, que responde desde su
 
 - Cuando una herramienta genera muchos proyectos desde una misma base, una buena decisión se propaga sola, pero un error también. Desde tu función, ¿cuál es el error más peligroso que podría quedar embebido y replicado, y por qué sería difícil de revertir una vez propagado?
 - ¿Qué debería quedar fijo e impuesto en esa base común, y qué debería quedar configurable por cada equipo? ¿Dónde pondrías la línea desde tu área?
-- ¿Qué del arranque de proyectos y de la reutilización de funcionalidades consideras que debería estandarizarse?
 - ¿Qué riesgos ves en estandarizar? ¿Qué debería quedar a criterio de cada equipo?
 
 **Sobre expectativa y confianza**
 
 - ¿Qué tendría que cumplir una herramienta así para que confiaras en un proyecto generado por ella tanto o más que en uno construido a mano, desde el criterio de tu función?
 - Desde tu rol, ¿qué esperarías que una herramienta de este tipo hiciera bien, y qué te preocupa que hiciera mal?
+- ¿Qué área o persona debería mantener la herramienta o el estándar una vez entregada?
 
-**Parte B - Bloque específico del rol**
+**Parte B - Preguntas cerradas**
 
 - Importancia de que una herramienta así respete los principios de tu función. 1–5
 - Riesgo de propagar un error de tu área al embeberlo en plantillas replicables. 1–5
