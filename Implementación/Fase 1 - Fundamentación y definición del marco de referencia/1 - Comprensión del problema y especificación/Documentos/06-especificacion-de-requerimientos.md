@@ -8,7 +8,6 @@ Su naturaleza:
 
 - **Es una CLI**, y toda su operación corre en la máquina de quien la ejecuta.
 - **El catálogo de plantillas y módulos se resuelve de forma declarativa**, con un manifiesto versionado, y la distribución se apoya en el registro de paquetes existente en la organización.
-- **La razón está medida.** Las soluciones que ofrecen catálogo gobernado exigen desplegar y operar una plataforma, costo desproporcionado para el contexto, y T-14 fija el umbral de uso en un comando.
 
 Lo que la herramienta resuelve:
 
@@ -19,75 +18,68 @@ Lo que la herramienta resuelve:
 - **Catálogo declarativo** de plantillas y módulos, con su versión y su distribución sobre el registro de paquetes de la organización.
 - **Configuración externalizada** en los proyectos generados.
 
-Dónde termina su alcance:
-
-- **El despliegue, la infraestructura y la entrega continua** los gobierna la organización.
-- **La familia la integra todo producto que expone una API HTTP documentada bajo OpenAPI.** Un producto cuyo host invoca una función por ruta cumple esa condición y pertenece a ella.
-- **La lógica de negocio** la escribe el equipo sobre el proyecto generado.
-- **El ecosistema es Node.js y TypeScript.**
-- **La distribución va sobre el registro de paquetes de la organización**, de modo que la línea publica paquetes y nada más.
-
-Dos condiciones de diseño que la fase conserva:
-
-- **Otros frameworks.** El diseño admite incorporar después otros frameworks backend. NestJS es el del contexto de aplicación y el que esta fase soporta, y abrir esa puerta es condición de diseño antes que capacidad a implementar acá.
-- **Inteligencia artificial.** El determinismo queda para la generación de estructura y la asistencia para el contenido. Su aplicación pertenece al proceso de construcción de la solución, así que el comportamiento especificado se sostiene sin ella.
-
 ## 2. Criterios de priorización
 
 Se adopta la escala MoSCoW.
 
-| Nivel | Significado | Criterio de asignación |
-| :---- | :---- | :---- |
-| M - Must have | Imprescindible | Recoge algo que ninguna solución existente resuelve, o sin él la solución no resuelve el problema levantado |
-| S - Should have | Importante | Responde a una necesidad documentada, pero la solución sigue siendo válida sin él en esta fase |
-| C - Could have | Deseable | Aporta valor comprobado y puede quedar fuera si el alcance lo exige |
-| W - Won't have | Excluido de esta fase | Reconocido como valioso, pero explícitamente diferido |
+| Nivel | Significado |
+| :---- | :---- |
+| M - Must have | Imprescindible |
+| S - Should have | Importante |
+| C - Could have | Deseable |
+| W - Won't have | Diferido a una fase posterior |
 
 ## 3. Requerimientos funcionales
 
+La columna Origen nombra la fuente de cada requerimiento, y la fecha es la de la entrevista que aporta su evidencia. La fuente habitual es el tema del análisis cualitativo; dos requerimientos nacen de otra y la declaran: el alcance del anteproyecto, que no lleva fecha de entrevista, y la función de arquitectura, que fija los lineamientos a los que el desarrollo se subordina. La columna Estado registra lo medido contra el código el 12 de diciembre de 2026.
+
 **Generación de proyectos**
 
-| ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
-| :---- | :---- | :---- | :---- | :---- |
-| RF-01 | La herramienta debe generar un proyecto backend ejecutable a partir de una plantilla | M | T-01, T-02 | El proyecto generado arranca sin errores inmediatamente después de la generación, sin edición previa de archivos |
-| RF-02 | La herramienta debe parametrizar la generación mediante valores proporcionados por el usuario, aplicables al contenido, los nombres de archivo y la estructura | M | T-01, T-02, T-11 | Dos ejecuciones con parámetros distintos producen proyectos con nombres, rutas y contenido acordes a lo indicado |
-| RF-03 | El proyecto generado debe incorporar de origen la estructura modular, las convenciones del marco de referencia y el entorno de análisis de código y de ejecución de pruebas ya configurado | M | T-07, T-08 | El proyecto generado permite ejecutar el análisis de código y el comando de pruebas sin configuración previa. No incluye pruebas escritas, que corresponden a la lógica de negocio |
-| RF-04 | El proyecto generado debe producir su documentación de API bajo el estándar OpenAPI de forma automática | S | T-07, T-08 | La documentación queda disponible sin configuración adicional y refleja los endpoints del proyecto generado |
-| RF-05 | La herramienta debe producir el mismo resultado ante la misma entrada, de forma determinista | M | T-06 | Dos ejecuciones con parámetros idénticos, por usuarios distintos, producen estructuras equivalentes |
+| ID | Título | Requerimiento | Prioridad | Origen | Fecha | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| RF-01 | Proyecto ejecutable | La herramienta debe generar un proyecto backend ejecutable a partir de una plantilla | M | T-01, T-02 | 2026-08-05 | Cumplido |
+| RF-02 | Generación parametrizada | La herramienta debe parametrizar la generación mediante valores proporcionados por el usuario, aplicables al contenido, los nombres de archivo y la estructura | M | T-01, T-02, T-11 | 2026-08-05 | Cumplido |
+| RF-03 | Estructura y entorno de origen | El proyecto generado debe incorporar de origen la estructura modular, las convenciones del marco de referencia y el entorno de análisis de código y de ejecución de pruebas ya configurado | M | T-07, T-08 | 2026-08-05 | Cumplido |
+| RF-04 | Documentación de API | El proyecto generado debe producir su documentación de API bajo el estándar OpenAPI de forma automática | S | T-07, T-08 | 2026-08-05 | Cumplido |
+| RF-05 | Determinismo | La herramienta debe producir el mismo resultado ante la misma entrada, de forma determinista | M | T-06 | 2026-08-06 | Cumplido |
+| RF-06 | Registro y traza | El proyecto generado debe registrar sus eventos de ejecución y la traza de cada request | M | T-08, T-09 | 2026-08-05 | Cumplido |
+| RF-07 | Comprobación de la estructura | El proyecto generado debe traer la comprobación de la estructura y las convenciones del marco | S | T-06, T-10 | 2026-08-05 | Cumplido |
 
 **Composición de módulos**
 
-| ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
-| :---- | :---- | :---- | :---- | :---- |
-| RF-06 | La herramienta debe incorporar un módulo transversal a un proyecto ya existente, sin que el usuario edite manualmente archivos del proyecto | M | T-04, T-09 | Ejecutado el comando sobre un proyecto en curso, el módulo queda integrado y el proyecto sigue ejecutándose |
-| RF-07 | La incorporación de un módulo debe modificar los archivos del proyecto que deban referenciarlo, sin sobrescribir código propio del desarrollador | M | T-04, T-09 | Tras incorporar un módulo, el código previo del proyecto permanece intacto y las referencias necesarias quedan registradas |
-| RF-08 | La herramienta debe permitir consultar qué módulos están disponibles y cuáles están incorporados en un proyecto | S | T-04, T-09, T-15 | El comando de consulta lista los módulos del catálogo y los presentes en el proyecto con su versión |
-| RF-09 | El catálogo debe disponer de al menos un módulo transversal construido conforme al marco de referencia, que permita validar la composición y la actualización | S | T-04, T-09 | Existe un módulo funcional en el catálogo, incorporable y actualizable sobre un proyecto real. Las demás capacidades identificadas en el análisis quedan como catálogo a construir posteriormente |
+| ID | Título | Requerimiento | Prioridad | Origen | Fecha | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| RF-08 | Incorporación de un módulo | La herramienta debe incorporar un módulo transversal a un proyecto ya existente, sin que el usuario edite manualmente archivos del proyecto | M | T-04, T-09 | 2026-08-05 | Cumplido |
+| RF-09 | Cableado sin sobrescribir | La incorporación de un módulo debe modificar los archivos del proyecto que deban referenciarlo, conservando el código propio del desarrollador | M | T-04, T-09 | 2026-08-05 | Cumplido |
+| RF-10 | Consulta de módulos | La herramienta debe permitir consultar qué módulos están disponibles y cuáles están incorporados en un proyecto | S | T-04, T-09, T-15 | 2026-08-05 | Cumplido |
+| RF-11 | Módulo en el catálogo | El catálogo debe disponer de al menos un módulo transversal construido conforme al marco de referencia, que permita validar la composición y la actualización | S | T-04, T-09 | 2026-08-05 | Cumplido |
 
 **Actualización y propagación**
 
-| ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
-| :---- | :---- | :---- | :---- | :---- |
-| RF-10 | El proyecto debe registrar qué módulos tiene incorporados y en qué versión | M | T-05, T-06 | Existe en el proyecto un registro consultable con el módulo y su versión |
-| RF-11 | La herramienta debe actualizar un módulo incorporado a una versión posterior, sin intervención manual sobre el proyecto | M | T-05, T-06 | Publicada una versión nueva de un módulo, el comando de actualización la aplica y el proyecto sigue ejecutándose |
-| RF-12 | La herramienta debe informar si un proyecto tiene módulos desactualizados respecto del catálogo | M | T-06 | El comando de verificación identifica los módulos con versión inferior a la vigente |
-| RF-13 | La actualización de un módulo debe preservar el código propio del proyecto que lo consume | M |  T-10 | Modificado el código del proyecto que usa un módulo y actualizado este módulo, las modificaciones del desarrollador permanecen intactas. El tratamiento de las modificaciones sobre el módulo mismo depende de si el marco lo define como inmutable o editable |
+| ID | Título | Requerimiento | Prioridad | Origen | Fecha | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| RF-12 | Registro de lo incorporado | El proyecto debe registrar qué módulos tiene incorporados y en qué versión | M | T-05, T-06 | 2026-08-05 | Cumplido |
+| RF-13 | Actualización de un módulo | La herramienta debe actualizar un módulo incorporado a una versión posterior, sin intervención manual sobre el proyecto | M | T-05, T-06 | 2026-08-05 | Cumplido |
+| RF-14 | Aviso de desactualización | La herramienta debe informar si un proyecto tiene módulos desactualizados respecto del catálogo | M | T-06 | 2026-08-06 | Cumplido |
+| RF-15 | Preservación del código propio | La actualización de un módulo debe preservar el código propio del proyecto que lo consume | M | T-10 | 2026-08-05 | Cumplido |
 
 **Catálogo y distribución**
 
-| ID | Requerimiento | Prioridad | Origen | Criterio de aceptación |
-| :---- | :---- | :---- | :---- | :---- |
-| RF-14 | El catálogo de plantillas y módulos debe definirse de forma declarativa y versionada, sin requerir componentes de servidor | M | T-14, T-15 | El catálogo se declara en un artefacto versionado y la herramienta opera sin infraestructura adicional |
-| RF-15 | Los módulos y plantillas deben distribuirse mediante el registro de paquetes existente en la organización | M | T-12 | La herramienta obtiene módulos y plantillas del registro sin canal propio de distribución |
-| RF-16 | El catálogo debe registrar la propiedad de cada módulo y las condiciones para incorporar uno nuevo | S | T-15 | Cada entrada del catálogo declara su responsable, y existe un procedimiento documentado de incorporación |
+| ID | Título | Requerimiento | Prioridad | Origen | Fecha | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| RF-16 | Catálogo declarativo | El catálogo de plantillas y módulos debe definirse de forma declarativa y versionada, sin requerir componentes de servidor | M | T-14, T-15 | 2026-08-05 | Cumplido |
+| RF-17 | Distribución por el registro | Los módulos y plantillas deben distribuirse mediante el registro de paquetes existente en la organización | M | T-12 | 2026-08-12 | Cumplido |
+| RF-18 | Propiedad y reglas del catálogo | El catálogo debe registrar la propiedad de cada módulo y las condiciones para incorporar uno nuevo | S | T-15 | 2026-08-05 | Cumplido |
+| RF-19 | Varias plantillas | El catálogo debe admitir más de una plantilla, publicadas y mantenidas por equipos distintos | M | Alcance del anteproyecto | — | Cumplido |
 
 ## 4. Requerimientos no funcionales
 
-| ID | Requerimiento | Atributo | Prioridad | Origen | Criterio de aceptación |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| RNF-01 | Las operaciones de la herramienta deben ejecutarse con un comando cada una | Usabilidad | M | T-14 | Cada operación de la herramienta se completa con la ejecución de un único comando |
-| RNF-02 | El código generado debe ser modificable sin que ello impida seguir usando la herramienta sobre el proyecto | Adaptabilidad | M | T-10 | Modificado el proyecto generado, los comandos de incorporación y actualización siguen operando |
-| RNF-03 | Lo generado debe poder someterse a análisis estático de código, incluidos aspectos de seguridad | Verificabilidad | S | T-13 | El proyecto generado se analiza con las herramientas de la organización sin adaptación previa |
-| RNF-04 | La herramienta debe poder someterse a auditoría de dependencias y vulnerabilidades, con resultado consultable | Verificabilidad | S | T-13 | La auditoría se ejecuta sobre la herramienta y su resultado puede presentarse a las áreas técnicas y de riesgo |
-| RNF-05 | El proyecto generado no debe contener valores fijos susceptibles de cambio, en particular direcciones de servicios y parámetros de negocio | Configurabilidad | M | T-11 | La revisión del proyecto generado confirma que endpoints y parámetros residen fuera del código |
-| RNF-06 | La herramienta y sus módulos deben evolucionar por versiones, admitiendo la convivencia de versiones distintas entre proyectos | Evolución | M | T-12 | Dos proyectos operan simultáneamente con versiones distintas de un mismo módulo |
+| ID | Título | Requerimiento | Atributo | Prioridad | Origen | Fecha | Estado |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| RNF-01 | Un comando por operación | Las operaciones de la herramienta deben ejecutarse con un comando cada una | Usabilidad | M | T-14 | 2026-08-05 | Cumplido |
+| RNF-02 | Código modificable | El código generado debe ser modificable conservando el uso de la herramienta sobre el proyecto | Adaptabilidad | M | T-10 | 2026-08-05 | Cumplido |
+| RNF-03 | Análisis estático de lo generado | Lo generado debe poder someterse a análisis estático de código, incluidos aspectos de seguridad | Verificabilidad | S | T-13 | 2026-08-05 | Parcial, con el análisis de la línea corriendo sobre el proyecto y el de las herramientas de la organización por ejercitar |
+| RNF-04 | Auditoría de la herramienta | La herramienta debe poder someterse a auditoría de dependencias y vulnerabilidades, con resultado consultable | Verificabilidad | S | T-13 | 2026-08-05 | Cumplido |
+| RNF-05 | Configuración fuera del código | El proyecto generado debe mantener fuera del código los valores susceptibles de cambio, en particular direcciones de servicios y parámetros de negocio | Configurabilidad | M | T-11 | 2026-08-06 | Cumplido |
+| RNF-06 | Convivencia de versiones | La herramienta y sus módulos deben evolucionar por versiones, admitiendo la convivencia de versiones distintas entre proyectos | Evolución | M | T-12 | 2026-08-12 | Cumplido |
+| RNF-07 | Módulo con pruebas y contrato | Un módulo del catálogo debe incluir sus pruebas automatizadas y declarar el contrato por el que el proyecto lo consume | Fiabilidad | M | Arquitectura | 2026-08-12 | Cumplido |
