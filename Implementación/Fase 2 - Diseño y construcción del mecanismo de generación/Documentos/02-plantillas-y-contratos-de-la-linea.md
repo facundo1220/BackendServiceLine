@@ -388,7 +388,7 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 | Decisión | Contenido |
 | :---- | :---- |
 | Ejecutor de pruebas | Jest con `ts-jest`, el que el contexto ya utiliza, invocado con la bandera que habilita módulos ESM |
-| Rango de Node | 24.9 o superior, que es lo que exige el ejecutor de pruebas para cargar los paquetes del framework |
+| Rango de Node | 24.9 o superior, que es lo que exige el ejecutor de pruebas para cargar los paquetes del framework. Es el piso de este producto y de un solo script suyo: la herramienta que lo deriva corre desde 22, y el producto de la plantilla de funciones declara 22 porque sus dependencias se cargan como CommonJS |
 | Versión del framework | La estable vigente de NestJS, y la línea permanece en ese major |
 | Resto del toolchain | TypeScript, ESLint, `eslint-plugin-boundaries`, Zod |
 | Formato | Prettier, con configuración incluida en el activo |
