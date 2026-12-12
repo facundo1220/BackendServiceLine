@@ -1590,7 +1590,7 @@ Una consulta sobre un qualifier responde con el agregado que lo contiene, porque
 
 ## ADR-143 · Se admite declarar una capacidad fuera del catálogo, con la forma cerrada
 
-**Estado:** Revisada · 2026-11-03 · Doc 1
+**Estado:** Revisada · 2026-11-03 · Doc 1 · **nota del 2026-12-11:** lo que esta decisión llama «desviación declarada en el estilo de MR-01 §6» se lee hoy como propiedad declarada del alcance de la familia, porque ADR-226 retiró de ese punto la medición contra el modelo de referencia
 
 **Contexto.** La revisión externa del 2026-10-28 proponía «mantener BIAN como referencia avanzada, no como única entrada visible» (propuesta 3.3). El seguimiento de mejoras la había dejado **excluida con argumento**: «debilita la alineación con el estándar, que es el objetivo general del proyecto».
 
