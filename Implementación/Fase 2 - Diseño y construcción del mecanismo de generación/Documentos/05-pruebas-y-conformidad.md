@@ -1,9 +1,5 @@
 # Pruebas y conformidad del proyecto generado
 
-Produce la evidencia ejecutable de que un comando deriva un producto que arranca sin que nadie edite un archivo y que es conforme al marco, y completa las pruebas que a la herramienta le faltan.
-
----
-
 **La verificación no modifica lo verificado.** Acá no cambia el producto, ni los activos, ni la interfaz de la herramienta, ni los estándares de código, ni una decisión aceptada. Cuando una comprobación solo es posible cambiando algo de eso, se detiene, se declara como límite en §12 y el cambio se decide aparte.
 
 Y es el punto donde los documentos anteriores pueden quedar invalidados: si al verificar aparece que el núcleo no sostiene lo que el doc 4 declara, se corrige el doc 4. No se anota la excepción acá.

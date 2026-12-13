@@ -1,9 +1,5 @@
 # Plantillas y contratos de la línea
 
-Fija qué puede ser una plantilla de la línea —el manifiesto con que se describe a sí misma, la frontera entre lo que puede declarar como dato y lo que no, y el contrato de forma del producto que un módulo necesita para saber si cabe— y construye los dos primeros activos: el artefacto de contratos, que declara los puertos técnicos, y la plantilla de la que se deriva un producto. Es el primer código ejecutable del trabajo, y lo que verifica el marco antes de que exista la herramienta.
-
----
-
 ## 1. Una plantilla como activo del catálogo
 
 Una plantilla de la línea es un activo del catálogo del mismo rango que un módulo, y se describe a sí misma. Siete condiciones la hacen válida, cada una con su forma concreta y quién la comprueba.
