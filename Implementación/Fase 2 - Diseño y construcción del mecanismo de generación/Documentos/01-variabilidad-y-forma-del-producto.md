@@ -4,20 +4,14 @@
 
 El proyecto se organiza primero por **subdominio** y, dentro de cada uno, por capa.
 
-Un subdominio es una pieza del negocio que el producto posee. La derivación escribe uno por cada capacidad del estándar que el producto realiza, y el equipo agrega los suyos con la misma forma.
+**El primer nivel es el subdominio**, que es una pieza del negocio que el producto posee. La derivación escribe uno por cada capacidad del estándar que el producto realiza, nombrado como su agregado, y el equipo agrega los suyos con la misma forma.
 
-Lo que sirve a todos vive en `shared/`, lo que la línea aporta en `platform/`, y los casos de uso que cruzan subdominios en `application/`.
+**El segundo nivel es la capa**, con el dominio, la aplicación y la infraestructura de ese subdominio una dentro de otra. Dentro de una capa, el rol que se repite tiene su propia carpeta, de modo que el agregado, su puerto, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
+
+**Lo que excede a un subdominio vive fuera de él**, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
 
 ```
 src/
-  config/
-  platform/
-    http/endpoints/ · http/pipeline/ · http/openapi.ts
-    logging/ · observability/ · configuration/ · events/
-  shared/
-    domain/
-  application/
-  infrastructure/
   contexts/
     <subdominio>/
       domain/
@@ -25,22 +19,41 @@ src/
       application/
       infrastructure/
         http/ · http/dtos/ · persistence/
+  application/
+  infrastructure/
+    http/openapi.ts
+  shared/
+    domain/
+  platform/
+    http/endpoints/ · http/pipeline/ · http/openapi.port.ts
+    logging/ · observability/ · configuration/ · events/
+  config/
+  main.ts · app.module.ts · platform.module.ts
+test/
 ```
 
-| Ubicación | Contiene |
+**La derivación escribe todo el árbol salvo dos ubicaciones**, que llena la primera regla de negocio que el equipo escribe: las reglas que no pertenecen a un solo agregado, y los casos de uso que cruzan dos subdominios con su adaptador.
+
+| Ubicación | Qué contiene |
 | :---- | :---- |
-| `contexts/<subdominio>/` | Todo lo que un subdominio aporta al producto |
-| `contexts/<subdominio>/domain/model/` | La raíz de agregado y sus objetos de valor |
-| `contexts/<subdominio>/domain/ports/` | Las interfaces por las que se sirve el dominio, empezando por su repositorio |
-| `contexts/<subdominio>/domain/events/` | Los hechos que el subdominio anuncia |
-| `contexts/<subdominio>/domain/services/` | Las reglas que no son de un solo agregado |
-| `contexts/<subdominio>/application/` | Un caso de uso por operación |
-| `contexts/<subdominio>/infrastructure/` | Su superficie HTTP, con `dtos/` para lo que acepta y lo que responde, y su persistencia |
-| `application/` | Los casos de uso que cruzan subdominios, cada uno tomando el puerto de los que lee |
-| `infrastructure/` | Los adaptadores de esos casos de uso, cuando la ruta no cuelga de un subdominio |
-| `shared/domain/` | La clase base del evento y los objetos de valor comunes |
-| `platform/` | Lo que la línea aporta, agrupado por la naturaleza de cada pieza |
-| `config/` | La lectura y validación de la configuración externalizada |
+| `contexts/<subdominio>/domain/model/` | La raíz de agregado, con su identidad, el momento de su creación, la fábrica que la valida y el error de su invariante |
+| `contexts/<subdominio>/domain/ports/` | El contrato del repositorio del agregado, con los métodos que sus operaciones necesitan y el símbolo con que se pide |
+| `contexts/<subdominio>/domain/events/` | Un evento por cada operación que cambia estado y cuyo efecto la derivación escribe |
+| `contexts/<subdominio>/domain/services/` | Las reglas que el equipo escribe sobre más de un agregado del subdominio |
+| `contexts/<subdominio>/application/` | Un caso de uso por operación de la base, que toma el puerto y orquesta el modelo |
+| `contexts/<subdominio>/infrastructure/http/` | El controlador del subdominio, con una ruta por operación, y en `dtos/` los tipos de lo que acepta y de lo que responde |
+| `contexts/<subdominio>/infrastructure/persistence/` | El adaptador en memoria del repositorio, que un módulo del catálogo reemplaza |
+| `application/` | Los casos de uso que el equipo escribe sobre dos subdominios, cada uno tomando el puerto de los que lee |
+| `infrastructure/` | El documento OpenAPI armado con los esquemas del producto, y los adaptadores de esos casos de uso cuando la ruta no cuelga de un subdominio |
+| `shared/domain/` | La clase base del evento de dominio, de la que heredan los de todos los subdominios |
+| `platform/http/` | Las rutas de salud, del documento y de la página en `endpoints/`, y en `pipeline/` lo que toda petición atraviesa: el contexto de la petición, su registro y el manejo de todo fallo |
+| `platform/logging/` | El logger del producto, el formato de cada asiento y la redacción de claves sensibles |
+| `platform/observability/` | El contexto de la petición, la traza del estándar W3C y el reporte de la ejecución |
+| `platform/configuration/` | El adaptador que lee la configuración del entorno |
+| `platform/events/` | El adaptador en proceso que publica los eventos del dominio |
+| `config/` | El esquema de la configuración externalizada y su lectura validada al arrancar |
+| Raíz de `src/` | El arranque del proceso y las dos raíces de composición, la del producto y la de lo que la línea aporta |
+| `test/` | Las pruebas, en un árbol que espeja a `src/`, más la prueba de humo de una ida y vuelta por HTTP |
 
 ## 2. Reglas de dependencia
 
@@ -59,21 +72,11 @@ De esas direcciones se deriva el criterio verificable, que es que ningún elemen
 
 El dominio opera sin conocer el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
 
-**Cada capacidad arranca con la base que su entrada declara.** Son dos o tres operaciones, que son la que trae el agregado a existencia, la que lo lee de vuelta, y la que lo mueve cuando lo que gobierna va más allá de un registro que se abre.
-
-Esa base vuelve el producto ejecutable y comprobable el primer día, porque ejercita los dos métodos de su repositorio y le da a la prueba de humo un ida y vuelta real. La superficie que el producto termine teniendo la escribe el equipo que lo recibe, en los cinco lugares que su readme nombra.
-
-**Y una segunda restricción, entre subdominios.** Un subdominio alcanza solo lo suyo y lo que `shared/` ofrece a todos. Lo que necesita de otro lo pide por un puerto propio, declarado en su dominio y ligado en la raíz de composición, o lo resuelve el producto por encima.
-
 | Dónde vive un caso de uso | Cuándo |
 | :---- | :---- |
 | `contexts/<subdominio>/application/` | Pertenece a un subdominio y alcanza su propio dominio |
 | `application/` | Cruza subdominios: toma el puerto que cada uno declara y compone lo que lee |
 | `infrastructure/` | El adaptador de lo anterior, cuando la ruta no cuelga de un recurso de un subdominio |
-
-**Por qué la segunda restricción existe.** Dos productos del contexto fueron inspeccionados por sus propiedades. En el mayor, un módulo que necesita otro **importa sus tripas**, con treinta y cuatro servicios, treinta y tres tipos expuestos y doce modelos cruzando la frontera, y de un solo módulo cuelgan cincuenta y cinco importaciones.
-
-Eso vuelve inseparable un módulo del resto y convierte cualquier cambio en una propagación. La restricción admite el cruce, que es legítimo y frecuente, y exige que se haga por el puerto que el otro subdominio declara.
 
 **Verificación.** Las dos reglas se comprueban por análisis estático sobre las rutas de importación, con el subdominio leído de la ruta del archivo. La herramienta concreta y su configuración son del doc 2 §4.
 
