@@ -2,13 +2,15 @@
 
 ## 1. Estructura canónica
 
-El proyecto se organiza primero por **subdominio** y, dentro de cada uno, por capa.
+El código del negocio vive bajo `src/contexts/`, en tres niveles de carpeta.
 
-**El primer nivel es el subdominio**, que es una pieza del negocio que el producto posee. Hay uno por cada capacidad del estándar que el producto realiza, nombrado como su agregado, y los propios del equipo tienen la misma forma.
+**Primer nivel, el subdominio.** Un subdominio es una pieza del negocio que el producto posee, y tiene una carpeta nombrada como su agregado. Hay una por cada capacidad del estándar que el producto realiza, y las propias del equipo tienen la misma forma.
 
-**El segundo nivel es la capa**, con el dominio, la aplicación y la infraestructura de ese subdominio una dentro de otra. Dentro de una capa, el rol que se repite tiene su propia carpeta, de modo que el agregado, su puerto, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
+**Segundo nivel, las tres carpetas de todo subdominio.** `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal, y §2 declara la regla que las ordena.
 
-**Lo que excede a un subdominio vive fuera de él**, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
+**Tercer nivel, una carpeta por rol.** Dentro de esas tres, cada rol que se repite tiene la suya, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
+
+**Lo que excede a un subdominio vive fuera de `contexts/`**, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
 
 ```
 src/
