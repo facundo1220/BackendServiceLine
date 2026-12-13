@@ -4,7 +4,7 @@
 
 El proyecto se organiza primero por **subdominio** y, dentro de cada uno, por capa.
 
-**El primer nivel es el subdominio**, que es una pieza del negocio que el producto posee. La derivación escribe uno por cada capacidad del estándar que el producto realiza, nombrado como su agregado, y el equipo agrega los suyos con la misma forma.
+**El primer nivel es el subdominio**, que es una pieza del negocio que el producto posee. Hay uno por cada capacidad del estándar que el producto realiza, nombrado como su agregado, y los propios del equipo tienen la misma forma.
 
 **El segundo nivel es la capa**, con el dominio, la aplicación y la infraestructura de ese subdominio una dentro de otra. Dentro de una capa, el rol que se repite tiene su propia carpeta, de modo que el agregado, su puerto, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
 
@@ -32,19 +32,19 @@ src/
 test/
 ```
 
-**La derivación escribe todo el árbol salvo dos ubicaciones**, que llena la primera regla de negocio que el equipo escribe: las reglas que no pertenecen a un solo agregado, y los casos de uso que cruzan dos subdominios con su adaptador.
+**Dos ubicaciones del árbol las llena la lógica de negocio del producto**: las reglas que no pertenecen a un solo agregado, y los casos de uso que cruzan dos subdominios con su adaptador.
 
 | Ubicación | Qué contiene |
 | :---- | :---- |
 | `contexts/<subdominio>/domain/model/` | La raíz de agregado, con su identidad, el momento de su creación, la fábrica que la valida y el error de su invariante |
 | `contexts/<subdominio>/domain/ports/` | El contrato del repositorio del agregado, con los métodos que sus operaciones necesitan y el símbolo con que se pide |
-| `contexts/<subdominio>/domain/events/` | Un evento por cada operación que cambia estado y cuyo efecto la derivación escribe |
-| `contexts/<subdominio>/domain/services/` | Las reglas que el equipo escribe sobre más de un agregado del subdominio |
-| `contexts/<subdominio>/application/` | Un caso de uso por operación de la base, que toma el puerto y orquesta el modelo |
+| `contexts/<subdominio>/domain/events/` | Los hechos que el subdominio anuncia, uno por cada operación que cambia el estado del agregado |
+| `contexts/<subdominio>/domain/services/` | Las reglas de negocio que operan sobre más de un agregado del subdominio |
+| `contexts/<subdominio>/application/` | Un caso de uso por cada operación que el subdominio expone, que toma el puerto y orquesta el modelo |
 | `contexts/<subdominio>/infrastructure/http/` | El controlador del subdominio, con una ruta por operación, y en `dtos/` los tipos de lo que acepta y de lo que responde |
 | `contexts/<subdominio>/infrastructure/persistence/` | El adaptador en memoria del repositorio, que un módulo del catálogo reemplaza |
-| `application/` | Los casos de uso que el equipo escribe sobre dos subdominios, cada uno tomando el puerto de los que lee |
-| `infrastructure/` | El documento OpenAPI armado con los esquemas del producto, y los adaptadores de esos casos de uso cuando la ruta no cuelga de un subdominio |
+| `application/` | Los casos de uso que operan sobre dos subdominios, cada uno tomando el puerto de los que lee |
+| `infrastructure/` | El documento OpenAPI armado con los esquemas del producto, y los adaptadores de los casos de uso que cruzan subdominios cuando la ruta no cuelga de uno |
 | `shared/domain/` | La clase base del evento de dominio, de la que heredan los de todos los subdominios |
 | `platform/http/` | Las rutas de salud, del documento y de la página en `endpoints/`, y en `pipeline/` lo que toda petición atraviesa: el contexto de la petición, su registro y el manejo de todo fallo |
 | `platform/logging/` | El logger del producto, el formato de cada asiento y la redacción de claves sensibles |
