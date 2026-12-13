@@ -69,32 +69,26 @@ Esos cinco datos son lo que BIAN aporta al producto. El vocabulario del negocio 
 
 **Nivel estratégico**
 
-Al corresponder cada proyecto a un único bounded context, el nivel estratégico se reduce a tres reglas.
+El nivel estratégico de Domain-Driven Design decide dónde termina un modelo y empieza otro, y cómo se relacionan entre sí. En este proyecto esa delimitación la fija el estándar y cada producto aloja un único bounded context, de modo que lo que queda del nivel son tres reglas.
 
 | Regla | Qué exige |
 | :---- | :---- |
-| Un contexto por producto | El proyecto derivado delimita un solo bounded context, identificado por su Service Domain |
-| Lenguaje ubicuo | Los nombres del dominio dentro del proyecto salen del vocabulario de su Service Domain |
+| Un contexto por producto | Un solo bounded context por proyecto, identificado por su Service Domain |
+| Lenguaje ubicuo | Los nombres del dominio salen del vocabulario de ese Service Domain |
 | No solapamiento | Cada proyecto modela la información que gobierna, y solo esa |
 
 **Nivel táctico**
 
-Se adoptan seis patrones. Cuatro constituyen el núcleo mínimo del modelado táctico, y dos entran por decisiones ya tomadas en el marco.
+El nivel táctico da el vocabulario con que se modela el interior de un contexto. Se adoptan seis patrones, cuatro que son el núcleo mínimo del modelado y dos que entran por decisiones ya tomadas en el marco.
 
-| Patrón | Qué aporta | Dónde se materializa |
-| :---- | :---- | :---- |
-| Entidad | Objeto con identidad propia que persiste a través de cambios de estado | En el esqueleto derivado, como la entidad del agregado con su identidad y su estado |
-| Objeto de valor | Objeto sin identidad, definido por sus atributos e inmutable | En la lógica que el equipo escribe, cuando un atributo tiene regla propia |
-| Agregado y raíz de agregado | Frontera de consistencia y único punto de entrada a su interior | En el esqueleto derivado, como el agregado raíz nombrado por el control record |
-| Repositorio | Única salida del dominio hacia la persistencia, en lenguaje del dominio | En el esqueleto derivado, como el puerto del dominio y el adaptador que lo satisface |
-| Servicio de dominio | Lógica de negocio que abarca más de una entidad | En la lógica que el equipo escribe, cuando una regla cruza dos entidades |
-| Evento de dominio | Hecho relevante del dominio que otros pueden observar | En el esqueleto derivado, con un evento por operación que cambia estado |
-
-**Qué sostiene el reparto.** Los cuatro que el esqueleto materializa son los que se derivan del vocabulario del estándar, porque la capacidad nombra el agregado, el término de acción de cada operación nombra su caso de uso y su evento, y la salida hacia la persistencia es un puerto del dominio.
-
-Los dos restantes se materializan con la primera regla de negocio que el equipo escribe, que es el mismo reparto que el alcance de la solución fija al asignarle la lógica de negocio. Adoptarlos es declarar el vocabulario con que esa lógica se modela, que es lo que vuelve comparable un producto de la línea con otro.
-
-**Nota terminológica.** En este trabajo el término módulo designa un core asset del catálogo. El patrón táctico de Domain-Driven Design denominado Module conserva su nombre en inglés cuando hace falta nombrarlo, para que un mismo término designe una sola cosa dentro del marco.
+| Patrón | Qué aporta |
+| :---- | :---- |
+| Entidad | Un objeto con identidad propia que persiste a través de cambios de estado |
+| Objeto de valor | Un objeto sin identidad, definido por sus atributos e inmutable |
+| Agregado y raíz de agregado | La frontera de consistencia y el punto único de entrada a su interior |
+| Repositorio | La única salida del dominio hacia la persistencia, en lenguaje del dominio |
+| Servicio de dominio | La lógica de negocio que abarca más de una entidad |
+| Evento de dominio | El hecho relevante del dominio que otros pueden observar |
 
 ## 5. Arquitectura hexagonal
 
@@ -102,45 +96,40 @@ La arquitectura hexagonal aporta la regla que separa el núcleo del producto de 
 
 | Principio | Qué exige |
 | :---- | :---- |
-| Separación | El núcleo agrupa el dominio y la capa de aplicación, y el exterior —transporte, persistencia, mensajería, servicios externos y observabilidad— se comunica con él a través de adaptadores |
-| Dirección de dependencia | Las dependencias apuntan siempre hacia el núcleo, que opera sin conocer el exterior |
-| Independencia tecnológica | El núcleo opera sin conocer el framework de aplicación, el motor de persistencia ni el protocolo de transporte |
+| Separación | El núcleo agrupa el dominio y la aplicación, y el exterior llega a él por adaptadores |
+| Dirección de dependencia | Las dependencias apuntan siempre hacia el núcleo |
+| Independencia tecnológica | El núcleo opera sin conocer framework, motor de persistencia ni protocolo |
 
-De esos tres principios se deriva la regla verificable que el marco adopta como criterio, que es que el núcleo no importa ningún artefacto del exterior.
+## 6. Cómo se materializan en el producto
 
-Al construirse los productos en TypeScript, esa regla se comprueba mediante análisis estático, conforme a RNF-03.
+Domain-Driven Design define el modelo del dominio, con los elementos que lo componen y el vocabulario con que se nombran. La arquitectura hexagonal define la disposición de esos elementos, con la frontera entre el núcleo y el exterior y la dirección en que corren las dependencias.
 
-La articulación entre Domain-Driven Design y arquitectura hexagonal es directa. Los patrones tácticos describen qué contiene el núcleo, y la arquitectura hexagonal cómo el núcleo se relaciona con lo que está afuera. El repositorio es el punto donde ambos se encuentran, porque es un patrón táctico cuya realización concreta vive en el exterior.
+El repositorio es el punto donde los dos se encuentran, porque es un elemento del modelo cuya realización concreta vive en el exterior.
+
+Esa forma reparte el producto en dos planos. El núcleo agrupa el dominio y la capa de aplicación, y el exterior agrupa los adaptadores con que el producto habla con lo que lo rodea.
+
+Por cada capacidad que el producto realiza, su forma lleva cuatro elementos.
+
+- **El agregado raíz**, en el dominio, con su identidad y su estado.
+- **El puerto de repositorio**, declarado en el dominio y satisfecho por un adaptador del exterior.
+- **Un caso de uso por operación**, en la capa de aplicación.
+- **Un evento por cada operación que cambia estado**, con su puerto en el dominio y su adaptador en proceso.
 
 ![][image2]
 
-## 6. Ejemplo de aplicación
-
-Los tres se aplican de forma conjunta en cada derivación. El caso siguiente recorre el camino completo, desde la selección en el Service Landscape hasta el esqueleto generado.
-
-| Etapa | Qué ocurre |
-| :---- | :---- |
-| Selección | El desarrollador identifica la capacidad del producto en el Service Landscape, como Operations and Execution → Loans and Deposits → Consumer Loan |
-| Registro | El mecanismo escribe el metadato de dominio en el proyecto, junto al registro de versiones |
-| Base del subdominio | La entrada de la capacidad declara con qué operaciones arranca un producto suyo, que son la que crea el agregado, la que lo lee de vuelta y la que lo mueve cuando hace falta |
-| Derivación de nombres | El Service Domain nombra el bounded context, el control record el agregado raíz, y el término de acción de cada operación su caso de uso, su evento y su ruta |
-| Generación | Se produce la estructura de capas con los elementos del dominio nombrados y los contratos declarados |
-
-**Qué produce el mecanismo.** La estructura, los nombres y los contratos vacíos.
-
-Las reglas de negocio del producto las construye el equipo que lo recibe, y esa distinción es la que mantiene al artefacto dentro de su alcance, porque lo que genera es el punto de partida de un producto.
-
 ## 7. Exclusión de ISO 20022
 
-ISO 20022 es un estándar de mensajería financiera, que define modelos de negocio y esquemas de mensajes para el intercambio de información entre instituciones financieras.
+ISO 20022 es un estándar de mensajería financiera. Define modelos de negocio y esquemas de mensaje para que dos entidades financieras intercambien información sobre un pago, una transferencia o un reporte, y se entiendan sin acuerdos bilaterales.
 
-El artefacto de este trabajo produce estructuras de proyecto y componentes técnicos transversales, de modo que la producción, la transformación y el transporte de mensajes financieros quedan fuera de lo que genera.
+Lo que este proyecto produce son servicios backend que realizan una capacidad de negocio de la organización, como abrir un depósito, registrar un cliente o evaluar un riesgo. Su superficie atiende a los consumidores internos de esa capacidad, y su dominio termina en la frontera de la propia organización.
 
-La relación entre ambos estándares delimita el punto de contacto con precisión. BIAN referencia correspondencias hacia ISO 20022 en la capa de especificación de mensajes, y la versión 14.0 incorporó vínculos adicionales hacia ese estándar. Esa capa es exactamente la que el artefacto deja al equipo.
+Lo que ISO 20022 normaliza es el mensaje que cruza la frontera entre dos entidades, y lo que este proyecto gobierna es la estructura interna de un producto y su borde con el entorno de la organización.
 
-La adopción de ISO 20022 corresponde a la lógica de negocio que cada equipo implementa sobre el proyecto derivado, que el alcance de la solución asigna al equipo.
+**Dónde sí aplicaría.** En un producto que intercambie mensajes con otra entidad financiera, el estándar entra en el adaptador que habla con ella, como esquema de los mensajes que envía y recibe, con su modelo de negocio detrás.
 
-El análisis queda documentado y se registra como punto de extensión, porque un módulo de dominio que encapsule mensajería ISO 20022 sería un consumidor legítimo del marco.
+Hoy los productos del equipo resuelven capacidades internas, de modo que ninguno necesita ese intercambio y el estándar queda sin caso de uso.
+
+El día que un producto lo necesite, la mensajería se escribe en su adaptador como parte de la lógica de ese negocio, y si el mismo intercambio se repite en varios productos el proyecto lo recoge en un módulo del catálogo.
 
 [image1]: <../Insumos/Diagramas/MR-02_fig1_service_domain_a_proyecto.svg>
 [image2]: <../Insumos/Diagramas/MR-02_fig2_arquitectura_referencia.svg>
