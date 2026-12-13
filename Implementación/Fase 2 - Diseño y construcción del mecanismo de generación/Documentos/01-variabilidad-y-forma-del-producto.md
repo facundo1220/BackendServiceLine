@@ -42,24 +42,6 @@ src/
 | `platform/` | Lo que la línea aporta, agrupado por la naturaleza de cada pieza |
 | `config/` | La lectura y validación de la configuración externalizada |
 
-**Por qué el subdominio va arriba.** Lo que cambia junto queda junto, de modo que un subdominio se lee, se revisa y crece dentro de su carpeta, y agregar uno deja los demás intactos.
-
-Repartiendo primero por capa, lo de cada uno queda en tres árboles y el nombre del agregado se repite como prefijo en cada archivo para decir a cuál pertenece.
-
-**Qué decide la carpeta.** El estándar nombra y registra lo que el producto realiza, y eso vive en el registro del producto; cómo se divide el código lo decide el equipo.
-
-Un producto real agrupa piezas que el estándar no nombra, como un alta de cliente o un cálculo de pago mínimo, y cada una recibe carpeta con la misma forma. Atar la carpeta a la capacidad obligaba a declarar cada pieza interna como capacidad del estándar.
-
-**Cómo se nombra la carpeta de un subdominio derivado.** Por su agregado en kebab. El modelo de características exige que dos capacidades de un producto no compartan el nombre de su agregado, de modo que el nombre identifica sin ambigüedad y es el mismo que llevan los archivos de adentro.
-
-**Cómo se nombra lo que se importa.** Por el alias `@/`, que apunta a `src/`. La ruta de un import dice dónde vive lo importado y no cuántos niveles hay que subir desde quien lo nombra.
-
-**La carpeta de pruebas espeja a `src/`.** La prueba de un archivo vive bajo la misma ruta. Lo que prueba un archivo de la raíz de `src/` vive en la raíz de `test/`.
-
-**El vocabulario viene de la guía del equipo.** `contexts/` es la palabra con que la guía de diseño del contexto nombra estas carpetas. El producto sigue alojando **un** bounded context, y cada carpeta es un subdominio suyo; el plural es el de la guía y no una afirmación de que el producto aloje varios.
-
-![][image1]
-
 ## 2. Reglas de dependencia
 
 Una capa es un rol, y el producto la tiene en más de un lugar. Está en `shared/` y en `platform/` para lo que sirve a todos, en `application/` para lo que orquesta varios subdominios, y dentro de cada subdominio para lo suyo.
@@ -711,6 +693,5 @@ Son dos preguntas distintas y las dos hacen falta, porque rechazar en la pregunt
 
 Una regla declarada en el modelo y sin comprobación en la versión instalada **hace inválida la configuración**, porque una regla escrita sin mecanismo es la forma en que una regla deja de cumplirse.
 
-[image1]: <../Insumos/Diagramas/MG-01_fig1_estructura_canonica.svg>
 [image2]: <../Insumos/Diagramas/MG-01_fig2_clases_de_variabilidad.svg>
 [image3]: <../Insumos/Diagramas/MG-01_fig3_modelo_de_caracteristicas.svg>
