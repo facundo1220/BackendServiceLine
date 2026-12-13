@@ -1,7 +1,7 @@
 # Log de decisiones — Marco de referencia técnico de la solución
 
 Trabajo de grado: *Desarrollo de una herramienta CLI para la generación automatizada de proyectos backend e integración de módulos reutilizables*
-Fase 1 — dimensión de la solución · Sección 3.2 del documento
+Fase 1 — dimensión de la solución
 
 Las decisiones estructurales que conforman el marco de referencia técnico. Cada una es trazable a un tema (T-xx) o a un requerimiento (RF-xx / RNF-xx) ya establecidos, y su campo *Consecuencias* la convierte en restricción vinculante para las fases posteriores.
 
@@ -23,15 +23,14 @@ Las decisiones estructurales que conforman el marco de referencia técnico. Cada
 
 ## Items del marco
 
-El marco se desarrolla en cinco documentos independientes.
+El marco se desarrolla en dos documentos.
 
 | Item | Documento | Contenido |
 | :---- | :---- | :---- |
-| MR-01 | Encuadre como línea de producto de software | Por qué la solución es una LPS, alcance de la familia con el límite de su gobierno, organización general en cuatro cuadrantes, hasta dónde llega el modelo adoptado, mecanismo de evolución del marco |
-| MR-02 | Estándares y patrones adoptados | Qué se toma y qué queda fuera de BIAN, DDD y hexagonal; unidad de derivación y metadato de dominio; exclusión de ISO 20022 |
-| MR-03 | Organización del código del proyecto generado | Estructura canónica, direcciones de dependencia y regla verificable, nomenclatura, frontera del contrato externo |
-| MR-04 | Puertos y contratos de integración | Las dos clases de puerto y su propiedad, contract package como core asset, qué es un módulo en términos arquitectónicos, caso de persistencia |
-| MR-05 | Gobierno de los core assets | Qué hace válido a un activo, escala de adaptación, cambio incompatible, política de versionado, catálogo con propiedad y reglas, distribución agnóstica |
+| MR-01 | Caracterización como línea de producto de software | Por qué la solución es una línea de producto, los cuatro elementos que la definen, la organización general en cuatro cuadrantes, el alcance de la familia con el límite de su gobierno y hasta dónde llega el modelo adoptado |
+| MR-02 | Estándares y patrones adoptados | Qué gobierna BIAN, Domain-Driven Design y la arquitectura hexagonal y mediante qué; qué abarca un producto y cómo nombra su dominio; cómo se materializan los dos fundamentos de arquitectura; y la exclusión razonada de ISO 20022 |
+
+Las tres reglas concretas que el marco declaraba en abstracto —la organización del código del producto, los puertos y contratos de integración, y el gobierno de los activos— viven desde el 11 de noviembre de 2026 en la fase que las construye y las verifica: los documentos 1, 2 y 3 de la Fase 2, y el documento 2 de la Fase 3 para lo que hace válido a un módulo. Las decisiones que las citan como `MR-03`, `MR-04` y `MR-05` conservan esa referencia como registro de dónde se tomaron.
 
 ## Índice de decisiones
 
@@ -872,7 +871,7 @@ MR-01 §4 lo repite nombrando su origen: «las aplicaciones serverless **ya excl
 
 **Y es lo que vuelve comprobable la afirmación central del encuadre.** Que exista una familia dejaba de apoyarse en que varios productos se parecen, y pasa a apoyarse en que todos salen del mismo lugar. Con eso el diagnóstico de clone-and-own tiene en este contexto su origen identificado, y lo que la línea aporta queda nombrado con precisión: el vínculo entre el origen y sus descendientes, porque hoy un cambio en la plantilla alcanza solo a los productos que nazcan después de él.
 
-**Consecuencia sobre MR-01.** Los cuatro elementos constitutivos del §3 conservan su argumento y ganan soporte observable: la arquitectura común es el orden y la organización que la plantilla fija, el núcleo común son las funcionalidades transversales que resuelve, y el mecanismo de derivación es el acto de clonarla. Los temas del análisis cualitativo siguen sosteniendo los mismos puntos desde la experiencia del desarrollador.
+**Consecuencia sobre MR-01.** Los cuatro elementos del §2 conservan su argumento y ganan soporte observable: la arquitectura común es el orden y la organización que la plantilla fija, el núcleo común son las funcionalidades transversales que resuelve, y el mecanismo de derivación es el acto de clonarla. Los temas del análisis cualitativo siguen sosteniendo los mismos puntos desde la experiencia del desarrollador.
 
 **Consecuencia sobre el marco adoptado.** La forma heredada liga la pieza que orquesta con la que persiste, porque el servicio recibe el modelo del ORM y opera sobre él, y entre las seis piezas de un módulo de negocio no hay ninguna que abstraiga el acceso a datos. Esa ligadura está en el proyecto desde su primer día y fija el costo de su crecimiento, lo que convierte la adopción de Domain-Driven Design y arquitectura hexagonal en respuesta a una condición observada en el punto de partida del equipo.
 
@@ -1080,18 +1079,17 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 | :---- | :---- | :---- |
 | Módulo comprometido para el RF-11 | MR-04, MR-05 | **Resuelto el 2026-10-31 por la Fase 3.** El candidato que esta fase había identificado —el cliente de servicios corporativos, por T-05— no fue el elegido. El doc 1 de la Fase 3 comparó doce capacidades con cinco criterios y **ADR-097** eligió la **persistencia relacional**, construida como `@bsl/persistence`. El marco aportó lo que le correspondía: las condiciones de validez y la frontera entre lo empaquetado y lo generado. La fila de RF-11 de la trazabilidad de cierre del proyecto quedó corregida el 2026-11-04, porque daba la decisión por tomada aquí |
 | Framework de aplicación destino | Fase 2 | Instanciación al inicio de la fase |
-| Listado acotado de Service Domains con nombre exacto | MR-02 | **Resuelto el 2026-11-02.** El espacio queda delimitado a nueve Business Domains —`Party` salió por ADR-137— y los Service Domains del subconjunto están extraídos del portal en `Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`, con su control record. Cuántos entran al espacio de selección es decisión de la Fase 2 y la toma ADR-138: una entrada existe cuando sirve a un propósito escrito, y hoy son cinco |
+| Listado acotado de Service Domains con nombre exacto | MR-02 | **Resuelto el 2026-11-02.** El espacio queda delimitado a nueve Business Domains —`Party` salió por ADR-137— y los Service Domains del subconjunto están extraídos del portal en `Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`, con su control record. Cuántos entran al espacio de selección es decisión de la Fase 2 y la toma ADR-138: una entrada existe cuando sirve a un propósito escrito, y hoy son doce |
 | Modelo de variabilidad y puntos de variación concretos | Fase 2 | Depende del diseño del mecanismo |
 
 ## Estado del marco
 
 | Item | Documento | Estado |
 | :---- | :---- | :---- |
-| MR-01 | Encuadre como línea de producto de software | Cerrado |
+| MR-01 | Caracterización como línea de producto de software | Cerrado |
 | MR-02 | Estándares y patrones adoptados | Cerrado |
-| MR-03 | Organización del código del proyecto generado | Cerrado |
-| MR-04 | Puertos y contratos de integración | Cerrado |
-| MR-05 | Gobierno de los core assets | Cerrado |
+
+La fase quedó completa el 2026-11-06, y los dos documentos del marco cerraron con ella.
 
 El walkthrough de los veintiséis
 requerimientos y la matriz de cada decisión hacia su origen, que pide ADR-018, se hacen al cerrar el
