@@ -1,9 +1,5 @@
 # Catálogo y gobierno de los activos
 
-Fija qué hace válido a un activo cualquiera sea su tipo, hasta dónde puede un producto alejarse de uno, qué constituye un cambio incompatible y cómo se versiona, qué declara una entrada del catálogo y quién la gobierna. Y lo pone en operación: el catálogo deja de ser una política y pasa a ser un archivo bajo control de versiones, publicado como artefacto versionado del que la herramienta lo obtiene.
-
----
-
 Sin gestión los activos derivan, nadie responde por ellos y el catálogo se convierte en una lista de cosas que alguien publicó alguna vez. Es también lo único que responde a **RF-16 y RF-18**, que piden un catálogo declarativo con propiedad y reglas de incorporación sin componentes de servidor, que es lo que el estudio comparativo encontró que ninguna solución existente ofrece a un costo razonable.
 
 ## 1. Tipos de activo y condiciones de validez

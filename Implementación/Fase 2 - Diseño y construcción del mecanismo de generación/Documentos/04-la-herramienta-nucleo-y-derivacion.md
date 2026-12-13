@@ -1,9 +1,5 @@
 # La herramienta: núcleo y derivación
 
-Construye la herramienta de línea de comandos: el núcleo común a toda operación, con su punto de extensión, y la operación de derivación, que convierte una entrada resuelta en un producto de la familia. En términos de la línea es el mecanismo de derivación, la pieza de ingeniería de aplicación que toma los activos y una selección de características y produce un producto.
-
----
-
 Esa condición impone tres propiedades que la herramienta mantiene: la variabilidad sigue siendo dato y no código del generador, el consumo de activos sigue gobernado por el catálogo y no por el programa, y nada de la herramienta conoce un dominio de negocio.
 
 El núcleo y la operación se construyen separados porque la Fase 3 monta operaciones nuevas sobre la misma herramienta. Si se escribieran confundidos, esa fase rehace la herramienta y migra los productos ya derivados. Lo que el núcleo fija es un contrato: qué puede suponer una operación que existe, y qué no tiene que volver a construir.
