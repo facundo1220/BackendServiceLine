@@ -323,7 +323,7 @@ contarlo.
 **Y agrega un flujo que el modelo pedía y no tenía.** MR-01 §3 declara entre sus cinco flujos «el
 retorno de nuevos requerimientos hacia el dominio», que hasta ahora no tenía por dónde ocurrir:
 nada en un producto derivado decía que su capacidad no estuviera en el catálogo. Con
-`declaredOutsideCatalog` en el registro se puede preguntar al conjunto de productos del laboratorio
+`declaredOutsideCatalog` en el registro se puede preguntar al conjunto de productos del equipo
 qué capacidades propias se repiten, y tres productos declarando la misma es la evidencia que
 justifica una entrada nueva. El atajo es lo menos valioso de G9.
 

@@ -36,7 +36,7 @@ La estructura cambia entre versiones. La versión 9.1 organizaba el modelo en nu
 | Risk and Compliance | Bank Portfolio and Treasury, Business Analysis, Regulations and Compliance, Models |
 | Business Support | IT Management, Non-IT and Non-HR Enterprise Services, Buildings Equipment and Facilities, Business Command and Control, Finance, Human Resource Management, Knowledge and Intellectual Property Management, Corporate Relations, Business Direction, Document Management and Archive |
 
-De los 38 Business Domains, **nueve** corresponden al tipo de productos que construye el contexto de aplicación. (Corregido el 2026-11-02: decía diez. El de más era `Party`, que se creía contenedor de `Party Reference Data Directory`; el portal lo sitúa en `Customer Management` y deja a `Party` con `Party Routing Profile` y `Legal Entity Directory`, que el laboratorio no modela.) El resto cubre capacidades que la organización tiene, pero que no son objeto de los productos digitales del laboratorio.
+De los 38 Business Domains, **nueve** corresponden al tipo de productos que construye el contexto de aplicación. (Corregido el 2026-11-02: decía diez. El de más era `Party`, que se creía contenedor de `Party Reference Data Directory`; el portal lo sitúa en `Customer Management` y deja a `Party` con `Party Routing Profile` y `Legal Entity Directory`, que el equipo no modela.) El resto cubre capacidades que la organización tiene, pero que no son objeto de los productos digitales del equipo.
 
 ![][image2]
 
@@ -100,11 +100,11 @@ BIAN modela capacidades de negocio bancario. No modela infraestructura técnica 
 | Semantic APIs | No aplica | Son especificaciones de negocio concretas, fuera del alcance |
 | Business Object Model | No aplica | Modelo de datos de negocio, fuera del alcance |
 
-**El área Business Support no habilita el catálogo de módulos.** La Business Area de Business Support incluye un Business Domain llamado IT Management, con Service Domains como Systems Operations, System Development, Development Environment o Platform Operations. Su presencia podría sugerir que BIAN cubre las capacidades técnicas del catálogo de módulos, pero no es así: esos Service Domains modelan la gestión de tecnología del banco como capacidad de negocio, es decir, la función organizacional de operar sistemas o administrar entornos. No modelan componentes técnicos reutilizables como registro de eventos, cifrado o persistencia. El catálogo de módulos de este trabajo queda por tanto fuera del alcance de BIAN, y su gobierno corresponde al marco de referencia propio.
+**El área Business Support no habilita el catálogo de módulos.** La Business Area de Business Support incluye un Business Domain llamado IT Management, con Service Domains como Systems Operations, System Development, Development Environment o Platform Operations. Su presencia podría sugerir que BIAN cubre las capacidades técnicas del catálogo de módulos, pero no es así: esos Service Domains modelan la gestión de tecnología de la entidad financiera como capacidad de negocio, es decir, la función organizacional de operar sistemas o administrar entornos. No modelan componentes técnicos reutilizables como registro de eventos, cifrado o persistencia. El catálogo de módulos de este trabajo queda por tanto fuera del alcance de BIAN, y su gobierno corresponde al marco de referencia propio.
 
 ## 8. Service Domains candidatos para el contexto de aplicación
 
-El contexto de aplicación atiende principalmente a microempresarios y construye productos digitales que consumen los servicios que publica el core de servicios. Sobre esa base, los Service Domains de la versión 14.0 con mayor probabilidad de corresponder a productos del laboratorio son los siguientes.
+El contexto de aplicación atiende principalmente a microempresarios y construye productos digitales que consumen los servicios que publica el core de servicios. Sobre esa base, los Service Domains de la versión 14.0 con mayor probabilidad de corresponder a productos del equipo son los siguientes.
 
 | Business Domain | Service Domains candidatos |
 | :---- | :---- |
@@ -118,7 +118,7 @@ El contexto de aplicación atiende principalmente a microempresarios y construye
 | Operational Services | Disbursement, Delinquent Account Handling, Customer Billing, Channel Activity History |
 | Collateral Administration | Collections, Collateral Asset Administration, Party Asset Directory |
 
-Este listado es un subconjunto orientativo del Service Landscape, no una asignación definitiva. Su función es acotar el espacio de selección del metadato de dominio que el mecanismo de derivación solicita, y puede ampliarse conforme el laboratorio construya productos en áreas no contempladas aquí.
+Este listado es un subconjunto orientativo del Service Landscape, no una asignación definitiva. Su función es acotar el espacio de selección del metadato de dominio que el mecanismo de derivación solicita, y puede ampliarse conforme el equipo construya productos en áreas no contempladas aquí.
 
 ## 9. Relación con ISO 20022
 

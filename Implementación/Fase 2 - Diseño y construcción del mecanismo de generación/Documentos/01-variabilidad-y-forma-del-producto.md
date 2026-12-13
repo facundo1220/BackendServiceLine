@@ -446,7 +446,7 @@ La resolución del modelo produce un documento que el mecanismo de derivación c
   "schemaVersion": "1.0",
   "projectName": "term-deposit-api",
   "description": "Servicio de apertura y gestión de depósitos a término.",
-  "owner": "Laboratorio Digital",
+  "owner": "Equipo de desarrollo",
   "authorEmail": "persona@ejemplo.co",
   "domain": {
     "productCapability": "Term Deposit",

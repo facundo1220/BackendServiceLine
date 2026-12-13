@@ -1430,7 +1430,7 @@ El caso de `Term Deposit` era directo: su Business Domain `Loans and Deposits` p
 
 **Contexto.** P-06 pedía completar `service-landscape.json` «con el resto del subconjunto», y el log de ADR de la Fase 1 lo registraba como «falta extraer los Service Domains del portal». Resuelto el acceso al dato del estándar —la extracción quedó en `Fase 1 .../Insumos/Teoria/BIAN/MR-00_BIAN_service-domains-extraidos.md`—, lo que apareció no fue el final del pendiente sino una pregunta que nadie había hecho: **cuántas entradas debe tener el espacio de selección.**
 
-La respuesta por defecto era «todas las del subconjunto», cuarenta y seis. Es la equivocada, y el propio marco lo dice: la tabla de `MR-00_Teoria_BIAN.md` §8 se declara «un subconjunto orientativo del Service Landscape, no una asignación definitiva», cuya función es acotar el espacio «y puede ampliarse conforme el laboratorio construya productos en áreas no contempladas aquí». Transcribir las cuarenta y seis convertiría una lista orientativa en una asignación, y pondría a elegir entre capacidades que el laboratorio no va a construir.
+La respuesta por defecto era «todas las del subconjunto», cuarenta y seis. Es la equivocada, y el propio marco lo dice: la tabla de `MR-00_Teoria_BIAN.md` §8 se declara «un subconjunto orientativo del Service Landscape, no una asignación definitiva», cuya función es acotar el espacio «y puede ampliarse conforme el equipo construya productos en áreas no contempladas aquí». Transcribir las cuarenta y seis convertiría una lista orientativa en una asignación, y pondría a elegir entre capacidades que el equipo no va a construir.
 
 **Decisión.** Una entrada del espacio de selección existe cuando sirve a un **propósito escrito** del proyecto, y la entrada se agrega junto con ese propósito. No se agrega para poblar un catálogo ni para cubrir un Business Domain.
 
@@ -1599,7 +1599,7 @@ Una consulta sobre un qualifier responde con el agregado que lo contiene, porque
 
 Ese argumento se cae contra el propio marco. **MR-02 §3 ya admite el caso**, textual: «Si el producto corresponde a una capacidad que no figura en el espacio de selección por defecto, **se permite declarar un Service Domain fuera de ese subconjunto**, registrando el Business Domain que lo contiene. Lo que no se admite es omitir el metadato». La tesis lo dice igual en `3-fundamentacion.tex`. Estaba **declarado y no implementado**: el resolvedor rechazaba cualquier valor fuera de las opciones ofrecidas.
 
-Y el caso es real. El laboratorio no construye el core del banco: construye backends para capacidades de negocio que no siempre tienen un Service Domain publicado. Hoy, si la capacidad no está en las cinco entradas, la herramienta frena.
+Y el caso es real. El equipo no construye el core de servicios de la organización, sino backends para capacidades de negocio que no siempre tienen un Service Domain publicado. Hoy, si la capacidad no está en las cinco entradas, la herramienta frena.
 
 **Decisión.** Se admite declarar una capacidad fuera del catálogo. **La forma queda cerrada y solo los valores hoja quedan abiertos.**
 
@@ -1617,7 +1617,7 @@ El Business Area no se pregunta a propósito: un producto que pudiera responder 
 
 Queda como **desviación declarada**, en el estilo de MR-01 §5: la familia admite un producto cuya capacidad no está en el espacio por defecto, y el registro lo marca.
 
-**Lo que esto habilita, y vale más que el atajo.** El registro escribe `declaredOutsideCatalog: true`, de modo que se puede preguntar al conjunto de productos del laboratorio **qué capacidades propias se repiten**. Tres productos declarando la misma es la evidencia que justifica una entrada nueva del catálogo. Es el flujo de retorno del dominio que MR-01 §3 declara y que hasta ahora no tenía por dónde ocurrir.
+**Lo que esto habilita, y vale más que el atajo.** El registro escribe `declaredOutsideCatalog: true`, de modo que se puede preguntar al conjunto de productos del equipo **qué capacidades propias se repiten**. Tres productos declarando la misma es la evidencia que justifica una entrada nueva del catálogo. Es el flujo de retorno del dominio que MR-01 §3 declara y que hasta ahora no tenía por dónde ocurrir.
 
 **Consecuencia.** Artefacto nuevo `business-domains.json` con los nueve Business Domains y su área. La opción centinela `(declared)` lleva `declared: true` y su propio arreglo de operaciones, con lo que la condición `serviceDomain.some(s => s.declared)` ofrece las tres preguntas extra **sin tocar la gramática de reglas** y la pregunta de operaciones no se duplica. El registro y el README del producto dicen que la capacidad fue declarada.
 

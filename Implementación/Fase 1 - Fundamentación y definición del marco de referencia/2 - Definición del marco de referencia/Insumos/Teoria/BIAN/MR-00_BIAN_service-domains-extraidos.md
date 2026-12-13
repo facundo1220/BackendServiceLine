@@ -14,7 +14,7 @@ extracción no se repita: completar una entrada del espacio de selección es cop
 
 **Qué no es.** No es el espacio de selección. Al cierre de esta extracción el espacio tiene cinco
 entradas, y las demás están acá porque están extraídas, no porque vayan a entrar. §8 lo dice: el
-subconjunto es orientativo y se amplía conforme el laboratorio construya productos.
+subconjunto es orientativo y se amplía conforme el equipo construya productos.
 
 ## Cómo se obtuvo, para poder repetirlo
 
@@ -63,7 +63,7 @@ casos: para `Consumer Loan` devuelve `Consumer Loan` en lugar de `Consumer Loan 
 | :-- | :-- | :-- |
 | `service-landscape.json`, Term Deposit | control record `Term Deposit Arrangement` | **`Term Deposit Facility`** |
 | `service-landscape.json`, Party Reference Data Directory | `Reference Data / Party` | **`Sales and Service / Customer Management`** |
-| MR-02 y la tesis | diez Business Domains, con `Party` entre ellos | **nueve**: `Party` solo contiene `Party Routing Profile` y `Legal Entity Directory`, que el laboratorio no modela |
+| MR-02 y la tesis | diez Business Domains, con `Party` entre ellos | **nueve**: `Party` solo contiene `Party Routing Profile` y `Legal Entity Directory`, que el equipo no modela |
 
 ## El alcance de la derivación, que acota qué operaciones sirven
 

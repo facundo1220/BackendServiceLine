@@ -105,7 +105,7 @@ Se enumeran para que su ausencia no se lea como olvido. Ninguna se resuelve en e
 
 | Decisión | Dónde se toma |
 | :-- | :-- |
-| Cómo se evalúa sin el caso de estudio del laboratorio, y qué se pierde con ello | este índice |
+| Cómo se evalúa sin el caso de estudio en el contexto de aplicación, y qué se pierde con ello | este índice |
 | Qué sostiene la medición hecha por quien construyó el artefacto, y cómo se acota su sesgo | Doc 2 §2 |
 | Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §7 |
 | **RF-18**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §11 y doc 3 §2.5. El custodio natural del catálogo participa en la evaluación |

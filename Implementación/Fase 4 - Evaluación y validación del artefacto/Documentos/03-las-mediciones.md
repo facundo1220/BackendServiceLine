@@ -479,7 +479,7 @@ hallazgo, no como falla de un criterio que nadie había escrito.
   puede leer como resuelto lo que recuerda haber solicitado. Lo compensa que sus criterios estaban escritos y
   son verificables: se responden contra el artefacto, no contra el recuerdo.
 - **No cubre el contexto estudiado.** `PE-04` es externo; su juicio es de transferibilidad, no de encaje con el
-  proceso del laboratorio.
+  proceso del equipo.
 - **No sustituye las mediciones del objetivo 4.** La rúbrica evalúa el producto generado; los tres criterios
   evalúan el uso de la herramienta.
 

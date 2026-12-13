@@ -28,7 +28,7 @@ El marco se desarrolla en cinco documentos independientes.
 | Item | Documento | Contenido |
 | :---- | :---- | :---- |
 | MR-01 | Encuadre como línea de producto de software | Por qué la solución es una LPS, alcance de la familia con el límite de su gobierno, organización general en cuatro cuadrantes, hasta dónde llega el modelo adoptado, mecanismo de evolución del marco |
-| MR-02 | Fundamentos adoptados | Qué se toma y qué queda fuera de BIAN, DDD y hexagonal; unidad de derivación y metadato de dominio; exclusión de ISO 20022 |
+| MR-02 | Estándares y patrones adoptados | Qué se toma y qué queda fuera de BIAN, DDD y hexagonal; unidad de derivación y metadato de dominio; exclusión de ISO 20022 |
 | MR-03 | Organización del código del proyecto generado | Estructura canónica, direcciones de dependencia y regla verificable, nomenclatura, frontera del contrato externo |
 | MR-04 | Puertos y contratos de integración | Las dos clases de puerto y su propiedad, contract package como core asset, qué es un módulo en términos arquitectónicos, caso de persistencia |
 | MR-05 | Gobierno de los core assets | Qué hace válido a un activo, escala de adaptación, cambio incompatible, política de versionado, catálogo con propiedad y reglas, distribución agnóstica |
@@ -159,7 +159,7 @@ de su Bloque A.
 
 **Alternativas.** Permitir varios contextos por proyecto, con separación interna por capacidad. Se descarta porque diluye la frontera que hace verificable el desacoplamiento y porque el contexto de aplicación trabaja con repositorios independientes por proyecto.
 
-**Por qué.** Se apoya en el criterio de elementalidad de BIAN, que define cada Service Domain como una capacidad de negocio discreta cuyo alcance es elemental (ADR-006). La propiedad de no solapamiento aporta la contraparte: impide que dos proyectos del laboratorio gobiernen la misma información. La regla deja de ser una preferencia del autor y pasa a apoyarse en un referente de industria.
+**Por qué.** Se apoya en el criterio de elementalidad de BIAN, que define cada Service Domain como una capacidad de negocio discreta cuyo alcance es elemental (ADR-006). La propiedad de no solapamiento aporta la contraparte: impide que dos proyectos del equipo gobiernen la misma información. La regla deja de ser una preferencia del autor y pasa a apoyarse en un referente de industria.
 
 **Delimitación necesaria.** La regla prohíbe alojar más de una capacidad de negocio. No prohíbe que un proyecto contenga capacidades técnicas del catálogo, datos de referencia ni servicios operativos, que no constituyen contextos adicionales.
 
@@ -195,7 +195,7 @@ de su Bloque A.
 
 **Por qué.** El modelo de referencia BIAN describe capacidades de negocio bancario y deliberadamente no modela infraestructura técnica de aplicaciones. Afirmar que el catálogo se clasifica según BIAN sería una alineación nominal sin contenido verificable. La delimitación explícita del alcance de aplicabilidad de un estándar de industria a un artefacto de este tipo constituye en sí misma un resultado de la fase.
 
-**Objeción anticipada.** La Business Area de Business Support contiene un Business Domain llamado IT Management. Sus Service Domains modelan la gestión de tecnología del banco como función organizacional, no componentes técnicos reutilizables, por lo que no alteran la delimitación.
+**Objeción anticipada.** La Business Area de Business Support contiene un Business Domain llamado IT Management. Sus Service Domains modelan la gestión de tecnología de la entidad financiera como función organizacional, no componentes técnicos reutilizables, por lo que no alteran la delimitación.
 
 **Espacio de selección.** De los 38 Business Domains del Service Landscape, nueve corresponden al tipo de productos del contexto: Customer Management, Sales, Servicing, Cross Channel, Party, Loans and Deposits, Payments, Account Management, Operational Services y Collateral Administration.
 
@@ -956,7 +956,7 @@ dependencias propias.
 
 **Qué se revisa y qué se conserva.** Lo que se revisa es la **equivalencia** entre contexto y Service Domain. La unidad de derivación no se mueve: un producto sigue alojando **un** bounded context, y lo que ese contexto puede realizar pasa de una capacidad a una o más. El estándar lo admite, porque un Service Domain es una unidad de capacidad y no de despliegue: cómo se empaquetan varias es decisión de la organización.
 
-**Decisión.** El contexto se nombra con una **capacidad de producto**, en el lenguaje del banco, y declara las capacidades del estándar que realiza. Cada una aporta su agregado, sus operaciones, sus rutas y su entrada del registro. El producto registra el área y el grupo de la primera que realiza, y cada capacidad registra los suyos, porque un contexto puede alcanzar grupos distintos del estándar.
+**Decisión.** El contexto se nombra con una **capacidad de producto**, en el lenguaje de la organización, y declara las capacidades del estándar que realiza. Cada una aporta su agregado, sus operaciones, sus rutas y su entrada del registro. El producto registra el área y el grupo de la primera que realiza, y cada capacidad registra los suyos, porque un contexto puede alcanzar grupos distintos del estándar.
 
 **Qué lo delimita, para que el contexto no se vuelva un saco.** Dos condiciones. La primera es de negocio: lo que comparte el lenguaje ubicuo y el responsable pertenece al mismo contexto, y lo que no, es otro producto. La segunda es comprobable y la hace cumplir el mecanismo: **dos capacidades del mismo contexto no nombran su agregado de la misma manera**, porque escribirían los mismos archivos. La propiedad de no solapamiento sigue operando entre productos, de modo que una capacidad del estándar la realiza un solo producto.
 
@@ -1088,7 +1088,7 @@ Lo que el marco deja explícitamente fuera, con su destino. Se enumera para que 
 | Item | Documento | Estado |
 | :---- | :---- | :---- |
 | MR-01 | Encuadre como línea de producto de software | Cerrado |
-| MR-02 | Fundamentos adoptados | Cerrado |
+| MR-02 | Estándares y patrones adoptados | Cerrado |
 | MR-03 | Organización del código del proyecto generado | Cerrado |
 | MR-04 | Puertos y contratos de integración | Cerrado |
 | MR-05 | Gobierno de los core assets | Cerrado |

@@ -162,5 +162,5 @@ de una vez: cada entrada completa es utilizable por sí sola, y el síntoma del 
 herramienta parezca servir para dos productos— desaparece alrededor de la quinta o sexta.
 
 **Dónde conviene empezar.** Por `Loans and Deposits`, que es donde está el producto de referencia y
-donde el laboratorio construye: `Current Account` y `Savings Account` comparten estructura con
+donde el equipo construye: `Current Account` y `Savings Account` comparten estructura con
 `Term Deposit`, así que son las entradas más rápidas y las que mejor muestran la variabilidad.

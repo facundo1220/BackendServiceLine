@@ -188,7 +188,7 @@ Para que la comparación sea válida, la medición tiene que usar la definición
 §5. En concreto:
 
 1. **Mismo inicio y mismo fin.** Desde la decisión de construir hasta un servicio que corre y queda desplegable
-   en la rama principal. Si el laboratorio no despliega el producto generado, el fin se declara alcanzado
+   en la rama principal. Si el equipo no despliega el producto generado, el fin se declara alcanzado
    parcialmente y se dice cuál tramo faltó.
 2. **Dos tiempos, no uno.** El tiempo de la derivación y el tiempo de las tareas que quedan a cargo del equipo,
    que son las seis fuera del alcance y la parte no cubierta de las dos parciales. La suma de los dos es lo
