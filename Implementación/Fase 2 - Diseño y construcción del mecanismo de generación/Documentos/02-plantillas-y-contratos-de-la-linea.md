@@ -176,8 +176,6 @@ Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se esc
 
 **Qué es un puerto reemplazable.** Un puerto del producto cuyo adaptador puede ser ocupado por otro. El producto nace con el adaptador mínimo que lo deja ejecutable, y la declaración dice cuál de ellos admite ser sustituido y en qué punto de inserción está ligado.
 
-**Por qué la plantilla los escribe desde el primer día.** Un punto de inserción agregado después obligaría a modificar todos los productos ya derivados, así que la plantilla los escribe al derivar y todo producto los tiene desde su primer commit, aunque nunca llegue a incorporar nada.
-
 **Cómo se nombran los dos conjuntos.** Los puntos y los puertos de una plantilla se resumen en un nombre y una versión entera. La plantilla lo declara en `productShape`, y el producto lo copia en el campo `shape` de su registro el día que nace.
 
 **Por qué el producto lo lleva encima.** La plantilla que derivó un producto puede estar desinstalada, despublicada o no existir, y el producto sigue vivo, así que lo que un producto ofrece se lee del producto. Es la misma razón por la que registra con qué versión de cada activo fue derivado.
