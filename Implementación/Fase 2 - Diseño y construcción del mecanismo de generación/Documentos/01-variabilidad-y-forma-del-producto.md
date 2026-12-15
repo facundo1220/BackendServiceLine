@@ -394,8 +394,12 @@ Una selección de características es válida cuando cumple cuatro condiciones a
 
 Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacionan características de ramas distintas.
 
-**Una configuración válida**, con cada elección en el momento en que se decide.
+**Una configuración válida**, con cada pieza en el momento en que se decide.
 
-- **Antes de derivar** · la plantilla de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo
-- **Al derivar** · `Term Deposit` como capacidad de negocio, con `TermDeposit` de agregado
-- **Al componer** · la persistencia relacional, que la forma de esa plantilla ofrece
+| Momento | Pieza | Valor |
+| :---- | :---- | :---- |
+| Antes de derivar | `template` | `nestjs-hexagonal-api`, que realiza los eventos de dominio y las pruebas de ejemplo |
+| Al derivar | `productCapability` | `Term Deposit` |
+| Al derivar | `serviceDomains` | `["Term Deposit"]` |
+| Al derivar | `aggregateName` | `TermDeposit` |
+| Al componer | `modules` | `["persistence"]`, que sirve a la forma que esa plantilla deriva |
