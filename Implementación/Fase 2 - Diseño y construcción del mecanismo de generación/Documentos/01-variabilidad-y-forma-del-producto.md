@@ -398,8 +398,8 @@ Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacio
 
 | Momento | Pieza | Valor |
 | :---- | :---- | :---- |
-| Antes de derivar | `template` | `nestjs-hexagonal-api`, que realiza los eventos de dominio y las pruebas de ejemplo |
+| Antes de derivar | `template` | `nestjs-hexagonal-api` |
 | Al derivar | `productCapability` | `Term Deposit` |
 | Al derivar | `serviceDomains` | `["Term Deposit"]` |
 | Al derivar | `aggregateName` | `TermDeposit` |
-| Al componer | `modules` | `["persistence"]`, que sirve a la forma que esa plantilla deriva |
+| Al componer | `modules` | `["persistence"]` |
