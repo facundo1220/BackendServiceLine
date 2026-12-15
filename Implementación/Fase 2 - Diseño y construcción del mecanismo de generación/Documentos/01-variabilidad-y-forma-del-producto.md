@@ -2,15 +2,15 @@
 
 ## 1. Estructura canónica
 
-El código del negocio vive bajo `src/contexts/`, en tres niveles de carpeta.
+El código del negocio vive bajo `src/contexts/`, en tres niveles.
 
-**Primer nivel, el subdominio.** Un subdominio es una pieza del negocio que el producto posee, y tiene una carpeta nombrada como su agregado. Hay una por cada capacidad del estándar que el producto realiza, y las propias del equipo tienen la misma forma.
+**El subdominio.** Un subdominio es una pieza del negocio que el producto posee, y tiene una carpeta nombrada como su agregado. Hay una por cada capacidad del estándar que el producto realiza, y las propias del equipo tienen la misma forma.
 
-**Segundo nivel, las tres carpetas de todo subdominio.** `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal.
+**El dominio, la aplicación y la infraestructura.** Dentro del subdominio, `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal.
 
-**Tercer nivel, una carpeta por rol.** Dentro de esas tres, cada rol que se repite tiene la suya, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
+**El rol.** Dentro de esas tres, cada rol que se repite tiene su propia carpeta, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
 
-**Lo que excede a un subdominio vive fuera de `contexts/`**, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
+**Lo que excede a un subdominio.** Vive fuera de `contexts/`, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
 
 ```
 src/
