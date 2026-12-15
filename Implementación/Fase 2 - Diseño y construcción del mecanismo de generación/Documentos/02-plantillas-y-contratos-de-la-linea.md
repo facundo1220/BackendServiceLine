@@ -170,20 +170,18 @@ Toda plantilla deja en el producto que deriva puntos de inserción en sus archiv
 
 Un punto de inserción es un lugar declarado de un archivo donde la herramienta escribe, y lo hay de dos clases. Una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado que se reemplaza entero. Un puerto reemplazable es aquel cuyo adaptador mínimo puede ser ocupado por otro.
 
-Los puntos y los puertos de una plantilla se resumen en un nombre y una versión, que el producto copia en su registro al nacer. Lo lleva encima porque la plantilla que lo derivó puede ya no existir y el producto sigue vivo.
-
 La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos de inserción y dos puertos reemplazables.
 
-| Punto | Archivo | Clase | Rol |
-| :-- | :-- | :-- | :-- |
-| `bsl:module-imports` | `src/app.module.ts` | marca | `imports` |
-| `bsl:modules` | `src/app.module.ts` | marca | `modules` |
-| `bsl:module-config` | `src/config/config.schema.ts` | marca | `configuration` |
-| `bsl:module-env` | `.env.example` | marca | `environment` |
-| `bsl:repository-import` | `src/app.module.ts` | región | — |
-| `bsl:repository-binding` | `src/app.module.ts` | región | — |
-| `bsl:persistence` | `README.md` | región | — |
-| `bsl:telemetry` | `README.md` | región | — |
+| Punto | Archivo |
+| :-- | :-- |
+| `bsl:module-imports` | `src/app.module.ts` |
+| `bsl:modules` | `src/app.module.ts` |
+| `bsl:module-config` | `src/config/config.schema.ts` |
+| `bsl:module-env` | `.env.example` |
+| `bsl:repository-import` | `src/app.module.ts` |
+| `bsl:repository-binding` | `src/app.module.ts` |
+| `bsl:persistence` | `README.md` |
+| `bsl:telemetry` | `README.md` |
 
 Sus dos puertos reemplazables son `DATABASE_PORT`, ligado por la región `bsl:repository-binding`, y `TELEMETRY_PORT`, que el producto inyecta opcional donde reporta.
 
