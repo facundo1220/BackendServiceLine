@@ -237,6 +237,22 @@ El marco establece que un producto válido no puede declarar un puerto de domini
 | `TelemetryPort` | Ninguno | El módulo de observabilidad del catálogo |
 | Repositorio del agregado | Implementación en memoria | El adaptador que el equipo escribe sobre `DatabasePort` |
 
+**La superficie que el controlador abre.** Una operación de la base produce su método en el controlador con su ruta, cuya raíz es el agregado en plural y en kebab-case; el término de acción vive en el método HTTP y en el documento de la API.
+
+| Operación | Ruta |
+| :---- | :---- |
+| `Initiate`, `Register`, `Evaluate` | `POST /term-deposits` |
+| `Update` | `PATCH /term-deposits/:id` |
+| `Retrieve` | `GET /term-deposits/:id` |
+| `Control` | `POST /term-deposits/:id/control` |
+| `Execute` | `POST /term-deposits/:id/execute` |
+
+El parámetro del control record se llama `:id`, porque la estructura y los términos de acción son del estándar y el nombre del parámetro es local al producto.
+
+**Los términos que la línea escribe son siete.** De los diecisiete que el estándar normaliza, `Initiate`, `Register` y `Evaluate` crean el agregado, y `Update`, `Retrieve`, `Execute` y `Control` actúan sobre uno que existe. Son los que tienen plantilla, y una plantilla se gana su lugar cuando un caso la ejercita.
+
+La validación de los artefactos exige que una base nombre términos de esos siete, declare exactamente una creación y lea el agregado de vuelta.
+
 **Por qué el logger no lo sustituye un módulo.** El asiento del log es del producto, y qué dice, qué se iza y qué se redacta está fijado acá. Un módulo que reemplazara el adaptador tendría que reimplementar el formato y la redacción, y el día que una de las dos cambiara, lo escrito en el stream y lo exportado dirían cosas distintas. El adaptador del producto se queda y entrega **la misma entrada que escribió** al puerto de telemetría.
 
 **Por qué los adaptadores iniciales son del producto.** El reparto deja demostradas dos propiedades en fases distintas y sin solaparse. Esta fase demuestra que el mecanismo de puertos opera: hay una declaración, hay una realización y el dominio no conoce la segunda. La Fase 3 demuestra que un adaptador del catálogo sustituye al propio sin que la capa de dominio cambie, que es la propiedad que la arquitectura hexagonal promete.

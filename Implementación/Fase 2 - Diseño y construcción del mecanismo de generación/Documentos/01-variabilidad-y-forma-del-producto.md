@@ -295,196 +295,19 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
     }
     // ...
   ],
-  // Los valores fijos, que son los mismos en todo producto y por eso no se preguntan
-  "fixed": [
-    {
-      "id": "language",
-      "value": "typescript"
-    },
-    // ...
-  ],
-  // Las restricciones que una selección cumple, comprobadas antes de escribir un archivo
-  "constraints": [
-    {
-      "id": "distinct-aggregates",
-      "scope": "product",
-      "rule": "aggregateNames.unique",
-      "message": "Two capabilities of the same product cannot share the name of their aggregate."
-    }
-    // ...
-  ],
-  // La variabilidad diferida, hoy sin ninguna pieza
-  "deferred": []
+  // ...
 }
 ```
 
-## 8.b. Los activos: la variabilidad que el catálogo sirve
+**Las restricciones que una selección cumple.** Viven en el arreglo `constraints` del mismo archivo, y la derivación las comprueba antes de escribir un archivo.
 
-Nueve puntos describen lo que el cuestionario de la derivación responde, y hay dos diferencias reales entre dos productos de la línea que se deciden en otro momento.
-
-Una es que un producto corra con servidor propio y otro sea una función en un host; la otra, que uno persista en una base de datos y otro en memoria. Las dos existen hoy, porque la línea publica dos plantillas y dos módulos, y el cuestionario deja las dos a otro acto, de modo que el modelo describía una parte de la línea y se leía como si las describiera todas.
-
-**Lo que las agrupa es de dónde salen sus opciones.** Las dos eligen un activo que el catálogo publica, que es una plantilla en un caso y las capacidades reutilizables en el otro.
-
-Eso es lo que las separa de los nueve puntos, cuyas opciones el modelo declara o lee del espacio de selección de dominio.
-
-**Y las dos ligan en un momento distinto de la derivación**, que es lo que cada una declara. La plantilla queda ligada antes de derivar, porque decide qué se va a derivar, y una capacidad reutilizable queda ligada cuando la composición la incorpora al producto ya escrito.
-
-Las dos se eligen dentro del mismo comando que crea el producto, y lo que ocurre en otro momento es el ligado.
-
-**Lo que cambia es el alcance del modelo y la herramienta se conserva igual.** El archivo gana la tercera lista, `assets`, que declara esas dos piezas y las deja fuera del cuestionario.
-
-El resolvedor sigue leyendo únicamente `variationPoints`, así que el comando se comporta igual que antes.
-
-| Pieza | Qué difiere entre dos productos | Cuándo se decide | De dónde salen sus opciones |
-| :---- | :---- | :---- | :---- |
-| `template` | El modelo de ejecución y la forma del código del producto | Se elige antes de la primera pregunta y liga ahí mismo, porque decide qué se va a derivar | Las entradas de tipo plantilla del catálogo |
-| `modules` | Qué capacidades reutilizables incorpora | Se eligen al cerrar el cuestionario y ligan al componer, sobre el producto ya escrito | Las entradas de tipo módulo del catálogo |
-
-**Las dos declaran que su origen es el catálogo**, en lugar de listar sus opciones. La consecuencia es que publicar una plantilla o un módulo **deja este archivo intacto**, y que el modelo se mantiene al día con el catálogo por construcción.
-
-**El tiempo de ligado queda declarado.** Cada pieza del modelo dice en qué momento se decide, con tres valores posibles, que son antes de la derivación, durante, y en la composición.
-
-Los nueve puntos son todos de derivación, y el esquema lo hace exigible en los dos sentidos, porque un punto de variación admite solo ese momento y una pieza de la lista de activos admite los otros dos. Es la distinción que permite que las dos piezas entren al modelo y se lean como lo que son.
-
-**Lo que esto cierra.** El modelo pasa a declarar la variabilidad completa de la línea, que son **once piezas**, nueve que el cuestionario responde y dos que se ligan en otro momento.
-
-**Elegir y ligar son dos actos distintos**, y es la distinción que esto hace visible. Una capacidad reutilizable se elige mientras el producto se crea y se liga cuando la composición la incorpora, de modo que un producto que lleva un año corriendo puede incorporar una.
-
-Lo que el cuestionario responde queda escrito en los archivos, y corregirlo pide derivar otra vez.
-
-**Una pieza que liga en otro momento pesa lo mismo.** Incorporar una capacidad reutilizable escribe archivos en el producto, con un adaptador por agregado, y modifica varios más. Lo que la separa de los nueve es que **parte de un producto que ya existe** en lugar de producirlo.
-
-**Cómo se comprueba.** La validación de los artefactos rechaza que una pieza esté declarada en dos de las tres listas, y comprueba contra el catálogo que cada origen sirva entradas reales.
-
-Si el catálogo dejara de ofrecer plantillas o módulos, la puerta falla en lugar de dejar el modelo afirmando una variabilidad que ningún producto puede ejercer. Las dos comprobaciones se probaron rompiéndolas, y el arreglo de variabilidad diferida **queda vacío**.
-
-## 8.c. El valor que se escribe en lugar de preguntarse
-
-Declarar una capacidad fuera del catálogo costaba **cuatro** valores, y medidos sobre el producto que el circuito deriva eran el mismo sustantivo cuatro veces, que es `Savings Pocket` como capacidad del producto, como nombre de la capacidad y como entidad gobernada, y `SavingsPocket` como agregado.
-
-Las dos primeras comparten validación, con el mismo patrón, el mismo tope de sesenta y el mismo rótulo, y las dos últimas son ese valor en otra escritura.
-
-**Lo que explica la repetición es de dónde sale cada campo.** Los tres los publica el documento oficial de un Service Domain, y medidos sobre las doce entradas del espacio de selección **los tres difieren en las doce**.
-
-El control record siempre agrega un sustantivo, de modo que `Term Deposit` gobierna `Term Deposit Facility` y `Underwriting` gobierna `Underwriting Assessment`. El agregado es una contracción propia, porque `Party Reference Data Directory` da `PartyReference` y `Transaction Engine` da `TransactionSchedule`.
-
-Para una capacidad del catálogo los tres cargan información distinta y el cuestionario pregunta **uno solo**, que es el agregado, precargado con la sugerencia de la entrada. **La repetición vive únicamente en el camino declarado**, donde quien declara la capacidad tiene su propio nombre como única fuente.
-
-**Lo construido.** La entidad gobernada deja de ser un punto de variación: para una capacidad declarada es la capacidad misma, derivada donde ya se deriva el Business Area a partir del grupo. Y el agregado declara en el modelo la condición bajo la cual su valor **se escribe en lugar de preguntarse**.
-
-| Campo del punto | Qué dice |
+| Restricción | Qué exige |
 | :---- | :---- |
-| `when` | La condición, en la misma gramática que leen las restricciones, bajo la cual el valor se deriva |
-| `from` | El punto cuya respuesta se lee |
-| `as` | La transformación aplicada a esa respuesta: `pascal-case` o `as-is` |
+| `at-least-one-capability` | Que el producto realice al menos una capacidad |
+| `distinct-aggregates` | Que dos capacidades del producto nombren distinto su agregado |
+| `declared-businessdomain`, `declared-capabilityname` | Que el grupo y el nombre se respondan solo para una capacidad declarada fuera del catálogo |
 
-**El orden de los puntos en el modelo es lo que lo sostiene.** La respuesta de la que se lee tiene que estar resuelta, y un punto derivado de otro posterior se pregunta, de modo que el recorrido degrada en la pregunta en lugar de escribir un valor vacío.
-
-**Un valor dado en la invocación gana sobre la derivación**, de modo que la derivación quita una pregunta y conserva la posibilidad de fijar el valor.
-
-Es el caso que lo hace necesario, porque la transformación escribe `BnplCheckout` a partir de `BNPL Checkout`, y quien quiera `BNPLCheckout` lo nombra.
-
-**Y la revisión que cierra el recorrido sí pregunta por un valor derivado**, que es el único lugar donde se pregunta.
-
-La derivación ahorra la pregunta porque la respuesta que escribe es casi siempre la correcta, y la revisión es donde la persona la enmienda. La pregunta se abre sobre el valor que la línea escribió, de modo que conservarlo cuesta una tecla.
-
-**Qué queda fijado por esto.** Una capacidad declarada gobierna una entidad con su propio nombre editando el registro que el producto lleva. Es el precio medido de las dos preguntas que se fueron, y lo paga el camino en que la información para responderlas tiene una sola fuente.
-
-## 9. Validación y normalización
-
-Cada valor se valida contra su patrón y se normaliza a las formas que las convenciones de §3 exigen.
-
-La normalización ocurre una sola vez, antes de ensamblar, de modo que las plantillas reciban cada forma ya escrita.
-
-**La condición se declara y el mensaje se explica.** Un punto declara su condición como expresión regular, que es lo que la herramienta comprueba, y declara además dos campos para quien la lee, que son `format`, el nombre de la forma, y `example`, un valor que la satisface.
-
-El rechazo dice la forma, el ejemplo y lo que llegó, en lugar de imprimir la expresión. El ejemplo viaja con la pregunta, de modo que la ayuda lo muestra antes del intento.
-
-| Valor de entrada | Forma derivada | Dónde se usa |
-| :---- | :---- | :---- |
-| `aggregateName: TermDeposit` | PascalCase: `TermDeposit` | Clases, tipos, nombres de símbolo |
-| | kebab-case: `term-deposit` | Directorios y nombres de archivo |
-| | camelCase: `termDeposit` | Identificadores de variable y parámetro |
-| | plural en kebab: `term-deposits` | Base de las rutas |
-| `baseOperations: register` | PascalCase con el agregado: `RegisterPartyReference` | Nombre del caso de uso, y en kebab-case el de su archivo |
-| | camelCase del término: `register` | Fábrica del agregado, y `registeredAt` el momento que registra |
-
-## 10. Qué produce cada operación de la base
-
-Cada operación produce un recorrido completo desde la superficie externa hasta el contrato del repositorio.
-
-| Elemento generado | Capa | Multiplicidad |
-| :---- | :---- | :---- |
-| Caso de uso | `application` | Uno por operación de la base |
-| Tipo expuesto de entrada | `infrastructure/http/dtos` | Uno por operación que recibe datos |
-| Tipo expuesto de salida | `infrastructure/http/dtos` | Uno por agregado |
-| Método del controlador y su ruta | `infrastructure/http` | Uno por operación de la base |
-| Método del contrato del repositorio | `domain` | La unión de los métodos que las operaciones de la base necesitan |
-| Evento de dominio | `domain/events` | Uno por operación que cambia estado **y cuyo efecto la derivación escribe** |
-
-**La forma de la ruta.** La raíz es el agregado en plural y en kebab, y el término de acción vive en el método HTTP y en el documento de la API.
-
-| Operación | Ruta |
-| :---- | :---- |
-| `Initiate`, `Register`, `Evaluate` | `POST /term-deposits` |
-| `Update` | `PATCH /term-deposits/:id` |
-| `Retrieve` | `GET /term-deposits/:id` |
-| `Control` | `POST /term-deposits/:id/control` |
-| `Execute` | `POST /term-deposits/:id/execute` |
-
-El parámetro del control record se llama `:id`, porque la estructura y los términos de acción son del estándar y el nombre del parámetro es local al producto.
-
-**Por qué una sola forma de ruta.** La forma que el estándar publica, con segmentos capitalizados y el término de acción como último segmento, existió como punto de variación y se retiró.
-
-**El costo de un punto de variación está fuera del código que lo implementa.** Cada documento gana una columna, cada tabla de rutas se escribe dos veces, el circuito deriva un producto más, y quien adopta la herramienta decide en su primera semana algo que todavía no puede decidir.
-
-**Lo que el estándar gobierna en este marco es el dominio.** El agregado sale del control record, los casos de uso y los eventos se nombran con el término de acción, y el documento OpenAPI lleva ese término en su `operationId` y los tags de los dos niveles. **La trazabilidad vive en el documento de la API**, y es lo que vuelve barata esa decisión.
-
-**Lo que queda fijado.** Comparar las URLs carácter a carácter con el documento publicado del Service Domain corresponde a quien implementa el estándar como contrato de interoperabilidad entre entidades, y queda fuera de lo que un servicio interno necesita.
-
-**Lo que el mecanismo deja al equipo.** El contrato del repositorio declara la unión de los métodos que las operaciones de la base necesitan, que son `save` si alguna cambia estado y `findById` si alguna actúa sobre uno que existe.
-
-En `Execute` y en `Control` el efecto sobre el agregado queda marcado con un comentario, porque depende de la capacidad de negocio que el equipo escribe.
-
-**Y un andamio dice lo que hay.** Una operación cuyo efecto la derivación deja al equipo lee, responde y escribe en su comentario qué falta y en qué orden, que es escribir el efecto, guardar y publicar.
-
-La razón es que guardar un agregado que conserva su estado y anunciar un hecho que todavía no ocurre llevarían a un suscriptor a actuar sobre ello. El evento de esa operación lo escribe quien escribe el efecto, con el del `Initiate` al lado como ejemplo.
-
-**Recorte declarado.** De los diecisiete términos de acción que el estándar normaliza, la línea escribe **siete**, que son `Initiate`, `Register` y `Evaluate`, los tres que crean el agregado, más `Update`, `Retrieve`, `Execute` y `Control`.
-
-Son los que tienen plantilla, y una plantilla se gana su lugar cuando un caso la ejercita. La validación de los artefactos exige que una base nombre términos de esos siete, declare exactamente una creación y lea el agregado de vuelta.
-
-## 11. Eventos de dominio
-
-Todo producto de la línea lleva la **capacidad de publicar**, que son la clase base `DomainEvent` en `shared/domain/`, el puerto de publicación declarado en el artefacto de contratos, su adaptador en proceso en `platform/events/`, y un evento por cada operación que cambia estado **y cuyo efecto la derivación escribe**.
-
-Cada plantilla lo declara en lo que realiza, y lo que el producto publica el día que se deriva es consecuencia de las operaciones elegidas. Un producto cuyas operaciones consultan lleva el puerto y su adaptador, y la tabla de eventos de su readme aparece cuando tiene filas.
-
-Una operación de andamio trae su evento el día que alguien escribe el efecto, porque el hecho que anuncia ocurre ahí.
-
-**Las dos plantillas la realizan, cada una con la mecánica de su forma.** La hexagonal registra el adaptador en el módulo de plataforma y lo inyecta por token, y la de funciones lo construye en su raíz de composición y lo pasa al caso de uso, porque un host de funciones resuelve sus dependencias ahí.
-
-El caso de uso es el mismo de los dos lados, porque recibe el puerto y publica.
-
-**Por qué la capacidad viaja con la plantilla y queda fuera del cuestionario.** El conjunto de operaciones de un producto queda fijado al derivar y la lógica de negocio del equipo se escribe después, así que el día que alguien agrega la primera operación que cambia estado publicar cuesta una línea.
-
-La asimetría es lo que lo decide, porque quitar del producto una pieza cuesta borrar tres archivos y escribirla después cuesta reconstruir el puerto, el adaptador y su cableado a mano. Es la misma razón con que la plantilla trae las pruebas de ejemplo.
-
-**El destino del evento es una capacidad reutilizable.** El adaptador en proceso cubre el mínimo y el puerto anticipa su reemplazo, de modo que entregar el evento al bus institucional es la capacidad C-03 del catálogo de la Fase 3 y se incorpora al producto ya escrito conservando el dominio y la aplicación.
-
-El reparto lo decide la línea hexagonal, porque emitir es código de dominio y de aplicación, y el transporte es infraestructura detrás de un puerto, que es lo que un módulo del catálogo reemplaza.
-
-## 12. Reglas del modelo
-
-| Regla | Tipo | Expresión en el modelo |
-| :---- | :---- | :---- |
-| Al menos una capacidad | Obligatoriedad | `at-least-one-capability` |
-| Agregados con nombre propio dentro del contexto | Unicidad | `distinct-aggregates` |
-| Agregado condicionado al Service Domain | Dependencia | `aggregateName.defaultFrom` |
-| Business Domain, nombre de capacidad y entidad gobernada, solo para una capacidad declarada | Dependencia | `declared-businessdomain`, `declared-capabilityname`, `declared-controlrecordname` |
-
-Las reglas residen en el modelo, y esa separación es lo que permitió ampliar la variabilidad en la Fase 3 conservando la herramienta.
+Que residan en el modelo es lo que permitió ampliar la variabilidad en la Fase 3 conservando la herramienta.
 
 ## 13. Entrada resuelta
 
@@ -539,71 +362,6 @@ Si la invocación no la nombra, se pregunta, con una opción por plantilla ofrec
 
 Hacerle aceptar una pregunta que está fuera del modelo acoplaría el núcleo al catálogo por una tecla. El día que una plantilla traiga su propio modelo de variabilidad, elegirla pasa a ser la primera pregunta del cuestionario y el límite se resuelve con ella.
 
-## 14. El modelo de características de la línea
-
-### 14.1 Qué es
-
-Un modelo de características describe una familia de productos como **una sola jerarquía**, con una característica raíz de la que todo cuelga, cada hija declarada obligatoria u opcional respecto de su padre, las que admiten varias opciones declarando cuántas, y un conjunto de reglas entre ramas distintas.
-
-Con eso queda definido lo que el modelo existe para definir, que es **qué selección de características produce un producto legítimo de la familia**.
-
-Las secciones anteriores declaran cada decisión por separado, con su clase, sus valores y su condición de oferta.
-
-El modelo de características agrega las tres cosas que completan ese cuadro, que son la **jerarquía**, la **cardinalidad** de lo que admite varias opciones, y la **noción de validez** de una selección completa.
-
-**Por qué la cardinalidad en lugar de grupos de hermanas.** La forma clásica agrupa características hermanas y declara que se elige una, o una o más, de entre ellas.
-
-Acá las opciones de una característica son entradas del catálogo o del espacio de selección, y cambian cuando alguien publica un activo. Entonces la característica declara **cuántas** admite y **de dónde** salen, en lugar de listarlas.
-
-La consecuencia es que publicar una plantilla o un módulo deja el modelo intacto, y que el árbol describe la línea en lugar del estado del catálogo en una fecha.
-
-El archivo es `feature-model.json`, con su esquema al lado, y es el único que guarda la jerarquía, porque todo lo demás que el árbol afirma vive en los artefactos que ya lo declaraban.
-
-### 14.2 El árbol
-
-![][image3]
-
-| Característica | Cuelga de | Relación | Opciones que admite | Cuándo se decide | De dónde salen |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| Producto de la línea | — | raíz | — | — | — |
-| Arquitectura común | la raíz | obligatoria | — | al derivar | — |
-| API HTTP documentada | la raíz | obligatoria | — | al derivar | — |
-| Bounded context del producto | la raíz | obligatoria | — | al derivar | — |
-| Capacidad de negocio | el contexto | obligatoria | una o más | al derivar | El espacio de selección de dominio |
-| Plantilla | la raíz | obligatoria | exactamente una | antes de derivar | Las entradas de tipo plantilla del catálogo |
-| Eventos de dominio | la raíz | obligatoria | — | al derivar | — |
-| Pruebas de ejemplo | la raíz | obligatoria | — | al derivar | — |
-| Capacidades reutilizables | la raíz | opcional | cualquier número | al componer | Las entradas de tipo módulo del catálogo |
-
-**Qué entra al árbol.** Una característica existe en el árbol cuando una configuración puede tenerla o dejarla fuera.
-
-La base de operaciones de una capacidad la declara su entrada en el espacio de selección y la lleva toda configuración que realice esa capacidad, de modo que vive donde se declara.
-
-**El nivel del contexto es lo que sostiene la cardinalidad de la capacidad.** Un producto aloja un bounded context y ese contexto realiza **una o más** capacidades del estándar, cada una con su agregado.
-
-Por eso la capacidad cuelga del contexto, porque lo que un producto tiene uno de es el contexto y lo que admite varios son las capacidades que el contexto realiza.
-
-**Las dos primeras ramas son lo común de la familia**, y están en el árbol por la misma razón que lo variable, que es que el modelo diga qué comparten los productos que describe.
-
-La arquitectura común reúne los invariantes de §5, y la API documentada es la condición de pertenencia que el alcance de la familia exige.
-
-**Dos ramas más las aporta la plantilla, que son los eventos de dominio y las pruebas de ejemplo.** Están en el árbol como obligatorias porque las dos plantillas las escriben en todo producto que derivan.
-
-Que viajen con el producto es la razón de §11, porque lo que es barato de quitar y caro de agregar después viaja con él. Lo que un producto lleva lo dice el manifiesto de la plantilla de la que nace.
-
-### 14.3 Las reglas entre ramas
-
-Dos condiciones relacionan características de ramas distintas, y cada una nombra qué la hace cumplir, de modo que una regla escrita acá es una regla que algo rechaza.
-
-| Regla | Qué exige | Qué la hace cumplir |
-| :---- | :---- | :---- |
-| Dos capacidades no comparten el nombre de su agregado | Que cada capacidad del contexto nombre su agregado de una manera propia | Una restricción del modelo de variabilidad, comprobada antes de construir el plan |
-| Una capacidad reutilizable exige la forma que sirve | Que la forma de producto que la plantilla deriva sea una que el módulo declare servir | El primer rechazo de la composición, que compara las dos formas antes de producir un solo cambio |
-
-**La segunda es la que más dice sobre la línea.** Hoy los módulos del catálogo sirven a la forma hexagonal, de modo que un producto derivado de la plantilla de funciones realiza sus capacidades con lo que la plantilla escribe.
-
-Es una combinación que el modelo declara inválida y que la herramienta rechaza nombrando la causa, en lugar de componer un producto que no la admite.
-
 ### 14.4 Qué es una configuración válida
 
 Una selección de características es válida cuando cumple tres condiciones a la vez, que son que **toda característica obligatoria está presente** siempre que lo esté su padre, que **cada característica que admite opciones respeta cuántas admite**, y que **las dos reglas entre ramas se cumplen**.
@@ -626,31 +384,6 @@ Un producto de la familia es el resultado de una configuración válida, y el me
 | La misma de arriba, con la plantilla de funciones | La segunda regla entre ramas, porque los módulos del catálogo declaran servir a la forma hexagonal y la composición lo rechaza antes de tocar un archivo |
 
 **Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos exige que el árbol tenga una sola raíz, que todo padre exista y que toda característica llegue a la raíz, y que cada tiempo de ligado del árbol sea uno de los que el modelo de variabilidad usa. Las tres comprobaciones se probaron rompiéndolas.
-
-### 14.5 Qué realiza cada característica
-
-Un modelo de características describe el espacio del problema, y lo que resta es decir cuál activo construye cada una de sus nueve características.
-
-El modelo de referencia lo llama **mapeo** y lo sitúa entre el análisis del dominio y su implementación, de modo que se establece una vez y vale para todos los productos.
-
-El mapeo se declara por los dos lados, y cada lado declara lo que le consta.
-
-| Característica | Qué la realiza | Dónde está declarado |
-| :---- | :---- | :---- |
-| Arquitectura común | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| API HTTP documentada | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| Pruebas de ejemplo | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| Eventos de dominio | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| Plantilla | Las plantillas de la línea | `realises` del manifiesto de cada plantilla |
-| Bounded context del producto | Un punto de variación: la capacidad de producto que lo nombra | `realisedBy` de la característica |
-| Capacidad de negocio | Cuatro puntos de variación: la capacidad, su dominio de negocio, su nombre y el agregado | `realisedBy` de la característica |
-| Capacidades reutilizables | Los módulos del catálogo | `realises` del manifiesto de cada módulo |
-
-**Por qué declara el activo.** Es la razón de §14.1 aplicada al mapeo, porque publicar un activo deja el modelo intacto. Si la característica nombrara sus activos, cada módulo publicado sería un cambio de este archivo y el árbol pasaría a describir el estado del catálogo en una fecha.
-
-Un punto de variación es parte del modelo y declara en su campo `affects` qué archivos del producto toca, así que nombrar el punto alcanza para seguir el mapeo hasta el archivo.
-
-**Cómo se comprueba.** La validación de los artefactos exige el mapeo completo, con todo punto nombrado en `realisedBy` existiendo, todo `realises` nombrando una característica que existe, y cada característica con algo que la realice. Las tres comprobaciones se probaron rompiéndolas.
 
 ### 14.6 Cómo se decide que una configuración es válida
 

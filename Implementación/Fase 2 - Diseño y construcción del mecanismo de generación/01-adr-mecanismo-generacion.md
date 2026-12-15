@@ -352,7 +352,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** La validación y las reglas se aplican una sola vez, al final de la tubería, de modo que ninguna vía admite algo que otra rechace. El comando de generación declara `--input` como su parámetro; el núcleo aporta el mecanismo.
 
-**Traza.** Doc 1 §11, Doc 4 §6, RF-02, RF-05, RNF-01.
+**Traza.** Doc 1 , Doc 4 §6, RF-02, RF-05, RNF-01.
 
 ---
 
@@ -368,7 +368,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** Una regla nueva puede exigir ampliar la gramática; queda declarado como punto de extensión.
 
-**Traza.** Doc 1 §10, Doc 4 §7, RF-02, RNF-03.
+**Traza.** Doc 1 §8, Doc 4 §7, RF-02, RNF-03.
 
 ---
 
@@ -536,7 +536,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Un producto que declarara el puerto de publicación sin emisor tendría una declaración sin realización, que el marco prohíbe, y generar archivos inertes invita a editar el producto apenas se recibe, que es lo contrario de la condición de llegada de la fase.
 
-**Traza.** Doc 1 §9, Doc 2 §9, Doc 5 §9, RF-01, RF-03.
+**Traza.** Doc 1 §8, Doc 2 §9, Doc 5 §9, RF-01, RF-03.
 
 ---
 
@@ -552,7 +552,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Límite asumido.** La heurística de plural falla con un irregular como `person`; el segmento se corrige con una edición del producto, que RNF-02 admite.
 
-**Traza.** Doc 1 §7, §8 y §10, Doc 5 §6 y §7, RF-02.
+**Traza.** Doc 1 §7 y §8, Doc 5 §6 y §7, RF-02.
 
 ---
 
@@ -1349,7 +1349,7 @@ No es cosmético. El valor viaja al `project.json` y al README de todo producto 
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el archivo contra su esquema y la unicidad de sus identificadores; `check:commit` en verde con 220 pruebas. Ninguna prueba afirmaba los valores anteriores, lo que es parte del problema: el espacio de selección no tiene comprobación de que su Business Area sea una de las cinco. Agregarla exige que el archivo declare las cinco áreas, que es trabajo de la transcripción.
 
-**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 §11, Doc 2 §10, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 , Doc 2 §10, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
@@ -1420,7 +1420,7 @@ El caso de `Term Deposit` era directo: su Business Domain `Loans and Deposits` p
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el espacio de selección; `check:push` en verde con 224 pruebas y cero vulnerabilidades. La consulta quedó registrada en el insumo de P-06, con la URL de la vista y qué da y qué no da el portal.
 
-**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 §11, Doc 2 §10, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 , Doc 2 §10, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
@@ -2789,7 +2789,7 @@ pregunta.
 `No value given for: projectName` y no el de la plantilla. Comprobado además con la herramienta real
 sin terminal. Falta el render de la pregunta, que exige terminal y lo confirma el autor.
 
-**Traza.** RF-02, RF-05, RNF-01, ADR-126, ADR-166, ADR-169, ADR-171, ADR-196, P-60, Doc 1 §11,
+**Traza.** RF-02, RF-05, RNF-01, ADR-126, ADR-166, ADR-169, ADR-171, ADR-196, P-60, Doc 1 ,
 Doc 5 §2.
 
 
@@ -2909,8 +2909,7 @@ circuito de generación detectó el cambio por sí mismo —el producto de una s
 a 52 archivos— y sus cuatro quedan en 68, 52, 58 y 76. El de la plantilla de funciones pasa su
 verificación con **5 pruebas**. `validar-modelo.mjs` pasa de 63 a **64** afirmaciones.
 
-**Traza.** RF-02, ADR-067, ADR-134, ADR-194, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8, §11,
-§12 y §14, Fase 3 doc 1 §3.
+**Traza.** RF-02, ADR-067, ADR-134, ADR-194, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8 y §14, Fase 3 doc 1 §3.
 
 ---
 
@@ -2934,7 +2933,7 @@ verificación con **5 pruebas**. `validar-modelo.mjs` pasa de 63 a **64** afirma
 
 **Verificación (2026-12-01).** `check:push` en verde con código 0. La validación de artefactos y `validar-modelo.mjs` leen la lista con su nombre nuevo, con sus 63 afirmaciones coincidiendo.
 
-**Traza.** ADR-199, ADR-200, ADR-202, ADR-206, ADR-208, Fase 2 doc 1 §8 y §8.b.
+**Traza.** ADR-199, ADR-200, ADR-202, ADR-206, ADR-208, Fase 2 doc 1 §8.
 
 ---
 
@@ -3055,7 +3054,7 @@ comando y comprueba que es, archivo por archivo y registro por registro, el que 
 dejan. Tres pruebas más: la elección por bandera, el rechazo de una capacidad que no sirve a la
 forma antes de escribir nada, y la pregunta que se hace cuando el catálogo ofrece una.
 
-**Traza.** RF-08, RF-10, RF-11, RNF-01, ADR-166, ADR-169, ADR-180, ADR-197, Doc 1 §8.b, Doc 4 §2.
+**Traza.** RF-08, RF-10, RF-11, RNF-01, ADR-166, ADR-169, ADR-180, ADR-197, Doc 1 §8, Doc 4 §2.
 
 ## ADR-201 · La validez de una configuración se decide contra el árbol, antes de derivar
 
@@ -3212,7 +3211,7 @@ pertenencia de la familia, y queda sin negocio hasta que el equipo abra su super
 **Verificación (2026-12-10).** Las **362 pruebas** de la herramienta, con el rótulo de la pregunta
 perdiendo su mínimo, que es lo que lo delata; el circuito de generación con sus cuatro productos.
 
-**Traza.** RF-02, RF-05, ADR-141, ADR-200, Doc 1 §1, §8 y §10.
+**Traza.** RF-02, RF-05, ADR-141, ADR-200, Doc 1 §1 y §8.
 
 ## ADR-215 · Una operación de andamio no guarda ni anuncia
 
@@ -3247,7 +3246,7 @@ que ahora es cierto; los dos circuitos, el de composición con sus 22 pasos y 8 
 `verify` de la plantilla de Azure, cuya rama de andamio dejó de importar un evento que ya no se
 genera.
 
-**Traza.** RF-05, ADR-067, ADR-210, ADR-214, Doc 1 §10 y §11.
+**Traza.** RF-05, ADR-067, ADR-210, ADR-214, Doc 1 §8.
 
 ## ADR-216 · Un subdominio alcanza lo suyo, y cruzar es trabajo del producto
 
@@ -3354,8 +3353,8 @@ los cuatro productos de la generación y los **8 rechazos** de la composición �
 ejecutada de verdad sobre `Savings Account` y sobre `Term Deposit` con dos operaciones de
 subdivisión.
 
-**Traza.** RF-01, RF-02, RF-05, ADR-139, ADR-141, ADR-200, ADR-214, ADR-217, Doc 1 §2, §7, §8, §10,
-§12, §13 y §14.
+**Traza.** RF-01, RF-02, RF-05, ADR-139, ADR-141, ADR-200, ADR-214, ADR-217, Doc 1 §2, §7, §8,
+§13 y §14.
 
 ## ADR-219 · Cada capacidad declara la base con que un producto suyo arranca
 
@@ -3410,8 +3409,8 @@ comprobaciones nuevas de la base **rotas a propósito** · los dos circuitos, co
 en **57, 59, 57 y 80** archivos y los **8 rechazos** de la composición · el producto de referencia
 regenerado desde la plantilla local y pasando su propia verificación.
 
-**Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8, §10,
-§12, §13 y §14, Doc 2 §13.
+**Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8,
+§13 y §14, Doc 2 §13.
 
 ## ADR-220 · npm se inicia con el Node que corre la herramienta
 
@@ -3619,7 +3618,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Decisión.** Declarar una capacidad cuesta **dos** valores: el grupo que la contiene y su nombre.
 
-La entidad gobernada deja de ser un punto de variación: para una capacidad declarada es la capacidad misma, derivada donde ya se deriva el Business Area a partir del grupo, de modo que el metadato que el marco exige sigue completo. Y el agregado declara en el modelo la condición bajo la cual su valor **se escribe en lugar de preguntarse**, con su forma en el doc 1 §8.c.
+La entidad gobernada deja de ser un punto de variación: para una capacidad declarada es la capacidad misma, derivada donde ya se deriva el Business Area a partir del grupo, de modo que el metadato que el marco exige sigue completo. Y el agregado declara en el modelo la condición bajo la cual su valor **se escribe en lugar de preguntarse**, con su forma en el doc 1 §8.
 
 **Un valor dado en la invocación gana sobre la derivación**, y es lo que hace que esto quite una pregunta y no la posibilidad de fijar el valor. Es el caso que lo vuelve necesario: la transformación escribe `BnplCheckout` a partir de `BNPL Checkout`.
 
@@ -3633,7 +3632,7 @@ La entidad gobernada deja de ser un punto de variación: para una capacidad decl
 
 **Verificación (2026-12-11).** **Comprobadas rompiéndolas** las dos piezas, que es lo que ADR-126 pide: anulada la derivación, falla la prueba del camino declarado; con la revisión honrando la derivación, falla la de la enmienda. Más el producto derivado de verdad con los dos valores, en 57 archivos, y **vuelto a derivar desde su propio registro**, que lo reproduce. `check:push` en verde con código 0, cero vulnerabilidades, **363 pruebas** de la herramienta y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos.
 
-**Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8, §8.c, §14.5.
+**Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8 y §14.5.
 
 ## Decisiones pendientes de esta fase
 
