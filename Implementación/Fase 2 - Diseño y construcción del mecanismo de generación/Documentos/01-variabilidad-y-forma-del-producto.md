@@ -296,7 +296,15 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
     }
     // ...
   ],
-  // Los valores fijos, las restricciones del modelo y la variabilidad diferida
+  // Los valores fijos, que son los mismos en todo producto y por eso no se preguntan
+  "fixed": [
+    {
+      "id": "language",
+      "value": "typescript"
+    },
+    // ...
+  ],
+  // Las restricciones del modelo y la variabilidad diferida
   // ...
 }
 ```
