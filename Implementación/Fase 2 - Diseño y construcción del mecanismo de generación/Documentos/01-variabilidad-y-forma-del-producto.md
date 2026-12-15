@@ -119,8 +119,6 @@ La variabilidad que el proyecto modela son **once piezas**, y cada una es una de
 
 El Service Domain se elige de un conjunto declarado en `service-landscape.json`.
 
-Escribirlo libremente dejaría el metadato de dominio sin validación posible y convertiría la alineación con el estándar en una afirmación sin modo de comprobarse.
-
 Cada entrada describe una capacidad de negocio del estándar, y sus campos son el contrato del archivo que el esquema hace exigible.
 
 | Campo | Qué aporta |
@@ -151,23 +149,7 @@ Cada entrada describe una capacidad de negocio del estándar, y sus campos son e
 
 **Una entrada dice qué es la capacidad, dónde vive, cómo se nombran sus piezas y con qué arranca un producto suyo.** Los tres primeros son lo que el estándar gobierna, que es la identidad, la frontera y la nomenclatura.
 
-El cuarto es **la base**, y es una decisión de la línea, que la declara en la entrada en lugar de transcribirla de la Semantic API del Service Domain o de preguntarla al derivar.
 
-**El criterio de una base.** Crear con el término con que el estándar crea esa capacidad, leerla de vuelta, y mover el agregado cuando lo que gobierna va más allá de un registro que se abre.
-
-De las doce entradas, ocho arrancan con dos operaciones y cuatro con tres.
-
-**Qué operaciones expone un producto sigue siendo decisión del producto**, y lo que cambia es cuándo la toma. Nace con una base que corre y se comprueba, y el equipo la hace crecer en los cinco lugares que su readme nombra.
-
-Preguntarlo al derivar pedía lo que todavía no se sabe, porque el conjunto de operaciones se conoce cuando se escribe la lógica de negocio.
-
-**Las operaciones que la línea escribe son siete, y tres crean el agregado.** `Initiate`, `Register` y `Evaluate` lo traen a existencia, y `Update`, `Retrieve`, `Execute` y `Control` actúan sobre uno que existe.
-
-El estándar usa una u otra creación según lo que la capacidad gobierne, porque una facility se inicia, una entrada de directorio se registra y una evaluación se evalúa.
-
-La palabra de la creación es la fábrica del agregado y el nombre del momento que registra, de modo que un directorio declara `static register(...)` y `registeredAt`.
-
-La descripción en lenguaje llano es la que permite elegir con criterio, porque el análisis cualitativo registró que el estándar está fuera de uso en el contexto y un identificador a secas dejaría la elección a ciegas.
 
 **Los nueve grupos que una capacidad declarada puede elegir**, en `business-domains.json`, con su área derivada.
 
@@ -183,12 +165,6 @@ Los nueve llevan además una glosa en lenguaje de negocio en el archivo, para qu
 **La excepción que el marco admite.** MR-02 §3 permite declarar un Service Domain fuera del espacio por defecto registrando el Business Domain que lo contiene, y exige el metadato en todos los casos.
 
 Está implementado. Una capacidad declarada elige su grupo entre los nueve, escribe su nombre, y el registro del producto la marca con `declaredOutsideCatalog`.
-
-**Alcance y límite del dato.** El archivo contiene **doce** entradas, que son las capacidades del subconjunto que el contexto de aplicación necesita.
-
-De ellas, `Term Deposit` tiene su definición transcrita de su documento oficial publicado, y las once restantes conservan una descripción parafraseada, porque la extracción se hizo de las vistas del landscape y el proyecto tiene un solo documento oficial.
-
-La definición de una capacidad se transcribe de su fuente, así que el hueco queda declarado en lugar de rellenado, y alcanza a dos campos de texto. La identidad, la frontera, la nomenclatura y la base de las doce se sostienen con independencia de él, y el resto del subconjunto se incorpora sin cambio en el formato ni en la herramienta.
 
 ## 8. Puntos de variación
 
