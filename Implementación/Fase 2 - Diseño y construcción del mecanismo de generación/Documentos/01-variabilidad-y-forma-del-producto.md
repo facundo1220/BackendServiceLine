@@ -346,28 +346,18 @@ Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuc
 }
 ```
 
-**Recorrido de una resolución.** Los puntos se resuelven en el orden en que el modelo los declara, y cada uno pasa por los mismos pasos hasta quedar con un valor.
-
-| Paso | Qué ocurre |
-| :---- | :---- |
-| Condición de oferta | Un punto cuya condición el modelo no da por cumplida queda fuera, y un valor dado para él se rechaza con el mensaje de esa regla |
-| Valor dado | Se toma el que traigan la invocación o el archivo de entrada |
-| Valor derivado | Un punto que declara `derivedWhen` escribe su valor leyendo el punto que `from` nombra, con la transformación que `as` declara |
-| Valor por defecto | Se precarga el que el punto declare, como `aggregateName`, que toma el `suggestedAggregate` de su capacidad |
-| Pregunta | En una terminal se pregunta con el `prompt` del punto; fuera de ella, un punto obligatorio sin valor detiene el comando nombrándolo |
-| Validación | Venga de donde venga, el valor se comprueba contra el patrón y el tope que el punto declara |
-
-**La expansión por capacidad.** `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad elegida, y el recorrido repite sobre ella los tres puntos de la lista de capacidad.
-
-**El resultado.** Cada punto queda con un valor único y normalizado a las formas que las convenciones exigen, sin opciones ni defectos pendientes.
-
-La base de operaciones la declara la entrada de la capacidad, y el registro del producto la escribe para que volver a derivarlo desde su propio registro produzca lo mismo.
-
 ## 10. Qué es una configuración válida
 
-Una selección de características es válida cuando cumple tres condiciones a la vez, que son que **toda característica obligatoria está presente** siempre que lo esté su padre, que **cada característica que admite opciones respeta cuántas admite**, y que **las dos reglas entre ramas se cumplen**.
+Una selección de características es válida cuando cumple cuatro condiciones a la vez, y un producto de la familia es el resultado de una configuración válida.
 
-Un producto de la familia es el resultado de una configuración válida, y el mecanismo produce únicamente productos de configuraciones válidas.
+| Condición | Por qué |
+| :---- | :---- |
+| Toda característica obligatoria está presente siempre que lo esté su padre | El árbol tiene niveles, y una característica que cuelga de otra es exigible solo cuando la de arriba está presente |
+| Cada característica que admite opciones respeta cuántas admite | Cada una declara cuántas se pueden elegir, que es exactamente una, una o más, o cualquier número, y responder fuera de ese número deja algo que la línea no puede escribir |
+| Dos capacidades del mismo contexto nombran su agregado de manera propia | La carpeta del subdominio y los nombres de archivo salen del nombre del agregado, así que dos capacidades que lo llamen igual escriben en el mismo lugar y la segunda pisa a la primera |
+| La forma que la plantilla deriva es una que el módulo declara servir | Un módulo se acopla al producto por un punto concreto, y ese punto depende de la plantilla; un módulo hecho para un servicio con su propio servidor tiene dónde engancharse solo ahí |
+
+Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacionan características de ramas distintas.
 
 *Una configuración válida*
 
@@ -381,8 +371,8 @@ Un producto de la familia es el resultado de una configuración válida, y el me
 
 | Selección | Por qué no vale |
 | :---- | :---- |
-| La misma de arriba, con dos capacidades que nombran igual su agregado | La primera regla entre ramas, comprobada antes de construir el plan |
-| La misma de arriba, con la plantilla de funciones | La segunda regla entre ramas, porque los módulos del catálogo declaran servir a la forma hexagonal y la composición lo rechaza antes de tocar un archivo |
+| La misma de arriba, con dos capacidades que nombran igual su agregado | La tercera condición, comprobada antes de construir el plan |
+| La misma de arriba, con la plantilla de funciones | La cuarta condición, porque los módulos del catálogo declaran servir a la forma hexagonal y la composición lo rechaza antes de tocar un archivo |
 
 **Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos exige que el árbol tenga una sola raíz, que todo padre exista y que toda característica llegue a la raíz, y que cada tiempo de ligado del árbol sea uno de los que el modelo de variabilidad usa. Las tres comprobaciones se probaron rompiéndolas.
 
