@@ -121,23 +121,19 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
 
 **Qué se decide en el dominio.** La capacidad que el producto realiza, el grupo del estándar que la contiene y el nombre del agregado que la gobierna. Las tres quedan escritas en el registro del producto como el metadato que lo ubica en el estándar.
 
-**Por qué se elige de un conjunto.** Escribir la capacidad libremente dejaría ese metadato sin validación posible, y la alineación con el estándar quedaría como una afirmación sin modo de comprobarse.
-
-**Dos archivos lo controlan.** `service-landscape.json` declara las capacidades disponibles, y `business-domains.json` los grupos entre los que se elige. Los dos tienen esquema, de modo que una entrada mal transcrita falla al construir la herramienta.
+`service-landscape.json` declara las capacidades disponibles, y `business-domains.json` los grupos entre los que se elige.
 
 ### 7.1 Las capacidades disponibles
 
-Doce entradas, una por cada capacidad del estándar que el contexto de aplicación necesita. Cada una describe una capacidad de negocio, y sus campos son el contrato que el esquema hace exigible.
-
 | Campo | Qué aporta |
 | :---- | :---- |
-| `businessArea`, `businessDomain` | La clasificación superior y el grupo, que se registran como metadato del producto |
-| `serviceDomain` | La identidad del bounded context |
-| `plainName`, `plainDescription` | La capacidad en lenguaje de negocio, que es lo primero que se lee al elegir. Redacción propia del proyecto |
-| `description` | Qué modela la capacidad, transcrito de su documento publicado |
-| `controlRecord` | La entidad de información que el Service Domain gobierna |
-| `suggestedAggregate` | El valor por defecto del nombre del agregado, en PascalCase |
-| `baseOperations[]` | Las operaciones con que arranca un producto de esta capacidad, en el orden en que declara sus rutas |
+| `businessArea`, `businessDomain` | El área y el grupo que la contienen |
+| `serviceDomain` | El nombre del bounded context |
+| `plainName`, `plainDescription` | La capacidad en lenguaje de negocio, de redacción propia |
+| `description` | Qué modela, transcrito de su documento publicado |
+| `controlRecord` | La entidad que gobierna |
+| `suggestedAggregate` | El agregado sugerido, en PascalCase |
+| `baseOperations[]` | Las operaciones con que arranca, en el orden de sus rutas |
 
 *Archivo: `src/domain-space/service-landscape.json` — la entrada de `Party Reference Data Directory`, que es la del producto de referencia*
 
