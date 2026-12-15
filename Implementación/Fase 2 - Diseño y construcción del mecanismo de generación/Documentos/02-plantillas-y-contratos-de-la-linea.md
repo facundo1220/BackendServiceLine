@@ -6,15 +6,15 @@ Una plantilla es el activo que lleva los archivos de los que se hace un producto
 
 Es un paquete publicado en el catálogo, del mismo rango que un módulo, y se describe a sí misma en un manifiesto que viaja dentro del paquete.
 
-**Qué declara de sí misma.** Cinco cosas, y con ellas la herramienta puede derivar sin conocerla.
+**Qué declara de sí misma.** 
 
 | Declaración | Qué dice |
 | :-- | :-- |
-| Qué deriva | El identificador con que se la nombra y la descripción de lo que produce |
-| Qué características realiza | Los nombres del modelo de características que su producto trae cumplidos |
-| Qué contrato necesita | El paquete de contratos y su versión exacta |
-| La forma del producto que produce | Su identificador y su versión, con los puntos de inserción, los puertos y las ranuras que ofrece |
-| El catálogo de sus archivos | Cada archivo del producto, con la clase que dice cómo se escribe |
+| Qué deriva | Su identificador y una descripción de lo que produce |
+| Qué características realiza | Los nombres del modelo de características que su producto cumple |
+| Qué contrato necesita | El paquete de contratos, con su versión exacta |
+| La forma del producto que produce | Su identificador y su versión, con puntos de inserción, puertos y ranuras |
+| El catálogo de sus archivos | Cada archivo del producto, con su clase |
 
 **Cómo está estructurado su paquete.** Toda plantilla vive bajo `packages/templates/`, una carpeta cada una.
 
