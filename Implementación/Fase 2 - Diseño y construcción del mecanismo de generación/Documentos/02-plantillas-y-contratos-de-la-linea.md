@@ -148,18 +148,24 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 
 ## 3. Qué hace válida a una plantilla
 
-Ocho condiciones hacen válida a una plantilla, cada una con su forma concreta y quién la comprueba.
+Ocho condiciones hacen válida a una plantilla, y cada una tiene quién la comprueba.
 
-| Condición | Forma en el artefacto | Cómo se comprueba |
+| Condición | Dónde se declara | Quién la comprueba |
 | :-- | :-- | :-- |
-| Se describe a sí misma | El paquete trae `bsl-template.json` con su esquema al lado | `verify:manifest` del paquete, contra el esquema |
-| Declara el contrato contra el que se construyó | `contract`, con paquete y versión exacta | El esquema lo exige; el `prepublishOnly` comprueba que el feed lo sirva |
-| Declara qué forma de producto deriva | `productShape`, con identificador, versión entera, puntos de inserción y puertos | El esquema lo exige; `bsl templates show` lo imprime |
-| Declara qué características del modelo realiza | `realises`, con los nombres que el modelo de características usa | La validación de los artefactos exige que cada nombre sea una característica, y que ninguna característica quede sin activo que la realice |
-| Dice dónde viven sus archivos | `files.assetRoot` y `files.templates` | `verify:manifest`, que comprueba que cada archivo nombrado está donde dice |
-| Declara de qué está hecho su producto | `catalog`, con sus tres clases de entrada | `verify:manifest`, con tres reglas que el esquema no puede expresar |
-| Se llama como el catálogo la llama | El `id` del manifiesto es el de su entrada del catálogo | La herramienta, al derivar y al mostrar |
-| Viaja completa en su paquete | El `files` del `package.json` lista el manifiesto, su esquema y la carpeta de plantillas | `npm pack --dry-run` |
+| Se describe a sí misma | `bsl-template.json`, con su esquema al lado | El validador de manifiesto, contra el esquema |
+| Declara el contrato contra el que se construyó | `contract` | El esquema, y el `prepublishOnly` comprobando que el feed sirva esa versión |
+| Declara qué forma de producto deriva | `productShape` | El esquema |
+| Declara qué características realiza | `realises` | La validación de los artefactos, que exige que cada nombre sea una característica y que ninguna quede sin activo que la realice |
+| Dice dónde están sus archivos | `files` | El validador, que busca cada archivo que el catálogo nombra |
+| Declara de qué está hecho su producto | `catalog` | El validador, con tres comprobaciones que el esquema no expresa |
+| Se llama como la nombra el catálogo | El `id` del manifiesto | La herramienta, al derivar y al mostrarla |
+| Viaja completa en su paquete | El `files` del `package.json` | `npm pack --dry-run` |
+
+**Las tres comprobaciones que el esquema no expresa.** Que todo archivo que el catálogo copia o reescribe exista en el activo, que toda plantilla que rinde exista en el paquete, y que ninguna plantilla del paquete quede sin usar.
+
+La última es la que atrapa un colapso de familia a medias, porque una plantilla huérfana es el archivo que quedó cuando su entrada del catálogo dejó de nombrarla.
+
+**El validador de manifiesto es uno solo para todas las plantillas**, en los scripts del monorepo, de modo que una plantilla nueva lo invoca en lugar de traer el suyo.
 
 ## 4. La frontera: qué es expresable como dato
 
