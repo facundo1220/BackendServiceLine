@@ -604,7 +604,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-22 · Doc 5 · Transversal
 
-**Contexto.** RF-04 pide que el proyecto generado produzca su documentación OpenAPI de forma automática, con prioridad `S`. El walkthrough del marco lo difirió a la Fase 2. El el índice de la fase y el doc 5 §15 de esta fase lo dejan fuera, cada uno con su razón, pero solo en prosa: al cerrar la fase el requerimiento quedaba sin cubrir y sin fase asignada, lo que lo convertía en una omisión y no en una decisión.
+**Contexto.** RF-04 pide que el proyecto generado produzca su documentación OpenAPI de forma automática, con prioridad `S`. El walkthrough del marco lo difirió a la Fase 2. El el índice de la fase y el doc 5 §12 de esta fase lo dejan fuera, cada uno con su razón, pero solo en prosa: al cerrar la fase el requerimiento quedaba sin cubrir y sin fase asignada, lo que lo convertía en una omisión y no en una decisión.
 
 **Decisión.** RF-04 queda fuera del alcance de la Fase 2 y se reasigna a la Fase 3. El criterio es el que el índice de la fase enuncia: la documentación de API es una capacidad del producto, no una condición del mecanismo que lo produce. El marco ya habilita la fuente de la que se deriva —la separación entre tipos expuestos y objetos de dominio, ADR-022— de modo que lo diferido es el mecanismo que la genera, no su fundamento.
 
@@ -614,7 +614,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Límite asumido.** Un producto derivado en esta fase no publica su contrato de API. El equipo que lo recibe lo documenta por su cuenta hasta que la Fase 3 lo resuelva.
 
-**Traza.** RF-04, T-07, T-08, ADR-007 (criterio de exclusión documentada), ADR-022, el índice de la fase, Doc 5 §15.
+**Traza.** RF-04, T-07, T-08, ADR-007 (criterio de exclusión documentada), ADR-022, el índice de la fase, Doc 5 §12.
 
 ---
 
@@ -720,7 +720,7 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Por qué `test/` no se reorganiza.** El producto nace con tres archivos de prueba de ejemplo. Imponer una jerarquía a tres archivos es ruido, y las pruebas que el equipo escriba son suyas.
 
-**Consecuencia.** Cambia la forma de todo producto derivado, de modo que el activo base sube a `0.2.0` y la herramienta a `0.3.0`. El analizador no necesita cambios: sus patrones ya cubren cualquier profundidad. Quedan desalineados el árbol canónico de MR-03 §1 en la Fase 1, el doc 2 §4 y el doc 5 §3, §5, §8 y §13, con sus figuras.
+**Consecuencia.** Cambia la forma de todo producto derivado, de modo que el activo base sube a `0.2.0` y la herramienta a `0.3.0`. El analizador no necesita cambios: sus patrones ya cubren cualquier profundidad. Quedan desalineados el árbol canónico de MR-03 §1 en la Fase 1, el doc 2 §4 y el doc 5 §3, §5, §8 y §10, con sus figuras.
 
 **Traza.** ADR-004, ADR-020, ADR-025, Doc 2 §4, Doc 5 §3, RNF-02.
 
@@ -845,7 +845,7 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Límite asumido.** No hay identificador de correlación ni métricas. Propagar un identificador entre servicios y exponer métricas son capacidades de un módulo transversal de observabilidad, que es lo que T-09 nombra y lo que la Fase 3 construye. Esta decisión cubre el mínimo que no puede faltar el primer día.
 
-**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §4, §8 y §12 y el doc 5 §3 y §13 quedan por ajustar.
+**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §4, §8 y §12 y el doc 5 §3 y §10 quedan por ajustar.
 
 **Verificación.** Un producto en ejecución escribe `POST /bolsillos 201`, `GET /bolsillos/<id> 200` y `GET /bolsillos/no-existe 404` con su duración, y ninguna entrada para `/health/live` ni `/health/ready`.
 
@@ -872,7 +872,7 @@ Dos formatos en el mismo flujo de salida. Un colector de logs puede interpretar 
 
 **Por qué no Winston ni Pino.** Son realizaciones del mismo puerto, no una capacidad nueva: el contrato que el dominio usa no cambia. Sustituir `ConsoleLoggerAdapter` por un adaptador que venga del catálogo es la demostración que la Fase 3 debe dar —un adaptador externo reemplaza al propio sin que el dominio cambie— y adelantarla aquí agregaría una dependencia al activo sin agregar una propiedad. Con ese módulo llegan además el identificador de correlación, las métricas y el formato legible en desarrollo.
 
-**Consecuencia.** El activo sube a `0.5.0` y la herramienta a `0.6.0`. El adaptador viaja copiado y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 41 y 26 a 43 y 27. El doc 2 §4, §8 y §9 y el doc 5 §3 y §13 quedan por ajustar.
+**Consecuencia.** El activo sube a `0.5.0` y la herramienta a `0.6.0`. El adaptador viaja copiado y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 41 y 26 a 43 y 27. El doc 2 §4, §8 y §9 y el doc 5 §3 y §10 quedan por ajustar.
 
 **Verificación.** El arranque de un producto derivado escribe doce líneas JSON seguidas, de `Starting Nest application...` con `scope: NestFactory` hasta `Listening on http://localhost:3125`, sin una sola línea en el formato del framework.
 
@@ -908,9 +908,9 @@ Dos formatos en el mismo flujo de salida. Un colector de logs puede interpretar 
 
 **Dos reglas que se desprenden.** Un límite conocido se fija como aserción, con el nombre de la prueba diciendo que es un límite —así nadie lo "arregla" sin decidirlo—; es el caso de la pluralización del doc 5 §7. Y cuando dos archivos de `src/` comparten nombre base, la prueba del segundo lleva su carpeta como prefijo: `generate-naming.spec.ts` para `operations/generate/naming.ts`, porque `naming.spec.ts` ya es de `core/input/naming.ts`.
 
-**Consecuencia.** Cuatro suites nuevas: las dos operaciones de la herramienta, los nombres de la derivación y el análisis de la invocación. Cierra el hueco que el doc 5 §14 declaraba (P-09). `ESTANDAR-DE-CODIGO.md` queda sin tocar.
+**Consecuencia.** Cuatro suites nuevas: las dos operaciones de la herramienta, los nombres de la derivación y el análisis de la invocación. Cierra el hueco que el doc 5 §12 declaraba (P-09). `ESTANDAR-DE-CODIGO.md` queda sin tocar.
 
-**Traza.** ESTANDAR-DE-CODIGO §9, Doc 5 §7, Doc 5 §14, P-09, Doc 6 §3, Doc 6 §4.
+**Traza.** ESTANDAR-DE-CODIGO §9, Doc 5 §7, Doc 5 §12, P-09, Doc 6 §3, Doc 6 §4.
 
 ---
 
@@ -1089,7 +1089,7 @@ productos arrancan, sirven su documento OpenAPI y pasan el barrido de configurab
 Con `NODE_ENV=production` y sin variable, el mismo producto escribe catorce líneas JSON y ninguna en la
 otra forma.
 
-**Traza.** ADR-076, ADR-084, ADR-085, ADR-090, ADR-107, T-09, RNF-02, Doc 2 §8, Doc 2 §9, Doc 5 §13,
+**Traza.** ADR-076, ADR-084, ADR-085, ADR-090, ADR-107, T-09, RNF-02, Doc 2 §8, Doc 2 §9, Doc 5 §10,
 Fase 3 doc 1 C-02.
 
 ---
@@ -1187,7 +1187,7 @@ La lectura tolera las dos formas. `derivedOperations` normaliza la lista: un ide
 
 **Verificación (2026-11-02).** `check:push` en verde. Tres pruebas nuevas en `status.operation.spec.ts`: una cuenta e informa, una comprueba que un producto sin `derivation` no dice nada de operaciones, y una lee un registro con la forma anterior y lo declara como tal.
 
-**Traza.** RF-02, RF-05, RF-10, RF-12, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §13, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
+**Traza.** RF-02, RF-05, RF-10, RF-12, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §10, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
 
 ---
 
@@ -1325,7 +1325,7 @@ comprobación que atraparía un action term nuevo agregado sin su fragmento.
 todavía exige.
 
 **Traza.** RF-03, RNF-02, RNF-03, RNF-04, ADR-067, ADR-080, ADR-082, ADR-086, ADR-126, ADR-132,
-Doc 5 §5, §9 y §13, Doc 6, P-22, el índice de la Fase 3, Fase 3 doc 7 §9, seguimiento de mejoras G3.
+Doc 5 §5, §9 y §10, Doc 6, P-22, el índice de la Fase 3, Fase 3 doc 7 §9, seguimiento de mejoras G3.
 
 ---
 
@@ -1872,7 +1872,7 @@ que la traza que llegó se conserva. Un asiento de request en `production`:
 ```
 
 **Traza.** ADR-084, ADR-085, ADR-128, ADR-131, ADR-133, ADR-151, T-08, T-09, RNF-02, Doc 2 §8, Doc 2 §9,
-Doc 5 §13.
+Doc 5 §10.
 
 ---
 
@@ -1947,7 +1947,7 @@ detectó: el activo tiene que tener el estilo del generador y no el de Prettier.
 render.
 
 **Traza.** ADR-066, ADR-084, ADR-085, ADR-128, ADR-133, ADR-151, ADR-152, T-08, T-09, RNF-02, Doc 2 §8,
-Doc 2 §9, Doc 5 §13.
+Doc 2 §9, Doc 5 §10.
 
 ---
 
@@ -2909,7 +2909,7 @@ circuito de generación detectó el cambio por sí mismo —el producto de una s
 a 52 archivos— y sus cuatro quedan en 68, 52, 58 y 76. El de la plantilla de funciones pasa su
 verificación con **5 pruebas**. `validar-modelo.mjs` pasa de 63 a **64** afirmaciones.
 
-**Traza.** RF-02, ADR-067, ADR-134, ADR-194, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8 y §14, Fase 3 doc 1 §3.
+**Traza.** RF-02, ADR-067, ADR-134, ADR-194, ADR-199, ADR-205, ADR-208, Fase 2 doc 1 §6, §8 y §10, Fase 3 doc 1 §3.
 
 ---
 
@@ -3018,7 +3018,7 @@ retira con esos manifiestos en `1.0.0`.
 inexistente, una característica sin nada que la realice y un `realises` que no nombra una
 característica. Las tres fallan con código 1 nombrando la causa.
 
-**Traza.** RF-16, RF-18, ADR-171, ADR-180, Doc 1 §14, Doc 2 §2.
+**Traza.** RF-16, RF-18, ADR-171, ADR-180, Doc 1 §10, Doc 2 §2.
 
 ## ADR-200 · Las capacidades reutilizables se eligen en el recorrido de creación
 
@@ -3080,11 +3080,11 @@ preguntas distintas y el árbol es lo que vuelve automatizable la segunda.
 la configuración en lugar de pasar en silencio. Es deliberado: una regla escrita sin mecanismo es lo
 que este proyecto ya registró cuatro veces como la forma en que una regla deja de cumplirse.
 
-**Verificación.** Las tres configuraciones que el doc 1 §14.4 escribe —la válida y las dos
+**Verificación.** Las tres configuraciones que el doc 1 §10 escribe —la válida y las dos
 inválidas— son las pruebas, con la regla que rechaza cada una. Más la regla sin comprobación, la
 característica obligatoria ausente y las dos reglas entre ramas que faltaban por ejercer.
 
-**Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §14, Doc 4 §2.
+**Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §10 y §11, Doc 4 §2.
 
 ## ADR-211 · La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja
 
@@ -3354,7 +3354,7 @@ ejecutada de verdad sobre `Savings Account` y sobre `Term Deposit` con dos opera
 subdivisión.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-139, ADR-141, ADR-200, ADR-214, ADR-217, Doc 1 §2, §7, §8,
-§13 y §14.
+§9 y §10.
 
 ## ADR-219 · Cada capacidad declara la base con que un producto suyo arranca
 
@@ -3410,7 +3410,7 @@ en **57, 59, 57 y 80** archivos y los **8 rechazos** de la composición · el pr
 regenerado desde la plantilla local y pasando su propia verificación.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8,
-§13 y §14, Doc 2 §13.
+§9 y §10, Doc 2 §13.
 
 ## ADR-220 · npm se inicia con el Node que corre la herramienta
 
@@ -3502,7 +3502,7 @@ referencia y **5** del de Azure, y los cuatro productos del circuito de generaci
 80** archivos. Y las **doce capacidades del espacio de selección** derivadas una por una, con la
 persistencia incorporada, instaladas y pasando su propia verificación.
 
-**Traza.** RNF-01, RF-09, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §14.
+**Traza.** RNF-01, RF-09, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §12.
 
 ## ADR-223 · La prueba de ejemplo se escribe de la operación que crea el agregado
 
@@ -3632,7 +3632,7 @@ La entidad gobernada deja de ser un punto de variación: para una capacidad decl
 
 **Verificación (2026-12-11).** **Comprobadas rompiéndolas** las dos piezas, que es lo que ADR-126 pide: anulada la derivación, falla la prueba del camino declarado; con la revisión honrando la derivación, falla la de la enmienda. Más el producto derivado de verdad con los dos valores, en 57 archivos, y **vuelto a derivar desde su propio registro**, que lo reproduce. `check:push` en verde con código 0, cero vulnerabilidades, **363 pruebas** de la herramienta y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos.
 
-**Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8 y §14.5.
+**Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8 y §10.5.
 
 ## Decisiones pendientes de esta fase
 
@@ -3646,4 +3646,4 @@ El código de los docs 5 y 6 se construyó y verificó, y los dos documentos que
 | Doc 4 | Ajustar §5, §8, §11 y §15 según ADR-073, 074 y 075: comprobación de la versión del entorno, consulta del registro sin workspaces, y artefactos declarativos cargados con el módulo en lugar de leídos del disco |
 | Doc 5 | ~~Corregir `repository.ts.tpl`~~. **Hecho el 2026-11-04.** Decía `The base template binds it to an in-memory adapter` y ahora dice `The product binds it...`, corregido a la vez en la plantilla y en el activo base, que es su salida (ADR-066). Verificado con `check:commit` y `verify:generation`. El bloque que el doc 5 §5 transcribe quedó retranscrito del archivo real |
 | — | **Nada pendiente de los documentos de la fase.** El Bloque C se cerró el 2026-10-31: doc 6 (ADR-086 a 092), `packages/cli/TUTORIAL.md` (ADR-093, 094) y el índice de la fase, que registra RF-04 como no satisfecho por alcance según ADR-072 |
-| Doc 4 / Doc 5 | Ajustados el 2026-10-31 con el doc 6. Doc 4 §14: entra `argv.spec.ts`, y la tabla de dobles se corrige —nombraba un `FixedClock` que nunca se escribió y omitía `FakeCommandRunner`—. Doc 5 §14: entra `generate.operation.spec.ts` como tercer archivo de prueba de la operación, y el "hueco de cobertura declarado" de `operations/generate/naming.ts` pasa a cerrado |
+| Doc 4 / Doc 5 | Ajustados el 2026-10-31 con el doc 6. Doc 4 §14: entra `argv.spec.ts`, y la tabla de dobles se corrige —nombraba un `FixedClock` que nunca se escribió y omitía `FakeCommandRunner`—. Doc 5 §12: entra `generate.operation.spec.ts` como tercer archivo de prueba de la operación, y el "hueco de cobertura declarado" de `operations/generate/naming.ts` pasa a cerrado |

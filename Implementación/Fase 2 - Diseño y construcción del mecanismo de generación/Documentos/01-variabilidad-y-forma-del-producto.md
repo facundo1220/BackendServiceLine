@@ -309,7 +309,7 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 
 Que residan en el modelo es lo que permitió ampliar la variabilidad en la Fase 3 conservando la herramienta.
 
-## 13. Entrada resuelta
+## 9. Entrada resuelta
 
 La resolución del modelo produce un documento que el mecanismo de derivación consume, y que se admite también como entrada de la vía no interactiva, de modo que la ejecución asistida y la automatizada consuman la misma forma.
 
@@ -362,7 +362,7 @@ Si la invocación no la nombra, se pregunta, con una opción por plantilla ofrec
 
 Hacerle aceptar una pregunta que está fuera del modelo acoplaría el núcleo al catálogo por una tecla. El día que una plantilla traiga su propio modelo de variabilidad, elegirla pasa a ser la primera pregunta del cuestionario y el límite se resuelve con ella.
 
-### 14.4 Qué es una configuración válida
+## 10. Qué es una configuración válida
 
 Una selección de características es válida cuando cumple tres condiciones a la vez, que son que **toda característica obligatoria está presente** siempre que lo esté su padre, que **cada característica que admite opciones respeta cuántas admite**, y que **las dos reglas entre ramas se cumplen**.
 
@@ -385,9 +385,9 @@ Un producto de la familia es el resultado de una configuración válida, y el me
 
 **Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos exige que el árbol tenga una sola raíz, que todo padre exista y que toda característica llegue a la raíz, y que cada tiempo de ligado del árbol sea uno de los que el modelo de variabilidad usa. Las tres comprobaciones se probaron rompiéndolas.
 
-### 14.6 Cómo se decide que una configuración es válida
+## 11. Cómo se decide que una configuración es válida
 
-La definición de §14.4 la aplica una función del núcleo que recibe el árbol y la selección resuelta, que son las respuestas del cuestionario, la plantilla elegida y las capacidades reutilizables, y devuelve toda razón por la que esa selección deja de ser válida.
+La definición de la sección anterior la aplica una función del núcleo que recibe el árbol y la selección resuelta, que son las respuestas del cuestionario, la plantilla elegida y las capacidades reutilizables, y devuelve toda razón por la que esa selección deja de ser válida.
 
 La derivación la invoca **antes de construir el plan**, de modo que un producto se escribe cuando su configuración es válida.
 
@@ -401,5 +401,3 @@ Las características que todo producto lleva entran a la configuración por lo q
 Son dos preguntas distintas y las dos hacen falta, porque rechazar en la pregunta conserva las demás respuestas y decidir sobre el árbol es lo que permite afirmar que el mecanismo produce únicamente productos que la línea admite.
 
 Una regla declarada en el modelo y sin comprobación en la versión instalada **hace inválida la configuración**, porque una regla escrita sin mecanismo es la forma en que una regla deja de cumplirse.
-
-[image3]: <../Insumos/Diagramas/MG-01_fig3_modelo_de_caracteristicas.svg>
