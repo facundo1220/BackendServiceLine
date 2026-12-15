@@ -92,30 +92,28 @@ El modelo de variabilidad declara también lo que no varía, que es lo que todo 
 
 ## 6. Clases de variabilidad
 
-La variabilidad que el proyecto modela son **once piezas**, y cada una es una decisión que cambia el producto que se genera.
+La variabilidad que el proyecto modela son **once piezas**, y cada una es una decisión que cambia el producto que se genera. Cada pieza declara qué le hace al producto la decisión que resuelve, y ese efecto es el que las agrupa en dos clases.
 
-Cada pieza declara qué le hace al producto la decisión que resuelve, y ese efecto es el que las agrupa en dos clases. La clasificación es propia, porque la teoría del feature model clasifica la relación de una característica con su padre, que es obligatoria, opcional o alternativa, y eso vive en el modelo de características.
-
-**Identidad.** Nombra al producto o a algo que contiene, de modo que responderla distinto deja el mismo conjunto de archivos con otro nombre. Son ocho.
+**Identidad.** Nombra al producto o a algo que contiene, de modo que responderla distinto deja el mismo conjunto de archivos con otro nombre.
 
 | Pieza | Qué cambia en el producto |
 | :---- | :---- |
-| Capacidad del producto | El nombre del bounded context que el producto aloja, que es como se lo conoce en el negocio |
-| Nombre del proyecto | La carpeta raíz del producto y el nombre con que su paquete se declara |
-| Descripción | La frase que el paquete y el readme publican sobre qué hace el producto |
-| Equipo responsable | El equipo que el registro del producto declara como responsable |
-| Correo de contacto | El contacto que el registro y el paquete declaran |
-| Grupo de la capacidad | El business domain que la contiene, y con él el área que se deriva y se registra |
-| Nombre de la capacidad | El nombre con que el producto declara la capacidad que realiza |
-| Agregado | El nombre de la clase del agregado, de su carpeta de subdominio y de cada archivo que cuelga de ella |
+| `productCapability` | El nombre del bounded context que el producto aloja |
+| `projectName` | La carpeta raíz del producto y el nombre de su paquete |
+| `description` | La descripción que publican el paquete y el readme |
+| `owner` | El equipo responsable que el registro declara |
+| `authorEmail` | El contacto que declaran el registro y el paquete |
+| `businessDomain` | El grupo de la capacidad, y el área que se deriva de él |
+| `capabilityName` | El nombre de la capacidad que el producto realiza |
+| `aggregateName` | El nombre del agregado, de su subdominio y de sus archivos |
 
-**Selección.** Incorpora piezas al producto, cada una con los archivos que produce, de modo que responderla distinto cambia **cuántos archivos** tiene. Son tres.
+**Selección.** Incorpora piezas al producto, cada una con los archivos que produce, de modo que responderla distinto cambia **cuántos archivos** tiene.
 
 | Pieza | Qué cambia en el producto |
 | :---- | :---- |
-| Capacidades del estándar | Cuántos subdominios tiene el producto, cada uno con su agregado, su base de operaciones y los archivos de las dos |
-| Plantilla | La forma entera del producto, que es un servidor propio o una función en un host |
-| Capacidades reutilizables | Los adaptadores que el producto incorpora, cada uno ocupando el lugar que la plantilla dejó detrás de un puerto |
+| `serviceDomains` | Cuántos subdominios tiene el producto, cada uno con su agregado y su base de operaciones |
+| `template` | La forma del producto, que es un servidor propio o una función en un host |
+| `modules` | Los adaptadores que el producto incorpora detrás de un puerto |
 
 ## 7. Espacio de selección de dominio
 
