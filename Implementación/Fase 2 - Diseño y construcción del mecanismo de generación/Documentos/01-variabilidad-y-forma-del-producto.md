@@ -135,7 +135,7 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
 | `suggestedAggregate` | El agregado sugerido, en PascalCase |
 | `baseOperations[]` | Las operaciones con que arranca, en el orden de sus rutas |
 
-*Archivo: `src/domain-space/service-landscape.json` - las doce entradas viven en un arreglo, y acá se muestra la primera*
+*Archivo: `src/domain-space/service-landscape.json` - las doce entradas viven en un arreglo; se muestra la primera y las once restantes van elididas*
 
 ```json
 {
@@ -153,7 +153,7 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
       "suggestedAggregate": "ConsumerLoan",
       "baseOperations": ["initiate", "retrieve"]
     }
-    // ... once entradas más, una por capacidad
+    // ...
   ]
 }
 ```
