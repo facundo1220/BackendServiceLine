@@ -55,13 +55,13 @@ Un nombre dice el rol de lo que nombra, de modo que se reconozca sin abrir el ar
 
 | Aspecto | Convención | Ejemplo |
 | :---- | :---- | :---- |
-| Idioma | Inglés en todo el código, con los nombres del dominio tomados del vocabulario del Service Domain | `PartyReference` |
-| Carpetas | La del subdominio lleva el nombre de su agregado en kebab-case, y las de adentro el nombre de su rol | `contexts/party-reference/domain/model/` |
-| Archivos | Kebab-case, con el rol como sufijo y antes de la extensión | `party-reference.entity.ts` |
-| Clases y tipos | PascalCase, con el rol como sufijo cuando lo que nombran es una pieza técnica | `PartyReferenceRepository` |
-| Agregado y evento | El nombre que el negocio les da, con el evento en pasado | `PartyReference`, `PartyReferenceRegistered` |
-| Caso de uso | El término de acción seguido del agregado y del rol | `RegisterPartyReferenceUseCase` |
-| Símbolo de un puerto | Mayúsculas con guion bajo, derivadas del nombre del puerto | `PARTY_REFERENCE_REPOSITORY` |
+| Idioma | Inglés, con los nombres del dominio tomados del Service Domain | `PartyReference` |
+| Carpetas | El agregado en kebab-case, y adentro el rol | `contexts/party-reference/domain/model/` |
+| Archivos | Kebab-case, con el rol como sufijo | `party-reference.entity.ts` |
+| Clases y tipos | PascalCase, con el rol como sufijo | `PartyReferenceRepository` |
+| Agregado y evento | El nombre del negocio, el evento en pasado | `PartyReference`, `PartyReferenceRegistered` |
+| Caso de uso | Término de acción, agregado y rol | `RegisterPartyReferenceUseCase` |
+| Símbolo de un puerto | Mayúsculas con guion bajo | `PARTY_REFERENCE_REPOSITORY` |
 | Imports | El alias `@/`, que apunta a `src/` | `@/contexts/party-reference/domain/model/party-reference.entity` |
 
 ## 4. Frontera del contrato externo
