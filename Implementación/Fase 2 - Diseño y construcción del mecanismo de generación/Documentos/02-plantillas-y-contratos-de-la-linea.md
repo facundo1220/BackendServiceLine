@@ -1,8 +1,42 @@
 # Plantillas y contratos de la línea
 
-## 1. Una plantilla como activo del catálogo
+## 1. Qué es una plantilla
 
-Una plantilla de la línea es un activo del catálogo del mismo rango que un módulo, y se describe a sí misma. Siete condiciones la hacen válida, cada una con su forma concreta y quién la comprueba.
+Una plantilla es el activo que lleva los archivos de los que se hace un producto entero, y que decide su modelo de ejecución.
+
+Es un paquete publicado en el catálogo, del mismo rango que un módulo, y se describe a sí misma en un manifiesto que viaja dentro del paquete.
+
+**Qué declara de sí misma.** Cinco cosas, y con ellas la herramienta puede derivar sin conocerla.
+
+| Declaración | Qué dice |
+| :-- | :-- |
+| Qué deriva | El identificador con que se la nombra y la descripción de lo que produce |
+| Qué características realiza | Los nombres del modelo de características que su producto trae cumplidos |
+| Qué contrato necesita | El paquete de contratos y su versión exacta |
+| La forma del producto que produce | Su identificador y su versión, con los puntos de inserción, los puertos y las ranuras que ofrece |
+| El catálogo de sus archivos | Cada archivo del producto, con la clase que dice cómo se escribe |
+
+**Cómo está estructurado su paquete.** Toda plantilla vive bajo `packages/templates/`, una carpeta cada una.
+
+```
+packages/templates/<plantilla>/
+  bsl-template.json            lo que la plantilla declara de sí misma
+  bsl-template.schema.json     el esquema que lo hace exigible
+  template/                    los archivos que viajan tal cual
+  templates/                   los archivos con marcadores
+  scripts/                     su propia verificación
+  package.json · README.md
+```
+
+**Tres clases de archivo, y la clase la declara el catálogo del manifiesto.**
+
+| Clase | Cómo se escribe en el producto |
+| :-- | :-- |
+| `copy` | Viaja tal cual, igual en todo producto que la plantilla deriva |
+| `render` | Se completa con lo elegido, de modo que la respuesta decide su contenido, su nombre y cuántas veces se escribe |
+| `json` | Una edición puntual sobre un archivo JSON que ya viajó |
+
+**Qué hace válida a una plantilla.** Ocho condiciones, cada una con su forma concreta y quién la comprueba.
 
 | Condición | Forma en el artefacto | Cómo se comprueba |
 | :-- | :-- | :-- |
@@ -14,22 +48,6 @@ Una plantilla de la línea es un activo del catálogo del mismo rango que un mó
 | Declara de qué está hecho su producto | `catalog`, con sus tres clases de entrada | `verify:manifest`, con tres reglas que el esquema no puede expresar |
 | Se llama como el catálogo la llama | El `id` del manifiesto es el de su entrada del catálogo | La herramienta, al derivar y al mostrar |
 | Viaja completa en su paquete | El `files` del `package.json` lista el manifiesto, su esquema y la carpeta de plantillas | `npm pack --dry-run` |
-
-**Por qué el manifiesto en el paquete y no en el catálogo.** Lo que la plantilla declara de sí misma cambia con ella, y ponerlo en el catálogo obligaría a cambiar dos repositorios de forma coordinada para publicar una versión. Una desincronización dejaría a la herramienta derivando con el catálogo de archivos de otra versión de la plantilla.
-
-**Forma del paquete.** Toda plantilla vive bajo `packages/templates/`, una carpeta cada una.
-
-```
-packages/templates/<plantilla>/
-  package.json                 files lista las tres piezas de abajo
-  bsl-template.json            el manifiesto
-  bsl-template.schema.json     su esquema
-  templates/                   los archivos que se renderizan
-  template/                    lo que el producto recibe tal cual, cuando la plantilla trae activo
-  scripts/                     validación del manifiesto y verificación del activo
-```
-
-Dos cosas que esto hace posibles: una plantilla de otro equipo vive en el repositorio de ese equipo, como un módulo, y una versión de la plantilla no cuesta una versión de la herramienta. La dependencia queda en una sola dirección: la herramienta depende del contrato del manifiesto, y la plantilla de nada de la herramienta.
 
 ## 2. Secciones del manifiesto
 
@@ -450,28 +468,6 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 **La prueba de igualdad y lo que cuesta.** La plantilla hexagonal trae un producto de referencia, así que el agregado del activo y las plantillas describen el mismo código y pueden divergir sin que nadie lo note. El mecanismo que lo impide es rendir las plantillas con la entrada de `Party Reference Data Directory` y comparar el resultado con los archivos del activo, byte a byte. El efecto es que el activo deja de ser un proyecto parecido a lo que la herramienta genera y pasa a ser **exactamente** lo que la herramienta genera, verificado en cada ejecución de `verify`. Desde entonces el activo no se edita a mano: se cambia la plantilla y el activo se ajusta a lo que ella produce.
 
 **Y la forma recomendada es no traer producto de referencia.** La plantilla hexagonal trae el suyo por historia y lo paga con esa prueba. Una plantilla sin producto de referencia no tiene dos fuentes del mismo código y nada puede divergir: su verificación deriva un producto y lo deja juzgarse a sí mismo.
-
-## 16. La evidencia de que el intérprete es genérico
-
-Todo lo afirmado acá descansa en una proposición: que lo que queda en la herramienta es un mecanismo y no la descripción de un ejemplo. Con una sola plantilla esa proposición no es comprobable, porque un intérprete genérico y una función escrita para ese caso se comportan igual. La evidencia es de dos clases, y prueban cosas distintas.
-
-**Una plantilla de otra familia, como fixture de prueba.** Un trabajo por lotes agendado, en Python, con comentarios `#`, forma `python-batch@3`, un puerto propio y un contrato que no es el de esta línea. Once pruebas derivan un producto de ella y recorren las cuatro primitivas del vocabulario, la condición, la repetición por lista, la repetición por grupo, el ítem elegido, la reescritura de un JSON del activo, los archivos copiados y la forma del producto escrita en su propio registro. Prueba que el intérprete no está escrito para esta familia.
-
-**Una segunda plantilla publicada, de otro modelo de ejecución.** `@bsl/azure-functions-api` deriva un API HTTP de un Service Domain sobre Azure Functions, forma `azure-functions@4`, **sin contenedor de inyección, sin servidor propio y sin producto de referencia**. Prueba que el diseño no quedó atado al framework de la primera plantilla: entró sin que una línea de la herramienta cambiara. Y prueba que el contrato de forma funciona cuando toca rechazar, porque ningún módulo del catálogo sirve esa forma —los dos exportan un módulo de NestJS que un host de funciones no sabe registrar— y la composición los rechaza nombrando la causa.
-
-**El hallazgo del contrato de forma.** Los puntos de inserción de la segunda plantilla son **cinco** en vez de ocho, y uno de los cuatro roles **no existe**: los settings de una function app viven en un archivo JSON estricto, y un marcador es una línea de comentario que ahí dejaría el archivo inválido. Una forma cuyo archivo de settings es JSON **no puede tener punto de entorno**, y el contrato lo expresa sin inventar nada: la forma declara los puntos que tiene, la resolución de un punto rechaza nombrando el rol que falta, y los supuestos lo dicen.
-
-**Lo que ninguna de las dos prueba.** Que una plantilla de otro equipo pase la verificación de su propio paquete, y que se publique bien. Las dos son las comprobaciones de §15, que las dos plantillas de la línea pasan.
-
-## 17. Qué queda fuera
-
-| Queda fuera | Razón |
-| :-- | :-- |
-| El modelo de variabilidad por plantilla | Sigue siendo de la herramienta. Una plantilla puede referirse a él y no reemplazarlo |
-| Los nombres del estándar BIAN como dato | Exige transforms encadenados en el motor |
-| Retirar el pin de la plantilla | El pin de la herramienta sigue fijando el contrato y la plantilla. Quitarlo es lo que ya se midió y resolvió para el catálogo, y no se aplicó acá |
-| La cláusula de lectura de un registro sin `shape` | Se retira en `1.0.0`, junto con las de `nest` y `serves` del manifiesto de un módulo |
-| Un adaptador de entrada aportado por un módulo | La superficie externa del producto es contrato con terceros. La única excepción del marco son las sondas de estado, que ya están en la plantilla |
 
 [image1]: <../Insumos/Diagramas/MG-02_fig1_capas_y_dependencias.svg>
 [image2]: <../Insumos/Diagramas/MG-02_fig2_contract_package.svg>
