@@ -346,11 +346,22 @@ Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuc
 }
 ```
 
-**Recorrido de una resolución.** Los puntos se resuelven en el orden declarado, y `projectName` se valida contra su patrón.
+**Recorrido de una resolución.** Los puntos se resuelven en el orden en que el modelo los declara, y cada uno pasa por los mismos pasos hasta quedar con un valor.
 
-`serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad, y a partir de ella `aggregateName` toma su valor por defecto de `suggestedAggregate`.
+| Paso | Qué ocurre |
+| :---- | :---- |
+| Condición de oferta | Un punto cuya condición el modelo no da por cumplida queda fuera, y un valor dado para él se rechaza con el mensaje de esa regla |
+| Valor dado | Se toma el que traigan la invocación o el archivo de entrada |
+| Valor derivado | Un punto que declara `derivedWhen` escribe su valor leyendo el punto que `from` nombra, con la transformación que `as` declara |
+| Valor por defecto | Se precarga el que el punto declare, como `aggregateName`, que toma el `suggestedAggregate` de su capacidad |
+| Pregunta | En una terminal se pregunta con el `prompt` del punto; fuera de ella, un punto obligatorio sin valor detiene el comando nombrándolo |
+| Validación | Venga de donde venga, el valor se comprueba contra el patrón y el tope que el punto declara |
 
-La base de operaciones la declara esa entrada, y el registro del producto la escribe para que volver a derivarlo desde su propio registro produzca lo mismo. El resultado deja cada punto con un valor único y normalizado.
+**La expansión por capacidad.** `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad elegida, y el recorrido repite sobre ella los tres puntos de la lista de capacidad.
+
+**El resultado.** Cada punto queda con un valor único y normalizado a las formas que las convenciones exigen, sin opciones ni defectos pendientes.
+
+La base de operaciones la declara la entrada de la capacidad, y el registro del producto la escribe para que volver a derivarlo desde su propio registro produzca lo mismo.
 
 ## 10. Qué es una configuración válida
 
