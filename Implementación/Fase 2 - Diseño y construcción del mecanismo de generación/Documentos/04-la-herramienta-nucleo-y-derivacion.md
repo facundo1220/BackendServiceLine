@@ -281,7 +281,30 @@ Antes de eso no había línea de invocación —la forma de invocar estaba docum
 
 El activo de una plantilla contiene un agregado real con sus operaciones, y un producto puede pedir otro agregado con operaciones que el activo no tiene. Derivar no puede ser renombrar: hay que decidir de dónde sale el código de una operación que el activo no trae, y cómo se evita que esa fuente y el activo digan cosas distintas.
 
-**El motor.** Una plantilla es un archivo de texto con marcadores, y sobre eso tiene las tres construcciones y las dos tablas cerradas que el doc 2 §4 enumera. La condición de un bloque la lee el evaluador de §6. Un marcador sin valor es un error y no se sustituye por vacío.
+**El motor.** Una plantilla es un archivo de texto con marcadores, y lo que puede decidir está enumerado acá. La condición de un bloque la lee el evaluador de §6, y un marcador sin valor es un error que no se sustituye por vacío.
+
+Esta es la parte que impide que el manifiesto se vuelva un lenguaje de programación en JSON, que es la forma conocida de llegar a lo que está prohibido para un módulo: código del activo corriendo dentro de la herramienta.
+
+**Lo que una plantilla puede decidir, enumerado.** Tres construcciones del motor y dos tablas cerradas, y nada más.
+
+```
+{{nombre}}  {{nombre|transform}}
+{{#when <expresión>}} … {{:else}} … {{/when}}
+{{#each <lista>}} … {{/each}}        {{#each <lista> between="\n\n"}} … {{/each}}
+```
+
+| Tabla cerrada | Contenido |
+| :-- | :-- |
+| Transforms | `pascal` `camel` `kebab` `snake` `upperSnake` `words` `title` `plural` `lowerFirst` `compact` `tsLiteral` |
+| Formas de la condición | Las del evaluador del modelo —identificador, `!`, `.length <op> n`, `.some(x => x.f)`, implicación— más igualdad y desigualdad contra un literal, igualdad entre dos nombres, `some` con igualdad e `includes` |
+
+**La condición la lee el mismo evaluador que lee una restricción del modelo de variabilidad.** No hay `eval`, no hay forma de que una plantilla nombre una función, y no existe una segunda gramática. Un transform o una etiqueta que el motor no reconoce levantan un error de sintaxis de plantilla, que es un defecto del activo y aparece en la verificación del paquete que lo posee. Un marcador sin valor es un error y no se sustituye por vacío.
+
+**La propiedad que esto garantiza** es más fuerte que «las plantillas no deciden nada», que era sostenible mientras hubo una sola: **todo lo que una plantilla puede decidir está enumerado arriba**. La vista previa del plan sigue mostrándolo entero, porque la evaluación ocurre al construir el plan y no al escribirlo.
+
+**Lo que no es expresable, con su destino.** La morfología del idioma queda en la herramienta y se expone como el vocabulario de transforms; la cirugía sobre un JSON queda como la clase `json`; las huellas, el reloj, la inicialización del repositorio, la instalación de dependencias, el respaldo, las preguntas, el registro, el catálogo y los códigos de salida quedan en la herramienta, porque son el mecanismo y no el producto. Dos cosas se **eliminaron** en vez de expresarse: el formato por ancho de línea, que es formato y lo comprueba el `prettier --check` del propio producto, y el impresor de literales del documento OpenAPI, que pasó a ser texto en su plantilla.
+
+**Lo que todavía no es dato, como punto de extensión.** Los nombres que el estándar impone sobre una operación —su término de acción, su ruta, su método, su evento— y el modelo de variabilidad, que sigue siendo de la herramienta. Mover los dos exige transforms encadenados en el motor.
 
 **Dos motores, por el alcance de cada uno.** La derivación usa el de las tres construcciones. La incorporación y la actualización de un módulo usan uno que **solo sustituye marcadores**: un módulo escribe líneas de cableado, no archivos con estructura condicional, y darle bloques sería darle una capacidad que ninguna regla de composición necesita.
 
