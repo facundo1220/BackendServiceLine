@@ -185,6 +185,31 @@ La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos d
 | `bsl:persistence` | `README.md` |
 | `bsl:telemetry` | `README.md` |
 
+*Archivo: `template/src/app.module.ts` del producto derivado - una marca y una región, entre el código que el equipo escribe*
+
+```ts
+// bsl:repository-import:start
+import { InMemoryPartyReferenceRepository } from '@/contexts/party-reference/infrastructure/persistence/in-memory-party-reference.repository';
+// bsl:repository-import:end
+// ...
+// bsl:module-imports
+
+@Module({
+  imports: [
+    // bsl:modules
+    PlatformModule
+  ],
+  providers: [
+    // bsl:repository-binding:start
+    { provide: PARTY_REFERENCE_REPOSITORY, useClass: InMemoryPartyReferenceRepository },
+    // bsl:repository-binding:end
+    // ...
+  ]
+})
+```
+
+La marca `bsl:modules` es una línea sola bajo la cual se agregan líneas, y la región `bsl:repository-binding` tiene apertura y cierre porque lo que hay entre las dos se reemplaza entero. Lo de adentro de una región es de la herramienta y lo de afuera es del equipo.
+
 **Sus puertos reemplazables**
 
 | Puerto | Cómo lo liga el producto |
