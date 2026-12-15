@@ -334,3 +334,5 @@ El módulo de la fase es el de persistencia. El catálogo tiene dos, y el segund
 **Qué exporta el segundo.** Entrega a un colector las entradas del log, el span de cada request y la duración de cada una, en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. **No expone un endpoint para raspar métricas**, y la razón es del marco: un módulo no aporta adaptadores de entrada.
 
 **El hallazgo que dejó al construirlo, y es una regla nueva.** Un módulo **no puede recibir por constructor un puerto al que el producto le reporta lo que ese módulo exporta**. El adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**: el producto arrancó, atendió y no exportó nada. Está en los límites de §15 y tiene su prueba de regresión en la plantilla.
+
+[image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
