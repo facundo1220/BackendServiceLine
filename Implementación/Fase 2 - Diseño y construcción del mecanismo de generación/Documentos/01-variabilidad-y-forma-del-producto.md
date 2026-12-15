@@ -384,36 +384,18 @@ Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuc
 
 Una selección de características es válida cuando cumple cuatro condiciones a la vez, y un producto de la familia es el resultado de una configuración válida.
 
-| Condición | Por qué |
-| :---- | :---- |
-| Toda característica obligatoria está presente siempre que lo esté su padre | El árbol tiene niveles, y una característica que cuelga de otra es exigible solo cuando la de arriba está presente |
-| Cada característica que admite opciones respeta cuántas admite | Cada una declara cuántas se pueden elegir, que es exactamente una, una o más, o cualquier número, y responder fuera de ese número deja algo que la línea no puede escribir |
-| Dos capacidades del mismo contexto nombran su agregado de manera propia | La carpeta del subdominio y los nombres de archivo salen del nombre del agregado, así que dos capacidades que lo llamen igual escriben en el mismo lugar y la segunda pisa a la primera |
-| La forma que la plantilla deriva es una que el módulo declara servir | Un módulo se acopla al producto por un punto concreto, y ese punto depende de la plantilla; un módulo hecho para un servicio con su propio servidor tiene dónde engancharse solo ahí |
+**Toda característica obligatoria está presente siempre que lo esté su padre.** El árbol tiene niveles, y una característica que cuelga de otra es exigible desde que la de arriba está presente.
+
+**Cada característica que admite opciones respeta cuántas admite.** Cada una declara si se elige exactamente una, una o más, o cualquier número, y responder dentro de ese número es lo que deja algo que la línea puede escribir.
+
+**Dos capacidades del mismo contexto nombran su agregado de manera propia.** La carpeta del subdominio y los nombres de archivo salen del nombre del agregado, así que dos capacidades que lo llamen igual escriben en el mismo lugar y la segunda pisa a la primera.
+
+**La forma que la plantilla deriva es una que el módulo declara servir.** Un módulo se acopla al producto por un punto concreto que depende de la plantilla, de modo que se incorpora a un producto cuya forma lo ofrece.
 
 Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacionan características de ramas distintas.
 
-*Una configuración válida*
+**Una configuración válida**, con cada elección en el momento en que se decide.
 
-| Característica | Selección |
-| :---- | :---- |
-| Capacidad de negocio | Term Deposit |
-| Plantilla | la de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo |
-| Capacidades reutilizables | persistencia |
-
-## 11. Cómo se decide que una configuración es válida
-
-La definición de la sección anterior la aplica una función del núcleo que recibe el árbol y la selección resuelta, que son las respuestas del cuestionario, la plantilla elegida y las capacidades reutilizables, y devuelve toda razón por la que esa selección deja de ser válida.
-
-La derivación la invoca **antes de construir el plan**, de modo que un producto se escribe cuando su configuración es válida.
-
-Las características que todo producto lleva entran a la configuración por lo que la plantilla declara realizar: una plantilla que realiza la API HTTP documentada es lo que pone esa característica en la configuración del producto que deriva.
-
-| Qué decide | Quién lo decide | Cuándo |
-| :---- | :---- | :---- |
-| Qué se ofrece, y qué respuesta se acepta | Las restricciones del modelo de variabilidad | En la pregunta que produce la respuesta |
-| Si la selección entera es una configuración válida | La comprobación contra el árbol | Al cerrar la selección, antes de derivar |
-
-Son dos preguntas distintas y las dos hacen falta, porque rechazar en la pregunta conserva las demás respuestas y decidir sobre el árbol es lo que permite afirmar que el mecanismo produce únicamente productos que la línea admite.
-
-Una regla declarada en el modelo y sin comprobación en la versión instalada **hace inválida la configuración**, porque una regla escrita sin mecanismo es la forma en que una regla deja de cumplirse.
+- **Antes de derivar** · la plantilla de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo
+- **Al derivar** · `Term Deposit` como capacidad de negocio, con `TermDeposit` de agregado
+- **Al componer** · la persistencia relacional, que la forma de esa plantilla ofrece
