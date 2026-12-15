@@ -166,7 +166,7 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 ## 4. Los puntos de inserción y los puertos reemplazables del producto
 
-Toda plantilla deja en el producto que deriva dos cosas que sirven para recibir algo después: puntos de inserción en sus archivos, y puertos cuyo adaptador admite ser reemplazado.
+Toda plantilla deja en el producto que deriva puntos de inserción en sus archivos y puertos cuyo adaptador admite ser reemplazado, y las dos cosas sirven para recibir algo después.
 
 Lo que después ocupa esos lugares son las capacidades reutilizables, que la fase del gestor de módulos reutilizables construye y compone.
 
