@@ -51,12 +51,12 @@ Ocho condiciones hacen válida a una plantilla, cada una con su forma concreta y
 | Se llama como el catálogo la llama | El `id` del manifiesto es el de su entrada del catálogo | La herramienta, al derivar y al mostrar |
 | Viaja completa en su paquete | El `files` del `package.json` lista el manifiesto, su esquema y la carpeta de plantillas | `npm pack --dry-run` |
 
-## 2. Secciones del manifiesto
+## 2. Secciones del manifiesto de una plantilla
 
 | Sección | Qué declara |
 | :-- | :-- |
 | `schemaVersion`, `id`, `package`, `description` | Identidad. El `id` es el del catálogo, y es también el nombre por el que se la nombra al derivar |
-| `realises` | Las características del modelo que la plantilla realiza: la plantilla misma, la arquitectura común y la API HTTP documentada |
+| `realises` | Las cinco características del modelo que la plantilla realiza, que son la plantilla misma, la arquitectura común, la API HTTP documentada, los eventos de dominio y las pruebas de ejemplo |
 | `contract` | Paquete y versión exacta del contrato contra el que se construyó |
 | `productShape` | La forma del producto que deriva: §4 |
 | `files` | `assetRoot` y `templates`, relativos al paquete |
@@ -71,7 +71,9 @@ Ocho condiciones hacen válida a una plantilla, cada una con su forma concreta y
 | `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | El contenido se rinde desde una plantilla. `forEach` escribe un archivo por ítem de una lista; `forItem` lo escribe una vez, para el ítem que un `pick` eligió. Los dos a la vez están prohibidos por el esquema |
 | `json` | `from`, `to`, `when`, `set`, `unset` | Se lee un JSON del activo y se cambian campos concretos |
 
-**Qué hace la derivación con `realises`.** Las características que toda la familia lleva entran a la configuración del producto por ahí: la plantilla declara que realiza la arquitectura común y la API HTTP documentada, y la comprobación de validez las encuentra presentes. Una plantilla anterior a este campo no declara nada y se lee como realizando las tres que toda plantilla de la línea realizaba entonces, que es la misma cláusula de compatibilidad que un módulo de esquema 1.0 recibe para las formas que sirve.
+**Qué hace la derivación con `realises`.** Las características que toda la familia lleva entran por ahí a la configuración del producto, de modo que la comprobación de validez las encuentra presentes porque la plantilla declaró que las realiza.
+
+El campo se lee y nunca se exige: una plantilla que no lo declara realiza cero características de este modelo, que es lo que permite aceptar una plantilla de otra familia, escrita contra su propio modelo.
 
 **Por qué la clase `json` y no una plantilla.** Las versiones de las dependencias son del activo: ahí se decidieron y ahí se actualizan. Si viajaran en una plantilla, cada subida de versión del activo exigiría tocar la plantilla y las dos listas divergirían en silencio. Cambiar campos concretos conserva una sola fuente.
 
