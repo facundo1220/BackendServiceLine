@@ -146,6 +146,14 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 }
 ```
 
+**Lo que una entrada del catálogo puede pedir.** Cada clase admite sus propios campos, y no hay archivo del producto que salga de otra parte.
+
+| Clase | Campos | Qué hace |
+| :-- | :-- | :-- |
+| `copy` | `from`, `to`, `when` | Copia el archivo sin leer su contenido |
+| `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | Rinde el contenido desde una plantilla. `forEach` escribe un archivo por ítem de una lista, y `forItem` lo escribe una vez para el ítem que un `pick` eligió; los dos a la vez están prohibidos por el esquema |
+| `json` | `from`, `to`, `when`, `set`, `unset` | Lee un JSON ya copiado y cambia los campos que nombra |
+
 ## 3. Qué hace válida a una plantilla
 
 Declarar las secciones del manifiesto es la primera condición, y el esquema la hace exigible. Lo que sigue son las condiciones que ningún esquema puede ver, porque relacionan el manifiesto con otros artefactos.
@@ -156,42 +164,7 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 **El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
-La última es la que atrapa un colapso de familia a medias, porque una plantilla huérfana es el archivo que quedó cuando su entrada del catálogo dejó de nombrarla.
-
-## 4. La frontera: qué es expresable como dato
-
-Esta es la parte que impide que el manifiesto se vuelva un lenguaje de programación en JSON, que es la forma conocida de llegar a lo que está prohibido para un módulo: código del activo corriendo dentro de la herramienta.
-
-**Lo que una plantilla puede decidir, enumerado.** Tres construcciones del motor y dos tablas cerradas, y nada más.
-
-```
-{{nombre}}  {{nombre|transform}}
-{{#when <expresión>}} … {{:else}} … {{/when}}
-{{#each <lista>}} … {{/each}}        {{#each <lista> between="\n\n"}} … {{/each}}
-```
-
-| Tabla cerrada | Contenido |
-| :-- | :-- |
-| Transforms | `pascal` `camel` `kebab` `snake` `upperSnake` `words` `title` `plural` `lowerFirst` `compact` `tsLiteral` |
-| Formas de la condición | Las del evaluador del modelo —identificador, `!`, `.length <op> n`, `.some(x => x.f)`, implicación— más igualdad y desigualdad contra un literal, igualdad entre dos nombres, `some` con igualdad e `includes` |
-
-**La condición la lee el mismo evaluador que lee una restricción del modelo de variabilidad.** No hay `eval`, no hay forma de que una plantilla nombre una función, y no existe una segunda gramática. Un transform o una etiqueta que el motor no reconoce levantan un error de sintaxis de plantilla, que es un defecto del activo y aparece en la verificación del paquete que lo posee. Un marcador sin valor es un error y no se sustituye por vacío.
-
-**La propiedad que esto garantiza** es más fuerte que «las plantillas no deciden nada», que era sostenible mientras hubo una sola: **todo lo que una plantilla puede decidir está enumerado arriba**. La vista previa del plan sigue mostrándolo entero, porque la evaluación ocurre al construir el plan y no al escribirlo.
-
-**Lo que no es expresable, con su destino.** La morfología del idioma queda en la herramienta y se expone como el vocabulario de transforms; la cirugía sobre un JSON queda como la clase `json`; las huellas, el reloj, la inicialización del repositorio, la instalación de dependencias, el respaldo, las preguntas, el registro, el catálogo y los códigos de salida quedan en la herramienta, porque son el mecanismo y no el producto. Dos cosas se **eliminaron** en vez de expresarse: el formato por ancho de línea, que es formato y lo comprueba el `prettier --check` del propio producto, y el impresor de literales del documento OpenAPI, que pasó a ser texto en su plantilla.
-
-**Lo que todavía no es dato, como punto de extensión.** Los nombres que el estándar impone sobre una operación —su término de acción, su ruta, su método, su evento— y el modelo de variabilidad, que sigue siendo de la herramienta. Mover los dos exige transforms encadenados en el motor.
-
-**Lo que una entrada del catálogo puede pedir** está enumerado del mismo modo, y no hay archivo del producto que salga de otra parte.
-
-| Clase | Campos | Qué hace |
-| :-- | :-- | :-- |
-| `copy` | `from`, `to`, `when` | Copia el archivo sin leer su contenido |
-| `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | Rinde el contenido desde una plantilla. `forEach` escribe un archivo por ítem de una lista, y `forItem` lo escribe una vez para el ítem que un `pick` eligió; los dos a la vez están prohibidos por el esquema |
-| `json` | `from`, `to`, `when`, `set`, `unset` | Lee un JSON ya copiado y cambia los campos que nombra |
-
-## 5. El contrato de forma del producto
+## 4. El contrato de forma, entre la plantilla y un módulo
 
 La compatibilidad de un módulo se decide contra el producto, y la plantilla que lo derivó puede no estar instalada, no estar publicada o no existir. Por eso la forma es un dato con nombre y versión, declarado en tres lugares que se comparan entre sí.
 
@@ -230,7 +203,7 @@ Es la misma razón por la que el producto registra con qué versión del activo 
 
 **La cláusula de lectura, con su fecha y su fin.** Un registro sin `shape` se lee como `nestjs-hexagonal@1`, que es la forma que existía cuando ninguno lo declaraba: hasta la ronda que introdujo el almacén había una sola y todo producto derivado la tenía. Es una cláusula fechada y no un valor por defecto: una segunda forma vuelve ambiguo el silencio, y por eso todo producto derivado desde entonces la escribe. Se retira en `1.0.0`. Lo que cuesta es que la forma implícita vive en el código de la herramienta, y una prueba la ata al manifiesto de la plantilla: comprueba que nombra la misma forma, en su primera versión, y que la plantilla ya la dejó atrás. Sin esa comparación la cláusula valdría lo que vale una esperanza.
 
-## 6. El artefacto de contratos y las dos clases de puerto
+## 5. El contrato de puertos, entre un producto y un módulo
 
 Un módulo debe poder servir a más de un producto, y para eso alguien tiene que declarar el puerto. Si lo declarara el módulo, el producto acabaría dependiendo del módulo y la dirección de dependencia quedaría invertida en la práctica, aunque el documento afirmara lo contrario.
 
@@ -286,7 +259,7 @@ Cada puerto exporta un símbolo junto a su interfaz. La interfaz desaparece al c
 
 **Los dos últimos puertos no los satisface ningún adaptador de la plantilla**, y eso no contradice la regla del marco. Lo que el marco prohíbe es que un **producto válido** declare un puerto de **dominio** sin realización. Un puerto técnico cuya capacidad vive en el catálogo es otra cosa, y lo que la plantilla hace con él es declararlo ausente —el README del producto dice que nada sale del proceso— e inyectarlo **opcional** donde el producto reporta. Sin módulo, el producto responde igual. Lo que se evita así es peor que una declaración sin realización: un adaptador que no hace nada, ligado en el módulo global, que el módulo del catálogo tendría que reemplazar.
 
-## 7. Las capas de la plantilla y el análisis estático
+## 6. Las capas de la plantilla y el análisis estático
 
 La plantilla de referencia de la línea materializa la estructura canónica del doc 1 y es un proyecto ejecutable: se clona, se instala y arranca por sí mismo. Esa condición es la que la convierte en verificación del marco. Si no arranca, no supera su propio análisis estático o exige editar algo a mano para funcionar, el problema está en el marco, y conviene descubrirlo cuando corregirlo es barato y no después de construir un generador alrededor de una estructura que no se sostiene.
 
@@ -309,7 +282,7 @@ Los mensajes se redactan explícitamente y nombran la salida correcta, porque un
 
 **Límite asumido.** No detecta ciclos de importación. Entre capas el ciclo es imposible por construcción, dado que las dependencias van en una sola dirección; el ciclo posible es entre archivos de una misma capa, que es un problema de diseño de quien escribe y no una violación del marco.
 
-## 8. El agregado de referencia
+## 7. El agregado de referencia
 
 Para ser un proyecto ejecutable la plantilla necesita un agregado. Se adopta **Party Reference Data Directory**, con el agregado `PartyReference` y dos operaciones, `initiate` y `retrieve`.
 
@@ -323,7 +296,7 @@ Para ser un proyecto ejecutable la plantilla necesita un agregado. Se adopta **P
 
 **Qué fija cada pieza del agregado.** La entidad no tiene constructor público: la fábrica estática `initiate` es el único camino de creación y valida los invariantes, de modo que una entidad inválida no puede existir. El puerto de repositorio vive en el dominio, no en el artefacto de contratos, y declara un método por operación. El caso de uso no lleva decoradores del framework, recibe sus puertos por constructor y toma la fuente de identificadores como dependencia con valor por defecto, que es lo que permite fijarla en las pruebas. El orden de efectos es crear, persistir, publicar el evento y registrar el log.
 
-## 9. Configuración externalizada
+## 8. Configuración externalizada
 
 RNF-05 exige que ningún valor susceptible de cambiar entre entornos resida en el código. Se resuelve con un punto central de configuración, leído y validado una sola vez al arrancar.
 
@@ -333,7 +306,7 @@ RNF-05 exige que ningún valor susceptible de cambiar entre entornos resida en e
 
 El adaptador es la única pieza que conoce el módulo central; las capas de dominio y aplicación consultan el puerto y no saben de dónde proviene el valor. El archivo de ejemplo declara los nombres de las variables sin sus valores: es documentación ejecutable de qué hay que definir antes de arrancar.
 
-## 10. Adaptadores iniciales
+## 9. Adaptadores iniciales
 
 El marco establece que un producto válido no puede declarar un puerto de dominio sin adaptador, y la condición de llegada de la fase exige que el producto arranque sin edición previa. La plantilla provee entonces los adaptadores de todo puerto de dominio y de los puertos técnicos que no dependen de la organización.
 
@@ -388,7 +361,7 @@ El filtro clasifica lo que se lance mientras se atiende: una excepción del fram
 
 **Límite asumido.** No hay métricas ni exportación de señales. Exportar la traza a la plataforma de observabilidad de la organización, el muestreo y la propagación saliente son capacidades de un módulo transversal; acá está el mínimo que no puede faltar el primer día. Lo que el producto hace es reportar en los tres lugares donde produce telemetría —el adaptador del logger entrega cada entrada que escribió, el interceptor el span y la duración de la request que respondió, y el filtro los de la que falló—, con el puerto inyectado opcional. Lo que `LOG_LEVEL` descartó tampoco se exporta: el producto no exporta lo que no está dispuesto a escribir.
 
-## 11. Punto de composición
+## 10. Punto de composición
 
 El punto de composición es el único lugar que conoce todas las capas a la vez. Son dos archivos, no uno: `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su propio dominio y registra los módulos que se incorporen.
 
@@ -402,7 +375,7 @@ El punto de composición es el único lugar que conoce todas las capas a la vez.
 
 **Los puntos de inserción existen desde la derivación.** Los ocho puntos del contrato de forma viajan en el producto desde su primer commit, porque un punto de inserción agregado después obligaría a modificar todos los productos ya derivados.
 
-## 12. Registro de versiones del producto
+## 11. Registro de versiones del producto
 
 RF-12 exige que el producto declare qué activos incorpora y en qué versión. El archivo reside en la raíz, la plantilla lo lleva como parte de su estructura y el mecanismo de derivación lo rellena. Se define acá, y no en el documento de la herramienta, porque es contenido del producto y no del mecanismo. Su formato se fija completo desde el principio, incluidas las secciones que la Fase 3 utiliza: un cambio posterior de formato invalidaría los productos ya derivados.
 
@@ -459,7 +432,7 @@ primera y cada entrada registra los suyos.
 
 El formato es **aditivo** y `schemaVersion` no sube, por la razón que su propia definición anticipaba. Lo que cambió es cómo se compara esa versión: **por versión mayor y no por igualdad exacta**, en los tres lectores que la hacen —el registro del producto, el manifiesto de un módulo y el manifiesto de una plantilla—. Una mayor distinta significa que el archivo dice algo distinto; una menor posterior significa que dice más, y más se lee. El arreglo `modules` se declara vacío desde el principio: su presencia es lo que permitió que la Fase 3 escribiera en él sin cambiar el formato.
 
-## 13. Documentación OpenAPI del producto
+## 12. Documentación OpenAPI del producto
 
 RF-04 pide que el proyecto generado produzca su documentación de API bajo el estándar OpenAPI de forma automática, disponible sin configuración adicional y reflejando los endpoints del proyecto. Se resuelve como **pieza de la plantilla, generada al derivar**, y no como módulo del catálogo.
 
@@ -502,7 +475,7 @@ Las rutas se escriben como literal al derivar y los esquemas se convierten en ej
 
 **Límite declarado.** Una ruta agregada a mano al controlador no aparece en el documento hasta que se agrega al archivo del documento. Las dos piezas salen de la misma derivación, pero a partir de ahí son código del producto, y el README del producto lo dice con esas palabras para que la ausencia no se lea como un fallo.
 
-## 14. Entorno de trabajo
+## 13. Entorno de trabajo
 
 El manifiesto del activo lleva nombre neutro y `private: true`, para que no se publique por error; el mecanismo de derivación lo reescribe con el nombre del producto, que sí es publicable por su equipo.
 
@@ -522,7 +495,7 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 
 **El comando `verify`** del producto reúne las cuatro comprobaciones que debe superar: análisis estático, tipos, pruebas y compilación. Los tipos se comprueban sobre el proyecto entero, `test/` incluido, y ahí está la razón de que sean un paso propio: la compilación corre con la configuración de build, que deja las pruebas fuera, así que un error de tipos en una prueba pasaba la verificación. Aparece al incorporar un módulo, que agrega una variable al esquema de configuración y deja incompleto cualquier doble que enumerara el esquema entero; por eso un doble de la configuración declara las variables que su prueba lee.
 
-## 15. Frontera entre lo empaquetado y lo generado
+## 14. Frontera entre lo empaquetado y lo generado
 
 *Todo lo que es implementación va en el paquete. Todo lo que es cableado o configuración específica del producto se genera.*
 
@@ -543,7 +516,7 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 
 **Empaquetado.** Los contenidos del activo viven bajo `template/` dentro del paquete publicado, separados del manifiesto. Los archivos cuyo nombre el gestor de paquetes altera al empacar se almacenan con el nombre neutralizado —`gitignore`, `env.example`, `npmrc`— y se restituyen durante la generación.
 
-## 16. Qué verifica el paquete de una plantilla
+## 15. Qué verifica el paquete de una plantilla
 
 | Comprobación | Qué atrapa |
 | :-- | :-- |
