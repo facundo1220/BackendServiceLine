@@ -299,25 +299,19 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 }
 ```
 
-**Las restricciones que una selección cumple.** Viven en el arreglo `constraints` del mismo archivo, y la derivación las comprueba antes de escribir un archivo.
+**Las once piezas se deciden en tres momentos distintos**, y cada una lo declara en `bindingTime`.
 
-| Restricción | Qué exige |
+| Momento | Qué se decide |
 | :---- | :---- |
-| `at-least-one-capability` | Que el producto realice al menos una capacidad |
-| `distinct-aggregates` | Que dos capacidades del producto nombren distinto su agregado |
-| `declared-businessdomain`, `declared-capabilityname` | Que el grupo y el nombre se respondan solo para una capacidad declarada fuera del catálogo |
+| Antes de derivar | `template` |
+| Al derivar | `productCapability`, `serviceDomains`, `projectName`, `description`, `owner`, `authorEmail`, y por cada capacidad `businessDomain`, `capabilityName` y `aggregateName` |
+| Al componer | `modules` |
 
-Que residan en el modelo es lo que permitió ampliar la variabilidad en la Fase 3 conservando la herramienta.
+**Antes de derivar se elige la plantilla**, que es el contenedor en que todo lo demás se escribe, y decidirla es lo que fija la forma del producto que va a nacer.
 
-**El momento en que cada pieza queda ligada.** Toda pieza lo declara en `bindingTime`, con tres valores posibles, y es lo que separa la lista de los activos de las otras dos.
+**Al derivar se resuelven los nueve puntos**, seis sobre el producto entero y tres por cada capacidad que realiza, y con ellos el producto queda escrito.
 
-| Momento | Qué se decide ahí | Qué cuesta decidirlo de otra manera |
-| :---- | :---- | :---- |
-| Antes de derivar | `template`, que decide qué se va a derivar | Derivar un producto nuevo |
-| Al derivar | Los nueve puntos de las listas del producto y de la capacidad | Derivar un producto nuevo |
-| Al componer | `modules`, sobre el producto ya escrito | Incorporar o retirar la capacidad, sobre el mismo producto |
-
-Las dos piezas de la lista de activos se eligen dentro del mismo comando que crea el producto, y lo que ocurre en otro momento es el ligado.
+**Al componer se incorporan las capacidades reutilizables**, que son lógica transversal que entra y sale de un producto que ya existe.
 
 ## 9. Entrada resuelta
 
