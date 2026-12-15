@@ -272,7 +272,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
   package.json · README.md               identidad y documentación del paquete
 ```
 
-**Un puerto son dos cosas, una interfaz y un símbolo.** La interfaz dice qué se puede pedir, y el símbolo es el nombre con el que se pide. El símbolo existe porque la interfaz desaparece al compilar y el contenedor de dependencias necesita un identificador que sobreviva.
+Un puerto son dos cosas, una interfaz y un símbolo. La interfaz dice qué se puede pedir, y el símbolo es el nombre con el que se pide. El símbolo existe porque la interfaz desaparece al compilar y el contenedor de dependencias necesita un identificador que sobreviva.
 
 *Archivo: `packages/contracts/src/logging/logger.port.ts`*
 
@@ -289,42 +289,15 @@ export interface LoggerPort {
 export const LOGGER_PORT = Symbol('LoggerPort');
 ```
 
-## 6. Las capas de la plantilla y el análisis estático
-
-La plantilla de referencia materializa la estructura canónica del doc 1 y es un proyecto ejecutable, que se clona, se instala y arranca por sí mismo. Esa condición la convierte en verificación del marco, porque si no arranca o exige editar algo a mano, el problema está en el marco y aparece cuando corregirlo todavía es barato.
-
-| Capa | Qué contiene | De qué puede depender |
-| :---- | :---- | :---- |
-| `domain` | Entidades, objetos de valor, eventos y contratos de repositorio | De sí misma y del artefacto de contratos |
-| `application` | Casos de uso que orquestan el dominio | De sí misma y del dominio |
-| `infrastructure` | Adaptadores de entrada y de salida | De todas las anteriores y de la configuración |
-| `config` | Lectura y validación de la configuración externalizada | De sí misma |
-
-`app.module.ts`, `platform.module.ts` y `main.ts` son el punto de composición y quedan fuera de la restricción, porque su función es unir las capas.
-
-![][image1]
-
-**Cómo se hace cumplir.** Con `eslint-plugin-boundaries`, dentro del analizador que el contexto ya usa. La configuración declara un tipo por capa, una regla por dirección permitida, la prohibición de que `domain` y `application` importen el framework, y `boundaries/no-unknown-files` en error, porque un archivo que no coincide con ningún patrón quedaría sin examinar.
-
-**Por qué dentro del analizador y no como paso aparte.** Una herramienta dedicada detecta además ciclos, pero reporta al ejecutar un comando. La regla sirve cuando corrige en el momento en que se está por romper, y el analizador ya está en todos los proyectos del contexto, así que verifica desde el primer minuto sin configurar nada.
-
-Los mensajes nombran la salida correcta, porque un error que dice qué hacer convierte al analizador en el canal por el que el marco se enseña. La misma configuración lleva las reglas de TSDoc del estándar de documentación, de modo que una sola pasada verifica las capas y la documentación.
-
-**Límite asumido.** No detecta ciclos de importación. Entre capas son imposibles por construcción, y el ciclo posible es entre archivos de una misma capa, que es un problema de diseño de quien escribe.
-
 ## 7. El agregado de referencia
 
-Para ser un proyecto ejecutable la plantilla necesita un agregado, y se adopta **Party Reference Data Directory**, con el agregado `PartyReference` y dos operaciones, `initiate` y `retrieve`.
+Una plantilla que trae producto de referencia necesita un agregado, porque sin él ese producto no compila ni arranca. La plantilla hexagonal adopta la capacidad **Party Reference Data Directory**, con el agregado `PartyReference` y las tres operaciones de su base, que son `register`, `retrieve` y `update`.
 
-**Por qué un Service Domain real.** El activo demuestra que la cadena del estándar se materializa, con el metadato registrado, el agregado derivado del control record y las operaciones convertidas en casos de uso y rutas. Uno inventado rompería esa demostración en el artefacto que debe darla.
+**Por qué una capacidad real del estándar.** El producto de referencia es también la demostración de que la cadena del estándar se materializa, con el metadato de dominio registrado, el agregado tomado del control record y cada operación convertida en caso de uso y ruta. Una capacidad inventada rompería esa demostración en el artefacto que debe darla.
 
-**Por qué este.** Es el más genérico del espacio de selección, gestiona datos de referencia de una parte y sus operaciones son las canónicas, así que nadie lo tomará por una plantilla de depósitos o de préstamos.
+**Por qué esta capacidad.** Gestiona los datos de referencia de una parte, que es lo más genérico del espacio de selección, y sus tres operaciones son las que toda capacidad declara. Con eso nadie toma el producto de referencia por una plantilla de depósitos o de préstamos.
 
-**Qué ocurre con él al derivar.** Nada de este agregado llega al producto, porque el mecanismo sustituye el agregado de referencia por el que la entrada resuelta declara. Un producto de `TermDeposit` contiene `term-deposit.entity.ts` y sus casos de uso, sin rastro de `PartyReference`.
-
-**Cómo se declara que es referencia.** El campo `kind` del registro lo identifica como plantilla y no como producto, y el README lo declara en su primera línea.
-
-**Qué fija cada pieza.** La entidad se crea solo por su fábrica estática, que valida los invariantes, de modo que una entidad inválida no puede existir. El puerto de repositorio vive en el dominio y declara un método por operación. El caso de uso recibe sus puertos por constructor, sin decoradores del framework. El orden de efectos es crear, persistir, publicar el evento y registrar el log.
+**Qué ocurre con el agregado al derivar.** No llega al producto, porque la derivación escribe el agregado que la entrada resuelta declara en lugar del de referencia. Un producto de `TermDeposit` contiene `term-deposit.entity.ts` con sus casos de uso, y ningún archivo que nombre `PartyReference`.
 
 ## 8. Configuración externalizada
 
