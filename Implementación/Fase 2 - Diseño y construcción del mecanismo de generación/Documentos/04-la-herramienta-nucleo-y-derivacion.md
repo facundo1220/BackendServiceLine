@@ -281,9 +281,9 @@ Antes de eso no había línea de invocación —la forma de invocar estaba docum
 
 El activo de una plantilla contiene un agregado real con sus operaciones, y un producto puede pedir otro agregado con operaciones que el activo no tiene. Derivar no puede ser renombrar: hay que decidir de dónde sale el código de una operación que el activo no trae, y cómo se evita que esa fuente y el activo digan cosas distintas.
 
-**El motor.** Una plantilla es un archivo de texto con marcadores, y lo que puede decidir está enumerado acá. La condición de un bloque la lee el evaluador de §6, y un marcador sin valor es un error que no se sustituye por vacío.
+**El motor.** Una plantilla es un archivo de texto con marcadores, y lo que puede decidir está enumerado acá.
 
-Esta es la parte que impide que el manifiesto se vuelva un lenguaje de programación en JSON, que es la forma conocida de llegar a lo que está prohibido para un módulo: código del activo corriendo dentro de la herramienta.
+Enumerarlo es lo que impide que una plantilla se vuelva un lenguaje de programación escrito en JSON, que es la forma conocida de llegar a lo que está prohibido para un módulo, que es código del activo corriendo dentro de la herramienta.
 
 **Lo que una plantilla puede decidir, enumerado.** Tres construcciones del motor y dos tablas cerradas, y nada más.
 
@@ -298,7 +298,9 @@ Esta es la parte que impide que el manifiesto se vuelva un lenguaje de programac
 | Transforms | `pascal` `camel` `kebab` `snake` `upperSnake` `words` `title` `plural` `lowerFirst` `compact` `tsLiteral` |
 | Formas de la condición | Las del evaluador del modelo —identificador, `!`, `.length <op> n`, `.some(x => x.f)`, implicación— más igualdad y desigualdad contra un literal, igualdad entre dos nombres, `some` con igualdad e `includes` |
 
-**La condición la lee el mismo evaluador que lee una restricción del modelo de variabilidad.** No hay `eval`, no hay forma de que una plantilla nombre una función, y no existe una segunda gramática. Un transform o una etiqueta que el motor no reconoce levantan un error de sintaxis de plantilla, que es un defecto del activo y aparece en la verificación del paquete que lo posee. Un marcador sin valor es un error y no se sustituye por vacío.
+**La condición la lee el evaluador de §6**, que es el mismo que lee una restricción del modelo. No hay `eval`, no hay forma de que una plantilla nombre una función, y no existe una segunda gramática.
+
+Un transform o una etiqueta que el motor no reconoce levantan un error de sintaxis de plantilla, que es un defecto del activo y aparece en la verificación del paquete que lo posee. Un marcador sin valor es un error y no se sustituye por vacío.
 
 **La propiedad que esto garantiza** es más fuerte que «las plantillas no deciden nada», que era sostenible mientras hubo una sola: **todo lo que una plantilla puede decidir está enumerado arriba**. La vista previa del plan sigue mostrándolo entero, porque la evaluación ocurre al construir el plan y no al escribirlo.
 
