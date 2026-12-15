@@ -172,6 +172,8 @@ Un punto de inserción es un lugar declarado de un archivo donde la herramienta 
 
 La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos de inserción y dos puertos reemplazables.
 
+**Sus puntos de inserción**
+
 | Punto | Archivo |
 | :-- | :-- |
 | `bsl:module-imports` | `src/app.module.ts` |
@@ -183,7 +185,12 @@ La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos d
 | `bsl:persistence` | `README.md` |
 | `bsl:telemetry` | `README.md` |
 
-Sus dos puertos reemplazables son `DATABASE_PORT`, ligado por la región `bsl:repository-binding`, y `TELEMETRY_PORT`, que el producto inyecta opcional donde reporta.
+**Sus puertos reemplazables**
+
+| Puerto | Cómo lo liga el producto |
+| :-- | :-- |
+| `DATABASE_PORT` | Por la región `bsl:repository-binding`, donde queda su adaptador en memoria |
+| `TELEMETRY_PORT` | Inyectado opcional donde el producto reporta, sin adaptador propio |
 
 ## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
