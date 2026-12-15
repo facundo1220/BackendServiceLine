@@ -36,7 +36,7 @@ test/
 
 ## 2. Reglas de dependencia
 
-Dos condiciones deciden qué puede importar un archivo: la dirección entre capas y la frontera del subdominio.
+La dirección entre capas y la frontera del subdominio deciden qué puede importar un archivo.
 
 **La capa.** Es un rol, y el producto lo tiene en más de un lugar: en `shared/` y en `platform/` para lo que sirve a todos, en `application/` y en `infrastructure/` para lo que cruza subdominios, y uno de cada dentro de cada subdominio. Todas esas escrituras son la misma capa, de modo que las reglas nombran capas y nunca carpetas.
 
