@@ -256,3 +256,5 @@ derivado con la misma release:
 | Segundo módulo | `declares @bsl/observability@0.2.0 beside the first module`, y el producto `exported 3 spans, its entries and the duration of its requests, continuing the trace of its caller` |
 | El rechazo de la remoción | Un módulo cuyo registro no recuerda qué reemplazó |
 | Remoción de los dos módulos | `passed its own verification again with no module incorporated` |
+
+[image1]: <../Insumos/Diagramas/GM-03_fig1_camino_de_la_composicion.svg>
