@@ -148,20 +148,13 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 
 ## 3. Qué hace válida a una plantilla
 
-Una plantilla es válida cuando cumple ocho condiciones, y mientras las cumpla la herramienta puede derivar un producto suyo.
+Declarar las secciones del manifiesto es la primera condición, y el esquema la hace exigible. Lo que sigue son las condiciones que ningún esquema puede ver, porque relacionan el manifiesto con otros artefactos.
 
-| Condición | Dónde se declara |
-| :-- | :-- |
-| Se describe a sí misma | `bsl-template.json`, con su esquema al lado |
-| Declara el contrato contra el que se construyó | `contract` |
-| Declara qué forma de producto deriva | `productShape` |
-| Declara qué características realiza | `realises` |
-| Dice dónde están sus archivos | `files` |
-| Declara de qué está hecho su producto | `catalog` |
-| Se llama como la nombra el catálogo | El `id` del manifiesto |
-| Viaja completa en su paquete | El `files` del `package.json` |
+**El `id` es el de su entrada del catálogo.** Es el nombre con que se la pide al derivar, y si los dos se separan la entrada queda publicando una plantilla que nadie puede nombrar.
 
-Tres de esas condiciones van más allá de lo que el esquema puede exigir: que todo archivo que el catálogo copia o reescribe exista en el activo, que toda plantilla que rinde exista en el paquete, y que ninguna plantilla del paquete quede sin usar.
+**El paquete publicado lleva todo lo que la plantilla necesita.** El `files` del `package.json` nombra el manifiesto, su esquema y las dos carpetas de archivos, y `npm pack --dry-run` muestra lo que de verdad viaja. Está escrito acá porque falló una vez: el manifiesto quedó fuera del tarball y ninguna prueba lo habría encontrado, porque todas corren contra el directorio del repositorio.
+
+**El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
 La última es la que atrapa un colapso de familia a medias, porque una plantilla huérfana es el archivo que quedó cuando su entrada del catálogo dejó de nombrarla.
 
