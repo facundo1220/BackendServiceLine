@@ -167,7 +167,7 @@ Nueve grupos del estándar, cada uno con su área, en `business-domains.json`.
 | Customer Management · Sales · Servicing · Cross Channel | Sales and Service |
 | Loans and Deposits · Payments · Account Management · Operational Services · Collateral Administration | Operations and Execution |
 
-*Archivo: `src/domain-space/business-domains.json` - los nueve grupos viven en un arreglo; se muestra el primero y los ocho restantes van elididos*
+*Archivo: `src/domain-space/business-domains.json` - los nueve grupos viven en un arreglo, y se muestra el primero*
 
 ```json
 {

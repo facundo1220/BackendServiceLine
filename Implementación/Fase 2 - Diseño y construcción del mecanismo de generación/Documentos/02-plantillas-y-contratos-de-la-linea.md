@@ -44,7 +44,7 @@ El paquete trae junto al manifiesto un segundo archivo, `bsl-template.schema.jso
 
 El esquema declara qué secciones son obligatorias, de qué tipo es cada una y qué valores admite, y rechaza un campo escrito con un nombre que no declara.
 
-| Sección | Qué declara | Qué le permite |
+| Sección | Qué declara | Qué permite |
 | :-- | :-- | :-- |
 | `schemaVersion`, `id`, `package`, `description` | Su identidad | Que el catálogo la publique y se la nombre al derivar |
 | `realises` | Las características del modelo que realiza | Que su producto nazca con esas características cumplidas |
@@ -54,7 +54,7 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 | `vocabulary` | Las primitivas que arman el scope del render | Que sus archivos nombren listas y elecciones propias |
 | `catalog` | Cada archivo del producto, con su clase | Que cada archivo se escriba como su clase declara |
 
-*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - sus ocho secciones, con el contenido de las largas elidido*
+*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - sus ocho secciones, con el contenido de las largas recortado*
 
 ```json
 {
@@ -115,7 +115,7 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 }
 ```
 
-*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.schema.json` - las secciones que exige y la forma de una de ellas, con el resto elidido*
+*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.schema.json` - las secciones que exige y la forma de una de ellas*
 
 ```json
 {
