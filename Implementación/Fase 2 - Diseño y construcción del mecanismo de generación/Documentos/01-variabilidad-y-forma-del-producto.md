@@ -36,19 +36,21 @@ test/
 
 ## 2. Reglas de dependencia
 
-Cada capa declara a qué capas alcanza, y lo que no está declarado queda rechazado. La capa de un archivo la decide la carpeta en que vive, y varias carpetas son la misma capa.
+Cada capa declara qué puede importar, y lo que no está declarado queda rechazado.
 
-| Capa | Qué carpetas la forman | A qué capas alcanza |
-| :---- | :---- | :---- |
-| `domain` | `shared/domain/` y el `domain/` de cada subdominio | Únicamente `domain` |
-| `application` | `application/` y el `application/` de cada subdominio | `application` y `domain` |
-| `infrastructure` | `platform/`, `infrastructure/` y el `infrastructure/` de cada subdominio | `infrastructure`, `application`, `domain` y `config` |
-| `config` | `config/` | Únicamente `config` |
-| Composición | `main.ts`, `app.module.ts` y `platform.module.ts` | Todas, porque unir las capas es su función |
+El rol de un archivo lo decide la carpeta en que vive, y varias carpetas cumplen el mismo rol. El dominio está en `shared/domain/` y en el `domain/` de cada subdominio, y la infraestructura en `platform/`, en `infrastructure/` y en el `infrastructure/` de cada subdominio. La tabla nombra ese rol y nunca una carpeta.
 
-Dentro de `contexts/`, cada destino se resuelve en el subdominio del propio archivo, y cruzar dos subdominios es trabajo de la capa de aplicación del producto.
+| Origen | Destino permitido |
+| :---- | :---- |
+| `domain` | Únicamente `domain` |
+| `application` | `application` y `domain` |
+| `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
+| `config` | Únicamente `config` |
+| Composición | Todos los anteriores, porque unirlos es su función |
 
-**Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con la capa y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` pertenezca a una capa declarada es condición de la comprobación, así que uno que no la declare se rechaza por su nombre.
+Dentro de `contexts/`, cada destino se resuelve en el subdominio del propio archivo, y cruzar dos subdominios pasa por `application/` del producto, que toma el puerto que cada uno declara.
+
+**Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con el rol y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` tenga un rol declarado es condición de la comprobación, así que uno que no lo tenga se rechaza por su nombre.
 
 **Severidad.** El incumplimiento se reporta como error, de modo que un proyecto que lo tenga queda sin superar su verificación. Esa severidad es la que da contenido a RNF-03, porque una regla que solo advierte deja de restringir.
 
