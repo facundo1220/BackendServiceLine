@@ -36,7 +36,7 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 | `render` | Se completa con las respuestas, que deciden su contenido, su nombre y cuántas veces se escribe |
 | `json` | Modifica campos de un archivo JSON ya copiado |
 
-## 2. Secciones del manifiesto de una plantilla
+## 2. El manifiesto de una plantilla
 
 Cada plantilla trae un archivo `bsl-template.json`, que es su manifiesto, y en él declara todo lo que la herramienta necesita para derivar un producto suyo sin conocerla.
 
