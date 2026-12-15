@@ -76,25 +76,21 @@ Los tipos que un adaptador de entrada expone al exterior son distintos de los ob
 
 ## 5. Invariantes de la familia
 
-Un invariante es una regla ya establecida que el modelo de variabilidad conserva.
+El modelo de variabilidad declara también lo que no varía, que es lo que todo producto de la familia comparte cualquiera sea la selección con que se derive.
 
-| Invariante | Origen |
+Un invariante es una regla que ningún punto de variación alcanza. La selección decide el nombre del producto, el dominio que realiza y la superficie que abre sobre él, y estas reglas fijan la forma en que todo eso queda escrito.
+
+| Invariante | Qué conserva en todo producto |
 | :---- | :---- |
-| Estructura canónica por capacidad y capa | §1 |
-| Reglas de dependencia y su severidad de error | §2 |
-| Convenciones de nomenclatura e idioma | §3 |
-| Separación entre tipos expuestos y objetos de dominio | §4 |
-| Un bounded context por producto | MR-02 §3 |
-| Metadato de dominio obligatorio | MR-02 §3 |
-| Configuración externalizada sin valores fijos | RNF-05 |
-
-A ellos se suman tres valores que la fase declara fijos, y que por eso no son puntos de variación.
-
-**El lenguaje y el gestor de paquetes son TypeScript y npm.** Hacer variable el gestor obligaría a ramificar la plantilla en el archivo de bloqueo, en la configuración del registro privado y en la documentación, multiplicando los caminos a verificar. La homogeneidad es, además, el objeto de la línea.
-
-**El protocolo del adaptador de entrada es REST.** La regla de dependencia garantiza que el núcleo no conoce el protocolo, de modo que incorporar otros es agregar adaptadores sin tocar el dominio. Queda como punto de extensión.
-
-**Los adaptadores iniciales vienen de la plantilla.** La regla que exige un adaptador por puerto dejaría inejecutable un producto que dependiera de un módulo sin instalar, y la condición de llegada de la fase exige que el producto arranque sin edición previa.
+| Estructura canónica | La organización por subdominio y, dentro de cada uno, por rol |
+| Reglas de dependencia | La dirección entre capas y la frontera del subdominio, con su incumplimiento reportado como error |
+| Convenciones de nomenclatura | El idioma y la forma de cada nombre de carpeta, de archivo y de identificador |
+| Frontera del contrato externo | Los tipos expuestos declarados aparte de los objetos de dominio |
+| Un bounded context por producto | Un solo contexto alojado por producto, que realiza una o más capacidades del estándar |
+| Metadato de dominio | El área, el grupo y la capacidad que el producto registra |
+| Configuración externalizada | La lectura validada del entorno, sin valores de configuración escritos en el código |
+| Lenguaje y gestor de paquetes | TypeScript y npm en todo producto, que es la homogeneidad que la línea existe para dar |
+| Protocolo del adaptador de entrada | REST, con el núcleo sin conocerlo, de modo que otro protocolo entra como un adaptador más |
 
 ## 6. Clases de variabilidad
 
