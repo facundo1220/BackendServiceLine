@@ -249,7 +249,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | De dominio | Un puerto cuya firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
 | Técnico | Un puerto cuya firma se expresa sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
-**Los cinco puertos técnicos del contrato.** Entra el que un producto necesita para operar o el que una capacidad del catálogo implementa, porque un puerto que nadie implementa es una declaración sin realización.
+**Los cinco puertos técnicos del contrato.**
 
 | Puerto | Qué operación declara | Quién lo implementa |
 | :---- | :---- | :---- |
@@ -259,7 +259,22 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | `DatabasePort` | Conectar y ejecutar sentencias en una transacción | La capacidad de persistencia |
 | `TelemetryPort` | Entregar entradas, spans y mediciones a un colector | La capacidad de observabilidad |
 
-*Archivo: `src/logging/logger.port.ts`*
+**La estructura del paquete.** Un archivo por puerto, agrupado por la capacidad a la que sirve.
+
+```
+@bsl/contracts/
+  src/logging/logger.port.ts             LoggerPort
+  src/configuration/config.port.ts       ConfigPort
+  src/events/event-publisher.port.ts     EventPublisherPort
+  src/persistence/database.port.ts       DatabasePort
+  src/telemetry/telemetry.port.ts        TelemetryPort
+  src/index.ts                           lo que el paquete exporta
+  package.json · README.md               identidad y documentación del paquete
+```
+
+**Un puerto son dos cosas, una interfaz y un símbolo.** La interfaz dice qué se puede pedir, y el símbolo es el nombre con el que se pide. El símbolo existe porque la interfaz desaparece al compilar y el contenedor de dependencias necesita un identificador que sobreviva.
+
+*Archivo: `packages/contracts/src/logging/logger.port.ts`*
 
 ```ts
 export type LogContext = Record<string, unknown>;
