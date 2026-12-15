@@ -221,20 +221,12 @@ Un punto de variación es una pieza que la derivación resuelve preguntando o le
 | `capabilityName` | Capability | Sí | Nombre, cada palabra capitalizada | — |
 | `aggregateName` | Capability | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o su nombre en PascalCase cuando se declara |
 
-La base con que arranca un producto la declara la entrada de esa capacidad, de modo que la superficie queda fuera de estos tres.
+**La lista de los activos.** Dos puntos que declaran el origen de sus opciones en lugar de listarlas, porque las publica el catálogo.
 
-**La lista de los activos.** Dos piezas, cuyas opciones publica el catálogo y cuyo ligado ocurre en otro momento de la derivación.
-
-| Identificador | Cuándo liga | De dónde salen sus opciones |
+| Identificador | Qué elige | De dónde salen sus opciones |
 | :---- | :---- | :---- |
-| `template` | Antes de derivar, porque decide qué se va a derivar | Las entradas de tipo plantilla del catálogo |
-| `modules` | Al componer, sobre el producto ya escrito | Las entradas de tipo módulo del catálogo |
-
-**Dos de los nueve se ofrecen bajo condición**, y la condición vive en el modelo y no en el código.
-
-| Punto | Se ofrece |
-| :---- | :---- |
-| `businessDomain`, `capabilityName` | Solo si la capacidad se declara fuera del catálogo |
+| `template` | La plantilla de la que nace el producto | Las entradas de tipo plantilla del catálogo |
+| `modules` | Las capacidades reutilizables que el producto incorpora | Las entradas de tipo módulo del catálogo |
 
 *Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
 
