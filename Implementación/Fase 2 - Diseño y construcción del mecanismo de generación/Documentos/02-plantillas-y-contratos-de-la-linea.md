@@ -243,6 +243,8 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 
 Un puerto que opera sobre datos del dominio de un producto se declara genérico, y el producto aporta el tipo. Así el contrato declara la forma de la operación sin conocer el dominio de ningún producto.
 
+El contrato es una **dependencia de ejecución** del producto, porque cada puerto exporta un símbolo y un símbolo existe en ejecución. Lo que lo vuelve inocuo es su contenido, que son declaraciones de tipo y símbolos, sin una línea que ejecute nada y sin dependencias propias.
+
 ![][image2]
 
 **Las dos clases de puerto.** El criterio que las separa es la firma y no el uso. Un puerto es de dominio si su firma menciona conceptos del dominio del producto, y técnico si es expresable sin conocerlo.
