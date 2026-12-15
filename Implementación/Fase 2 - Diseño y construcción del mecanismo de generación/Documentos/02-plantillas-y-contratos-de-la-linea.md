@@ -237,7 +237,7 @@ El `boundBy` es lo que ata un puerto a su punto de inserción, y su ausencia dic
 
 ## 5. El contrato de puertos
 
-Una capacidad reutilizable debe poder servir a más de un producto, y para eso alguien tiene que declarar el puerto. Si lo declarara ella, el producto acabaría dependiendo de la capacidad y la dirección de dependencia quedaría invertida.
+Una capacidad reutilizable debe poder servir a más de un producto, y para eso el puerto tiene que estar declarado en un artefacto compartido. Si lo declarara la capacidad, el producto acabaría dependiendo de la capacidad y la dirección de dependencia quedaría invertida.
 
 El **contract package** es ese artefacto neutral. Contiene las declaraciones de los puertos técnicos de la línea, y de él dependen tanto los productos como las capacidades reutilizables, sin que ninguno dependa del otro.
 
