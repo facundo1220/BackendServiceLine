@@ -4,7 +4,7 @@
 
 Una plantilla es el activo que lleva los archivos de los que se hace un producto entero, y que decide su modelo de ejecución.
 
-Es un paquete publicado en el catálogo, del mismo rango que un módulo, y se describe a sí misma en un manifiesto que viaja dentro del paquete.
+Es un paquete publicado en el catálogo, del mismo rango que una capacidad reutilizable, y se describe a sí misma en un manifiesto que viaja dentro del paquete.
 
 **Qué declara de sí misma.** 
 
@@ -49,7 +49,7 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 | `schemaVersion`, `id`, `package`, `description` | Su identidad | Que el catálogo la publique y se la nombre al derivar |
 | `realises` | Las características del modelo que realiza | Que su producto nazca con esas características cumplidas |
 | `contract` | El paquete de contratos y su versión | Que su producto se construya contra un contrato conocido |
-| `productShape` | La forma del producto que deriva | Que un módulo decida si cabe en ese producto |
+| `productShape` | La forma del producto que deriva | Que una capacidad reutilizable decida si cabe en ese producto |
 | `files` | Dónde están sus archivos en el paquete | Que la herramienta los encuentre |
 | `vocabulary` | Las primitivas que arman el scope del render | Que sus archivos nombren listas y elecciones propias |
 | `catalog` | Cada archivo del producto, con su clase | Que cada archivo se escriba como su clase declara |
@@ -164,17 +164,17 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 **El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
-## 4. La forma del producto y la compatibilidad de un módulo
+## 4. La forma del producto y la compatibilidad de una capacidad reutilizable
 
-Un módulo se incorpora a un producto escribiendo en lugares concretos de sus archivos, así que antes de incorporarlo hay que saber si ese producto tiene esos lugares. Eso es la forma del producto, y la plantilla es la que la decide.
+Una capacidad reutilizable del catálogo se incorpora a un producto escribiendo en lugares concretos de sus archivos, así que antes de incorporarla hay que saber si ese producto tiene esos lugares. Eso es la forma del producto, y la plantilla es la que la decide.
 
 **Una forma es un nombre, una versión y lo que ofrece.** La de la plantilla hexagonal es `nestjs-hexagonal@4`, y declara cuatro cosas.
 
 | Qué declara | Para qué sirve |
 | :-- | :-- |
-| Los puntos de inserción | Los lugares de los archivos del producto donde un módulo escribe |
-| Los puertos reemplazables | Los puertos cuyo adaptador un módulo puede ocupar |
-| Las ranuras de disposición | Las carpetas del producto donde un módulo deja sus archivos |
+| Los puntos de inserción | Los lugares de los archivos del producto donde una capacidad reutilizable escribe |
+| Los puertos reemplazables | Los puertos cuyo adaptador una capacidad reutilizable puede ocupar |
+| Las ranuras de disposición | Las carpetas del producto donde una capacidad reutilizable deja sus archivos |
 | Los hechos del producto | Lo que el producto cumple, como llevar manifiesto de npm o aislar sus subdominios |
 
 **La forma se declara en tres lugares que se comparan entre sí.**
@@ -183,7 +183,7 @@ Un módulo se incorpora a un producto escribiendo en lugares concretos de sus ar
 | :-- | :-- | :-- |
 | La plantilla | `productShape` de su manifiesto | Qué forma derivan sus productos |
 | El producto | `shape` de su `project.json` | La misma forma, copiada al derivar |
-| El módulo | `serves` de su `bsl-module.json` | A qué formas sirve |
+| La capacidad reutilizable | `serves` de su `bsl-module.json` | A qué formas sirve |
 
 **Por qué se decide contra el producto y no contra la plantilla.** La plantilla que derivó un producto puede no estar instalada, no estar publicada o no existir, y el producto sigue ahí. Lo que un producto es se lee del producto, que es la misma razón por la que registra con qué versión de cada activo fue derivado.
 
@@ -200,19 +200,19 @@ Un módulo se incorpora a un producto escribiendo en lugares concretos de sus ar
 | `bsl:persistence` | `README.md` | región | — | `<!--` … `-->` |
 | `bsl:telemetry` | `README.md` | región | — | `<!--` … `-->` |
 
-**La versión de la forma es un entero y sube cuando lo que ofrece cambia.** Un módulo que sirve a `nestjs-hexagonal@4` declara que escribió su cableado contra esos ocho puntos y esos puertos, así que un producto de otra versión se rechaza antes de tocar un archivo.
+**La versión de la forma es un entero y sube cuando lo que ofrece cambia.** Una capacidad reutilizable que sirve a `nestjs-hexagonal@4` declara que escribió su cableado contra esos ocho puntos y esos puertos, así que un producto de otra versión se rechaza antes de tocar un archivo.
 
-## 5. El contrato de puertos, entre un producto y un módulo
+## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
-Un módulo debe poder servir a más de un producto, y para eso alguien tiene que declarar el puerto. Si lo declarara el módulo, el producto acabaría dependiendo del módulo y la dirección de dependencia quedaría invertida en la práctica, aunque el documento afirmara lo contrario.
+Una capacidad reutilizable del catálogo debe poder servir a más de un producto, y para eso alguien tiene que declarar el puerto. Si lo declarara ella, el producto acabaría dependiendo de la capacidad y la dirección de dependencia quedaría invertida en la práctica, aunque el documento afirmara lo contrario.
 
-El **contract package** es ese artefacto neutral: un core asset que contiene las declaraciones de los puertos técnicos de la línea, del que dependen tanto los productos como los módulos, y del que ninguno de los dos depende del otro.
+El **contract package** es ese artefacto neutral: un core asset que contiene las declaraciones de los puertos técnicos de la línea, del que dependen tanto los productos como las capacidades reutilizables, y del que ninguno de los dos depende del otro.
 
 **La propiedad que lo hace viable.** El contrato es una dependencia de ejecución del producto, porque cada puerto exporta un símbolo y un símbolo existe en ejecución. Lo que lo vuelve inocuo es **lo que contiene**: declaraciones de tipo y símbolos, sin una línea que ejecute nada y sin una sola dependencia propia. Instalarlo no arrastra nada, no puede fallar al arrancar y no da a nadie una razón para importarlo fuera del punto de composición y de las firmas.
 
 **Regla de contenido.** No contiene implementación ni lógica: únicamente declaraciones de tipo y el símbolo con que se identifica cada puerto. La regla no es «solo interfaces», porque una interfaz necesita tipos para sus parámetros y retornos, y porque el símbolo **tiene** que sobrevivir a la compilación para que el contenedor pueda pedir por él.
 
-**Datos específicos del producto.** Cuando un puerto opera sobre datos que pertenecen al dominio de un producto, el puerto se declara genérico y el producto aporta el tipo. Así el contrato nunca conoce el dominio de ningún producto, y el producto nunca depende del módulo.
+**Datos específicos del producto.** Cuando un puerto opera sobre datos que pertenecen al dominio de un producto, el puerto se declara genérico y el producto aporta el tipo. Así el contrato nunca conoce el dominio de ningún producto, y el producto nunca depende de la capacidad que lo realiza.
 
 **Organización.** Se organiza en submódulos por capacidad y se versiona como una unidad, de modo que el producto declara una sola dependencia pero importa únicamente lo que nombra.
 
@@ -223,21 +223,21 @@ El **contract package** es ese artefacto neutral: un core asset que contiene las
 | Clase | Ejemplos | Quién lo declara | Dónde reside | Quién lo implementa |
 | :---- | :---- | :---- | :---- | :---- |
 | Puerto de dominio | Repositorio de un agregado, publicador de eventos de dominio | El producto | La capa de dominio del producto | El producto |
-| Puerto técnico | Registro de eventos, configuración, cifrado, persistencia, telemetría | El contract package | El contract package | Un módulo del catálogo, o el propio producto |
+| Puerto técnico | Registro de eventos, configuración, cifrado, persistencia, telemetría | El contract package | El contract package | Una capacidad reutilizable del catálogo, o el propio producto |
 
-**Consecuencia de propiedad.** Ningún módulo puede declarar ni apropiarse de un puerto de dominio. Un repositorio expresa intención de negocio en el lenguaje del producto y no puede provenir de un activo genérico sin arrastrar el dominio hacia el catálogo.
+**Consecuencia de propiedad.** Ninguna capacidad reutilizable puede declarar ni apropiarse de un puerto de dominio. Un repositorio expresa intención de negocio en el lenguaje del producto y no puede provenir de un activo genérico sin arrastrar el dominio hacia el catálogo.
 
-**Puertos técnicos nuevos.** Un módulo puede proponer uno en el contract package. La alternativa —exigir aprobación previa para cada puerto— convertiría el contrato en cuello de botella del catálogo.
+**Puertos técnicos nuevos.** Una capacidad reutilizable puede proponer uno en el contract package. La alternativa —exigir aprobación previa para cada puerto— convertiría el contrato en cuello de botella del catálogo.
 
-**Los puertos de la versión inicial.** El criterio es el mínimo que permite que la plantilla opere y que el mecanismo de puertos quede ejercitado de extremo a extremo sin depender de ningún módulo. Anticipar puertos que nadie implementa produciría declaraciones sin realización.
+**Los puertos de la versión inicial.** El criterio es el mínimo que permite que la plantilla opere y que el mecanismo de puertos quede ejercitado de extremo a extremo sin depender de ninguna capacidad reutilizable. Anticipar puertos que nadie implementa produciría declaraciones sin realización.
 
 | Puerto | Qué declara | Por qué entra |
 | :---- | :---- | :---- |
 | `LoggerPort` | Registro de eventos de aplicación | Todo producto lo usa desde su arranque |
 | `ConfigPort<TConfig>` | Acceso a la configuración externalizada | RNF-05 exige que los valores residan fuera del código |
 | `EventPublisherPort` | Publicación de eventos de dominio | Lo realizan las dos plantillas, en todo producto que derivan |
-| `DatabasePort` | Conexión y ejecución de sentencias en una transacción | Lo implementa el módulo de persistencia |
-| `TelemetryPort` | Entrega de entradas, spans y mediciones a un colector | Lo implementa el módulo de observabilidad |
+| `DatabasePort` | Conexión y ejecución de sentencias en una transacción | Lo implementa la capacidad de persistencia |
+| `TelemetryPort` | Entrega de entradas, spans y mediciones a un colector | Lo implementa la capacidad de observabilidad |
 
 *Archivo: `src/logging/logger.port.ts`*
 
@@ -256,7 +256,7 @@ export const LOGGER_PORT = Symbol('LoggerPort');
 
 Cada puerto exporta un símbolo junto a su interfaz. La interfaz desaparece al compilar, de modo que el contenedor de dependencias necesita un identificador que exista en ejecución; el símbolo cumple esa función sin obligar al dominio a conocer el mecanismo de inyección. `ConfigPort` es genérico en la forma de la configuración: así el contrato pertenece a la línea mientras la forma concreta —qué variables existen y de qué tipo son— pertenece a cada producto.
 
-**Los dos últimos puertos no los satisface ningún adaptador de la plantilla**, y eso no contradice la regla del marco. Lo que el marco prohíbe es que un **producto válido** declare un puerto de **dominio** sin realización. Un puerto técnico cuya capacidad vive en el catálogo es otra cosa, y lo que la plantilla hace con él es declararlo ausente —el README del producto dice que nada sale del proceso— e inyectarlo **opcional** donde el producto reporta. Sin módulo, el producto responde igual. Lo que se evita así es peor que una declaración sin realización: un adaptador que no hace nada, ligado en el módulo global, que el módulo del catálogo tendría que reemplazar.
+**Los dos últimos puertos no los satisface ningún adaptador de la plantilla**, y eso no contradice la regla del marco. Lo que el marco prohíbe es que un **producto válido** declare un puerto de **dominio** sin realización. Un puerto técnico cuya capacidad vive en el catálogo es otra cosa, y lo que la plantilla hace con él es declararlo ausente —el README del producto dice que nada sale del proceso— e inyectarlo **opcional** donde el producto reporta. Sin esa capacidad incorporada, el producto responde igual. Lo que se evita así es peor que una declaración sin realización: un adaptador que no hace nada, ligado en el módulo global del framework, que la capacidad del catálogo tendría que reemplazar.
 
 ## 6. Las capas de la plantilla y el análisis estático
 
@@ -313,9 +313,9 @@ El marco establece que un producto válido no puede declarar un puerto de domini
 | :---- | :---- | :---- |
 | `LoggerPort` | Registro por salida estándar, en la forma que el entorno pide | Nada: el asiento es del producto |
 | `ConfigPort` | Lectura del entorno de ejecución | Nada: es infraestructura propia del producto |
-| `EventPublisherPort` | Publicación en proceso | Un módulo de mensajería del catálogo |
-| `DatabasePort` | Ninguno | El módulo de persistencia del catálogo |
-| `TelemetryPort` | Ninguno | El módulo de observabilidad del catálogo |
+| `EventPublisherPort` | Publicación en proceso | Una capacidad de mensajería del catálogo |
+| `DatabasePort` | Ninguno | La capacidad de persistencia del catálogo |
+| `TelemetryPort` | Ninguno | La capacidad de observabilidad del catálogo |
 | Repositorio del agregado | Implementación en memoria | El adaptador que el equipo escribe sobre `DatabasePort` |
 
 **La superficie que el controlador abre.** Una operación de la base produce su método en el controlador con su ruta, cuya raíz es el agregado en plural y en kebab-case; el término de acción vive en el método HTTP y en el documento de la API.
@@ -334,15 +334,15 @@ El parámetro del control record se llama `:id`, porque la estructura y los tér
 
 La validación de los artefactos exige que una base nombre términos de esos siete, declare exactamente una creación y lea el agregado de vuelta.
 
-**Por qué el logger no lo sustituye un módulo.** El asiento del log es del producto, y qué dice, qué se iza y qué se redacta está fijado acá. Un módulo que reemplazara el adaptador tendría que reimplementar el formato y la redacción, y el día que una de las dos cambiara, lo escrito en el stream y lo exportado dirían cosas distintas. El adaptador del producto se queda y entrega **la misma entrada que escribió** al puerto de telemetría.
+**Por qué el logger no lo sustituye una capacidad del catálogo.** El asiento del log es del producto, y qué dice, qué se iza y qué se redacta está fijado acá. Una capacidad que reemplazara el adaptador tendría que reimplementar el formato y la redacción, y el día que una de las dos cambiara, lo escrito en el stream y lo exportado dirían cosas distintas. El adaptador del producto se queda y entrega **la misma entrada que escribió** al puerto de telemetría.
 
 **Por qué los adaptadores iniciales son del producto.** El reparto deja demostradas dos propiedades en fases distintas y sin solaparse. Esta fase demuestra que el mecanismo de puertos opera: hay una declaración, hay una realización y el dominio no conoce la segunda. La Fase 3 demuestra que un adaptador del catálogo sustituye al propio sin que la capa de dominio cambie, que es la propiedad que la arquitectura hexagonal promete.
 
 **Condición del adaptador en memoria.** Es provisional por diseño y es la única pieza destinada a ser reemplazada. El archivo lo declara en su encabezado, nombrando qué lo sustituye. No es código de ejemplo que sobra, sino infraestructura que permite arrancar sin base de datos y que tiene un reemplazo previsto.
 
-**Sondas de salud.** La plantilla incorpora un adaptador de entrada que no realiza ningún puerto: el controlador montado en `health`. Expone `GET /health/live`, que responde mientras el proceso vive, y `GET /health/ready`, que responde mientras el producto puede atender y devuelve `503` en cuanto una comprobación falla. Son dos preguntas distintas: confundirlas en una sola sonda convierte una dependencia caída en un ciclo de reinicios. Ninguna de las dos respuestas lleva variables de entorno, versiones de dependencias, direcciones internas ni trazas de error, porque una sonda es alcanzable antes de que se pida credencial alguna. La lista de comprobaciones de disponibilidad nace vacía —el producto persiste en memoria y no tiene dependencia externa que comprobar— y el lugar donde un módulo registra la suya queda marcado en el archivo.
+**Sondas de salud.** La plantilla incorpora un adaptador de entrada que no realiza ningún puerto: el controlador montado en `health`. Expone `GET /health/live`, que responde mientras el proceso vive, y `GET /health/ready`, que responde mientras el producto puede atender y devuelve `503` en cuanto una comprobación falla. Son dos preguntas distintas: confundirlas en una sola sonda convierte una dependencia caída en un ciclo de reinicios. Ninguna de las dos respuestas lleva variables de entorno, versiones de dependencias, direcciones internas ni trazas de error, porque una sonda es alcanzable antes de que se pida credencial alguna. La lista de comprobaciones de disponibilidad nace vacía —el producto persiste en memoria y no tiene dependencia externa que comprobar— y el lugar donde una capacidad reutilizable registra la suya queda marcado en el archivo.
 
-**Una entrada de log por request, y todo fallo en un solo lugar.** El contexto de la request se abre en un **middleware** y no en el interceptor, porque un interceptor corre después de los guards: una request rechazada por el guard que agregue un módulo de autenticación quedaría rechazada antes de que nada la nombrara. Desde ahí, todo lo escrito mientras se atiende esa request lleva sus identificadores. El interceptor escribe el asiento cuando el servicio respondió y un filtro registrado para toda ruta lo escribe cuando falló, que es la pieza que sabe por qué; con eso hay una entrada por request y también la hay para una ruta que el servicio no tiene.
+**Una entrada de log por request, y todo fallo en un solo lugar.** El contexto de la request se abre en un **middleware** y no en el interceptor, porque un interceptor corre después de los guards: una request rechazada por el guard que agregue una capacidad de autenticación quedaría rechazada antes de que nada la nombrara. Desde ahí, todo lo escrito mientras se atiende esa request lleva sus identificadores. El interceptor escribe el asiento cuando el servicio respondió y un filtro registrado para toda ruta lo escribe cuando falló, que es la pieza que sabe por qué; con eso hay una entrada por request y también la hay para una ruta que el servicio no tiene.
 
 El filtro clasifica lo que se lance mientras se atiende: una excepción del framework levantada a propósito, un error que nadie esperaba, y un valor que no es ni un error. Al llamador le responde siempre la misma forma —estado, razón, una línea de mensaje, la lista de problemas cuando lo que está mal es el request, y el identificador de la request para que pueda citarlo—, y un `5xx` responde una línea genérica porque el mensaje de un error interno nombra tablas y hosts. Al log le escribe lo contrario: un `4xx` como `warn` con la lista de campos y reglas que la validación produjo, y un `5xx` como `error` con el nombre, el mensaje, el `code`, el stack y la cadena de causas. **El cuerpo no se registra, ni cuando falla**: lo que se registra es qué campo y qué regla, nunca el valor. Tampoco la dirección del llamador, que es dato personal. Las rutas bajo `health` se escriben en `debug`, de modo que al nivel con que corre un servicio desplegado no se ve ninguna.
 
@@ -358,15 +358,15 @@ El filtro clasifica lo que se lance mientras se atiende: una excepción del fram
 
 **El ciclo de vida del proceso.** El servicio dice qué es al arrancar, dice que le pidieron parar y dice por qué se muere ante una excepción o un rechazo que nadie manejó. Sin esa última entrada, una caída y un reinicio ordenado por la plataforma se leen igual en un stream.
 
-**Límite asumido.** No hay métricas ni exportación de señales. Exportar la traza a la plataforma de observabilidad de la organización, el muestreo y la propagación saliente son capacidades de un módulo transversal; acá está el mínimo que no puede faltar el primer día. Lo que el producto hace es reportar en los tres lugares donde produce telemetría —el adaptador del logger entrega cada entrada que escribió, el interceptor el span y la duración de la request que respondió, y el filtro los de la que falló—, con el puerto inyectado opcional. Lo que `LOG_LEVEL` descartó tampoco se exporta: el producto no exporta lo que no está dispuesto a escribir.
+**Límite asumido.** No hay métricas ni exportación de señales. Exportar la traza a la plataforma de observabilidad de la organización, el muestreo y la propagación saliente son propias de una capacidad transversal del catálogo, y acá está el mínimo que no puede faltar el primer día. Lo que el producto hace es reportar en los tres lugares donde produce telemetría —el adaptador del logger entrega cada entrada que escribió, el interceptor el span y la duración de la request que respondió, y el filtro los de la que falló—, con el puerto inyectado opcional. Lo que `LOG_LEVEL` descartó tampoco se exporta: el producto no exporta lo que no está dispuesto a escribir.
 
 ## 10. Punto de composición
 
-El punto de composición es el único lugar que conoce todas las capas a la vez. Son dos archivos, no uno: `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su propio dominio y registra los módulos que se incorporen.
+El punto de composición es el único lugar que conoce todas las capas a la vez. Son dos archivos, no uno: `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su propio dominio y registra las capacidades que se incorporen.
 
 **Por qué fábricas y no proveedores de clase.** Un caso de uso no puede llevar anotaciones del framework: la capa de aplicación tiene prohibido depender de él y el propio analizador haría fallar esa anotación. El punto de composición los construye con una fábrica, pasando los puertos ya resueltos en el orden declarado. Los adaptadores, que son infraestructura, sí se asocian por clase.
 
-**El módulo global.** `platform.module.ts` provee y exporta los puertos técnicos y es global, porque sin eso un módulo del catálogo no alcanza el puerto de configuración ni el de registro: el contenedor del framework resuelve dentro del módulo que pide.
+**El módulo global.** `platform.module.ts` provee y exporta los puertos técnicos y es global, porque sin eso una capacidad del catálogo no alcanza el puerto de configuración ni el de registro, ya que el contenedor del framework resuelve dentro del módulo que pide.
 
 **El arranque informa dónde escucha, y retiene lo que se escribió antes.** `main.ts` obtiene el puerto de registro del contenedor y, una vez que el servidor escucha, escribe la dirección en la que responde, con el entorno y la ruta de la sonda de vida como contexto. Se escribe por el puerto y no por la salida estándar: el activo no puede exigir puertos a los productos y saltárselos en su propio arranque. La aplicación se crea reteniendo las entradas que el framework escribe antes de que el contenedor exista, y se le entrega el adaptador en cuanto existe, momento en que vuelca todo lo retenido por el puerto.
 
@@ -427,13 +427,13 @@ primera y cada entrada registra los suyos.
 | `shape` | La forma del producto, copiada del manifiesto de la plantilla |
 | `derivation` | Con qué se derivó: las operaciones elegidas y lo que cada una hace |
 | `assets` | Qué activos y versiones incorporó el producto y cuándo |
-| `modules` | Cada módulo incorporado, su versión y su cableado. Lo escribe la Fase 3 |
+| `modules` | Cada capacidad reutilizable incorporada, su versión y su cableado. Lo escribe la Fase 3 |
 
-El formato es **aditivo** y `schemaVersion` no sube, por la razón que su propia definición anticipaba. Lo que cambió es cómo se compara esa versión: **por versión mayor y no por igualdad exacta**, en los tres lectores que la hacen —el registro del producto, el manifiesto de un módulo y el manifiesto de una plantilla—. Una mayor distinta significa que el archivo dice algo distinto; una menor posterior significa que dice más, y más se lee. El arreglo `modules` se declara vacío desde el principio: su presencia es lo que permitió que la Fase 3 escribiera en él sin cambiar el formato.
+El formato es **aditivo** y `schemaVersion` no sube, por la razón que su propia definición anticipaba. Lo que cambió es cómo se compara esa versión: **por versión mayor y no por igualdad exacta**, en los tres lectores que la hacen —el registro del producto, el manifiesto de una capacidad reutilizable y el manifiesto de una plantilla—. Una mayor distinta significa que el archivo dice algo distinto; una menor posterior significa que dice más, y más se lee. El arreglo `modules` se declara vacío desde el principio: su presencia es lo que permitió que la Fase 3 escribiera en él sin cambiar el formato.
 
 ## 12. Documentación OpenAPI del producto
 
-RF-04 pide que el proyecto generado produzca su documentación de API bajo el estándar OpenAPI de forma automática, disponible sin configuración adicional y reflejando los endpoints del proyecto. Se resuelve como **pieza de la plantilla, generada al derivar**, y no como módulo del catálogo.
+RF-04 pide que el proyecto generado produzca su documentación de API bajo el estándar OpenAPI de forma automática, disponible sin configuración adicional y reflejando los endpoints del proyecto. Se resuelve como **pieza de la plantilla, generada al derivar**, y no como capacidad del catálogo.
 
 | Opción | Qué exigía | Veredicto |
 | :-- | :-- | :-- |
@@ -441,7 +441,7 @@ RF-04 pide que el proyecto generado produzca su documentación de API bajo el es
 | Pieza de la plantilla, generada al derivar | Que la derivación escriba el documento con las operaciones que el producto seleccionó | **Elegida** |
 | Herramienta externa que lee el código del producto | Un paso más que alguien tiene que ejecutar, contra el criterio de aceptación | Descartada |
 
-Un documento de API es lo contrario de un adaptador de salida: describe la superficie de entrada del producto, que es su contrato con terceros, y para construirlo hay que conocer las rutas, los tipos expuestos de entrada y los de salida. Un módulo no aporta adaptadores de entrada. La consecuencia es que la documentación no depende de incorporar nada —un producto la trae desde su primer commit— y que el catálogo no gana una entrada acoplada a la forma de cada producto.
+Un documento de API es lo contrario de un adaptador de salida: describe la superficie de entrada del producto, que es su contrato con terceros, y para construirlo hay que conocer las rutas, los tipos expuestos de entrada y los de salida. Una capacidad reutilizable no aporta adaptadores de entrada. La consecuencia es que la documentación no depende de incorporar nada —un producto la trae desde su primer commit— y que el catálogo no gana una entrada acoplada a la forma de cada producto.
 
 **De dónde sale el documento.** El riesgo de toda documentación de API es que describa algo distinto de lo que el servicio hace, y acá se ataca por el origen: el documento se arma con los mismos esquemas de validación que el servicio usa para aceptar y devolver datos.
 
@@ -470,7 +470,7 @@ Un documento de API es lo contrario de un adaptador de salida: describe la super
 
 Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución. El reparto responde a qué puede cambiar: las rutas de un producto las fija su selección de operaciones, y los esquemas los edita el equipo mientras desarrolla. El documento generado queda fuera del formateador del repositorio, porque su estilo lo fija quien lo escribe y dejar que el formateador lo reescriba crearía una diferencia permanente entre el activo y lo que la plantilla produce.
 
-**Qué queda fuera, con su razón.** Decoradores de documentación en el controlador, porque son una segunda declaración de lo que el esquema de validación ya dice y dos fuentes divergen. Documentación de los eventos de dominio, porque OpenAPI describe una API HTTP y ningún requerimiento pide otro estándar. Y documentar las rutas que un módulo agregue, porque un módulo no aporta adaptadores de entrada.
+**Qué queda fuera, con su razón.** Decoradores de documentación en el controlador, porque son una segunda declaración de lo que el esquema de validación ya dice y dos fuentes divergen. Documentación de los eventos de dominio, porque OpenAPI describe una API HTTP y ningún requerimiento pide otro estándar. Y documentar las rutas que una capacidad reutilizable agregue, porque una capacidad no aporta adaptadores de entrada.
 
 **Límite declarado.** Una ruta agregada a mano al controlador no aparece en el documento hasta que se agrega al archivo del documento. Las dos piezas salen de la misma derivación, pero a partir de ahí son código del producto, y el README del producto lo dice con esas palabras para que la ausencia no se lea como un fallo.
 
@@ -492,7 +492,7 @@ El manifiesto del activo lleva nombre neutro y `private: true`, para que no se p
 
 **Fuera del activo.** No incluye contenedorización ni definición de integración continua. Ambas son infraestructura de despliegue, excluida del alcance del marco, y su forma depende de la plataforma de cada equipo. Se declara explícitamente para que la ausencia no se lea como omisión.
 
-**El comando `verify`** del producto reúne las cuatro comprobaciones que debe superar: análisis estático, tipos, pruebas y compilación. Los tipos se comprueban sobre el proyecto entero, `test/` incluido, y ahí está la razón de que sean un paso propio: la compilación corre con la configuración de build, que deja las pruebas fuera, así que un error de tipos en una prueba pasaba la verificación. Aparece al incorporar un módulo, que agrega una variable al esquema de configuración y deja incompleto cualquier doble que enumerara el esquema entero; por eso un doble de la configuración declara las variables que su prueba lee.
+**El comando `verify`** del producto reúne las cuatro comprobaciones que debe superar: análisis estático, tipos, pruebas y compilación. Los tipos se comprueban sobre el proyecto entero, `test/` incluido, y ahí está la razón de que sean un paso propio: la compilación corre con la configuración de build, que deja las pruebas fuera, así que un error de tipos en una prueba pasaba la verificación. Aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración y deja incompleto cualquier doble que enumerara el esquema entero; por eso un doble de la configuración declara las variables que su prueba lee.
 
 ## 14. Frontera entre lo empaquetado y lo generado
 
