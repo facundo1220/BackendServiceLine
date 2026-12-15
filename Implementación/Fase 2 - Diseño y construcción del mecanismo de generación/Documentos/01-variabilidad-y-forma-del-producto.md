@@ -196,13 +196,13 @@ El marco admite que un producto realice una capacidad que el espacio no ofrece, 
 
 Un punto de variación es una pieza que la derivación resuelve preguntando o leyendo su valor, y el archivo `variability-model.json` declara las once en tres listas, con su esquema haciéndolas exigibles.
 
-| Lista | Cuántas | Qué agrupa |
+| Lista | Cantidad | Qué agrupa |
 | :---- | :---- | :---- |
-| **Producto** | seis | Lo que se decide una vez, sobre el producto entero |
-| **Capacidad** | tres | Lo que se decide una vez por cada capacidad que el producto realiza |
-| **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica |
+| **Producto** | 6 | Lo que se decide una vez, sobre el producto entero |
+| **Capacidad** | 3 | Lo que se decide una vez por cada capacidad que el producto realiza |
+| **Activos** | 2 | Las piezas cuyas opciones son activos que el catálogo publica |
 
-**La lista del producto.** Seis puntos, resueltos una vez para el producto entero.
+**La lista del producto.** Sus puntos se resuelven una vez para el producto entero.
 
 | Identificador | Obligatorio | Valores |
 | :---- | :---- | :---- |
@@ -213,7 +213,7 @@ Un punto de variación es una pieza que la derivación resuelve preguntando o le
 | `owner` | Sí | Nombre del equipo responsable, hasta 60 caracteres |
 | `authorEmail` | Sí | Dirección de correo |
 
-**La lista de la capacidad.** Tres puntos, resueltos una vez por cada capacidad que el producto realiza, y con su valor por defecto tomado de la que se está resolviendo, que el modelo nombra `capability`.
+**La lista de la capacidad.** Sus puntos se resuelven una vez por cada capacidad que el producto realiza, y toman su valor por defecto de la que se está resolviendo, que el modelo nombra `capability`.
 
 | Identificador | Obligatorio | Valores |
 | :---- | :---- | :---- |
@@ -221,7 +221,7 @@ Un punto de variación es una pieza que la derivación resuelve preguntando o le
 | `capabilityName` | Sí | Nombre, cada palabra capitalizada, hasta 60 caracteres |
 | `aggregateName` | Sí | PascalCase, hasta 40 caracteres |
 
-**La lista de los activos.** Dos puntos que declaran el origen de sus opciones en lugar de listarlas, porque las publica el catálogo.
+**La lista de los activos.** Sus puntos declaran el origen de sus opciones en lugar de listarlas, porque las publica el catálogo.
 
 | Identificador | Qué elige | De dónde salen sus opciones |
 | :---- | :---- | :---- |
