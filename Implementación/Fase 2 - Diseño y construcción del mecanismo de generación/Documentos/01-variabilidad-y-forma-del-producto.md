@@ -230,7 +230,7 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 
 **Cómo se ve el archivo.** Las tres listas son tres claves del mismo archivo, y cada punto es una entrada suya.
 
-*Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
+*Archivo: `src/model/variability-model.json` - las tres listas, con una entrada de cada una*
 
 ```json
 {
@@ -238,6 +238,22 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
   "schemaVersion": "2.0",
   // La lista del producto: se resuelve una vez, sobre el producto entero
   "variationPoints": [
+    {
+      "id": "projectName",
+      "class": "identity",
+      "type": "string",
+      "required": true,
+      "bindingTime": "derivation",
+      "stage": "Project",
+      "prompt": "Project name",
+      "validation": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+        "maxLength": 50,
+        "format": "kebab-case",
+        "example": "bnpl-api"
+      },
+      "affects": ["package.json#name", "<project root>/", "project.json#name"]
+    },
     // ...
   ],
   // La lista de la capacidad: se resuelve una vez por cada capacidad realizada,
@@ -246,19 +262,44 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
     "over": "serviceDomains",
     "label": "capability",
     "points": [
+      {
+        "id": "businessDomain",
+        "class": "identity",
+        "type": "selection",
+        "required": true,
+        "bindingTime": "derivation",
+        "stage": "Capability",
+        "prompt": "Business domain that contains the capability",
+        "source": "domain-space/business-domains.json",
+        "affects": [
+          "project.json#domain.realises[].businessDomain",
+          "project.json#domain.realises[].businessArea"
+        ]
+      },
       // ...
     ]
   },
   // La lista de los activos: sus opciones las publica el catálogo
   "assets": [
+    {
+      "id": "modules",
+      "class": "selection",
+      "type": "multi-select",
+      "bindingTime": "composition",
+      "source": "catalog.modules",
+      "summary": "Reusable capabilities the product incorporates, such as relational persistence or telemetry export.",
+      "affects": [
+        "project.json#modules",
+        "package.json#dependencies",
+        "<insertion points of the product shape>"
+      ]
+    }
     // ...
   ],
   // Los valores fijos, las restricciones del modelo y la variabilidad diferida
   // ...
 }
 ```
-
-![][image2]
 
 ## 8.b. Los activos: la variabilidad que el catálogo sirve
 
@@ -611,5 +652,4 @@ Son dos preguntas distintas y las dos hacen falta, porque rechazar en la pregunt
 
 Una regla declarada en el modelo y sin comprobación en la versión instalada **hace inválida la configuración**, porque una regla escrita sin mecanismo es la forma en que una regla deja de cumplirse.
 
-[image2]: <../Insumos/Diagramas/MG-01_fig2_clases_de_variabilidad.svg>
 [image3]: <../Insumos/Diagramas/MG-01_fig3_modelo_de_caracteristicas.svg>
