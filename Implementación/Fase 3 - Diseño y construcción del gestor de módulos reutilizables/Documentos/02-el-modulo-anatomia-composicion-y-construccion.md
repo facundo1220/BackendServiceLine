@@ -1,13 +1,5 @@
 # El módulo: anatomía, reglas de composición y construcción
 
-Fija la forma de un módulo —el manifiesto con que se describe a sí mismo, los puntos del producto donde entra su cableado, la entrada que queda en el registro del producto y las reglas que la operación comprueba antes de tocar nada— y construye el primero: el puerto técnico en el contract package, el paquete publicable con su adaptador y la plantilla del adaptador de repositorio que el producto recibe.
-
----
-
-Sin esa forma, la operación de composición solo puede escribirse de una manera: conociendo cada módulo por dentro. Entonces incorporar un módulo nuevo al catálogo obligaría a publicar una versión de la herramienta, que es exactamente la dependencia que el catálogo existe para evitar. La forma queda como dato, y la operación no conoce ningún módulo: lee el manifiesto.
-
-El módulo se construye **antes** que la operación que lo incorpora, por la misma razón que la plantilla se construyó antes que la herramienta: si la forma no sirve para un módulo real, conviene descubrirlo donde el costo de cambiarla es un documento y no una operación ya escrita.
-
 ## 1. Qué es un módulo, en la forma del artefacto
 
 Un módulo es un core asset que aporta la realización de una o más capacidades técnicas a un producto de la familia. Tres condiciones lo hacen válido, y cada una tiene su forma concreta y quién la comprueba.
@@ -342,18 +334,3 @@ El módulo de la fase es el de persistencia. El catálogo tiene dos, y el segund
 **Qué exporta el segundo.** Entrega a un colector las entradas del log, el span de cada request y la duración de cada una, en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. **No expone un endpoint para raspar métricas**, y la razón es del marco: un módulo no aporta adaptadores de entrada.
 
 **El hallazgo que dejó al construirlo, y es una regla nueva.** Un módulo **no puede recibir por constructor un puerto al que el producto le reporta lo que ese módulo exporta**. El adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**: el producto arrancó, atendió y no exportó nada. Está en los límites de §15 y tiene su prueba de regresión en la plantilla.
-
-## 15. Límites declarados
-
-| Límite | Razón |
-| :-- | :-- |
-| Un módulo no puede declarar un puerto propio | Si lo hiciera, el producto dependería del módulo y la dirección de dependencia quedaría invertida, que es lo que el contract package existe para evitar |
-| Un módulo no puede aportar adaptadores de entrada | La superficie externa del producto es contrato con terceros. La única excepción del marco son las sondas de estado, que ya están en la plantilla |
-| Un módulo no puede recibir por constructor un puerto al que el producto le reporta lo que ese módulo exporta | Cierra un ciclo con el módulo global de la línea, y resuelto en el contenedor ese ciclo deja al puerto sin adaptador **en silencio** |
-| Una plantilla de módulo solo sustituye los nombres de §5 | Un manifiesto capaz de ejecutar lógica sería código del módulo corriendo dentro de la herramienta |
-| Un producto admite un solo adaptador por puerto | Restricción del marco. Puede levantarse después sin invalidar nada: exigiría un calificador en lo que el módulo provee y en la entrada del registro |
-| Un solo motor por versión del módulo | El motor es un adaptador interno. Otro motor llega como versión del módulo, elegida por configuración |
-| Sin migraciones de esquema | El esquema describe el dominio del producto. La creación en el primer uso alcanza mientras el producto tenga una tabla |
-| Sin puntos de guardado en la unidad de trabajo | Una unidad dentro de otra se une a la abierta. Agregarlos después no rompe el puerto |
-
-[image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>

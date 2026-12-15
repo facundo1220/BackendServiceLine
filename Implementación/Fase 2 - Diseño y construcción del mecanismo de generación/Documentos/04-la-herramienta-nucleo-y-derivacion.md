@@ -1,9 +1,5 @@
 # La herramienta: núcleo y derivación
 
-Esa condición impone tres propiedades que la herramienta mantiene: la variabilidad sigue siendo dato y no código del generador, el consumo de activos sigue gobernado por el catálogo y no por el programa, y nada de la herramienta conoce un dominio de negocio.
-
-El núcleo y la operación se construyen separados porque la Fase 3 monta operaciones nuevas sobre la misma herramienta. Si se escribieran confundidos, esa fase rehace la herramienta y migra los productos ya derivados. Lo que el núcleo fija es un contrato: qué puede suponer una operación que existe, y qué no tiene que volver a construir.
-
 ## 1. El reparto entre el núcleo y una operación
 
 El criterio es uno: el núcleo decide **cómo** se hace algo que toda operación necesita; la operación decide **qué** se hace. El núcleo sabe aplicar un cambio sobre un directorio, no sabe qué dice ese cambio; sabe resolver un activo del catálogo, no sabe qué hacer con él.
@@ -391,18 +387,6 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 **Por qué dos dependencias y no cero.** La selección múltiple con descripciones, los valores por defecto y el manejo de una terminal que se interrumpe son varios cientos de líneas que no aportan nada al trabajo, y el color se resuelve con una librería de un solo archivo. El análisis de argumentos, en cambio, está en la biblioteca estándar. La auditoría de dependencias que RNF-04 exige se satisface con que la herramienta la supere, no con no tener dependencias.
 
 **Por qué la verificación de generación es un script aparte y no parte de `verify`.** Deriva productos reales e instala sus dependencias, de modo que tarda y necesita red la primera vez. Dejarlo dentro de `verify` haría que publicar o confirmar un cambio dependiera de eso. Corre en la puerta de `pre-push`, donde el costo se paga una vez y no en cada confirmación.
-
-## 16. Qué queda abierto
-
-| Punto de extensión | Condición para retomarlo |
-| :---- | :---- |
-| Descubrimiento dinámico de operaciones | Que operaciones de terceros tengan sentido en la línea |
-| Salida estructurada para otros programas | Que una canalización necesite consumir el resultado y no solo su código de salida |
-| Atomicidad del reemplazo de varios archivos existentes | La primera operación que edite un producto, en la Fase 3 |
-| Ampliación de la gramática de reglas | Una regla del modelo que las formas admitidas no expresen |
-| El modelo de variabilidad y los nombres del estándar como dato de cada plantilla | Transforms encadenados en el motor |
-
-Lo diferido queda como punto de extensión del mecanismo y no como limitación de la solución.
 
 [image1]: <../Insumos/Diagramas/MG-04_fig1_derivacion_de_una_operacion.svg>
 [image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>

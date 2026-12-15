@@ -360,8 +360,6 @@ Lo adjuntado pasa por una redacción por nombre de clave y queda acotado en prof
 
 **El framework también escribe por el puerto.** NestJS registra lo que carga y las rutas que monta con su propio formato, lo que dejaría dos idiomas en el mismo flujo. Un adaptador implementa su interfaz de registro y delega en el puerto.
 
-**La traza del estándar.** El producto lee `traceparent` del estándar W3C Trace Context cuando llega, abre la traza cuando no, siempre acuña su propio span y devuelve un `traceparent` que lo nombra, que es lo que permite leer este log junto al del servicio que lo llamó. El span de un `4xx` no declara que el servicio falló.
-
 **El ciclo de vida del proceso.** El servicio dice qué es al arrancar, dice que le pidieron parar y dice por qué se muere ante una excepción o un rechazo sin manejar. Sin esa última entrada, una caída y un reinicio ordenado se leen igual en un stream.
 
 **Límite asumido.** No hay métricas ni exportación de señales, que son propias de una capacidad transversal del catálogo. Lo que el producto hace es reportar en los tres lugares donde produce telemetría, con el puerto inyectado opcional, y lo que `LOG_LEVEL` descartó tampoco se exporta.
@@ -369,8 +367,6 @@ Lo adjuntado pasa por una redacción por nombre de clave y queda acotado en prof
 ## 9. Punto de composición
 
 El punto de composición es el único lugar que conoce todas las capas a la vez, y son dos archivos. `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su dominio y registra las capacidades que se incorporen.
-
-**Por qué fábricas y no proveedores de clase.** Un caso de uso no puede llevar anotaciones del framework, porque la capa de aplicación tiene prohibido depender de él. El punto de composición los construye con una fábrica, pasando los puertos ya resueltos; los adaptadores, que son infraestructura, sí se asocian por clase.
 
 **El módulo de plataforma es global**, porque sin eso una capacidad del catálogo no alcanza el puerto de configuración ni el de registro, ya que el contenedor resuelve dentro del módulo que pide.
 
@@ -505,43 +501,3 @@ La alternativa descartada era fijar el ejecutor de pruebas en una versión anter
 **El comando `verify`** reúne las cuatro comprobaciones que el producto debe superar, que son análisis estático, tipos, pruebas y compilación.
 
 Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `test/` incluido, mientras la compilación corre con la configuración de build, que deja las pruebas fuera. El caso aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración, y por eso un doble de la configuración declara las variables que su prueba lee.
-
-## 13. Frontera entre lo empaquetado y lo generado
-
-*Todo lo que es implementación va en el paquete. Todo lo que es cableado o configuración específica del producto se genera.*
-
-| Elemento | Al derivar |
-| :---- | :---- |
-| Entorno de trabajo: analizador, pruebas, formato, TypeScript | Viaja tal cual |
-| Módulo central de configuración y su esquema | Viaja tal cual |
-| Adaptadores técnicos: registro, configuración, eventos | Viajan tal cual |
-| Sondas de salud, registro de requests, filtro de errores y arranque | Viajan tal cual: no dependen del agregado |
-| Controlador del documento OpenAPI y de la página | Viajan tal cual |
-| Punto de composición | Se rinde: depende de las operaciones, del repositorio y de si hay eventos |
-| Capa de dominio y de aplicación | Se reescriben según el agregado y las operaciones de la entrada resuelta |
-| Adaptador de entrada, tipos expuestos y documento OpenAPI | Se reescriben según las operaciones |
-| Adaptador de persistencia en memoria | Se reescribe con el nombre del agregado |
-| `package.json`, `project.json`, `README.md` | Se reescriben con los valores de identidad |
-| Archivo de ejemplo del entorno | Viaja tal cual |
-| Configuración del registro de paquetes | Se reescribe con la dirección del feed |
-
-**Empaquetado.** Los contenidos del activo viven bajo `template/` dentro del paquete publicado, separados del manifiesto. Los archivos cuyo nombre el gestor de paquetes altera al empacar se almacenan con el nombre neutralizado, como `gitignore`, `env.example` y `npmrc`, y se restituyen al derivar.
-
-## 14. Qué verifica el paquete de una plantilla
-
-| Comprobación | Qué atrapa |
-| :-- | :-- |
-| El manifiesto contra su esquema | Un campo mal escrito, un tipo equivocado, una entrada sin su origen o su destino |
-| Cada archivo copiado o reescrito existe | Un archivo que el catálogo nombra y el paquete no trae |
-| Cada plantilla renderizada existe | Lo mismo, del lado de la carpeta de plantillas |
-| Ninguna plantilla del paquete queda sin usar | Una plantilla huérfana, que es el síntoma de un colapso de familia a medias |
-| La verificación del activo aislado | Que el activo es un proyecto que se sostiene solo, instalado desde tarballs como lo recibe un producto |
-| La prueba de igualdad con el activo | Que el activo es exactamente la salida de las plantillas, archivo por archivo |
-| `prepublishOnly` | Que el rango de contrato que declara lo sirva el feed |
-| `npm pack --dry-run` | Que el manifiesto y las plantillas viajen en el tarball. Está acá porque falló: el `files` no listaba el manifiesto, el tarball salía sin él, y ninguna prueba lo habría encontrado porque todas corren contra el directorio del repositorio |
-
-**La prueba de igualdad y lo que cuesta.** La plantilla hexagonal trae un producto de referencia, así que el activo y las plantillas describen el mismo código y pueden divergir sin que nadie lo note. El mecanismo que lo impide es rendir las plantillas con la entrada del agregado de referencia y comparar el resultado con los archivos del activo, byte a byte.
-
-Con eso el activo pasa a ser **exactamente** lo que la herramienta genera, verificado en cada ejecución de `verify`, y deja de editarse a mano, porque se cambia la plantilla y el activo se ajusta a lo que ella produce.
-
-**Y la forma recomendada es no traer producto de referencia.** La plantilla hexagonal trae el suyo por historia y lo paga con esa prueba. Una plantilla sin él tiene una sola fuente de su código, y su verificación deriva un producto y lo deja juzgarse a sí mismo.

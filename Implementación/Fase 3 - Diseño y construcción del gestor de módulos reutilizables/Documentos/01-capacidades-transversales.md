@@ -1,9 +1,5 @@
 # Capacidades transversales y la capacidad elegida
 
-Produce el inventario categorizado de las capacidades transversales de la línea y elige, con criterio explícito, la que esta fase construye como módulo.
-
----
-
 ## 1. De dónde sale el inventario
 
 Cuatro fuentes, todas anteriores a esta fase. El inventario no agrega capacidades que nadie enunció.
@@ -124,12 +120,3 @@ RF-11 pide un módulo funcional y declara en su criterio de aceptación que las 
 | 6 | C-11 Notificaciones al usuario | El proveedor externo y la política de canales |
 
 **C-02 salió de esta lista construida.** Releídos los cinco criterios contra el artefacto, los cumplía los cinco y agregaba el caso de composición que la persistencia no podía dar: un módulo que no llena un hueco del producto sino que **recibe lo que el producto ya produce**. C-12 no entra en la lista por otra razón: es crecimiento de la plantilla, no del catálogo.
-
-## 10. Límites de alcance del módulo
-
-| Límite | Razón |
-| :-- | :-- |
-| Sin mapeo objeto-relacional | El módulo aporta la capacidad técnica, no una base de adaptador que el producto extienda. La herencia entre un activo del catálogo y el código del producto crea un acoplamiento que ninguna de las dos partes controla |
-| Sin framework de migraciones | El esquema de datos describe el dominio del producto, así que es del producto. El módulo ejecuta lo que el producto declara; versionar esquemas es trabajo futuro |
-| Un solo motor en esta versión | El motor es un adaptador interno del módulo: §8 |
-| Sin selector de persistencia en la derivación | La revisión externa lo dejó como candidato y sigue siéndolo. Primero el módulo existe y se incorpora; ofrecerlo al derivar es otra decisión |

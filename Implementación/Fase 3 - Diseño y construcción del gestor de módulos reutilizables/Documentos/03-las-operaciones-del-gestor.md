@@ -1,11 +1,5 @@
 # Las operaciones del gestor
 
-Construye las cuatro operaciones que convierten el mecanismo de derivación en un mecanismo de composición: incorporar un módulo del catálogo a un producto que ya existe, saber qué tiene el producto y qué ofrece el catálogo, moverse a una versión posterior sin perder lo que el equipo escribió, y deshacer la incorporación. Ninguna exige que nadie edite un archivo.
-
----
-
-La composición es la primera operación de la herramienta que **modifica** en lugar de crear. La Fase 2 construyó el núcleo para derivar, que es escribir un árbol nuevo donde no había nada, y dejó declarado el límite: el destino debe estar vacío, sin sobrescritura ni fusión. Ese límite se levanta acá.
-
 ## 1. Las cuatro operaciones
 
 | Comando | Qué hace | Requerimientos |
@@ -262,16 +256,3 @@ derivado con la misma release:
 | Segundo módulo | `declares @bsl/observability@0.2.0 beside the first module`, y el producto `exported 3 spans, its entries and the duration of its requests, continuing the trace of its caller` |
 | El rechazo de la remoción | Un módulo cuyo registro no recuerda qué reemplazó |
 | Remoción de los dos módulos | `passed its own verification again with no module incorporated` |
-
-## 13. Límites declarados
-
-| Límite | Razón |
-| :-- | :-- |
-| Un módulo no se incorpora al derivar | La derivación no toma módulos. Hacerlo agrega un camino más que probar y una pregunta más, y no resuelve nada que la incorporación no resuelva en el paso siguiente. La revisión externa lo pedía como selector de persistencia, y sigue siendo candidato |
-| No se fusiona un archivo que el equipo cambió | Exigiría que la herramienta decidiera sobre código que no escribió. Lo informa y lo deja |
-| No se baja de versión | Pedir una versión anterior aplica el cableado de esa versión: la herramienta no distingue subir de bajar, y no lo impide. Lo que no hace es deshacer migraciones de datos, que no existen |
-| No se actualiza el contrato | Si una versión del módulo implementa otra versión mayor del contrato, la actualización no lo resuelve: el producto tiene que recibir ese contrato primero |
-| Un producto compuesto por una versión anterior se rechaza | No tiene los puntos de inserción ni las regiones nombradas. La herramienta no inserta marcas en código ajeno: lo dice y nombra lo que falta |
-| El catálogo tiene que ofrecer el módulo como activo | Mientras el paquete no esté publicado, la entrada está propuesta y la operación lo dice |
-
-[image1]: <../Insumos/Diagramas/GM-03_fig1_camino_de_la_composicion.svg>
