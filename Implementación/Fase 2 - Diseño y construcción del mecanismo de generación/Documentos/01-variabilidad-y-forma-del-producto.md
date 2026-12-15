@@ -319,15 +319,20 @@ La resolución del modelo produce un documento que el mecanismo de derivación c
 
 Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuciones con la misma entrada resuelta producen estructuras equivalentes.
 
-*Archivo que recibe la operación de generación en su vía no interactiva*
+*Archivo que recibe la operación de generación en su vía no interactiva, que es la misma forma del registro que el producto escribe*
 
 ```json
 {
   "schemaVersion": "1.0",
-  "projectName": "term-deposit-api",
-  "description": "Servicio de apertura y gestión de depósitos a término.",
-  "owner": "Equipo de desarrollo",
-  "authorEmail": "persona@ejemplo.co",
+  "kind": "product",
+  // Los cuatro puntos que nombran el proyecto
+  "project": {
+    "name": "term-deposit-api",
+    "description": "Servicio de apertura y gestión de depósitos a término.",
+    "owner": "Equipo de desarrollo",
+    "author": "persona@ejemplo.co"
+  },
+  // El bounded context que el producto aloja, con una entrada por capacidad realizada
   "domain": {
     "productCapability": "Term Deposit",
     "businessArea": "Operations and Execution",
@@ -337,12 +342,41 @@ Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuc
         "serviceDomain": "Term Deposit",
         "businessArea": "Operations and Execution",
         "businessDomain": "Loans and Deposits",
+        // La entidad que gobierna y el agregado, de la entrada de la capacidad
         "controlRecord": "Term Deposit Facility",
         "aggregate": "TermDeposit",
-        "declaredOutsideCatalog": false
+        "declaredOutsideCatalog": false,
+        // La base con que arranca, que esa misma entrada declara
+        "operations": ["initiate", "retrieve"]
       }
     ]
-  }
+  },
+  // La forma del producto, copiada de la plantilla, con sus puntos de inserción,
+  // sus puertos reemplazables y la ranura donde un módulo escribe
+  "shape": {
+    "id": "nestjs-hexagonal",
+    "version": 4
+    // ...
+  },
+  // Qué quedó escrito de cada operación, y cuál espera la lógica del equipo
+  "derivation": {
+    "operations": [
+      { "id": "initiate", "businessEffect": "implemented" }
+      // ...
+    ]
+  },
+  // La plantilla y el contrato con que se derivó, cada uno con su versión
+  "assets": [
+    {
+      "name": "@bsl/nestjs-hexagonal-api",
+      "version": "0.26.0",
+      "role": "template",
+      "derivedAt": "2026-12-15T02:36:55.224Z"
+    }
+    // ...
+  ],
+  // Las capacidades reutilizables que el producto incorporó
+  "modules": []
 }
 ```
 
