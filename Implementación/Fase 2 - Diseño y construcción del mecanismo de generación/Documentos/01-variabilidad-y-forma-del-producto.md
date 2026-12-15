@@ -309,6 +309,16 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 
 Que residan en el modelo es lo que permitió ampliar la variabilidad en la Fase 3 conservando la herramienta.
 
+**El momento en que cada pieza queda ligada.** Toda pieza lo declara en `bindingTime`, con tres valores posibles, y es lo que separa la lista de los activos de las otras dos.
+
+| Momento | Qué se decide ahí | Qué cuesta decidirlo de otra manera |
+| :---- | :---- | :---- |
+| Antes de derivar | `template`, que decide qué se va a derivar | Derivar un producto nuevo |
+| Al derivar | Los nueve puntos de las listas del producto y de la capacidad | Derivar un producto nuevo |
+| Al componer | `modules`, sobre el producto ya escrito | Incorporar o retirar la capacidad, sobre el mismo producto |
+
+Las dos piezas de la lista de activos se eligen dentro del mismo comando que crea el producto, y lo que ocurre en otro momento es el ligado.
+
 ## 9. Entrada resuelta
 
 La resolución del modelo produce un documento que el mecanismo de derivación consume, y que se admite también como entrada de la vía no interactiva, de modo que la ejecución asistida y la automatizada consuman la misma forma.
@@ -347,20 +357,6 @@ Es el artefacto que hace verificable el determinismo de RF-05, porque dos ejecuc
 `serviceDomains` se resuelve contra el espacio de selección y fija la entrada de dominio de cada capacidad, y a partir de ella `aggregateName` toma su valor por defecto de `suggestedAggregate`.
 
 La base de operaciones la declara esa entrada, y el registro del producto la escribe para que volver a derivarlo desde su propio registro produzca lo mismo. El resultado deja cada punto con un valor único y normalizado.
-
-Tres propiedades del recorrido, que son de la resolución y no de la pantalla:
-
-- **Lo que la pregunta no acepta se rechaza en la pregunta**, que queda abierta con la forma, el ejemplo y lo recibido. Vale también para una selección múltiple por debajo de su mínimo, y lo obligatorio se comprueba sobre lo escrito, de modo que un punto sin patrón exija igual una respuesta.
-- **La tecla de escape retrocede una pregunta** y, cuando no queda ninguna atrás, sale. Retroceder vuelve a la última pregunta realmente hecha, que es la que la persona respondió, y olvida lo que dependía de ella. En la revisión final la tecla sale, porque es la última pantalla y la revisión ofrece enmendar cualquier respuesta.
-- **Cancelar es una salida prevista**, de modo que las dos escriben `Cancelled. Nothing was written.` y terminan con el código que un shell usa para un comando interrumpido.
-
-**La plantilla se decide antes de la primera pregunta del modelo**, porque lo que se deriva decide qué es el producto, y con eso un rechazo por plantilla o por catálogo ilegible llega antes de que nadie escriba nada.
-
-Si la invocación no la nombra, se pregunta, con una opción por plantilla ofrecida. Las tres propiedades rigen dentro de una terminal, y fuera de ella el rechazo es el de siempre.
-
-**Límite asumido.** La tecla de escape en la primera pregunta del modelo sale del comando, porque elegir la plantilla es su propio acto antes del cuestionario y el resolvedor del núcleo conoce solo este modelo.
-
-Hacerle aceptar una pregunta que está fuera del modelo acoplaría el núcleo al catálogo por una tecla. El día que una plantilla traiga su propio modelo de variabilidad, elegirla pasa a ser la primera pregunta del cuestionario y el límite se resuelve con ella.
 
 ## 10. Qué es una configuración válida
 
