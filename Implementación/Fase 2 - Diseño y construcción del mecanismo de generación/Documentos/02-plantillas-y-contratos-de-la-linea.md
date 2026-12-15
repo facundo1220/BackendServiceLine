@@ -28,7 +28,7 @@ packages/templates/<plantilla>/
   package.json · README.md     identidad y documentación del paquete
 ```
 
-**Tres clases de archivo, y la clase la declara el catálogo del manifiesto.**
+En la plantilla hay tres clases de archivo, y la clase de cada uno la declara el catálogo del manifiesto.
 
 | Clase | Cómo se escribe en el producto |
 | :-- | :-- |
