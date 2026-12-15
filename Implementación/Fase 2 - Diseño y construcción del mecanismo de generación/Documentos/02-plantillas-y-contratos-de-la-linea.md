@@ -244,12 +244,10 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 
 **Las dos clases de puerto.**
 
-| Clase | Qué lo define | Dónde se declara | Quién lo implementa | Ejemplos |
+| Clase | Qué es | Dónde se declara | Quién lo implementa | Ejemplos |
 | :---- | :---- | :---- | :---- | :---- |
-| De dominio | Su firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
-| Técnico | Su firma es expresable sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
-
-De ahí se sigue que ninguna capacidad reutilizable puede declarar un puerto de dominio, porque un repositorio expresa intención de negocio en el lenguaje del producto. Sí puede proponer un puerto técnico nuevo en el contrato, para que el contrato no sea un cuello de botella del catálogo.
+| De dominio | Un puerto cuya firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
+| Técnico | Un puerto cuya firma se expresa sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
 **Los cinco puertos de la versión inicial.** Entran los que permiten que la plantilla opere y que el mecanismo quede ejercitado de extremo a extremo, porque anticipar puertos que nadie implementa produciría declaraciones sin realización.
 
