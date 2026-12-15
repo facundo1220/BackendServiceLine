@@ -186,18 +186,16 @@ Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se esc
 
 **La materialización en la plantilla hexagonal, `nestjs-hexagonal@4`.** Ocho puntos de inserción y dos puertos reemplazables.
 
-| Punto | Archivo | Clase | Rol | Comentario |
-| :-- | :-- | :-- | :-- | :-- |
-| `bsl:module-imports` | `src/app.module.ts` | marca | `imports` | `//` |
-| `bsl:modules` | `src/app.module.ts` | marca | `modules` | `//` |
-| `bsl:module-config` | `src/config/config.schema.ts` | marca | `configuration` | `//` |
-| `bsl:module-env` | `.env.example` | marca | `environment` | `#` |
-| `bsl:repository-import` | `src/app.module.ts` | región | — | `//` |
-| `bsl:repository-binding` | `src/app.module.ts` | región | — | `//` |
-| `bsl:persistence` | `README.md` | región | — | `<!--` … `-->` |
-| `bsl:telemetry` | `README.md` | región | — | `<!--` … `-->` |
-
-Sus dos puertos reemplazables son `DATABASE_PORT`, ligado por la región `bsl:repository-binding`, y `TELEMETRY_PORT`, que el producto inyecta opcional donde reporta.
+| Punto | Archivo | Clase | Rol |
+| :-- | :-- | :-- | :-- |
+| `bsl:module-imports` | `src/app.module.ts` | marca | `imports` |
+| `bsl:modules` | `src/app.module.ts` | marca | `modules` |
+| `bsl:module-config` | `src/config/config.schema.ts` | marca | `configuration` |
+| `bsl:module-env` | `.env.example` | marca | `environment` |
+| `bsl:repository-import` | `src/app.module.ts` | región | — |
+| `bsl:repository-binding` | `src/app.module.ts` | región | — |
+| `bsl:persistence` | `README.md` | región | — |
+| `bsl:telemetry` | `README.md` | región | — |
 
 ## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
