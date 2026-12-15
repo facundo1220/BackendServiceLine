@@ -237,13 +237,11 @@ El `boundBy` es lo que ata un puerto a su punto de inserción, y su ausencia dic
 
 ## 5. El contrato de puertos
 
-Una capacidad reutilizable debe poder servir a más de un producto, y para eso el puerto tiene que estar declarado en un artefacto compartido. Si lo declarara la capacidad, el producto acabaría dependiendo de la capacidad y la dirección de dependencia quedaría invertida.
+El puerto que una capacidad reutilizable implementa está declarado en un artefacto compartido, porque esa capacidad sirve a más de un producto. Declararlo dentro de la capacidad haría que el producto dependiera de ella, e invertiría la dirección de dependencia que el marco fija.
 
-El **contract package** es ese artefacto neutral. Contiene las declaraciones de los puertos técnicos de la línea, y de él dependen tanto los productos como las capacidades reutilizables, sin que ninguno dependa del otro.
+Ese artefacto es el **contract package**, y contiene las declaraciones de los puertos técnicos de la línea. De él dependen los productos y las capacidades reutilizables, y ninguno de los dos depende del otro.
 
-Es una dependencia de ejecución, porque cada puerto exporta un símbolo y un símbolo existe en ejecución. Lo que lo vuelve inocuo es su contenido, que son declaraciones de tipo y símbolos, sin una línea que ejecute nada y sin dependencias propias. Se organiza en submódulos por capacidad y se versiona como una unidad.
-
-Cuando un puerto opera sobre datos del dominio de un producto, se declara genérico y el producto aporta el tipo, de modo que el contrato nunca conoce el dominio de nadie.
+Un puerto que opera sobre datos del dominio de un producto se declara genérico, y el producto aporta el tipo. Así el contrato declara la forma de la operación sin conocer el dominio de ningún producto.
 
 ![][image2]
 
