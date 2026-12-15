@@ -117,18 +117,26 @@ La variabilidad que el proyecto modela son **once piezas**, y cada una es una de
 
 ## 7. Espacio de selección de dominio
 
-El Service Domain se elige de un conjunto declarado en `service-landscape.json`.
+Lo que varía en el dominio es la capacidad de negocio que el producto realiza, y cada capacidad se elige de un conjunto declarado.
 
-Cada entrada describe una capacidad de negocio del estándar, y sus campos son el contrato del archivo que el esquema hace exigible.
+**Qué se decide en el dominio.** La capacidad que el producto realiza, el grupo del estándar que la contiene y el nombre del agregado que la gobierna. Las tres quedan escritas en el registro del producto como el metadato que lo ubica en el estándar.
+
+**Por qué se elige de un conjunto.** Escribir la capacidad libremente dejaría ese metadato sin validación posible, y la alineación con el estándar quedaría como una afirmación sin modo de comprobarse.
+
+**Dos archivos lo controlan.** `service-landscape.json` declara las capacidades disponibles, y `business-domains.json` los grupos entre los que se elige. Los dos tienen esquema, de modo que una entrada mal transcrita falla al construir la herramienta.
+
+### 7.1 Las capacidades disponibles
+
+Doce entradas, una por cada capacidad del estándar que el contexto de aplicación necesita. Cada una describe una capacidad de negocio, y sus campos son el contrato que el esquema hace exigible.
 
 | Campo | Qué aporta |
 | :---- | :---- |
-| `businessArea`, `businessDomain` | Clasificación superior y agrupación; se registran como metadato del producto |
-| `serviceDomain` | Identidad del bounded context |
-| `plainName`, `plainDescription` | La capacidad en lenguaje de negocio, que es lo primero que se lee al elegir. Redacción propia de la línea |
+| `businessArea`, `businessDomain` | La clasificación superior y el grupo, que se registran como metadato del producto |
+| `serviceDomain` | La identidad del bounded context |
+| `plainName`, `plainDescription` | La capacidad en lenguaje de negocio, que es lo primero que se lee al elegir. Redacción propia del proyecto |
 | `description` | Qué modela la capacidad, transcrito de su documento publicado |
-| `controlRecord` | Entidad de información que el Service Domain gobierna |
-| `suggestedAggregate` | Valor por defecto del nombre del agregado, en PascalCase |
+| `controlRecord` | La entidad de información que el Service Domain gobierna |
+| `suggestedAggregate` | El valor por defecto del nombre del agregado, en PascalCase |
 | `baseOperations[]` | Las operaciones con que arranca un producto de esta capacidad, en el orden en que declara sus rutas |
 
 *Archivo: `src/domain-space/service-landscape.json` — la entrada de `Party Reference Data Directory`, que es la del producto de referencia*
@@ -147,24 +155,28 @@ Cada entrada describe una capacidad de negocio del estándar, y sus campos son e
 }
 ```
 
-**Una entrada dice qué es la capacidad, dónde vive, cómo se nombran sus piezas y con qué arranca un producto suyo.** Los tres primeros son lo que el estándar gobierna, que es la identidad, la frontera y la nomenclatura.
+**Una entrada dice qué es la capacidad, dónde vive, cómo se nombran sus piezas y con qué arranca un producto suyo.** Los tres primeros campos son lo que el estándar gobierna, que es la identidad, la frontera y la nomenclatura.
 
+**El espacio crece agregando una entrada.** Llevar una capacidad más al espacio cuesta transcribir sus campos de su documento publicado, y el esquema comprueba que la entrada esté completa antes de que nadie pueda elegirla.
 
+### 7.2 Los grupos entre los que se elige
 
-**Los nueve grupos que una capacidad declarada puede elegir**, en `business-domains.json`, con su área derivada.
+Nueve grupos del estándar, cada uno con su área, en `business-domains.json`.
 
 | Business domain | Business area |
 | :-- | :-- |
 | Customer Management · Sales · Servicing · Cross Channel | Sales and Service |
 | Loans and Deposits · Payments · Account Management · Operational Services · Collateral Administration | Operations and Execution |
 
-El Business Area **se lee del grupo**, de modo que un producto queda con una sola respuesta y conserva la coherencia con el estándar.
+**El área se lee del grupo**, de modo que un producto queda con una sola respuesta y conserva la coherencia con el estándar.
 
 Los nueve llevan además una glosa en lenguaje de negocio en el archivo, para que el grupo se elija sin leer el estándar.
 
-**La excepción que el marco admite.** MR-02 §3 permite declarar un Service Domain fuera del espacio por defecto registrando el Business Domain que lo contiene, y exige el metadato en todos los casos.
+### 7.3 Una capacidad fuera del catálogo
 
-Está implementado. Una capacidad declarada elige su grupo entre los nueve, escribe su nombre, y el registro del producto la marca con `declaredOutsideCatalog`.
+**El marco lo admite**, declarando el Service Domain fuera del espacio por defecto y registrando el grupo que lo contiene, con el metadato exigido en todos los casos.
+
+Una capacidad declarada elige su grupo entre los nueve y escribe su nombre, y el registro del producto la marca con `declaredOutsideCatalog`, de modo que el proyecto puede contar qué capacidades propias se repiten entre productos.
 
 ## 8. Puntos de variación
 
