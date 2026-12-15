@@ -192,42 +192,33 @@ El marco admite que un producto realice una capacidad que el espacio no ofrece, 
 
 **Qué se deriva.** El área sale del grupo, la entidad gobernada es la capacidad misma, y el agregado se escribe de su nombre en PascalCase, con un valor dado en la invocación ganando sobre esa derivación.
 
-**Qué queda registrado.** La entrada de esa capacidad lleva `declaredOutsideCatalog`, de modo que el proyecto puede contar qué capacidades propias se repiten entre productos.
-
 ## 8. Puntos de variación
 
-La variabilidad de la línea son **once piezas en tres listas**, que el archivo `variability-model.json` declara y su esquema hace exigibles.
+Un punto de variación es una pieza que la derivación resuelve preguntando o leyendo su valor, y el archivo `variability-model.json` declara las once en tres listas, con su esquema haciéndolas exigibles.
 
 | Lista | Cuántas | Qué agrupa |
 | :---- | :---- | :---- |
 | **Producto** | seis | Lo que se decide una vez, sobre el producto entero |
 | **Capacidad** | tres | Lo que se decide una vez por cada capacidad que el producto realiza |
-| **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica, en §8.b |
+| **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica |
 
-Las nueve de las dos primeras son los puntos de variación que la derivación resuelve, repartidos en dos etapas.
+Las nueve de las dos primeras listas son los puntos que la derivación resuelve, y cada uno declara qué valor admite y de dónde sale su valor por defecto.
 
-Un producto es un bounded context que realiza una o más capacidades del estándar, y cada una aporta su agregado y la superficie que el producto abre sobre ella, que es de donde salen las dos listas.
-
-**Los seis del producto.**
-
-| Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
+| Identificador | Lista | Etapa | Obligatorio | Valores | Por defecto |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| `productCapability` | Capability | Identidad | Sí | Nombre del bounded context, cada palabra capitalizada | — |
-| `serviceDomains` | Capability | Selección | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
-| `projectName` | Project | Identidad | Sí | Cadena en kebab-case | — |
-| `description` | Project | Identidad | Sí | Texto breve | — |
-| `owner` | Project | Identidad | Sí | Equipo responsable | — |
-| `authorEmail` | Project | Identidad | Sí | Dirección de correo | — |
+| `productCapability` | Producto | Capability | Sí | Nombre del bounded context, cada palabra capitalizada | — |
+| `serviceDomains` | Producto | Capability | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
+| `projectName` | Producto | Project | Sí | Cadena en kebab-case | — |
+| `description` | Producto | Project | Sí | Texto breve | — |
+| `owner` | Producto | Project | Sí | Equipo responsable | — |
+| `authorEmail` | Producto | Project | Sí | Dirección de correo | — |
+| `businessDomain` | Capacidad | Capability | Sí | Uno de los nueve grupos del estándar | — |
+| `capabilityName` | Capacidad | Capability | Sí | Nombre, cada palabra capitalizada | — |
+| `aggregateName` | Capacidad | Capability | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o su nombre en PascalCase cuando se declara |
 
-**Los tres de cada capacidad**, resueltos tantas veces como capacidades realice el producto. Los tres son de identidad y toman su valor por defecto de la capacidad que se está resolviendo, que el modelo nombra `capability`.
+**Los tres de la lista de capacidad se resuelven una vez por cada capacidad que el producto realiza**, y toman su valor por defecto de la que se está resolviendo, que el modelo nombra `capability`.
 
-La base con que arranca un producto la declara la entrada de la capacidad, en §7, de modo que la superficie queda fuera de estos tres.
-
-| Identificador | Etapa | Clase | Obligatorio | Valores | Por defecto |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| `businessDomain` | Capability | Identidad | Sí | Uno de los nueve Business Domains | — |
-| `capabilityName` | Capability | Identidad | Sí | Nombre, cada palabra capitalizada | — |
-| `aggregateName` | Capability | Identidad | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o el nombre de la capacidad en PascalCase cuando se declara |
+La base con que arranca un producto la declara la entrada de esa capacidad, de modo que la superficie queda fuera de estos tres.
 
 **Dos de los nueve se ofrecen bajo condición**, y la condición vive en el modelo y no en el código.
 
@@ -235,11 +226,11 @@ La base con que arranca un producto la declara la entrada de la capacidad, en §
 | :---- | :---- |
 | `businessDomain`, `capabilityName` | Solo si la capacidad se declara fuera del catálogo |
 
-**Y un punto declara cuándo su valor se escribe en lugar de preguntarse**, que es la forma que §8.c desarrolla. `aggregateName` lo hace para una capacidad declarada fuera del catálogo, leyendo el nombre de la capacidad, de modo que declararla cuesta **dos** valores, que son el grupo que la contiene y su nombre.
+**Y un punto declara cuándo su valor se escribe en lugar de preguntarse.** `aggregateName` lo hace para una capacidad declarada fuera del catálogo, leyendo el nombre de la capacidad, de modo que declararla cuesta **dos** valores, que son el grupo que la contiene y su nombre.
 
-**Qué reparte las listas de producto y de capacidad.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades del estándar que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y la base de operaciones que su entrada declara.
+**Qué reparte las dos listas.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y la base de operaciones que su entrada declara.
 
-Por eso los tres de la segunda lista se resuelven una vez por capacidad, porque un solo valor de `aggregateName` alcanzaría para un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
+Por eso los tres de la lista de capacidad se resuelven una vez por capacidad, porque un solo valor de `aggregateName` alcanzaría para un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
 
 **Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola, y un producto de varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor.
 
