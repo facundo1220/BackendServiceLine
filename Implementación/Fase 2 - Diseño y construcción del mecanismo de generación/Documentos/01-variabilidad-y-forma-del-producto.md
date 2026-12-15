@@ -135,7 +135,7 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
 | `suggestedAggregate` | El agregado sugerido, en PascalCase |
 | `baseOperations[]` | Las operaciones con que arranca, en el orden de sus rutas |
 
-*Archivo: `src/domain-space/service-landscape.json` - las doce entradas viven en un arreglo; se muestra la primera y las once restantes van elididas*
+*Archivo: `src/domain-space/service-landscape.json` - las doce entradas viven en un arreglo; se muestra la primera*
 
 ```json
 {
@@ -158,10 +158,6 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
 }
 ```
 
-**Una entrada dice qué es la capacidad, dónde vive, cómo se nombran sus piezas y con qué arranca un producto suyo.** Los tres primeros campos son lo que el estándar gobierna, que es la identidad, la frontera y la nomenclatura.
-
-**El espacio crece agregando una entrada.** Llevar una capacidad más al espacio cuesta transcribir sus campos de su documento publicado, y el esquema comprueba que la entrada esté completa antes de que nadie pueda elegirla.
-
 ### 7.2 Los grupos entre los que se elige
 
 Nueve grupos del estándar, cada uno con su área, en `business-domains.json`.
@@ -174,6 +170,23 @@ Nueve grupos del estándar, cada uno con su área, en `business-domains.json`.
 **El área se lee del grupo**, de modo que un producto queda con una sola respuesta y conserva la coherencia con el estándar.
 
 Los nueve llevan además una glosa en lenguaje de negocio en el archivo, para que el grupo se elija sin leer el estándar.
+
+*Archivo: `src/domain-space/business-domains.json` - los nueve grupos viven en un arreglo; se muestra el primero y los ocho restantes van elididos*
+
+```json
+{
+  "$schema": "./business-domains.schema.json",
+  "schemaVersion": "1.0",
+  "businessDomains": [
+    {
+      "name": "Customer Management",
+      "businessArea": "Sales and Service",
+      "description": "The relationship with the customer and what the institution knows about them: their data, their agreements, their consents and what they are eligible for."
+    }
+    // ...
+  ]
+}
+```
 
 ### 7.3 Una capacidad fuera del catálogo
 
