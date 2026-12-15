@@ -20,12 +20,12 @@ Es un paquete publicado en el catálogo, del mismo rango que un módulo, y se de
 
 ```
 packages/templates/<plantilla>/
-  bsl-template.json            lo que la plantilla declara de sí misma
+  bsl-template.json            el manifiesto de la plantilla
   bsl-template.schema.json     el esquema que lo hace exigible
-  template/                    los archivos que viajan tal cual
-  templates/                   los archivos con marcadores
-  scripts/                     su propia verificación
-  package.json · README.md
+  template/                    los archivos que se copian sin modificación
+  templates/                   los archivos con marcadores, que se completan al derivar
+  scripts/                     la verificación del paquete
+  package.json · README.md     identidad y documentación del paquete
 ```
 
 **Tres clases de archivo, y la clase la declara el catálogo del manifiesto.**
