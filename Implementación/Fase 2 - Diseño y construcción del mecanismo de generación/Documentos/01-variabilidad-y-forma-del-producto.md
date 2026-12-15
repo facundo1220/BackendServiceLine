@@ -226,21 +226,30 @@ La base con que arranca un producto la declara la entrada de esa capacidad, de m
 | :---- | :---- |
 | `businessDomain`, `capabilityName` | Solo si la capacidad se declara fuera del catálogo |
 
-**Y un punto declara cuándo su valor se escribe en lugar de preguntarse.** `aggregateName` lo hace para una capacidad declarada fuera del catálogo, leyendo el nombre de la capacidad, de modo que declararla cuesta **dos** valores, que son el grupo que la contiene y su nombre.
+*Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
 
-**Qué reparte las dos listas.** Un producto aloja un bounded context, y el nombre de ese contexto es `productCapability`. Las capacidades que el contexto realiza se eligen en `serviceDomains`, y cada una aporta su agregado y la base de operaciones que su entrada declara.
+```json
+{
+  "$schema": "./variability-model.schema.json",
+  "schemaVersion": "2.0",
+  "variationPoints": [
+    // ...
+  ],
+  "perCapability": {
+    "over": "serviceDomains",
+    "label": "capability",
+    "points": [
+      // ...
+    ]
+  },
+  "assets": [
+    // ...
+  ],
+  // ...
+}
+```
 
-Por eso los tres de la lista de capacidad se resuelven una vez por capacidad, porque un solo valor de `aggregateName` alcanzaría para un producto de una capacidad y dejaría sin nombre a los demás agregados del mismo contexto.
-
-**Un valor dado en la invocación** responde a un punto de capacidad mientras el producto realice una sola, y un producto de varias se responde por archivo de entrada, que nombra a qué capacidad pertenece cada valor.
-
-El archivo tiene la forma del registro que el producto escribe, así que un producto derivado se vuelve a derivar desde su propio registro.
-
-El nombre del proyecto es también el nombre de su paquete. El producto derivado no se publica en ningún registro, por lo que no lleva espacio de nombres.
-
-**La forma de un punto de variación es la decisión de este documento.** Lo que un punto declara es lo que la herramienta puede hacer con él sin conocerlo, que es de dónde salen sus opciones, qué condición cumple su valor, qué produce y bajo qué regla se ofrece.
-
-*Archivo: `src/model/variability-model.json`, el punto del agregado, que se resuelve una vez por capacidad*
+*El punto del agregado completo, que es el de la lista de capacidad*
 
 ```json
 {
@@ -270,24 +279,6 @@ El nombre del proyecto es también el nombre de su paquete. El producto derivado
   ]
 }
 ```
-
-El campo `affects` es lo que convierte el modelo en evidencia, porque enumera qué produce cada punto y es contra eso que se verifica el criterio de aceptación de RF-02 sin inspeccionar el código del generador.
-
-**Papel de los esquemas.** Un esquema declara qué campos son obligatorios, de qué tipo es cada uno y qué valores admite, y vive fuera del recorrido de quien deriva.
-
-Su función es que un error de transcripción se detecte al construir la herramienta, señalando la entrada y el campo, en lugar de aparecer al derivar un producto como un proyecto mal generado.
-
-Hace cumplir además una regla condicional, que es que un punto de tipo `selection` o `multi-select` exige `source`, y el juego de clases y de formas de respuesta que la línea usa, de modo que una clase nueva entra al esquema a la vez que al documento.
-
-La condición `additionalProperties: false` es deliberada, porque un campo escrito con un nombre equivocado se detecta como error en lugar de pasar inadvertido.
-
-**Formato.** Los tres artefactos se declaran en JSON, el mismo formato del manifiesto del catálogo. La uniformidad evita que la herramienta interprete dos lenguajes declarativos, permite validar todo con el mismo mecanismo y no agrega dependencias de análisis. Sus textos están en inglés, como todo el contenido de los repositorios de código.
-
-**Consecuencia asumida.** Ampliar el espacio de selección exige publicar una versión nueva de la herramienta, y a cambio la derivación corre sin servicio externo ni conectividad.
-
-**Qué queda por mover, declarado como punto de extensión.** El modelo de variabilidad es de la herramienta, y con más de una familia de plantillas pasaría a ser de cada plantilla. Hoy una plantilla se refiere a él y la herramienta lo conserva.
-
-Lo mismo vale para los nombres que el estándar impone sobre una operación, que son el último trozo de lógica del estándar dentro de la herramienta. Moverlos exige transforms encadenados en el motor, que es una capacidad del motor que queda por construir.
 
 ![][image2]
 
