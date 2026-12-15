@@ -164,9 +164,20 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 **El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
-## 4. El contrato de forma, entre la plantilla y un módulo
+## 4. La forma del producto, que decide si un módulo cabe
 
-La compatibilidad de un módulo se decide contra el producto, y la plantilla que lo derivó puede no estar instalada, no estar publicada o no existir. Por eso la forma es un dato con nombre y versión, declarado en tres lugares que se comparan entre sí.
+Un módulo se incorpora a un producto escribiendo en lugares concretos de sus archivos, así que antes de incorporarlo hay que saber si ese producto tiene esos lugares. Eso es la forma del producto, y la plantilla es la que la decide.
+
+**Una forma es un nombre, una versión y lo que ofrece.** La de la plantilla hexagonal es `nestjs-hexagonal@4`, y declara cuatro cosas.
+
+| Qué declara | Para qué sirve |
+| :-- | :-- |
+| Los puntos de inserción | Los lugares de los archivos del producto donde un módulo escribe |
+| Los puertos reemplazables | Los puertos cuyo adaptador un módulo puede ocupar |
+| Las ranuras de disposición | Las carpetas del producto donde un módulo deja sus archivos |
+| Los hechos del producto | Lo que el producto cumple, como llevar manifiesto de npm o aislar sus subdominios |
+
+**La forma se declara en tres lugares que se comparan entre sí.**
 
 | Quién | Dónde | Qué dice |
 | :-- | :-- | :-- |
@@ -174,9 +185,9 @@ La compatibilidad de un módulo se decide contra el producto, y la plantilla que
 | El producto | `shape` de su `project.json` | La misma forma, copiada al derivar |
 | El módulo | `serves` de su `bsl-module.json` | A qué formas sirve |
 
-Es la misma razón por la que el producto registra con qué versión del activo fue derivado (RF-12): lo que el producto es tiene que poder leerse del producto.
+**Por qué se decide contra el producto y no contra la plantilla.** La plantilla que derivó un producto puede no estar instalada, no estar publicada o no existir, y el producto sigue ahí. Lo que un producto es se lee del producto, que es la misma razón por la que registra con qué versión de cada activo fue derivado.
 
-**La forma de la plantilla hexagonal: `nestjs-hexagonal@4`**, con ocho puntos de inserción.
+**Los ocho puntos de inserción de `nestjs-hexagonal@4`.** Una marca es una línea de comentario donde se agregan líneas, y una región es un bloque delimitado que se reemplaza entero.
 
 | Punto | Archivo | Clase | Rol | Comentario |
 | :-- | :-- | :-- | :-- | :-- |
@@ -189,19 +200,7 @@ Es la misma razón por la que el producto registra con qué versión del activo 
 | `bsl:persistence` | `README.md` | región | — | `<!--` … `-->` |
 | `bsl:telemetry` | `README.md` | región | — | `<!--` … `-->` |
 
-**Marca y región son dos cosas.** Una **marca** es una línea de comentario después de la cual un módulo inserta una región propia, nombrada por él, de modo que dos módulos escriben en el mismo punto sin chocar. Una **región** es un par de marcas que la plantilla escribió alrededor de código suyo, que un módulo reemplaza completo. El **rol** lo declaran solo los cuatro puntos donde el mecanismo de composición escribe por su cuenta, porque es él quien decide qué va en cada uno.
-
-**Los puertos de la forma.** `DATABASE_PORT`, ligado por la plantilla en `bsl:repository-binding`, y `TELEMETRY_PORT`, que la plantilla no liga porque el producto lo inyecta opcional. Los dos son reemplazables por un módulo.
-
-**Dónde escribe un módulo, declarado por la forma.** Un módulo trae archivos propios y tiene que ponerlos en algún lugar. La forma declara en `layout` cada una de esas carpetas con el nombre que le da —hoy una, `repositoryAdapters`, que es `src/contexts/<agregado>/infrastructure/persistence`—, el producto la copia en su registro junto a los puntos de inserción, y el manifiesto del módulo nombra la ranura en vez de la carpeta. Es lo mismo que dejaron de ser los puntos de inserción: un dato del producto que vivía escrito en quien lo leía. Una ranura que la forma no declara deja el marcador sin valor y el motor que renderiza el destino lo rechaza nombrándolo, de modo que no hizo falta una comprobación nueva.
-
-**Los supuestos, declarados como hechos.** Lo que la forma supone del producto más allá de sus puntos de inserción: `npm-package-manifest`, `project-record-1.0`, `one-aggregate-per-capability`, `zod-config-schema` y `context-isolation-enforced`, que dice que el análisis estático del producto rechaza que un subdominio alcance lo de otro. `bsl templates show` los imprime. No se comprueban: declararlos es lo que los saca de lo tácito, y comprobarlos exigiría inventar semántica que ninguna decisión tomó. El tercero dice que el dominio del producto tiene un agregado por cada capacidad del estándar que realiza, que es lo que un módulo necesita saber para escribir un adaptador por agregado.
-
-**Cómo un módulo decide si cabe.** La plantilla declara `productShape` y lo escribe en el registro del producto al derivarlo; el módulo declara `serves`; la composición compara **antes de producir un solo cambio** y rechaza nombrando las dos formas; y la actualización comprueba lo mismo. La comparación es por identificador y por versión entera, nunca por rango: una versión de forma se mueve cuando un punto o una ranura se mueve o desaparece, que es exactamente cuando el cableado de un módulo o el archivo que trae dejan de aterrizar donde esperaban. Ser indulgente ahí convertiría un rechazo que nombra la causa en un producto roto sin aviso.
-
-**El supuesto que nadie comprobaba, comprobado por los dos lados.** «El producto derivó del activo que escribió esas marcas» es hoy dos rechazos de la composición: uno cuando un módulo reemplaza una región que la forma del producto no declara —el producto y el módulo no están de acuerdo sobre de qué está hecho el producto, y la herramienta no adivina cuál tiene razón— y otro cuando al producto le falta un punto que su propia forma declara.
-
-**La cláusula de lectura, con su fecha y su fin.** Un registro sin `shape` se lee como `nestjs-hexagonal@1`, que es la forma que existía cuando ninguno lo declaraba: hasta la ronda que introdujo el almacén había una sola y todo producto derivado la tenía. Es una cláusula fechada y no un valor por defecto: una segunda forma vuelve ambiguo el silencio, y por eso todo producto derivado desde entonces la escribe. Se retira en `1.0.0`. Lo que cuesta es que la forma implícita vive en el código de la herramienta, y una prueba la ata al manifiesto de la plantilla: comprueba que nombra la misma forma, en su primera versión, y que la plantilla ya la dejó atrás. Sin esa comparación la cláusula valdría lo que vale una esperanza.
+**La versión de la forma es un entero y sube cuando lo que ofrece cambia.** Un módulo que sirve a `nestjs-hexagonal@4` declara que escribió su cableado contra esos ocho puntos y esos puertos, así que un producto de otra versión se rechaza antes de tocar un archivo.
 
 ## 5. El contrato de puertos, entre un producto y un módulo
 
