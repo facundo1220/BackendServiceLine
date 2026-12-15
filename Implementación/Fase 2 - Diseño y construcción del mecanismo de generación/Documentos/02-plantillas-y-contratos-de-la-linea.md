@@ -38,6 +38,10 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 
 ## 2. Secciones del manifiesto de una plantilla
 
+Cada plantilla trae un archivo `bsl-template.json`, que es su manifiesto, y en él declara todo lo que la herramienta necesita para derivar un producto suyo sin conocerla.
+
+Su esquema viaja al lado, en `bsl-template.schema.json`, y es lo que hace exigible cada sección: un campo ausente o escrito con otro nombre falla al verificar el paquete y no al derivar un producto.
+
 | Sección | Qué declara |
 | :-- | :-- |
 | `schemaVersion`, `id`, `package`, `description` | Identidad. El `id` es el del catálogo, y es también el nombre por el que se la nombra al derivar |
@@ -48,6 +52,67 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 | `vocabulary` | Cómo se arma el scope con que se renderiza: `lists`, `groups`, `derived`, `picks` |
 | `catalog` | De qué está hecho el producto, entrada por entrada |
 
+*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - sus ocho secciones, con el contenido de las largas elidido*
+
+```json
+{
+  "$schema": "./bsl-template.schema.json",
+  "schemaVersion": "1.0",
+  // Identidad, con el id que el catálogo usa
+  "id": "nestjs-hexagonal-api",
+  "package": "@bsl/nestjs-hexagonal-api",
+  "description": "Synchronous HTTP API of a BIAN service domain, on NestJS and a hexagonal layout.",
+  // Las características del modelo que su producto cumple
+  "realises": ["template", "common-architecture", "http-api", "domain-events", "sample-tests"],
+  // El contrato contra el que se construyó, con su versión exacta
+  "contract": {
+    "package": "@bsl/contracts",
+    "version": "0.3.0"
+  },
+  // La forma del producto que deriva, con sus puntos de inserción y sus puertos
+  "productShape": {
+    "id": "nestjs-hexagonal",
+    "version": 4,
+    // ...
+  },
+  // Dónde viven sus archivos dentro del paquete
+  "files": {
+    "assetRoot": "template",
+    "templates": "templates"
+  },
+  // Las primitivas con que arma el scope del render
+  "vocabulary": {
+    "picks": [
+      {
+        "id": "sampleCreate",
+        "from": "operations",
+        "where": "creates"
+      }
+    ]
+  },
+  // De qué está hecho el producto, entrada por entrada
+  "catalog": {
+    "copy": [
+      {
+        "from": "src/config/config.schema.ts"
+      },
+      // ...
+    ],
+    "render": [
+      {
+        "from": "entity.ts.tpl",
+        "to": "src/contexts/{{aggregateKebab}}/domain/model/{{aggregateKebab}}.entity.ts",
+        "forEach": "capabilities"
+      },
+      // ...
+    ],
+    "json": [
+      // ...
+    ]
+  }
+}
+```
+
 **Las tres clases de entrada del catálogo** son las mismas tres clases de archivo que toda derivación distingue, y no hay archivo del producto que no salga de una de ellas.
 
 | Clase | Campos | Qué hace |
@@ -55,14 +120,6 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 | `copy` | `from`, `to`, `when` | Los bytes viajan sin leerse |
 | `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | El contenido se rinde desde una plantilla. `forEach` escribe un archivo por ítem de una lista; `forItem` lo escribe una vez, para el ítem que un `pick` eligió. Los dos a la vez están prohibidos por el esquema |
 | `json` | `from`, `to`, `when`, `set`, `unset` | Se lee un JSON del activo y se cambian campos concretos |
-
-**Qué hace la derivación con `realises`.** Las características que toda la familia lleva entran por ahí a la configuración del producto, de modo que la comprobación de validez las encuentra presentes porque la plantilla declaró que las realiza.
-
-El campo se lee y nunca se exige: una plantilla que no lo declara realiza cero características de este modelo, que es lo que permite aceptar una plantilla de otra familia, escrita contra su propio modelo.
-
-**Por qué la clase `json` y no una plantilla.** Las versiones de las dependencias son del activo: ahí se decidieron y ahí se actualizan. Si viajaran en una plantilla, cada subida de versión del activo exigiría tocar la plantilla y las dos listas divergirían en silencio. Cambiar campos concretos conserva una sola fuente.
-
-**Las cuatro primitivas del vocabulario** resuelven lo que una plantilla no puede decir con marcadores sueltos: `lists` arma una lista con deduplicación y orden, `groups` la agrupa, `derived` compone un valor de otros y `picks` elige un ítem. Hay un hueco declarado: ninguna de las cuatro **filtra una lista en otra lista**, y el rodeo es agrupar y quedarse con un grupo. Queda como candidata a quinta primitiva.
 
 ## 3. Qué hace válida a una plantilla
 
