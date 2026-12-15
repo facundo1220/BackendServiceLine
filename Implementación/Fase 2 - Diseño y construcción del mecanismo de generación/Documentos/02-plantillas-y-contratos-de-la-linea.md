@@ -36,7 +36,9 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 | `render` | Se completa con las respuestas, que deciden su contenido, su nombre y cuántas veces se escribe |
 | `json` | Modifica campos de un archivo JSON ya copiado |
 
-**Qué hace válida a una plantilla.** Ocho condiciones, cada una con su forma concreta y quién la comprueba.
+## 1.b. Qué hace válida a una plantilla
+
+Ocho condiciones hacen válida a una plantilla, cada una con su forma concreta y quién la comprueba.
 
 | Condición | Forma en el artefacto | Cómo se comprueba |
 | :-- | :-- | :-- |
