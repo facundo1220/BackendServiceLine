@@ -28,13 +28,13 @@ packages/templates/<plantilla>/
   package.json · README.md     identidad y documentación del paquete
 ```
 
-En la plantilla hay tres clases de archivo, y la clase de cada uno la declara el catálogo del manifiesto.
+En la plantilla hay tres clases de archivo, según lo que cada uno hace al escribirse en el producto.
 
-| Clase | Cómo se escribe en el producto |
+| Clase | Qué hace |
 | :-- | :-- |
-| `copy` | Viaja tal cual, igual en todo producto que la plantilla deriva |
-| `render` | Se completa con lo elegido, de modo que la respuesta decide su contenido, su nombre y cuántas veces se escribe |
-| `json` | Una edición puntual sobre un archivo JSON que ya viajó |
+| `copy` | Se copia sin modificación, igual en todo producto |
+| `render` | Se completa con las respuestas, que deciden su contenido, su nombre y cuántas veces se escribe |
+| `json` | Modifica campos de un archivo JSON ya copiado |
 
 **Qué hace válida a una plantilla.** Ocho condiciones, cada una con su forma concreta y quién la comprueba.
 
