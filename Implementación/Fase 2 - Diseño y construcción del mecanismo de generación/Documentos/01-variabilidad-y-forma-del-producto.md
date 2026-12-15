@@ -273,7 +273,7 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
         "source": "domain-space/business-domains.json",
         "affects": [
           "project.json#domain.realises[].businessDomain",
-          "project.json#domain.realises[].businessArea"
+          // ...
         ]
       },
       // ...
@@ -290,8 +290,7 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
       "summary": "Reusable capabilities the product incorporates, such as relational persistence or telemetry export.",
       "affects": [
         "project.json#modules",
-        "package.json#dependencies",
-        "<insertion points of the product shape>"
+        // ...
       ]
     }
     // ...
@@ -304,8 +303,18 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
     },
     // ...
   ],
-  // Las restricciones del modelo y la variabilidad diferida
-  // ...
+  // Las restricciones que una selección cumple, comprobadas antes de escribir un archivo
+  "constraints": [
+    {
+      "id": "distinct-aggregates",
+      "scope": "product",
+      "rule": "aggregateNames.unique",
+      "message": "Two capabilities of the same product cannot share the name of their aggregate."
+    }
+    // ...
+  ],
+  // La variabilidad diferida, hoy sin ninguna pieza
+  "deferred": []
 }
 ```
 
