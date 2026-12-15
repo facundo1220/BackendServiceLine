@@ -27,7 +27,7 @@ Carpeta: `Documentos/`
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y toda la variabilidad de la línea con su tiempo de ligado —lo que se decide al derivar, lo que se decide antes y lo que se decide al componer—, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
-| 2 | Plantillas y contratos de la línea | Qué puede ser una plantilla —manifiesto, frontera de lo expresable como dato y contrato de forma del producto— y los dos primeros activos construidos: el artefacto de contratos con sus dos clases de puerto, y la plantilla de la que se deriva un producto | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
+| 2 | Plantillas y contratos de la línea | Qué es una plantilla, qué declara en su manifiesto y qué la hace válida; los puntos de inserción y los puertos reemplazables que deja en el producto; y el contrato de puertos, con sus dos clases y el artefacto que las declara | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
 | 3 | Catálogo y gobierno de los activos | Qué hace válido a un activo, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-activos.md` | hecho |
 
 ## Bloque B. La herramienta de línea de comandos
@@ -103,15 +103,15 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Sección del capítulo | De dónde se destila |
 | :-- | :-- |
 | Alcance del mecanismo y frontera entre fases | este índice |
-| La forma de un producto de la familia: capas, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4, con la figura de la estructura canónica. **Agregado el 6 de diciembre de 2026:** la forma se agrupa **por subdominio** —`src/contexts/<agregado>/` con sus tres capas adentro, `src/shared/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`—, y la capa pasa a ser un rol que el producto tiene dos veces sin que la regla de dependencia cambie. El capítulo narra el reparto anterior, así que al alinearlo se rehace esa subsección y se reinsertan las dos figuras, que quedaron redibujadas |
+| La forma de un producto de la familia: estructura, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie. El capítulo narra el reparto anterior, así que al alinearlo se rehace esa subsección |
 | Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §9, con lo que no varía, las dos clases en que se reparte lo que varía, el espacio de selección de dominio, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
 | Qué hace válida a una configuración | Doc 1 §10, con las tres condiciones que una selección cumple, un ejemplo válido y dos inválidos con la regla que los rechaza, y la comprobación contra el árbol antes de derivar, que reparte lo que decide qué se ofrece y lo que decide qué vale |
-| Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package como artefacto neutral |
+| Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package |
 | La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta |
 | El almacén de plantillas: manifiesto, condiciones de validez y contrato de forma | Doc 2 §1 a §4 y §13 a §14. La evidencia de genericidad se narra por lo que demuestra, en sus dos formas |
 | Gobierno de los activos, catálogo y distribución | Doc 3, con las vistas de contexto y de contenedores de la línea |
-| Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la figura del contrato de operación y la vista de componentes de la herramienta |
-| La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la del activo como salida de sus plantillas. **Agregado el 22 de noviembre de 2026:** la selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición (doc 4 §5) |
+| Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la vista de componentes de la herramienta |
+| La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
 | La documentación de API del producto | Doc 2 §11, resumido |
 | Verificación y conformidad | Doc 5, citando la evidencia y no reproduciéndola |
 | Instalación y uso | `packages/cli/TUTORIAL.md`, resumido: el capítulo no es un manual |
