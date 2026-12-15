@@ -72,9 +72,7 @@ Los tipos que un adaptador de entrada expone al exterior son distintos de los ob
 
 **Por qué son dos contratos.** Cada uno responde a algo distinto y cambia cuando eso cambia. El objeto de dominio responde a las reglas del negocio, y el tipo expuesto al acuerdo con quienes consumen el servicio.
 
-**Qué conserva la separación.** Una reorganización interna del dominio deja intacto lo que el servicio publica, de modo que el producto evoluciona por dentro conservando a sus consumidores.
-
-**Qué aprovecha RF-04.** Los tipos expuestos son explícitos, así que son la fuente de la que se deriva el documento de la API.
+**El documento de la API.** Los tipos expuestos son explícitos, de modo que son la fuente de la que se deriva el documento de la API, en cumplimiento de RF-04.
 
 ## 5. Invariantes de la familia
 
