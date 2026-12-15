@@ -202,23 +202,33 @@ Un punto de variación es una pieza que la derivación resuelve preguntando o le
 | **Capacidad** | tres | Lo que se decide una vez por cada capacidad que el producto realiza |
 | **Activos** | dos | Las piezas cuyas opciones son activos que el catálogo publica |
 
-Las nueve de las dos primeras listas son los puntos que la derivación resuelve, y cada uno declara qué valor admite y de dónde sale su valor por defecto.
+**La lista del producto.** Seis puntos, resueltos una vez para el producto entero.
 
-| Identificador | Lista | Etapa | Obligatorio | Valores | Por defecto |
-| :---- | :---- | :---- | :---- | :---- | :---- |
-| `productCapability` | Producto | Capability | Sí | Nombre del bounded context, cada palabra capitalizada | — |
-| `serviceDomains` | Producto | Capability | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
-| `projectName` | Producto | Project | Sí | Cadena en kebab-case | — |
-| `description` | Producto | Project | Sí | Texto breve | — |
-| `owner` | Producto | Project | Sí | Equipo responsable | — |
-| `authorEmail` | Producto | Project | Sí | Dirección de correo | — |
-| `businessDomain` | Capacidad | Capability | Sí | Uno de los nueve grupos del estándar | — |
-| `capabilityName` | Capacidad | Capability | Sí | Nombre, cada palabra capitalizada | — |
-| `aggregateName` | Capacidad | Capability | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o su nombre en PascalCase cuando se declara |
+| Identificador | Etapa | Obligatorio | Valores | Por defecto |
+| :---- | :---- | :---- | :---- | :---- |
+| `productCapability` | Capability | Sí | Nombre del bounded context, cada palabra capitalizada | — |
+| `serviceDomains` | Capability | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
+| `projectName` | Project | Sí | Cadena en kebab-case | — |
+| `description` | Project | Sí | Texto breve | — |
+| `owner` | Project | Sí | Equipo responsable | — |
+| `authorEmail` | Project | Sí | Dirección de correo | — |
 
-**Los tres de la lista de capacidad se resuelven una vez por cada capacidad que el producto realiza**, y toman su valor por defecto de la que se está resolviendo, que el modelo nombra `capability`.
+**La lista de la capacidad.** Tres puntos, resueltos una vez por cada capacidad que el producto realiza, y con su valor por defecto tomado de la que se está resolviendo, que el modelo nombra `capability`.
+
+| Identificador | Etapa | Obligatorio | Valores | Por defecto |
+| :---- | :---- | :---- | :---- | :---- |
+| `businessDomain` | Capability | Sí | Uno de los nueve grupos del estándar | — |
+| `capabilityName` | Capability | Sí | Nombre, cada palabra capitalizada | — |
+| `aggregateName` | Capability | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o su nombre en PascalCase cuando se declara |
 
 La base con que arranca un producto la declara la entrada de esa capacidad, de modo que la superficie queda fuera de estos tres.
+
+**La lista de los activos.** Dos piezas, cuyas opciones publica el catálogo y cuyo ligado ocurre en otro momento de la derivación.
+
+| Identificador | Cuándo liga | De dónde salen sus opciones |
+| :---- | :---- | :---- |
+| `template` | Antes de derivar, porque decide qué se va a derivar | Las entradas de tipo plantilla del catálogo |
+| `modules` | Al componer, sobre el producto ya escrito | Las entradas de tipo módulo del catálogo |
 
 **Dos de los nueve se ofrecen bajo condición**, y la condición vive en el modelo y no en el código.
 
