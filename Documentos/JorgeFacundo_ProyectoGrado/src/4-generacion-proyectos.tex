@@ -14,9 +14,8 @@ variabilidad y el almacén con sus dos plantillas publicadas, el manifiesto
 \texttt{@bsl/cli}, cuyo comando \texttt{bsl new} deriva un proyecto a partir de una
 selección de características.
 
-El detalle de la construcción, con sus decisiones intermedias, las pruebas de cada pieza y
-la evidencia fechada de cada verificación, se conserva en los documentos de la Fase 2,
-disponibles en la carpeta \texttt{Implementación/} del repositorio del trabajo de grado.
+Este capítulo presenta la síntesis de esa construcción, con las decisiones que sostienen cada
+pieza y la forma en que quedó comprobada.
 
 \section{Enfoque metodológico de la construcción}
 \label{sec:enfoque-fase-2}
@@ -58,7 +57,7 @@ y en qué parte del trabajo se resuelve.
 Incorporación de módulos a un producto existente & El marco trata generar y componer como operaciones distintas sobre el mismo mecanismo & Capítulo~\ref{cap:gestor} \\
 Construcción de módulos del catálogo & La composición solo se valida donde el módulo tiene función & Capítulo~\ref{cap:gestor} \\
 Actualización sobre productos existentes & Requiere más de una versión publicada de un activo consumido & Capítulo~\ref{cap:gestor} \\
-Despliegue e infraestructura & Excluidos en la especificación de requerimientos de la Fase 1 & Fuera del alcance del trabajo \\
+Despliegue e infraestructura & Excluidos en el alcance de la solución del Capítulo~\ref{cap:fundamentacion} & Fuera del alcance del trabajo \\
 \bottomrule
 \end{tabular}
 }
@@ -96,9 +95,9 @@ directorio de infraestructura donde viven los adaptadores.
 \label{fig:estructura-canonica}
 \end{figure}
 
-Las convenciones de nomenclatura que acompañan a esta estructura, con el sufijo que
-corresponde a cada patrón táctico y la forma de derivar un nombre desde el estándar BIAN, se
-recogen en el documento \emph{Variabilidad y forma del producto generado} de la Fase 2.
+Las convenciones de nomenclatura acompañan a esta estructura, con un sufijo por cada patrón
+táctico y una regla que deriva el nombre desde el estándar BIAN, de modo que la ubicación de
+un archivo y su nombre dicen lo mismo sobre la pieza que contiene.
 
 Las dependencias entre capas admiten una sola dirección. La infraestructura puede depender
 de la aplicación y del dominio, la aplicación únicamente del dominio, y el dominio de
@@ -467,7 +466,8 @@ Una línea de producto sostiene tres actividades en paralelo, que son el desarro
 activos reutilizables, el de los productos que se derivan de ellos, y la gestión que decide el
 alcance, asigna responsables y sostiene la línea en el tiempo \citep{Clements2001}. Las dos
 primeras quedaron resueltas con los activos y el mecanismo, mientras que la tercera es la que
-responde a la brecha B-03, porque sin gestión los activos derivan, nadie responde por ellos y
+responde a la capacidad de catálogo gobernado que la sección~\ref{sec:estudio-comparativo}
+identificó sin cobertura, porque sin gestión los activos derivan, nadie responde por ellos y
 el catálogo se convierte en una lista de cosas que alguien publicó alguna vez.
 
 \begin{table}[H]
@@ -544,7 +544,7 @@ El catálogo es un manifiesto declarativo y versionado que reside en el reposito
 \texttt{bsl-catalog} y que describe activos sin contenerlos, de modo que una entrada nombra el
 paquete y su responsable y un módulo construido por otro equipo vive en el repositorio de ese
 equipo. Esa forma es lo que satisface el requerimiento RF-16 sin desplegar ni operar ninguna
-plataforma, y lo que cierra la brecha B-03 al alcance de un equipo pequeño.
+plataforma, y lo que pone el catálogo gobernado al alcance de un equipo pequeño.
 
 Incorporar una entrada exige que el activo satisfaga las condiciones de validez y que la
 propuesta sea revisada por un rol responsable del gobierno de la línea, cuya existencia define
