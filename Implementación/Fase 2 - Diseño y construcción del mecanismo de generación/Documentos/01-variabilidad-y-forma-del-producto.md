@@ -167,10 +167,6 @@ Nueve grupos del estándar, cada uno con su área, en `business-domains.json`.
 | Customer Management · Sales · Servicing · Cross Channel | Sales and Service |
 | Loans and Deposits · Payments · Account Management · Operational Services · Collateral Administration | Operations and Execution |
 
-**El área se lee del grupo**, de modo que un producto queda con una sola respuesta y conserva la coherencia con el estándar.
-
-Los nueve llevan además una glosa en lenguaje de negocio en el archivo, para que el grupo se elija sin leer el estándar.
-
 *Archivo: `src/domain-space/business-domains.json` - los nueve grupos viven en un arreglo; se muestra el primero y los ocho restantes van elididos*
 
 ```json
@@ -190,9 +186,13 @@ Los nueve llevan además una glosa en lenguaje de negocio en el archivo, para qu
 
 ### 7.3 Una capacidad fuera del catálogo
 
-**El marco lo admite**, declarando el Service Domain fuera del espacio por defecto y registrando el grupo que lo contiene, con el metadato exigido en todos los casos.
+El marco admite que un producto realice una capacidad que el espacio no ofrece, siempre que registre el grupo del estándar que la contiene y conserve el metadato de dominio completo.
 
-Una capacidad declarada elige su grupo entre los nueve y escribe su nombre, y el registro del producto la marca con `declaredOutsideCatalog`, de modo que el proyecto puede contar qué capacidades propias se repiten entre productos.
+**Qué se escribe.** Dos valores, que son el grupo elegido entre los nueve y el nombre de la capacidad, validado con el mismo patrón que el de una capacidad del catálogo.
+
+**Qué se deriva.** El área sale del grupo, la entidad gobernada es la capacidad misma, y el agregado se escribe de su nombre en PascalCase, con un valor dado en la invocación ganando sobre esa derivación.
+
+**Qué queda registrado.** La entrada de esa capacidad lleva `declaredOutsideCatalog`, de modo que el proyecto puede contar qué capacidades propias se repiten entre productos.
 
 ## 8. Puntos de variación
 
