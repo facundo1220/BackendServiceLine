@@ -241,11 +241,6 @@ El puerto que una capacidad reutilizable implementa está declarado en un artefa
 
 Ese artefacto es el **contract package**, y contiene las declaraciones de los puertos técnicos de la línea. De él dependen los productos y las capacidades reutilizables, y ninguno de los dos depende del otro.
 
-Un puerto que opera sobre datos del dominio de un producto se declara genérico, y el producto aporta el tipo. Así el contrato declara la forma de la operación sin conocer el dominio de ningún producto.
-
-El contrato permanece instalado mientras el producto corre, porque cada puerto exporta un símbolo con el que el contenedor de dependencias lo identifica, y un símbolo existe en ejecución. Aun así no agrega nada al producto, porque lo que contiene son declaraciones de tipo y esos símbolos, sin código que ejecutar y sin dependencias propias.
-
-![][image2]
 
 **Las dos clases de puerto.** El criterio que las separa es la firma y no el uso. Un puerto es de dominio si su firma menciona conceptos del dominio del producto, y técnico si es expresable sin conocerlo.
 
@@ -572,4 +567,3 @@ Con eso el activo pasa a ser **exactamente** lo que la herramienta genera, verif
 **Y la forma recomendada es no traer producto de referencia.** La plantilla hexagonal trae el suyo por historia y lo paga con esa prueba. Una plantilla sin él tiene una sola fuente de su código, y su verificación deriva un producto y lo deja juzgarse a sí mismo.
 
 [image1]: <../Insumos/Diagramas/MG-02_fig1_capas_y_dependencias.svg>
-[image2]: <../Insumos/Diagramas/MG-02_fig2_contract_package.svg>
