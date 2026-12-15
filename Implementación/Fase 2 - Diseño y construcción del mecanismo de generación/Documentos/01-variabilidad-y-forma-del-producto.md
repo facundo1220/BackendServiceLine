@@ -92,31 +92,30 @@ El modelo de variabilidad declara también lo que no varía, que es lo que todo 
 
 ## 6. Clases de variabilidad
 
-Cada punto de variación declara **qué le hace al producto** la decisión que resuelve, y son dos clases.
+La variabilidad de la línea son **once piezas**, y cada una es una decisión que cambia el producto que se genera.
 
-La clasificación es propia. La teoría del feature model clasifica la relación de una característica con su padre, que es obligatoria, opcional o alternativa, y eso vive en el modelo de características; acá se clasifica el efecto de responder una pregunta.
+Cada pieza declara qué le hace al producto la decisión que resuelve, y ese efecto es el que las agrupa en dos clases. La clasificación es propia, porque la teoría del feature model clasifica la relación de una característica con su padre, que es obligatoria, opcional o alternativa, y eso vive en el modelo de características.
 
-| Clase | Qué efecto tiene en el producto | Forma de la decisión |
-| :---- | :---- | :---- |
-| Identidad | Nombra al producto o a algo que contiene. Responderla distinto deja el mismo conjunto de archivos con otro nombre | Un valor escrito o elegido |
-| Selección | Incorpora capacidades del dominio, con los archivos que cada una produce. Responderla distinto cambia **cuántos archivos** tiene el producto | Un subconjunto de un conjunto declarado, o de los términos del estándar cuando la capacidad se declara |
+**Identidad.** Nombra al producto o a algo que contiene, de modo que responderla distinto deja el mismo conjunto de archivos con otro nombre. Son ocho.
 
-**La clase dice el efecto y no la forma de responder**, que es lo que declara el tipo del punto.
+| Pieza | Qué cambia en el producto |
+| :---- | :---- |
+| Capacidad del producto | El nombre del bounded context que el producto aloja, que es como se lo conoce en el negocio |
+| Nombre del proyecto | La carpeta raíz del producto y el nombre con que su paquete se declara |
+| Descripción | La frase que el paquete y el readme publican sobre qué hace el producto |
+| Equipo responsable | El equipo que el registro del producto declara como responsable |
+| Correo de contacto | El contacto que el registro y el paquete declaran |
+| Grupo de la capacidad | El business domain que la contiene, y con él el área que se deriva y se registra |
+| Nombre de la capacidad | El nombre con que el producto declara la capacidad que realiza |
+| Agregado | El nombre de la clase del agregado, de su carpeta de subdominio y de cada archivo que cuelga de ella |
 
-El caso que lo muestra es `businessDomain`, que se elige de una lista de nueve y es de **identidad**, porque aporta el nombre del grupo al que la capacidad pertenece y deja el producto con los mismos archivos.
+**Selección.** Incorpora piezas al producto, cada una con los archivos que produce, de modo que responderla distinto cambia **cuántos archivos** tiene. Son tres.
 
-**La obligatoriedad la declaran `required` y `minItems`.** De los tres puntos de selección, el de las capacidades es el único que la derivación resuelve, y exige al menos una opción.
-
-Leído sobre un producto que realiza tres capacidades del estándar, el reparto queda así.
-
-| Clase | Del producto | De cada capacidad |
-| :---- | :---- | :---- |
-| Identidad | `productCapability`, `projectName`, `description`, `owner`, `authorEmail` | `businessDomain`, `capabilityName`, `aggregateName` |
-| Selección | `serviceDomains` | — |
-
-**La selección vive en la lista del producto y la identidad en las dos.** El producto se nombra y elige qué capacidades del estándar realiza, cada capacidad se nombra, y con qué arranca lo declara su entrada del espacio de selección.
-
-La clase de selección sitúa este modelo en el cuadrante de análisis de requerimientos de la aplicación, porque es el punto donde quien deriva elige características además de nombrar lo que se genera.
+| Pieza | Qué cambia en el producto |
+| :---- | :---- |
+| Capacidades del estándar | Cuántos subdominios tiene el producto, cada uno con su agregado, su base de operaciones y los archivos de las dos |
+| Plantilla | La forma entera del producto, que es un servidor propio o una función en un host |
+| Capacidades reutilizables | Los adaptadores que el producto incorpora, cada uno ocupando el lugar que la plantilla dejó detrás de un puerto |
 
 ## 7. Espacio de selección de dominio
 
