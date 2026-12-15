@@ -66,13 +66,15 @@ Un nombre dice el rol de lo que nombra, de modo que se reconozca sin abrir el ar
 
 ## 4. Frontera del contrato externo
 
-Los tipos que un adaptador de entrada expone al exterior son distintos de los objetos de dominio, y el adaptador traduce explícitamente entre unos y otros.
+Los tipos que un adaptador de entrada expone al exterior son distintos de los objetos de dominio, y el adaptador traduce entre unos y otros.
 
-Son dos contratos con ciclos de vida independientes. El objeto de dominio responde a las reglas del negocio y cambia cuando esas reglas cambian, y el tipo expuesto responde al acuerdo con quienes consumen el servicio.
+**Dónde viven.** En `infrastructure/http/dtos/` del subdominio, con un tipo de entrada por cada operación que recibe datos y uno de salida por agregado. Cada uno se declara como esquema, y el controlador es el único que conoce las dos formas.
 
-Exponer el objeto de dominio convertiría cualquier reorganización interna en un cambio incompatible para los consumidores.
+**Por qué son dos contratos.** Cada uno responde a algo distinto y cambia cuando eso cambia. El objeto de dominio responde a las reglas del negocio, y el tipo expuesto al acuerdo con quienes consumen el servicio.
 
-La separación tiene una consecuencia que RF-04 aprovecha, y es que los tipos expuestos, al ser explícitos, son la fuente de la que se deriva la documentación del contrato.
+**Qué conserva la separación.** Una reorganización interna del dominio deja intacto lo que el servicio publica, de modo que el producto evoluciona por dentro conservando a sus consumidores.
+
+**Qué aprovecha RF-04.** Los tipos expuestos son explícitos, así que son la fuente de la que se deriva el documento de la API.
 
 ## 5. Invariantes de la familia
 
