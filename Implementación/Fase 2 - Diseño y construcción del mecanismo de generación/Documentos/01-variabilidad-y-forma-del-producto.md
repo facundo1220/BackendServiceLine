@@ -228,7 +228,7 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 | `template` | Exactamente una plantilla, que decide el modelo de ejecución y la forma del código del producto | Las entradas de tipo plantilla del catálogo, de las que se ofrecen las activas |
 | `modules` | Cualquier número de capacidades reutilizables, cada una detrás de un puerto del producto | Las entradas de tipo módulo del catálogo que sirven a la forma del producto |
 
-**Cómo se ve el archivo.** Las tres listas son tres claves del mismo archivo. `variationPoints` lleva los puntos del producto, `perCapability` los de la capacidad, con `over` nombrando el punto sobre el que se repiten, y `assets` los dos cuyas opciones publica el catálogo.
+**Cómo se ve el archivo.** Las tres listas son tres claves del mismo archivo, y cada punto es una entrada suya.
 
 *Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
 
@@ -236,9 +236,12 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 {
   "$schema": "./variability-model.schema.json",
   "schemaVersion": "2.0",
+  // La lista del producto: se resuelve una vez, sobre el producto entero
   "variationPoints": [
     // ...
   ],
+  // La lista de la capacidad: se resuelve una vez por cada capacidad realizada,
+  // sobre la respuesta que `over` nombra
   "perCapability": {
     "over": "serviceDomains",
     "label": "capability",
@@ -246,59 +249,14 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
       // ...
     ]
   },
+  // La lista de los activos: sus opciones las publica el catálogo
   "assets": [
     // ...
   ],
+  // Los valores fijos, las restricciones del modelo y la variabilidad diferida
   // ...
 }
 ```
-
-**Qué declara un punto.** Toda entrada de esas listas tiene la misma forma, y la del agregado es la que más campos usa.
-
-*Archivo: `src/model/variability-model.json` - la entrada de `aggregateName`, en la lista de la capacidad*
-
-```json
-{
-  "id": "aggregateName",
-  "class": "identity",
-  "type": "string",
-  "required": true,
-  "bindingTime": "derivation",
-  "stage": "Capability",
-  "prompt": "Name of the aggregate of this capability",
-  "defaultFrom": "capability.suggestedAggregate",
-  "derivedWhen": {
-    "when": "capability.some(s => s.declared)",
-    "from": "capabilityName",
-    "as": "pascal-case"
-  },
-  "validation": {
-    "pattern": "^[A-Z][A-Za-z0-9]*$",
-    "maxLength": 40,
-    "format": "PascalCase",
-    "example": "Loan"
-  },
-  "affects": [
-    "src/contexts/<aggregate>/domain/",
-    "<aggregate>.entity.ts",
-    "<aggregate>.repository.ts"
-  ]
-}
-```
-
-| Campo | Qué declara |
-| :---- | :---- |
-| `id` | El nombre del punto, con el que se guarda su respuesta |
-| `class` | La clase de la decisión, identidad o selección |
-| `type` | La forma de la respuesta, un valor escrito o uno elegido |
-| `required` | Que la operación corre con el valor presente |
-| `bindingTime` | El momento en que el valor queda ligado |
-| `stage` | La etapa del cuestionario en que se pregunta |
-| `prompt` | La pregunta que se muestra |
-| `defaultFrom` | De dónde sale el valor por defecto |
-| `derivedWhen` | La condición bajo la cual el valor se escribe, el punto del que se lee y la transformación aplicada |
-| `validation` | El patrón que el valor cumple, su tope, el nombre de la forma y un ejemplo |
-| `affects` | Qué archivos del producto toca el punto |
 
 ![][image2]
 
