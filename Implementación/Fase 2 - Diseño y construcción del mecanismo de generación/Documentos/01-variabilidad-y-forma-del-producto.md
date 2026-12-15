@@ -194,7 +194,7 @@ El marco admite que un producto realice una capacidad que el espacio no ofrece, 
 
 ## 8. Puntos de variación
 
-Un punto de variación es una pieza que la derivación resuelve preguntando o leyendo su valor, y el archivo `variability-model.json` declara las once en tres listas, con su esquema haciéndolas exigibles.
+Un punto de variación es una pieza que se resuelve preguntando o leyendo su valor, y el archivo `variability-model.json` los declara en tres listas, con su esquema haciéndolos exigibles.
 
 | Lista | Cantidad | Qué agrupa |
 | :---- | :---- | :---- |
