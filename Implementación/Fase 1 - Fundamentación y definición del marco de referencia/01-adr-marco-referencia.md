@@ -943,7 +943,7 @@ contenido de ADR-029 pasa a admitir el símbolo de cada puerto.
 de referencia, y `"@bsl/contracts": "^0.3.0"` en sus `dependencies`. El paquete declara cero
 dependencias propias.
 
-**Traza.** ADR-005, ADR-010, ADR-029, ADR-046, MR-04, Fase 2 doc 2 §5.
+**Traza.** ADR-005, ADR-010, ADR-029, ADR-046, MR-04, Fase 2 doc 2 §6.
 
 ---
 

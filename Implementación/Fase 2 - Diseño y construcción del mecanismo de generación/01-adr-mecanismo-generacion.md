@@ -154,13 +154,13 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2
 
-**Contexto.** El doc 2 §11 fija el criterio de versión solo para el framework destino: "descartando una versión mayor publicada en los últimos meses". Al construir, Node, TypeScript, ESLint, `eslint-plugin-boundaries` y Jest tenían también mayores recién publicadas (TypeScript 6/7, ESLint 10 recién salido de 9, boundaries 6/7).
+**Contexto.** El doc 2 §12 fija el criterio de versión solo para el framework destino: "descartando una versión mayor publicada en los últimos meses". Al construir, Node, TypeScript, ESLint, `eslint-plugin-boundaries` y Jest tenían también mayores recién publicadas (TypeScript 6/7, ESLint 10 recién salido de 9, boundaries 6/7).
 
-**Decisión.** El criterio de madurez del doc 2 se aplica a todo el toolchain, no solo al framework: Node 24 LTS, TypeScript `~5.9`, NestJS `^11.2`, ESLint `~10.13` (9 quedó sin soporte), `typescript-eslint` `^8`, `eslint-plugin-boundaries` `~5.4` (la sintaxis del doc 2 §6 es de esa versión), Jest `^30`, Zod `^4`, ajv `^8`.
+**Decisión.** El criterio de madurez del doc 2 se aplica a todo el toolchain, no solo al framework: Node 24 LTS, TypeScript `~5.9`, NestJS `^11.2`, ESLint `~10.13` (9 quedó sin soporte), `typescript-eslint` `^8`, `eslint-plugin-boundaries` `~5.4` (la sintaxis del doc 2 §7 es de esa versión), Jest `^30`, Zod `^4`, ajv `^8`.
 
-**Consecuencia.** El doc 2 §11 queda parcialmente desactualizado: su extracto de `package.json` fija `zod: "^3.0.0"` y no declara el resto de versiones. Se registra como ajuste pendiente al documento.
+**Consecuencia.** El doc 2 §12 queda parcialmente desactualizado: su extracto de `package.json` fija `zod: "^3.0.0"` y no declara el resto de versiones. Se registra como ajuste pendiente al documento.
 
-**Traza.** Doc 2 §11.
+**Traza.** Doc 2 §12.
 
 ---
 
@@ -168,13 +168,13 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2
 
-**Contexto.** El doc 2 §7 declara `SERVICE_NAME` como obligatoria, sin valor por defecto. El el índice de la fase (Alcance) exige que el producto derivado arranque sin edición previa de archivos. Sin un valor por defecto, `npm start` falla apenas se clona el activo base o un producto derivado, porque nadie completó un `.env`.
+**Contexto.** El doc 2 §8 declara `SERVICE_NAME` como obligatoria, sin valor por defecto. El el índice de la fase (Alcance) exige que el producto derivado arranque sin edición previa de archivos. Sin un valor por defecto, `npm start` falla apenas se clona el activo base o un producto derivado, porque nadie completó un `.env`.
 
 **Decisión.** `SERVICE_NAME` toma por defecto `process.env.npm_package_name`, que npm define automáticamente al correr un script. Como el mecanismo de derivación reescribe `package.json#name` con el `projectName` resuelto, el nombre del servicio queda correcto sin que nadie lo configure.
 
 **Límite asumido.** Si el proceso se arranca sin pasar por un script de npm (por ejemplo `node dist/main.js` directo, sin que la variable esté seteada), la validación falla y nombra la variable. Es el mismo comportamiento que tendría cualquier variable obligatoria sin configurar.
 
-**Traza.** el índice de la fase (condición de llegada), Doc 2 §7, RNF-05.
+**Traza.** el índice de la fase (condición de llegada), Doc 2 §8, RNF-05.
 
 ---
 
@@ -182,13 +182,13 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2
 
-**Contexto.** El doc 2 §9 registra los casos de uso en `app.module.ts` como providers de clase (`useClass` implícito). Para que NestJS resuelva sus dependencias automáticamente, la clase necesitaría `@Injectable()` y `@Inject(TOKEN)` en su constructor. La capa `application` tiene prohibido depender de `@nestjs/*` (doc 2 §6, regla `boundaries/external`), así que esa anotación haría fallar el propio analizador que el documento exige.
+**Contexto.** El doc 2 §10 registra los casos de uso en `app.module.ts` como providers de clase (`useClass` implícito). Para que NestJS resuelva sus dependencias automáticamente, la clase necesitaría `@Injectable()` y `@Inject(TOKEN)` en su constructor. La capa `application` tiene prohibido depender de `@nestjs/*` (doc 2 §7, regla `boundaries/external`), así que esa anotación haría fallar el propio analizador que el documento exige.
 
 **Decisión.** Los casos de uso quedan como clases TypeScript puras, sin decoradores. `app.module.ts` los construye con `useFactory` e `inject`, pasando las dependencias ya resueltas por posición. El orden de `inject` coincide con el de los parámetros de la fábrica.
 
-**Consecuencia.** El código de `app.module.ts` en el doc 2 §9 queda desactualizado: muestra los casos de uso como entradas simples del arreglo `providers`, sin `useFactory`. Se registra como ajuste pendiente al documento.
+**Consecuencia.** El código de `app.module.ts` en el doc 2 §10 queda desactualizado: muestra los casos de uso como entradas simples del arreglo `providers`, sin `useFactory`. Se registra como ajuste pendiente al documento.
 
-**Traza.** Doc 2 §6, Doc 2 §9, MR-03 (regla de dependencia).
+**Traza.** Doc 2 §7, Doc 2 §10, MR-03 (regla de dependencia).
 
 ---
 
@@ -196,11 +196,11 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2 / Doc 3
 
-**Contexto.** El extracto de `package.json` del doc 2 §11 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 §4 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
+**Contexto.** El extracto de `package.json` del doc 2 §12 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 §4 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
 
 **Decisión.** Mientras la fase esté en construcción, el activo base depende de `@bsl/contracts` con `^0.1.0`, coherente con la política del doc 3 §4. El rango sube a `^1.0.0` cuando se publique la versión `1.0.0` del contrato, al cerrar la fase.
 
-**Traza.** Doc 2 §11, Doc 3 §4.
+**Traza.** Doc 2 §12, Doc 3 §4.
 
 ---
 
@@ -214,7 +214,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Condición de revisión.** Antes de que la Fase 3 incorpore el primer módulo del catálogo, se revisa si cambiar a `Symbol.for('NombreDelPuerto')` (que sí es único globalmente, incluso entre copias distintas del paquete) resuelve el riesgo sin costo, o si el gestor de paquetes ya garantiza una sola copia por árbol de dependencias.
 
-**Traza.** Doc 2 §3.
+**Traza.** Doc 2 §4.
 
 ---
 
@@ -386,7 +386,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El escritor no agrega marcas de tiempo ni rutas absolutas y aplica los cambios en el orden declarado, que es lo que hace comprobable el determinismo de RF-05.
 
-**Traza.** Doc 2 §9 (marcador `bsl:modules`), Doc 4 §10, RF-05, RF-09.
+**Traza.** Doc 2 §10 (marcador `bsl:modules`), Doc 4 §10, RF-05, RF-09.
 
 ---
 
@@ -444,7 +444,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Sin esto, cada operación de la Fase 3 reimplementaría la misma lectura. El campo `kind` del registro existe para distinguir plantilla y producto, y este es su primer consumidor.
 
-**Traza.** el índice de la fase, Doc 2 §10, Doc 4 §9, RF-12.
+**Traza.** el índice de la fase, Doc 2 §11, Doc 4 §9, RF-12.
 
 ---
 
@@ -508,7 +508,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Qué se sustituyó y qué sobrevive (2026-11-09).** Las dos mitades de esta decisión cayeron por la misma razón, que es que el catálogo pasó a admitir más de una plantilla (ADR-171). La **ubicación** la sustituye **ADR-172**: las plantillas pertenecen al mecanismo, sí, pero a una plantilla del mecanismo, y no al programa que las interpreta, así que viven en el paquete del activo que las usa. El **motor** lo revisa **ADR-173**: gana condición y repetición, con una gramática cerrada y sin `eval`, porque una plantilla que no puede decir «esto va solo si el producto publica eventos» obliga a que la herramienta lo sepa, y entonces la herramienta conoce la plantilla. Sobrevive intacto lo que esta decisión protegía: la cirugía campo a campo sobre `package.json`, que conserva una sola fuente para las versiones de dependencias y hoy es una clase declarativa del catálogo del manifiesto (ADR-174); que un marcador sin valor es un error; y la verificación de ADR-066, que se conservó a través de toda la reescritura y sirvió como oráculo de cada paso.
 
-**Traza.** Doc 2 §5, Doc 5 §3 a §8, RF-02, ADR-171, ADR-172, ADR-173, ADR-174.
+**Traza.** Doc 2 §6, Doc 5 §3 a §8, RF-02, ADR-171, ADR-172, ADR-173, ADR-174.
 
 ---
 
@@ -522,7 +522,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El activo base deja de ser un proyecto parecido a lo que la herramienta genera y pasa a ser exactamente eso. Para que la igualdad se cumpla hay que uniformar tres textos del activo: la documentación de la entidad, los mensajes de invariante y la documentación del puerto de repositorio. Quedan anotados en el doc 5 §12 y se aplican al construir la operación.
 
-**Traza.** Doc 2 §5, Doc 5 §12, RF-05.
+**Traza.** Doc 2 §6, Doc 5 §12, RF-05.
 
 ---
 
@@ -536,7 +536,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Un producto que declarara el puerto de publicación sin emisor tendría una declaración sin realización, que el marco prohíbe, y generar archivos inertes invita a editar el producto apenas se recibe, que es lo contrario de la condición de llegada de la fase.
 
-**Traza.** Doc 1 §8, Doc 2 §9, Doc 5 §9, RF-01, RF-03.
+**Traza.** Doc 1 §8, Doc 2 §10, Doc 5 §9, RF-01, RF-03.
 
 ---
 
@@ -566,7 +566,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El campo es el dato que permite auditar cuándo se derivó un producto y ya forma parte del formato fijado en el doc 2. Quitarlo trasladaría esa información fuera del proyecto.
 
-**Traza.** Doc 2 §10, Doc 5 §11, RF-05.
+**Traza.** Doc 2 §11, Doc 5 §11, RF-05.
 
 ---
 
@@ -580,7 +580,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El rango es lo que la política de versionado del marco prevé y lo que RNF-06 necesita para que dos proyectos convivan con versiones distintas de un mismo activo. La trazabilidad no se pierde porque vive en el registro del producto, que es su lugar.
 
-**Traza.** Doc 2 §10 y §11, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
+**Traza.** Doc 2 §11 y §12, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
 
 ---
 
@@ -674,9 +674,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Es información que solo el proceso conoce en ese momento, porque el puerto puede venir del entorno. Y se escribe por el puerto de registro, no por la salida estándar: el activo no puede exigir puertos a los productos y saltárselos en su propio arranque.
 
-**Consecuencia.** `main.ts` viaja tal cual a cada producto derivado, de modo que el cambio alcanza a todos sin tocar ninguna plantilla. El doc 2 §4 y §11 describen ese archivo y quedan por ajustar.
+**Consecuencia.** `main.ts` viaja tal cual a cada producto derivado, de modo que el cambio alcanza a todos sin tocar ninguna plantilla. El doc 2 §5 y §12 describen ese archivo y quedan por ajustar.
 
-**Traza.** el índice de la fase (condición de llegada), Doc 2 §4, MR-04, RNF-01.
+**Traza.** el índice de la fase (condición de llegada), Doc 2 §5, MR-04, RNF-01.
 
 ---
 
@@ -694,7 +694,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Límite asumido.** La lista de comprobaciones nace vacía, porque el producto de esta fase persiste en memoria y no tiene dependencia externa que comprobar. El lugar donde un módulo de persistencia de la Fase 3 registra la suya queda marcado en el archivo, igual que el efecto de negocio de `Execute` en su caso de uso.
 
-**Traza.** el índice de la fase (fuera de alcance), Doc 2 §8, ADR-068, RNF-03.
+**Traza.** el índice de la fase (fuera de alcance), Doc 2 §9, ADR-068, RNF-03.
 
 ---
 
@@ -720,9 +720,9 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Por qué `test/` no se reorganiza.** El producto nace con tres archivos de prueba de ejemplo. Imponer una jerarquía a tres archivos es ruido, y las pruebas que el equipo escriba son suyas.
 
-**Consecuencia.** Cambia la forma de todo producto derivado, de modo que el activo base sube a `0.2.0` y la herramienta a `0.3.0`. El analizador no necesita cambios: sus patrones ya cubren cualquier profundidad. Quedan desalineados el árbol canónico de MR-03 §1 en la Fase 1, el doc 2 §4 y el doc 5 §3, §5, §8 y §10, con sus figuras.
+**Consecuencia.** Cambia la forma de todo producto derivado, de modo que el activo base sube a `0.2.0` y la herramienta a `0.3.0`. El analizador no necesita cambios: sus patrones ya cubren cualquier profundidad. Quedan desalineados el árbol canónico de MR-03 §1 en la Fase 1, el doc 2 §5 y el doc 5 §3, §5, §8 y §10, con sus figuras.
 
-**Traza.** ADR-004, ADR-020, ADR-025, Doc 2 §4, Doc 5 §3, RNF-02.
+**Traza.** ADR-004, ADR-020, ADR-025, Doc 2 §5, Doc 5 §3, RNF-02.
 
 ---
 
@@ -739,9 +739,9 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Por qué se abandona el criterio anterior.** Quedarse en una mayor anterior no es la opción conservadora que parecía. Un major viejo deja de recibir las actualizaciones de sus propias dependencias antes de quedar sin soporte, y entonces un aviso de severidad alta no tiene salida dentro de ese major: la línea queda sin poder publicar, que es exactamente lo que ocurrió. El riesgo que el criterio de madurez buscaba evitar —adoptar algo inmaduro— se controla mejor exigiendo que el activo pase su propia verificación completa con la versión nueva, que es una comprobación y no un pronóstico.
 
-**Consecuencia.** El activo base pasa a NestJS `^12.3.2` y a `@nestjs/cli` `^12.0.11`, lo que resuelve el aviso: la auditoría de las dependencias de producción de la plantilla vuelve a dar cero vulnerabilidades. El activo sube a `0.3.0` y la herramienta a `0.4.0`. El `overrides` sobre `multer` queda descartado para este caso y registrado como el mecanismo de la regla 2. La tabla de versiones de `ESTANDAR-DE-CODIGO.md` y el doc 2 §11 y §12 quedan por ajustar, igual que la nota de ADR-042.
+**Consecuencia.** El activo base pasa a NestJS `^12.3.2` y a `@nestjs/cli` `^12.0.11`, lo que resuelve el aviso: la auditoría de las dependencias de producción de la plantilla vuelve a dar cero vulnerabilidades. El activo sube a `0.3.0` y la herramienta a `0.4.0`. El `overrides` sobre `multer` queda descartado para este caso y registrado como el mecanismo de la regla 2. La tabla de versiones de `ESTANDAR-DE-CODIGO.md` y el doc 2 §12 y §13 quedan por ajustar, igual que la nota de ADR-042.
 
-**Traza.** ADR-042, Doc 2 §11, Doc 2 §12, RNF-04, P-20.
+**Traza.** ADR-042, Doc 2 §12, Doc 2 §13, RNF-04, P-20.
 
 ---
 
@@ -767,7 +767,7 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Verificación.** Con NestJS 12.3.2, la plantilla instalada aparte supera su lint, sus tres suites con siete pruebas y su compilación; la auditoría de producción da cero vulnerabilidades; y `verify:generation` deriva `term-deposit-api` con 39 archivos y `party-directory-api` con 25, cada uno superando su propia verificación. Un producto derivado con dependencias instaladas arranca, informa por el puerto de registro en qué dirección escucha, y sus dos sondas responden `200`: resuelve `@nestjs/core` 12.3.2 y `multer` 2.5.0.
 
-**Traza.** ADR-042, ADR-073, ADR-079, Doc 2 §11, Doc 4 §11, RNF-02, RNF-06.
+**Traza.** ADR-042, ADR-073, ADR-079, Doc 2 §12, Doc 4 §11, RNF-02, RNF-06.
 
 ---
 
@@ -813,7 +813,7 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Consecuencia.** Cambia lo que el producto dice de sí mismo, no lo que hace: ningún archivo de código del producto cambia por esta decisión. El doc 5 debe recoger el README nuevo y su composición.
 
-**Traza.** T-02, T-10, T-07, T-08, RNF-02, ADR-072, Doc 2 §12, Doc 5 §9, Doc 5 §12.
+**Traza.** T-02, T-10, T-07, T-08, RNF-02, ADR-072, Doc 2 §13, Doc 5 §9, Doc 5 §12.
 
 ---
 
@@ -827,9 +827,9 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Por qué ahora y no en la Fase 3.** Es aditivo y no mueve `schemaVersion`, así que un registro anterior se sigue leyendo. Hacerlo después obliga a migrar productos ya derivados, y es el dato que la Fase 3 necesita para operar sobre uno: saber qué agregado y qué operaciones tiene sin inferirlo del árbol de archivos.
 
-**Consecuencia.** `ProjectRecord` declara los dos campos como opcionales por esa misma razón. El doc 2 §10 y el doc 5 deben recoger los campos nuevos.
+**Consecuencia.** `ProjectRecord` declara los dos campos como opcionales por esa misma razón. El doc 2 §11 y el doc 5 deben recoger los campos nuevos.
 
-**Traza.** RF-02, RF-05, RF-12, ADR-025, Doc 2 §10, Doc 5 §9.
+**Traza.** RF-02, RF-05, RF-12, ADR-025, Doc 2 §11, Doc 5 §9.
 
 ---
 
@@ -845,11 +845,11 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Límite asumido.** No hay identificador de correlación ni métricas. Propagar un identificador entre servicios y exponer métricas son capacidades de un módulo transversal de observabilidad, que es lo que T-09 nombra y lo que la Fase 3 construye. Esta decisión cubre el mínimo que no puede faltar el primer día.
 
-**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §4, §8 y §12 y el doc 5 §3 y §10 quedan por ajustar.
+**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §5, §9 y §13 y el doc 5 §3 y §10 quedan por ajustar.
 
 **Verificación.** Un producto en ejecución escribe `POST /bolsillos 201`, `GET /bolsillos/<id> 200` y `GET /bolsillos/no-existe 404` con su duración, y ninguna entrada para `/health/live` ni `/health/ready`.
 
-**Traza.** T-09, ADR-076, ADR-077, RNF-02, Doc 2 §8, Doc 2 §9.
+**Traza.** T-09, ADR-076, ADR-077, RNF-02, Doc 2 §9, Doc 2 §10.
 
 ---
 
@@ -872,11 +872,11 @@ Dos formatos en el mismo flujo de salida. Un colector de logs puede interpretar 
 
 **Por qué no Winston ni Pino.** Son realizaciones del mismo puerto, no una capacidad nueva: el contrato que el dominio usa no cambia. Sustituir `ConsoleLoggerAdapter` por un adaptador que venga del catálogo es la demostración que la Fase 3 debe dar —un adaptador externo reemplaza al propio sin que el dominio cambie— y adelantarla aquí agregaría una dependencia al activo sin agregar una propiedad. Con ese módulo llegan además el identificador de correlación, las métricas y el formato legible en desarrollo.
 
-**Consecuencia.** El activo sube a `0.5.0` y la herramienta a `0.6.0`. El adaptador viaja copiado y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 41 y 26 a 43 y 27. El doc 2 §4, §8 y §9 y el doc 5 §3 y §10 quedan por ajustar.
+**Consecuencia.** El activo sube a `0.5.0` y la herramienta a `0.6.0`. El adaptador viaja copiado y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 41 y 26 a 43 y 27. El doc 2 §5, §9 y §10 y el doc 5 §3 y §10 quedan por ajustar.
 
 **Verificación.** El arranque de un producto derivado escribe doce líneas JSON seguidas, de `Starting Nest application...` con `scope: NestFactory` hasta `Listening on http://localhost:3125`, sin una sola línea en el formato del framework.
 
-**Traza.** ADR-076, ADR-084, T-09, RNF-02, Doc 2 §8, Doc 2 §9.
+**Traza.** ADR-076, ADR-084, T-09, RNF-02, Doc 2 §9, Doc 2 §10.
 
 ---
 
@@ -1089,7 +1089,7 @@ productos arrancan, sirven su documento OpenAPI y pasan el barrido de configurab
 Con `NODE_ENV=production` y sin variable, el mismo producto escribe catorce líneas JSON y ninguna en la
 otra forma.
 
-**Traza.** ADR-076, ADR-084, ADR-085, ADR-090, ADR-107, T-09, RNF-02, Doc 2 §8, Doc 2 §9, Doc 5 §10,
+**Traza.** ADR-076, ADR-084, ADR-085, ADR-090, ADR-107, T-09, RNF-02, Doc 2 §9, Doc 2 §10, Doc 5 §10,
 Fase 3 doc 1 C-02.
 
 ---
@@ -1161,11 +1161,11 @@ Hay una razón más fuerte que el criterio. Desde **ADR-130**, incorporar el mó
 
 **Por qué no rompe la regla de capas.** Es un adaptador de infraestructura, y `LOGGER_PORT` lo provee `PlatformModule`, que es global desde **ADR-110** de la Fase 3. No cruza ninguna frontera: el dominio y la aplicación siguen sin saber que la persistencia registra algo. El analizador con la regla de dependencia activa pasa sin excepciones agregadas.
 
-**Consecuencia.** El activo base sube a `0.8.0` y el módulo a `0.2.0`. El adaptador de memoria recibe el puerto por constructor, lo que agrega tres pruebas al activo base. `verify:generation` comprueba que un producto recién derivado declara `in-memory` y `durable: false`; `verify:composition` comprueba que, con el módulo incorporado, la línea cambió y la anterior no aparece. El doc 2 §8 queda por ajustar con la entrada nueva del arranque.
+**Consecuencia.** El activo base sube a `0.8.0` y el módulo a `0.2.0`. El adaptador de memoria recibe el puerto por constructor, lo que agrega tres pruebas al activo base. `verify:generation` comprueba que un producto recién derivado declara `in-memory` y `durable: false`; `verify:composition` comprueba que, con el módulo incorporado, la línea cambió y la anterior no aparece. El doc 2 §9 queda por ajustar con la entrada nueva del arranque.
 
 **Verificación (2026-11-02).** `check:push` en verde, código de salida 0, cero vulnerabilidades. Comprobado rompiéndolo, como pide **ADR-126**: cambiado `scope: 'persistence'` por `scope: 'store'` en la plantilla del adaptador, `verify:generation` falla con `The product did not declare which persistence adapter is bound.`
 
-**Traza.** RF-02, RNF-02, T-09, ADR-076, ADR-082, ADR-084, ADR-090, ADR-126, ADR-130, Fase 3 ADR-110, Doc 2 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-b.
+**Traza.** RF-02, RNF-02, T-09, ADR-076, ADR-082, ADR-084, ADR-090, ADR-126, ADR-130, Fase 3 ADR-110, Doc 2 §9, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-b.
 
 ---
 
@@ -1183,11 +1183,11 @@ La lectura tolera las dos formas. `derivedOperations` normaliza la lista: un ide
 
 **Por qué en el registro y no solo en el README.** El README lo lee una persona; el registro lo lee la herramienta, y es lo que **ADR-094** dejó claro que es: el lugar donde el producto declara de dónde viene y qué tiene. Lo que queda por implementar es parte de eso.
 
-**Consecuencia.** La herramienta sube a `0.9.0`. `verify:generation` comprueba, en los dos productos que deriva, que el registro declara el efecto de cada operación y que no declara ninguno desconocido. Quedan por ajustar con la forma nueva el doc 2 §10, que transcribe el registro del activo base, y del doc 5 el §8 —donde está `project.json.tpl`—, el §10 y el §13, que transcribe el registro de los dos productos derivados.
+**Consecuencia.** La herramienta sube a `0.9.0`. `verify:generation` comprueba, en los dos productos que deriva, que el registro declara el efecto de cada operación y que no declara ninguno desconocido. Quedan por ajustar con la forma nueva el doc 2 §11, que transcribe el registro del activo base, y del doc 5 el §8 —donde está `project.json.tpl`—, el §10 y el §13, que transcribe el registro de los dos productos derivados.
 
 **Verificación (2026-11-02).** `check:push` en verde. Tres pruebas nuevas en `status.operation.spec.ts`: una cuenta e informa, una comprueba que un producto sin `derivation` no dice nada de operaciones, y una lee un registro con la forma anterior y lo declara como tal.
 
-**Traza.** RF-02, RF-05, RF-10, RF-12, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §10, Doc 5 §8, Doc 5 §10, Doc 5 §10, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
+**Traza.** RF-02, RF-05, RF-10, RF-12, ADR-070, ADR-082, ADR-083, ADR-094, ADR-129, Fase 3 ADR-123, Doc 2 §11, Doc 5 §8, Doc 5 §10, Doc 5 §10, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G1-c.
 
 ---
 
@@ -1254,7 +1254,7 @@ falla la prueba que viaja con el producto, con `Received: undefined`. Cambiada l
 adjunta por `traceId` —lo que pasa el lint y el typecheck—, falla el circuito: `No entry of the domain
 carried the request that caused it`. La primera red está en el producto, la segunda en la línea.
 
-**Traza.** T-09, RNF-02, RF-02, ADR-076, ADR-084, ADR-085, ADR-090, ADR-126, ADR-128, Doc 2 §8,
+**Traza.** T-09, RNF-02, RF-02, ADR-076, ADR-084, ADR-085, ADR-090, ADR-126, ADR-128, Doc 2 §9,
 Fase 3 doc 1 C-02, seguimiento de mejoras G2.
 
 ---
@@ -1345,11 +1345,11 @@ No es cosmético. El valor viaja al `project.json` y al README de todo producto 
 
 **Una inconsistencia que esta decisión no resuelve.** MR-00 §8 ubica `Party Reference Data Directory` bajo el Business Domain `Customer Management`, y §3 lo sitúa en `Party`. El conteo del propio documento resuelve cuál vale: §3 dice que diez Business Domains corresponden al contexto de aplicación y la tabla de §8 trae nueve filas, que son diez con `Party` como fila propia. El código ya declaraba `Party`, así que se conserva. **Corregir MR-00 es trabajo de la Fase 1** y queda anotado en el insumo de P-06, no se hace al paso.
 
-**Consecuencia.** Un producto derivado antes de hoy conserva en su registro el valor con que nació, que es procedencia y no error que haya que migrar. Los documentos que transcriben el archivo quedan por ajustar: el doc 1 §5, donde está la entrada y su esquema, y §11, con la entrada resuelta; el doc 2 §10, con el registro del producto; y `packages/cli/TUTORIAL.md`. Es un caso más de **P-21**. El activo base también declaraba `Party` en su propio `project.json` y quedó corregido.
+**Consecuencia.** Un producto derivado antes de hoy conserva en su registro el valor con que nació, que es procedencia y no error que haya que migrar. Los documentos que transcriben el archivo quedan por ajustar: el doc 1 §5, donde está la entrada y su esquema, y §11, con la entrada resuelta; el doc 2 §11, con el registro del producto; y `packages/cli/TUTORIAL.md`. Es un caso más de **P-21**. El activo base también declaraba `Party` en su propio `project.json` y quedó corregido.
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el archivo contra su esquema y la unicidad de sus identificadores; `check:commit` en verde con 220 pruebas. Ninguna prueba afirmaba los valores anteriores, lo que es parte del problema: el espacio de selección no tiene comprobación de que su Business Area sea una de las cinco. Agregarla exige que el archivo declare las cinco áreas, que es trabajo de la transcripción.
 
-**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 , Doc 2 §10, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-083, Doc 1 §5, Doc 1 , Doc 2 §11, `packages/cli/TUTORIAL.md`, P-06, P-21, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
@@ -1420,7 +1420,7 @@ El caso de `Term Deposit` era directo: su Business Domain `Loans and Deposits` p
 
 **Verificación (2026-11-02).** `npm run verify:artifacts -w @bsl/cli` valida el espacio de selección; `check:push` en verde con 224 pruebas y cero vulnerabilidades. La consulta quedó registrada en el insumo de P-06, con la URL de la vista y qué da y qué no da el portal.
 
-**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 , Doc 2 §10, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
+**Traza.** RF-01, RF-02, ADR-135, Doc 1 §5, Doc 1 , Doc 2 §11, P-06, P-33, MR-00 §3, MR-00 §8, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G4.
 
 ---
 
@@ -1707,9 +1707,9 @@ El patrón de `composition` pasa a `src/(app.module|platform.module|main).ts`, q
 
 **Verificación, rompiéndolo.** Un archivo nuevo en la raíz de `src/` sin capa declarada hace fallar el lint nombrándolo. Un import de la capa de aplicación desde `platform.module.ts` **no** falla, y es correcto: ese archivo ahora es composición, y la composición puede importar todo. La sonda válida para él es la primera.
 
-**Consecuencia.** El activo base cambia su `eslint.config.mjs`, que se copia literal al producto, así que todo producto derivado desde ahora nace con la regla cubriendo sus tres archivos de composición. Los productos ya derivados no la reciben: les llega al actualizarse. **Aplicado al expediente el mismo día:** el doc 2 §6 lleva el bloque del analizador retranscrito y la nota de los dos cambios, y §9 los dos bloques reales del punto de composición con el hallazgo ya corregido.
+**Consecuencia.** El activo base cambia su `eslint.config.mjs`, que se copia literal al producto, así que todo producto derivado desde ahora nace con la regla cubriendo sus tres archivos de composición. Los productos ya derivados no la reciben: les llega al actualizarse. **Aplicado al expediente el mismo día:** el doc 2 §7 lleva el bloque del analizador retranscrito y la nota de los dos cambios, y §9 los dos bloques reales del punto de composición con el hallazgo ya corregido.
 
-**Traza.** RNF-03, ADR-045, ADR-066, ADR-110, Doc 2 §6 y §9, P-46.
+**Traza.** RNF-03, ADR-045, ADR-066, ADR-110, Doc 2 §7 y §10, P-46.
 
 ---
 
@@ -1803,7 +1803,7 @@ Un valor malformado no es motivo para fallar una request: se trata como si no hu
 
 **Consecuencia.** `trace-context.ts` viaja copiado con el activo. El asiento del request lleva los identificadores él mismo en lugar de dejarlos al adaptador, para que la única entrada que responde por una request no dependa de que el contexto asíncrono esté intacto. En la forma legible la traza se muestra solo cuando llegó de otro servicio: una traza que abrió este servicio no agrega nada en pantalla, porque es la request, que ya tiene su columna.
 
-**Traza.** ADR-085, ADR-128, ADR-133, ADR-139, T-09, RNF-02, Doc 2 §8, Fase 3 doc 1 C-02.
+**Traza.** ADR-085, ADR-128, ADR-133, ADR-139, T-09, RNF-02, Doc 2 §9, Fase 3 doc 1 C-02.
 
 ---
 
@@ -1871,7 +1871,7 @@ que la traza que llegó se conserva. Un asiento de request en `production`:
 {"timestamp":"2026-11-05T20:08:11.081Z","level":"info","severityNumber":9,"service":"bsl-base-template","serviceVersion":"1.4.2","environment":"production","host":"…","pid":10069,"event":"http.request.served","scope":"http","requestId":"edge-7781","traceId":"4bf92f3577b34da6a3ce929d0e0e4736","spanId":"eda7a011b5e5a1a5","parentSpanId":"00f067aa0ba902b7","traceFlags":"01","message":"POST /PartyReferenceDataDirectory/Initiate 200","method":"POST","route":"/PartyReferenceDataDirectory/Initiate","statusCode":200,"durationMs":1,"userAgent":"curl/8.7.1"}
 ```
 
-**Traza.** ADR-084, ADR-085, ADR-128, ADR-131, ADR-133, ADR-151, T-08, T-09, RNF-02, Doc 2 §8, Doc 2 §9,
+**Traza.** ADR-084, ADR-085, ADR-128, ADR-131, ADR-133, ADR-151, T-08, T-09, RNF-02, Doc 2 §9, Doc 2 §10,
 Doc 5 §10.
 
 ---
@@ -1946,8 +1946,8 @@ nombre de la clave que la validación rechazó. Y lo que recibió ese llamador:
 detectó: el activo tiene que tener el estilo del generador y no el de Prettier. Se restauraron desde el
 render.
 
-**Traza.** ADR-066, ADR-084, ADR-085, ADR-128, ADR-133, ADR-151, ADR-152, T-08, T-09, RNF-02, Doc 2 §8,
-Doc 2 §9, Doc 5 §10.
+**Traza.** ADR-066, ADR-084, ADR-085, ADR-128, ADR-133, ADR-151, ADR-152, T-08, T-09, RNF-02, Doc 2 §9,
+Doc 2 §10, Doc 5 §10.
 
 ---
 
@@ -2035,7 +2035,7 @@ Dos reglas quedan fijadas con su razón:
 
 **Verificación (2026-11-05).** 98 pruebas del activo base, con la entrada reportada y la descartada, el span de un `4xx` y el de un `5xx`, y el caso sin módulo. En ejecución, el circuito de composición: el producto compuesto exportó sus entradas, los spans de sus requests y su histograma de duración a un colector, continuando la traza que el llamador mandó.
 
-**Traza.** T-08, T-09, RNF-02, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-157, ADR-159, Doc 2 §8, Doc 2 §9, Fase 3 doc 1 C-02, Fase 3 doc 2 §12.
+**Traza.** T-08, T-09, RNF-02, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-157, ADR-159, Doc 2 §9, Doc 2 §10, Fase 3 doc 1 C-02, Fase 3 doc 2 §12.
 
 ---
 
@@ -2496,7 +2496,7 @@ La forma de esta línea es `nestjs-hexagonal@1`: cuatro marcas —`bsl:module-im
 
 **Lo que no cambia.** `schemaVersion` del registro **no sube**: `shape` es un campo agregado, y el registro ya tolera campos agregados para `aggregate` y `derivation`. Lo que sí tuvo que cambiar es cómo se compara esa versión, que es ADR-177.
 
-**Traza.** RF-08, RF-09, RF-16, ADR-057, ADR-101, ADR-102, ADR-130, ADR-157, ADR-171, ADR-180, MR-04 §4, Doc 7, Doc 2 §6 de la Fase 3.
+**Traza.** RF-08, RF-09, RF-16, ADR-057, ADR-101, ADR-102, ADR-130, ADR-157, ADR-171, ADR-180, MR-04 §4, Doc 7, Doc 2 §7 de la Fase 3.
 
 ---
 
@@ -2622,7 +2622,7 @@ Es un defecto de **ADR-171**: esa decisión abrió el almacén y no revisó qué
 
 **Completado el 2026-11-09, después de ADR-196.** Un `grep` de `base-template` sobre `Codigo/` encontró que los **tres archivos de identidad del producto de referencia** —`template/package.json`, `template/README.md` y `template/project.json`— seguían nombrando `@bsl/base-template`, que es exactamente la afirmación falsa que esta decisión corrigió en todo producto derivado. La razón de que nada lo viera es la misma que vuelve el caso instructivo: **son los tres archivos que `reference-aggregate.spec.ts` excluye a propósito** de la comparación byte a byte, porque son la identidad privada del activo y no la de un producto, y el oráculo que vigila todo lo demás no los mira. Quedaron en `bsl-nestjs-hexagonal-api` / `@bsl/nestjs-hexagonal-api`, y `npx jest reference-aggregate` sigue en verde, que es lo que prueba que el renombre no mueve un byte de lo comparado. En el mismo pase se alinearon la tabla de scopes de `Codigo/ESTANDAR-DE-COMMITS.md` —declaraba un `scope-enum` de tres entradas cuando el real tiene seis— y los dos `examples` del esquema del catálogo.
 
-**Traza.** RF-12, RF-14, ADR-040, ADR-171, ADR-176, ADR-192, Doc 2 §10, Doc 7 §4 y §8.
+**Traza.** RF-12, RF-14, ADR-040, ADR-171, ADR-176, ADR-192, Doc 2 §11, Doc 7 §4 y §8.
 
 ---
 
@@ -3084,7 +3084,7 @@ que este proyecto ya registró cuatro veces como la forma en que una regla deja 
 inválidas— son las pruebas, con la regla que rechaza cada una. Más la regla sin comprobación, la
 característica obligatoria ausente y las dos reglas entre ramas que faltaban por ejercer.
 
-**Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §10 y §11, Doc 4 §2.
+**Traza.** RF-02, RF-05, ADR-169, ADR-199, ADR-200, Doc 1 §10, Doc 4 §2.
 
 ## ADR-211 · La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja
 
@@ -3137,7 +3137,7 @@ rompiéndola, con el import prohibido en su forma de alias. El producto de refer
 **105 pruebas** y el de Azure con **5**, desde sus carpetas nuevas. El `dist` del producto cargado
 entero para comprobar que el alias se resolvió.
 
-**Traza.** RF-03, RF-05, RNF-03, ADR-004, ADR-205, ADR-210, Doc 1 §1 a §3, Doc 2 §6.
+**Traza.** RF-03, RF-05, RNF-03, ADR-004, ADR-205, ADR-210, Doc 1 §1 a §3, Doc 2 §7.
 
 ## ADR-213 · El subdominio es la unidad de agrupación, y no la capacidad del estándar
 
@@ -3178,7 +3178,7 @@ disposición y el `serves` de los dos módulos detrás.
 cuatro productos del circuito de generación pasando su propia verificación; la regla de dependencia
 comprobada rompiéndola con el import prohibido en su forma de alias.
 
-**Traza.** RF-03, RF-05, RNF-03, ADR-205, ADR-211, ADR-212, Doc 1 §1 a §3, Doc 2 §6.
+**Traza.** RF-03, RF-05, RNF-03, ADR-205, ADR-211, ADR-212, Doc 1 §1 a §3, Doc 2 §7.
 
 ## ADR-214 · Realizar una capacidad no obliga a exponer sus operaciones
 
@@ -3294,7 +3294,7 @@ controlador en `infrastructure/` del producto, que antes el analizador rechazaba
 a ninguna capa, pasa. Más `check:push` en verde, los dos circuitos y el `verify` de las dos
 plantillas.
 
-**Traza.** RF-03, RNF-03, ADR-205, ADR-213, Doc 1 §1 y §2, Doc 2 §6.
+**Traza.** RF-03, RNF-03, ADR-205, ADR-213, Doc 1 §1 y §2, Doc 2 §7.
 
 ## ADR-218 · La oferta de operaciones es de la línea y no de la entrada del espacio de selección
 
@@ -3410,7 +3410,7 @@ en **57, 59, 57 y 80** archivos y los **8 rechazos** de la composición · el pr
 regenerado desde la plantilla local y pasando su propia verificación.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8,
-§9 y §10, Doc 2 §13.
+§9 y §10, Doc 2 §14.
 
 ## ADR-220 · npm se inicia con el Node que corre la herramienta
 
@@ -3502,7 +3502,7 @@ referencia y **5** del de Azure, y los cuatro productos del circuito de generaci
 80** archivos. Y las **doce capacidades del espacio de selección** derivadas una por una, con la
 persistencia incorporada, instaladas y pasando su propia verificación.
 
-**Traza.** RNF-01, RF-09, ADR-126, ADR-197, ADR-221, Doc 2 §9, Doc 5 §12.
+**Traza.** RNF-01, RF-09, ADR-126, ADR-197, ADR-221, Doc 2 §10, Doc 5 §12.
 
 ## ADR-223 · La prueba de ejemplo se escribe de la operación que crea el agregado
 
@@ -3531,7 +3531,7 @@ redeclarar el manifiesto del segundo producto con un solo archivo de diferencia.
 capacidades** derivadas, compuestas con la persistencia, instaladas y pasando su propia
 verificación, y `check:push` en verde con código 0.
 
-**Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §13, Doc 5 §2.
+**Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §14, Doc 5 §2.
 
 ## ADR-224 · La plantilla de funciones califica su `operationId` por el agregado
 
@@ -3562,7 +3562,7 @@ pelado de vuelta, la verificación falla nombrando los dos identificadores repet
 capacidades** derivadas sobre esta plantilla, instaladas y pasando su propia verificación, cada una
 con su documento sin un identificador repetido, y `check:push` en verde con código 0.
 
-**Traza.** RF-04, RF-17, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §9, Doc 5 §2.
+**Traza.** RF-04, RF-17, ADR-146, ADR-194, ADR-205, ADR-217, Doc 2 §10, Doc 5 §2.
 
 ---
 
@@ -3586,7 +3586,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Verificación (2026-12-11).** La misma invocación en **v22.14.0** y en **v24.22.0** deriva el mismo producto de **57 archivos byte a byte**, con la sola diferencia del momento de la derivación; el producto supera su lint, su typecheck y su build, arranca, sirve su documento de API y completa una ida y vuelta de crear y leer, en los dos. **Comprobada rompiéndola**, que es lo que ADR-126 pide: anulada la condición, la prueba del reporte falla; leído el piso de un rango que no lo declara, falla la del núcleo. Más `check:push` en verde con código 0 y cero vulnerabilidades, **361 pruebas** de la herramienta con seis nuevas, **107** del producto de referencia, **10** del de Azure, y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos y los **8 rechazos** de la composición.
 
-**Traza.** RNF-01, ADR-073, ADR-080, ADR-126, ADR-198, Doc 2 §13, Doc 4 §5.
+**Traza.** RNF-01, ADR-073, ADR-080, ADR-126, ADR-198, Doc 2 §14, Doc 4 §5.
 
 ---
 
@@ -3604,7 +3604,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Verificación (2026-12-11).** **Atribuido midiendo**: con la bandera de vuelta el fallo es el mismo, de modo que la causa es la dependencia y no el script. Con `ts-node` declarado, la verificación de la plantilla en **v22.14.0** deriva su producto, lo instala y lo pasa entero —lint, typecheck, **10 pruebas** y build—, con lo que su `main` nombra resolviendo a cinco archivos construidos. `check:push` en verde con código 0.
 
-**Traza.** RF-18, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §13.
+**Traza.** RF-18, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §14.
 
 ---
 

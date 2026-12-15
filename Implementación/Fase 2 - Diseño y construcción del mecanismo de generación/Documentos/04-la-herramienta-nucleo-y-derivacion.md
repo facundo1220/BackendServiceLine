@@ -281,7 +281,7 @@ Antes de eso no había línea de invocación —la forma de invocar estaba docum
 
 El activo de una plantilla contiene un agregado real con sus operaciones, y un producto puede pedir otro agregado con operaciones que el activo no tiene. Derivar no puede ser renombrar: hay que decidir de dónde sale el código de una operación que el activo no trae, y cómo se evita que esa fuente y el activo digan cosas distintas.
 
-**El motor.** Una plantilla es un archivo de texto con marcadores, y sobre eso tiene las tres construcciones y las dos tablas cerradas que el doc 2 §3 enumera. La condición de un bloque la lee el evaluador de §6. Un marcador sin valor es un error y no se sustituye por vacío.
+**El motor.** Una plantilla es un archivo de texto con marcadores, y sobre eso tiene las tres construcciones y las dos tablas cerradas que el doc 2 §4 enumera. La condición de un bloque la lee el evaluador de §6. Un marcador sin valor es un error y no se sustituye por vacío.
 
 **Dos motores, por el alcance de cada uno.** La derivación usa el de las tres construcciones. La incorporación y la actualización de un módulo usan uno que **solo sustituye marcadores**: un módulo escribe líneas de cableado, no archivos con estructura condicional, y darle bloques sería darle una capacidad que ninguna regla de composición necesita.
 
