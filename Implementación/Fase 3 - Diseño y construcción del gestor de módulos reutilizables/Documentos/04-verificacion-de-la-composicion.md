@@ -1,11 +1,5 @@
 # Verificación de la composición
 
-Produce la evidencia de que el conjunto cumple la condición de llegada de la fase, y que la cumple por las razones que los documentos dan y no por casualidad.
-
----
-
-Rige el mismo principio que el bloque de verificación de la Fase 2: **la verificación no modifica lo verificado**. Si acá aparece algo que no funciona, se corrige en el documento que lo construyó; la verificación no agrega funcionalidad.
-
 ## 1. Tres niveles
 
 | Nivel | Qué prueba |
@@ -132,9 +126,5 @@ El tarball del segundo módulo se revisó antes de considerarlo publicable, como
 | Que un módulo de otra forma de producto se incorpore | Ningún módulo del catálogo sirve a la segunda forma: los dos exportan un módulo de un framework que un host de funciones no sabe registrar. Lo que sí se comprueba es el rechazo | Crecimiento del catálogo |
 | Pruebas de integración HTTP dentro del producto | El circuito ejerce la API real del producto en ejecución, así que no hicieron falta | Registrado como candidato no construido |
 | El camino interactivo de las operaciones | El circuito corre con banderas. Lo cubren pruebas unitarias contra el doble del prompter | El render lo confirma el autor en una terminal real |
-
-## 8. Qué cambió en lo ya construido al verificarlo
-
-Nada del mecanismo. Lo único que cambió es la puerta, que incorpora la verificación del circuito. El principio del bloque se mantuvo: todo lo que esta verificación encontró mientras se construía —el archivo movido dos veces, el marcador confundido con su mención, el import que quedaba sin uso— se corrigió en el documento que lo construyó, y no acá.
 
 [cap1]: <../Insumos/Evidencias/GM-04_cap1_rechazo_de_la_composicion.png>

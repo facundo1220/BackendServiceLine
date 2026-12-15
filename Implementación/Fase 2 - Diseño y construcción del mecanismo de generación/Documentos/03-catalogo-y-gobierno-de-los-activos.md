@@ -1,7 +1,5 @@
 # Catálogo y gobierno de los activos
 
-Sin gestión los activos derivan, nadie responde por ellos y el catálogo se convierte en una lista de cosas que alguien publicó alguna vez. Es también lo único que responde a **RF-16 y RF-18**, que piden un catálogo declarativo con propiedad y reglas de incorporación sin componentes de servidor, que es lo que el estudio comparativo encontró que ninguna solución existente ofrece a un costo razonable.
-
 ## 1. Tipos de activo y condiciones de validez
 
 El catálogo reconoce cuatro tipos de core asset.
