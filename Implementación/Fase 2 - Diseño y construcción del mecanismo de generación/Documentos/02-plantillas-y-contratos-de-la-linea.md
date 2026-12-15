@@ -289,7 +289,7 @@ export interface LoggerPort {
 export const LOGGER_PORT = Symbol('LoggerPort');
 ```
 
-## 7. El agregado de referencia
+## 6. El agregado de referencia
 
 Una plantilla que trae producto de referencia necesita un agregado, porque sin él ese producto no compila ni arranca. La plantilla hexagonal adopta la capacidad **Party Reference Data Directory**, con el agregado `PartyReference` y las tres operaciones de su base, que son `register`, `retrieve` y `update`.
 
@@ -299,7 +299,7 @@ Una plantilla que trae producto de referencia necesita un agregado, porque sin �
 
 **Qué ocurre con el agregado al derivar.** No llega al producto, porque la derivación escribe el agregado que la entrada resuelta declara en lugar del de referencia. Un producto de `TermDeposit` contiene `term-deposit.entity.ts` con sus casos de uso, y ningún archivo que nombre `PartyReference`.
 
-## 8. Configuración externalizada
+## 7. Configuración externalizada
 
 RNF-05 exige que ningún valor susceptible de cambiar entre entornos resida en el código, y se resuelve con un punto central de configuración, leído y validado una sola vez al arrancar.
 
@@ -311,7 +311,7 @@ El adaptador es la única pieza que conoce el módulo central, y las capas de do
 
 `SERVICE_NAME` toma por defecto el nombre del paquete, que es lo que permite que un producto derivado arranque sin completar nada.
 
-## 9. Adaptadores iniciales
+## 8. Adaptadores iniciales
 
 Un producto válido no puede declarar un puerto de dominio sin adaptador, y la condición de llegada de la fase exige que arranque sin edición previa. La plantilla provee entonces los adaptadores de todo puerto de dominio y de los puertos técnicos que no dependen de la organización.
 
@@ -366,7 +366,7 @@ Lo adjuntado pasa por una redacción por nombre de clave y queda acotado en prof
 
 **Límite asumido.** No hay métricas ni exportación de señales, que son propias de una capacidad transversal del catálogo. Lo que el producto hace es reportar en los tres lugares donde produce telemetría, con el puerto inyectado opcional, y lo que `LOG_LEVEL` descartó tampoco se exporta.
 
-## 10. Punto de composición
+## 9. Punto de composición
 
 El punto de composición es el único lugar que conoce todas las capas a la vez, y son dos archivos. `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su dominio y registra las capacidades que se incorporen.
 
@@ -380,7 +380,7 @@ El punto de composición es el único lugar que conoce todas las capas a la vez,
 
 **Los puntos de inserción existen desde la derivación**, porque un punto agregado después obligaría a modificar todos los productos ya derivados.
 
-## 11. Registro de versiones del producto
+## 10. Registro de versiones del producto
 
 RF-12 exige que el producto declare qué activos incorpora y en qué versión. El archivo reside en la raíz, la plantilla lo lleva y la derivación lo rellena, y se define acá porque es contenido del producto.
 
@@ -437,7 +437,7 @@ El formato es **aditivo** y `schemaVersion` no sube. Lo que cambió es cómo se 
 
 El arreglo `modules` se declara vacío desde el principio, que es lo que permitió que la Fase 3 escribiera en él sin cambiar el formato.
 
-## 12. Documentación OpenAPI del producto
+## 11. Documentación OpenAPI del producto
 
 RF-04 pide que el producto genere su documentación de API bajo el estándar OpenAPI, disponible sin configuración adicional y reflejando sus endpoints. Se resuelve como **pieza de la plantilla, generada al derivar**.
 
@@ -480,7 +480,7 @@ Las rutas se escriben como literal al derivar y los esquemas se convierten en ej
 
 **Límite declarado.** Una ruta agregada a mano al controlador aparece en el documento cuando se agrega también al archivo del documento. Las dos piezas salen de la misma derivación y a partir de ahí son código del producto, y el README lo dice con esas palabras.
 
-## 13. Entorno de trabajo
+## 12. Entorno de trabajo
 
 El manifiesto del activo lleva nombre neutro y `private: true` para que no se publique por error, y la derivación lo reescribe con el nombre del producto, que sí es publicable por su equipo.
 
@@ -506,7 +506,7 @@ La alternativa descartada era fijar el ejecutor de pruebas en una versión anter
 
 Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `test/` incluido, mientras la compilación corre con la configuración de build, que deja las pruebas fuera. El caso aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración, y por eso un doble de la configuración declara las variables que su prueba lee.
 
-## 14. Frontera entre lo empaquetado y lo generado
+## 13. Frontera entre lo empaquetado y lo generado
 
 *Todo lo que es implementación va en el paquete. Todo lo que es cableado o configuración específica del producto se genera.*
 
@@ -527,7 +527,7 @@ Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `tes
 
 **Empaquetado.** Los contenidos del activo viven bajo `template/` dentro del paquete publicado, separados del manifiesto. Los archivos cuyo nombre el gestor de paquetes altera al empacar se almacenan con el nombre neutralizado, como `gitignore`, `env.example` y `npmrc`, y se restituyen al derivar.
 
-## 15. Qué verifica el paquete de una plantilla
+## 14. Qué verifica el paquete de una plantilla
 
 | Comprobación | Qué atrapa |
 | :-- | :-- |
@@ -545,5 +545,3 @@ Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `tes
 Con eso el activo pasa a ser **exactamente** lo que la herramienta genera, verificado en cada ejecución de `verify`, y deja de editarse a mano, porque se cambia la plantilla y el activo se ajusta a lo que ella produce.
 
 **Y la forma recomendada es no traer producto de referencia.** La plantilla hexagonal trae el suyo por historia y lo paga con esa prueba. Una plantilla sin él tiene una sola fuente de su código, y su verificación deriva un producto y lo deja juzgarse a sí mismo.
-
-[image1]: <../Insumos/Diagramas/MG-02_fig1_capas_y_dependencias.svg>
