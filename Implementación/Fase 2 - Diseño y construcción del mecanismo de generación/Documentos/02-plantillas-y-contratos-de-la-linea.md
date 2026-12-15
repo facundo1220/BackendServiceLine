@@ -42,17 +42,17 @@ Cada plantilla trae un archivo `bsl-template.json`, que es su manifiesto, y en �
 
 El paquete trae junto al manifiesto un segundo archivo, `bsl-template.schema.json`, que es el esquema contra el que ese manifiesto se comprueba, y al que el manifiesto apunta en su primer campo.
 
-El esquema declara qué secciones son obligatorias, de qué tipo es cada una y qué valores admite, y rechaza un campo escrito con un nombre que no declara. La verificación del paquete comprueba el manifiesto contra él, de modo que un error aparece al verificar la plantilla y no al derivar un producto.
+El esquema declara qué secciones son obligatorias, de qué tipo es cada una y qué valores admite, y rechaza un campo escrito con un nombre que no declara.
 
-| Sección | Qué declara | Qué le permite a la plantilla |
+| Sección | Qué declara | Qué le permite |
 | :-- | :-- | :-- |
-| `schemaVersion`, `id`, `package`, `description` | Su identidad, con el `id` que el catálogo usa | Que el catálogo la publique y que se la nombre al derivar |
-| `realises` | Las cinco características del modelo que realiza | Que su producto nazca con esas características cumplidas |
-| `contract` | El paquete de contratos y su versión exacta | Que su producto se construya contra una versión conocida del contrato |
-| `productShape` | La forma del producto que deriva, en §5 | Que un módulo decida si cabe, sin tener la plantilla instalada |
-| `files` | Dónde están sus archivos dentro del paquete | Que la herramienta los encuentre sin conocer su estructura |
-| `vocabulary` | Las primitivas con que arma el scope del render, que son `lists`, `groups`, `derived` y `picks` | Que sus archivos nombren listas y elecciones que el modelo no trae |
-| `catalog` | De qué está hecho el producto, entrada por entrada | Que cada archivo se escriba del modo que su clase declara |
+| `schemaVersion`, `id`, `package`, `description` | Su identidad | Que el catálogo la publique y se la nombre al derivar |
+| `realises` | Las características del modelo que realiza | Que su producto nazca con esas características cumplidas |
+| `contract` | El paquete de contratos y su versión | Que su producto se construya contra un contrato conocido |
+| `productShape` | La forma del producto que deriva | Que un módulo decida si cabe en ese producto |
+| `files` | Dónde están sus archivos en el paquete | Que la herramienta los encuentre |
+| `vocabulary` | Las primitivas que arman el scope del render | Que sus archivos nombren listas y elecciones propias |
+| `catalog` | Cada archivo del producto, con su clase | Que cada archivo se escriba como su clase declara |
 
 *Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - sus ocho secciones, con el contenido de las largas elidido*
 
@@ -322,7 +322,7 @@ Para ser un proyecto ejecutable la plantilla necesita un agregado. Se adopta **P
 
 **Qué ocurre con él al derivar.** Nada de este agregado llega al producto. El mecanismo no agrega contenido sobre el activo: sustituye el agregado de referencia por el que la entrada resuelta declara. Un producto derivado para `TermDeposit` contiene `term-deposit.entity.ts` y sus casos de uso, y no conserva rastro de `PartyReference`, ni carpetas vacías ni código sin uso.
 
-**Cómo se declara que es referencia.** El campo `kind` del registro lo identifica como plantilla y no como producto, el README lo declara en su primera línea, y la tabla de §15 lo sitúa entre lo que se reescribe.
+**Cómo se declara que es referencia.** El campo `kind` del registro lo identifica como plantilla y no como producto, el README lo declara en su primera línea, y la tabla de lo empaquetado y lo generado lo sitúa entre lo que se reescribe.
 
 **Qué fija cada pieza del agregado.** La entidad no tiene constructor público: la fábrica estática `initiate` es el único camino de creación y valida los invariantes, de modo que una entidad inválida no puede existir. El puerto de repositorio vive en el dominio, no en el artefacto de contratos, y declara un método por operación. El caso de uso no lleva decoradores del framework, recibe sus puertos por constructor y toma la fuente de identificadores como dependencia con valor por defecto, que es lo que permite fijarla en las pruebas. El orden de efectos es crear, persistir, publicar el evento y registrar el log.
 
@@ -403,7 +403,7 @@ El punto de composición es el único lugar que conoce todas las capas a la vez.
 
 **El interceptor y el filtro se registran acá**, como proveedores de ámbito de aplicación y no en la lista de controladores: son adaptadores que envuelven a todos. Registrarlos acá es lo que permite que la inyección les entregue el puerto de registro, igual que a cualquier otro adaptador del producto.
 
-**Los puntos de inserción existen desde la derivación.** Los ocho puntos de §5 viajan en el producto desde su primer commit, porque un punto de inserción agregado después obligaría a modificar todos los productos ya derivados.
+**Los puntos de inserción existen desde la derivación.** Los ocho puntos del contrato de forma viajan en el producto desde su primer commit, porque un punto de inserción agregado después obligaría a modificar todos los productos ya derivados.
 
 ## 12. Registro de versiones del producto
 
@@ -455,7 +455,7 @@ primera y cada entrada registra los suyos.
 | `kind` | Distingue la plantilla del producto; impide tomar el activo por un producto |
 | `domain` | Metadato de dominio exigido por el marco |
 | `aggregate` | Nombre del agregado raíz, que es el vocabulario del producto y puede diferir del que la capacidad sugiere |
-| `shape` | La forma del producto, copiada del manifiesto de la plantilla, en §5 |
+| `shape` | La forma del producto, copiada del manifiesto de la plantilla |
 | `derivation` | Con qué se derivó: las operaciones elegidas y lo que cada una hace |
 | `assets` | Qué activos y versiones incorporó el producto y cuándo |
 | `modules` | Cada módulo incorporado, su versión y su cableado. Lo escribe la Fase 3 |
