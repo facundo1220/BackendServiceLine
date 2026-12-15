@@ -92,7 +92,7 @@ El modelo de variabilidad declara también lo que no varía, que es lo que todo 
 
 ## 6. Clases de variabilidad
 
-La variabilidad de la línea son **once piezas**, y cada una es una decisión que cambia el producto que se genera.
+La variabilidad que el proyecto modela son **once piezas**, y cada una es una decisión que cambia el producto que se genera.
 
 Cada pieza declara qué le hace al producto la decisión que resuelve, y ese efecto es el que las agrupa en dos clases. La clasificación es propia, porque la teoría del feature model clasifica la relación de una característica con su padre, que es obligatoria, opcional o alternativa, y eso vive en el modelo de características.
 
