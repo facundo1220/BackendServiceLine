@@ -148,24 +148,22 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 
 ## 3. Qué hace válida a una plantilla
 
-Ocho condiciones hacen válida a una plantilla, y cada una tiene quién la comprueba.
+Una plantilla es válida cuando cumple ocho condiciones, y mientras las cumpla la herramienta puede derivar un producto suyo.
 
-| Condición | Dónde se declara | Quién la comprueba |
-| :-- | :-- | :-- |
-| Se describe a sí misma | `bsl-template.json`, con su esquema al lado | El validador de manifiesto, contra el esquema |
-| Declara el contrato contra el que se construyó | `contract` | El esquema, y el `prepublishOnly` comprobando que el feed sirva esa versión |
-| Declara qué forma de producto deriva | `productShape` | El esquema |
-| Declara qué características realiza | `realises` | La validación de los artefactos, que exige que cada nombre sea una característica y que ninguna quede sin activo que la realice |
-| Dice dónde están sus archivos | `files` | El validador, que busca cada archivo que el catálogo nombra |
-| Declara de qué está hecho su producto | `catalog` | El validador, con tres comprobaciones que el esquema no expresa |
-| Se llama como la nombra el catálogo | El `id` del manifiesto | La herramienta, al derivar y al mostrarla |
-| Viaja completa en su paquete | El `files` del `package.json` | `npm pack --dry-run` |
+| Condición | Dónde se declara |
+| :-- | :-- |
+| Se describe a sí misma | `bsl-template.json`, con su esquema al lado |
+| Declara el contrato contra el que se construyó | `contract` |
+| Declara qué forma de producto deriva | `productShape` |
+| Declara qué características realiza | `realises` |
+| Dice dónde están sus archivos | `files` |
+| Declara de qué está hecho su producto | `catalog` |
+| Se llama como la nombra el catálogo | El `id` del manifiesto |
+| Viaja completa en su paquete | El `files` del `package.json` |
 
-**Las tres comprobaciones que el esquema no expresa.** Que todo archivo que el catálogo copia o reescribe exista en el activo, que toda plantilla que rinde exista en el paquete, y que ninguna plantilla del paquete quede sin usar.
+Tres de esas condiciones van más allá de lo que el esquema puede exigir: que todo archivo que el catálogo copia o reescribe exista en el activo, que toda plantilla que rinde exista en el paquete, y que ninguna plantilla del paquete quede sin usar.
 
 La última es la que atrapa un colapso de familia a medias, porque una plantilla huérfana es el archivo que quedó cuando su entrada del catálogo dejó de nombrarla.
-
-**El validador de manifiesto es uno solo para todas las plantillas**, en los scripts del monorepo, de modo que una plantilla nueva lo invoca en lugar de traer el suyo.
 
 ## 4. La frontera: qué es expresable como dato
 
