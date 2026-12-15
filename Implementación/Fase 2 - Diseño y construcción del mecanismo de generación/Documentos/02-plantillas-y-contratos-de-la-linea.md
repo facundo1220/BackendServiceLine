@@ -242,12 +242,12 @@ El puerto que una capacidad reutilizable implementa está declarado en un artefa
 Ese artefacto es el **contract package**, y contiene las declaraciones de los puertos técnicos de la línea. De él dependen los productos y las capacidades reutilizables, y ninguno de los dos depende del otro.
 
 
-**Las dos clases de puerto.** El criterio que las separa es la firma y no el uso. Un puerto es de dominio si su firma menciona conceptos del dominio del producto, y técnico si es expresable sin conocerlo.
+**Las dos clases de puerto.**
 
-| Clase | Ejemplos | Quién lo declara | Quién lo implementa |
-| :---- | :---- | :---- | :---- |
-| Puerto de dominio | Repositorio de un agregado, publicador de eventos de dominio | El producto, en su capa de dominio | El producto |
-| Puerto técnico | Registro de eventos, configuración, cifrado, persistencia, telemetría | El contract package | Una capacidad reutilizable, o el propio producto |
+| Clase | Qué lo define | Dónde se declara | Quién lo implementa | Ejemplos |
+| :---- | :---- | :---- | :---- | :---- |
+| De dominio | Su firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
+| Técnico | Su firma es expresable sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
 De ahí se sigue que ninguna capacidad reutilizable puede declarar un puerto de dominio, porque un repositorio expresa intención de negocio en el lenguaje del producto. Sí puede proponer un puerto técnico nuevo en el contrato, para que el contrato no sea un cuello de botella del catálogo.
 
