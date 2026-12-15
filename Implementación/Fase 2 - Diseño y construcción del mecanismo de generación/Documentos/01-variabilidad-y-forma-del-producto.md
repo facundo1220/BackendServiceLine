@@ -6,7 +6,7 @@ El código del negocio vive bajo `src/contexts/`, en tres niveles de carpeta.
 
 **Primer nivel, el subdominio.** Un subdominio es una pieza del negocio que el producto posee, y tiene una carpeta nombrada como su agregado. Hay una por cada capacidad del estándar que el producto realiza, y las propias del equipo tienen la misma forma.
 
-**Segundo nivel, las tres carpetas de todo subdominio.** `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal, y §2 declara la regla que las ordena.
+**Segundo nivel, las tres carpetas de todo subdominio.** `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal.
 
 **Tercer nivel, una carpeta por rol.** Dentro de esas tres, cada rol que se repite tiene la suya, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
 
