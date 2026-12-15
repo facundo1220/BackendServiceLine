@@ -164,7 +164,7 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 **El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
-## 4. La forma del producto, que decide si un módulo cabe
+## 4. La forma del producto y la compatibilidad de un módulo
 
 Un módulo se incorpora a un producto escribiendo en lugares concretos de sus archivos, así que antes de incorporarlo hay que saber si ese producto tiene esos lugares. Eso es la forma del producto, y la plantilla es la que la decide.
 
