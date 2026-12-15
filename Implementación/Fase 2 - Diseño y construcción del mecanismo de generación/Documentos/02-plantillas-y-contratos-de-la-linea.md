@@ -40,7 +40,9 @@ En la plantilla hay tres clases de archivo, según lo que cada uno hace al escri
 
 Cada plantilla trae un archivo `bsl-template.json`, que es su manifiesto, y en él declara todo lo que la herramienta necesita para derivar un producto suyo sin conocerla.
 
-Su esquema viaja al lado, en `bsl-template.schema.json`, y es lo que hace exigible cada sección: un campo ausente o escrito con otro nombre falla al verificar el paquete y no al derivar un producto.
+El paquete trae junto al manifiesto un segundo archivo, `bsl-template.schema.json`, que es el esquema contra el que ese manifiesto se comprueba, y al que el manifiesto apunta en su primer campo.
+
+El esquema declara qué secciones son obligatorias, de qué tipo es cada una y qué valores admite, y rechaza un campo escrito con un nombre que no declara. La verificación del paquete comprueba el manifiesto contra él, de modo que un error aparece al verificar la plantilla y no al derivar un producto.
 
 | Sección | Qué declara |
 | :-- | :-- |
