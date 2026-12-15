@@ -38,17 +38,12 @@ test/
 
 Cada capa declara qué puede importar, y lo que no está declarado queda rechazado.
 
-El rol de un archivo lo decide la carpeta en que vive, y varias carpetas cumplen el mismo rol. El dominio está en `shared/domain/` y en el `domain/` de cada subdominio, y la infraestructura en `platform/`, en `infrastructure/` y en el `infrastructure/` de cada subdominio. La tabla nombra ese rol y nunca una carpeta.
-
 | Origen | Destino permitido |
 | :---- | :---- |
 | `domain` | Únicamente `domain` |
 | `application` | `application` y `domain` |
 | `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
 | `config` | Únicamente `config` |
-| Composición | Todos los anteriores, porque unirlos es su función |
-
-Dentro de `contexts/`, cada destino se resuelve en el subdominio del propio archivo, y cruzar dos subdominios pasa por `application/` del producto, que toma el puerto que cada uno declara.
 
 **Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con el rol y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` tenga un rol declarado es condición de la comprobación, así que uno que no lo tenga se rechaza por su nombre.
 
@@ -56,21 +51,18 @@ Dentro de `contexts/`, cada destino se resuelve en el subdominio del propio arch
 
 ## 3. Convenciones de nomenclatura
 
-| Aspecto | Regla |
-| :---- | :---- |
-| Idioma | Todo el código se escribe en inglés, incluidos los nombres del dominio, que provienen del vocabulario del Service Domain |
-| Identificadores | El nombre incorpora el rol del elemento como sufijo, de modo que el rol sea evidente sin conocer la ubicación del archivo |
-| Archivos | Nombre en minúsculas con guiones, seguido del sufijo de rol y la extensión |
-| Carpetas | La de una capacidad lleva el nombre de su agregado en kebab; la de una capa, el nombre de la capa |
-| Imports | Dentro del producto se nombra por el alias `@/`, que apunta a `src/` |
+Un nombre dice el rol de lo que nombra, de modo que se reconozca sin abrir el archivo.
 
-| Elemento | Archivo |
-| :---- | :---- |
-| Entidad | `consumer-loan.entity.ts` |
-| Objeto de valor | `money.value-object.ts` |
-| Contrato de repositorio | `consumer-loan.repository.ts` |
-| Evento de dominio | `consumer-loan-initiated.event.ts` |
-| Caso de uso | `initiate-consumer-loan.use-case.ts` |
+| Aspecto | Convención | Ejemplo |
+| :---- | :---- | :---- |
+| Idioma | Inglés en todo el código, con los nombres del dominio tomados del vocabulario del Service Domain | `PartyReference` |
+| Carpetas | La del subdominio lleva el nombre de su agregado en kebab-case, y las de adentro el nombre de su rol | `contexts/party-reference/domain/model/` |
+| Archivos | Kebab-case, con el rol como sufijo y antes de la extensión | `party-reference.entity.ts` |
+| Clases y tipos | PascalCase, con el rol como sufijo cuando lo que nombran es una pieza técnica | `PartyReferenceRepository` |
+| Agregado y evento | El nombre que el negocio les da, con el evento en pasado | `PartyReference`, `PartyReferenceRegistered` |
+| Caso de uso | El término de acción seguido del agregado y del rol | `RegisterPartyReferenceUseCase` |
+| Símbolo de un puerto | Mayúsculas con guion bajo, derivadas del nombre del puerto | `PARTY_REFERENCE_REPOSITORY` |
+| Imports | El alias `@/`, que apunta a `src/` | `@/contexts/party-reference/domain/model/party-reference.entity` |
 
 ## 4. Frontera del contrato externo
 
