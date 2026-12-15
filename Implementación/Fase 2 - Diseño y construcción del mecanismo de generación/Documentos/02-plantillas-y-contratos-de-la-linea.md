@@ -243,7 +243,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 
 Un puerto que opera sobre datos del dominio de un producto se declara genérico, y el producto aporta el tipo. Así el contrato declara la forma de la operación sin conocer el dominio de ningún producto.
 
-El contrato es una **dependencia de ejecución** del producto, porque cada puerto exporta un símbolo y un símbolo existe en ejecución. Lo que lo vuelve inocuo es su contenido, que son declaraciones de tipo y símbolos, sin una línea que ejecute nada y sin dependencias propias.
+El contrato permanece instalado mientras el producto corre, porque cada puerto exporta un símbolo con el que el contenedor de dependencias lo identifica, y un símbolo existe en ejecución. Aun así no agrega nada al producto, porque lo que contiene son declaraciones de tipo y esos símbolos, sin código que ejecutar y sin dependencias propias.
 
 ![][image2]
 
