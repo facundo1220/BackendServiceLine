@@ -135,19 +135,26 @@ Lo que varía en el dominio es la capacidad de negocio que el producto realiza, 
 | `suggestedAggregate` | El agregado sugerido, en PascalCase |
 | `baseOperations[]` | Las operaciones con que arranca, en el orden de sus rutas |
 
-*Archivo: `src/domain-space/service-landscape.json` — la entrada de `Consumer Loan`*
+*Archivo: `src/domain-space/service-landscape.json` - las doce entradas viven en un arreglo, y acá se muestra la primera*
 
 ```json
 {
-  "businessArea": "Operations and Execution",
-  "businessDomain": "Loans and Deposits",
-  "serviceDomain": "Consumer Loan",
-  "plainName": "Consumer loan",
-  "description": "Handles the fulfillment of a consumer loan product, including the initial set-up of the loan facility and the scheduled and ad-hoc processing tasks of the product.",
-  "plainDescription": "A loan the bank gives a person, which is then paid back in instalments over an agreed term.",
-  "controlRecord": "Consumer Loan Facility",
-  "suggestedAggregate": "ConsumerLoan",
-  "baseOperations": ["initiate", "retrieve"]
+  "$schema": "./service-landscape.schema.json",
+  "schemaVersion": "1.0",
+  "serviceDomains": [
+    {
+      "businessArea": "Operations and Execution",
+      "businessDomain": "Loans and Deposits",
+      "serviceDomain": "Consumer Loan",
+      "plainName": "Consumer loan",
+      "description": "Handles the fulfillment of a consumer loan product, including the initial set-up of the loan facility and the scheduled and ad-hoc processing tasks of the product.",
+      "plainDescription": "A loan the bank gives a person, which is then paid back in instalments over an agreed term.",
+      "controlRecord": "Consumer Loan Facility",
+      "suggestedAggregate": "ConsumerLoan",
+      "baseOperations": ["initiate", "retrieve"]
+    }
+    // ... once entradas más, una por capacidad
+  ]
 }
 ```
 
