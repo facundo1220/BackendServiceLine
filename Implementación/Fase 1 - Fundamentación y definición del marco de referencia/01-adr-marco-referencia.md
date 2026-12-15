@@ -993,7 +993,7 @@ dependencias propias.
 
 **Verificación (2026-12-10).** El espacio de selección pierde el campo en los dos niveles y la validación de artefactos lo rechaza si vuelve, **comprobada rompiéndola** en los dos. `check:push` en verde con código 0.
 
-**Traza.** Objetivo específico 1, RF-01, RF-02, ADR-004, ADR-006, ADR-139, ADR-141, ADR-205, ADR-218, MR-02 §1, §2 y §6, Fase 2 doc 1 §7, §8, §10, §12, §13 y §14.
+**Traza.** Objetivo específico 1, RF-01, RF-02, ADR-004, ADR-006, ADR-139, ADR-141, ADR-205, ADR-218, MR-02 §1, §2 y §6, Fase 2 doc 1 §7, §8, §13 y §14.
 
 ---
 
