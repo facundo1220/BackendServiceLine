@@ -170,19 +170,17 @@ Toda plantilla deja en el producto que deriva puntos de inserción en sus archiv
 
 Lo que después ocupa esos lugares son las capacidades reutilizables, que la fase del gestor de módulos reutilizables construye y compone.
 
-**Qué es un punto de inserción.** Un lugar declarado de un archivo del producto donde la herramienta escribe, con dos clases. Una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado por un comentario de apertura y otro de cierre, que se reemplaza entero.
+Un punto de inserción es un lugar declarado de un archivo del producto donde la herramienta escribe. Los hay de dos clases: una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado por un comentario de apertura y otro de cierre, que se reemplaza entero. Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se escribe y la sintaxis de comentario de ese archivo.
 
-Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se escribe y la sintaxis de comentario de ese archivo, que es lo que permite marcarlo sin romperlo.
+Un puerto reemplazable es un puerto del producto cuyo adaptador puede ser ocupado por otro. El producto nace con el adaptador mínimo que lo deja ejecutable, y la declaración dice cuál admite ser sustituido y en qué punto de inserción está ligado.
 
-**Qué es un puerto reemplazable.** Un puerto del producto cuyo adaptador puede ser ocupado por otro. El producto nace con el adaptador mínimo que lo deja ejecutable, y la declaración dice cuál de ellos admite ser sustituido y en qué punto de inserción está ligado.
+La plantilla los escribe al derivar, de modo que todo producto los tiene desde su primer commit aunque nunca llegue a incorporar nada. Agregar un punto después obligaría a modificar todos los productos ya derivados.
 
-**Cómo se nombran los dos conjuntos.** Los puntos y los puertos de una plantilla se resumen en un nombre y una versión entera. La plantilla lo declara en `productShape`, y el producto lo copia en el campo `shape` de su registro el día que nace.
+Los puntos y los puertos de una plantilla se resumen en un nombre y una versión entera, que la plantilla declara en `productShape` y el producto copia en el campo `shape` de su registro el día que nace. La versión sube cuando lo que el producto ofrece cambia, porque agregar un punto o retirar un puerto cambia aquello contra lo que algo se escribió.
 
-**Por qué el producto lo lleva encima.** La plantilla que derivó un producto puede estar desinstalada, despublicada o no existir, y el producto sigue vivo, así que lo que un producto ofrece se lee del producto. Es la misma razón por la que registra con qué versión de cada activo fue derivado.
+El producto lo lleva encima porque la plantilla que lo derivó puede estar desinstalada, despublicada o no existir, y el producto sigue vivo. Es la misma razón por la que registra con qué versión de cada activo fue derivado.
 
-**La versión sube cuando lo que el producto ofrece cambia.** Agregar un punto de inserción o retirar un puerto reemplazable cambia aquello contra lo que algo se escribió, y la versión es lo que permite advertirlo sin leer el código.
-
-**La materialización en la plantilla hexagonal, `nestjs-hexagonal@4`.** Ocho puntos de inserción y dos puertos reemplazables.
+La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos de inserción y dos puertos reemplazables.
 
 | Punto | Archivo | Clase | Rol |
 | :-- | :-- | :-- | :-- |
@@ -194,6 +192,8 @@ Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se esc
 | `bsl:repository-binding` | `src/app.module.ts` | región | — |
 | `bsl:persistence` | `README.md` | región | — |
 | `bsl:telemetry` | `README.md` | región | — |
+
+Sus dos puertos reemplazables son `DATABASE_PORT`, ligado por la región `bsl:repository-binding`, y `TELEMETRY_PORT`, que el producto inyecta opcional donde reporta.
 
 ## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
