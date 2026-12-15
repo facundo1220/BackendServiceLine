@@ -34,59 +34,39 @@ src/
 test/
 ```
 
-**Dos ubicaciones del árbol las llena la lógica de negocio del producto**: las reglas que no pertenecen a un solo agregado, y los casos de uso que cruzan dos subdominios con su adaptador.
-
-| Ubicación | Qué contiene |
-| :---- | :---- |
-| `contexts/<subdominio>/domain/model/` | La raíz de agregado, con su identidad, el momento de su creación, la fábrica que la valida y el error de su invariante |
-| `contexts/<subdominio>/domain/ports/` | El contrato del repositorio del agregado, con los métodos que sus operaciones necesitan y el símbolo con que se pide |
-| `contexts/<subdominio>/domain/events/` | Los hechos que el subdominio anuncia, uno por cada operación que cambia el estado del agregado |
-| `contexts/<subdominio>/domain/services/` | Las reglas de negocio que operan sobre más de un agregado del subdominio |
-| `contexts/<subdominio>/application/` | Un caso de uso por cada operación que el subdominio expone, que toma el puerto y orquesta el modelo |
-| `contexts/<subdominio>/infrastructure/http/` | El controlador del subdominio, con una ruta por operación, y en `dtos/` los tipos de lo que acepta y de lo que responde |
-| `contexts/<subdominio>/infrastructure/persistence/` | El adaptador en memoria del repositorio, que un módulo del catálogo reemplaza |
-| `application/` | Los casos de uso que operan sobre dos subdominios, cada uno tomando el puerto de los que lee |
-| `infrastructure/` | El documento OpenAPI armado con los esquemas del producto, y los adaptadores de los casos de uso que cruzan subdominios cuando la ruta no cuelga de uno |
-| `shared/domain/` | La clase base del evento de dominio, de la que heredan los de todos los subdominios |
-| `platform/http/` | Las rutas de salud, del documento y de la página en `endpoints/`, y en `pipeline/` lo que toda petición atraviesa: el contexto de la petición, su registro y el manejo de todo fallo |
-| `platform/logging/` | El logger del producto, el formato de cada asiento y la redacción de claves sensibles |
-| `platform/observability/` | El contexto de la petición, la traza del estándar W3C y el reporte de la ejecución |
-| `platform/configuration/` | El adaptador que lee la configuración del entorno |
-| `platform/events/` | El adaptador en proceso que publica los eventos del dominio |
-| `config/` | El esquema de la configuración externalizada y su lectura validada al arrancar |
-| Raíz de `src/` | El arranque del proceso y las dos raíces de composición, la del producto y la de lo que la línea aporta |
-| `test/` | Las pruebas, en un árbol que espeja a `src/`, más la prueba de humo de una ida y vuelta por HTTP |
-
 ## 2. Reglas de dependencia
 
-Una capa es un rol, y el producto la tiene en más de un lugar. Está en `shared/` y en `platform/` para lo que sirve a todos, en `application/` para lo que orquesta varios subdominios, y dentro de cada subdominio para lo suyo.
+Dos condiciones deciden qué puede importar un archivo: la dirección entre capas y la frontera del subdominio.
 
-Todas esas escrituras son la misma capa y responden a la misma regla, de modo que la tabla habla de capas y no de carpetas.
+**La capa.** Es un rol, y el producto lo tiene en más de un lugar: en `shared/` y en `platform/` para lo que sirve a todos, en `application/` y en `infrastructure/` para lo que cruza subdominios, y uno de cada dentro de cada subdominio. Todas esas escrituras son la misma capa, de modo que las reglas nombran capas y nunca carpetas.
+
+**La dirección.** Cada capa declara a cuáles alcanza, y lo que no está declarado queda rechazado.
 
 | Origen | Destino permitido |
 | :---- | :---- |
 | `domain` | Únicamente `domain` |
-| `application` | `domain` y contratos de puerto |
-| `infrastructure` | `application`, `domain`, `config` y contratos de puerto |
+| `application` | `application` y `domain` |
+| `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
 | `config` | Únicamente `config` |
+| Composición | Todas |
 
-De esas direcciones se deriva el criterio verificable, que es que ningún elemento de `domain` importa un elemento de `application` o de `infrastructure`.
+**El criterio verificable.** De esas direcciones se sigue que ningún archivo de `domain` importa uno de `application` o de `infrastructure`, con lo que el dominio opera sin conocer el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
 
-El dominio opera sin conocer el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
+**El framework.** El dominio y la aplicación declaran un puerto para lo que necesitan del entorno, y el artefacto de contratos es alcanzable desde cualquier capa, porque lleva tipos y un símbolo por puerto.
+
+**La frontera del subdominio.** Un archivo de un subdominio alcanza lo suyo y lo que todo subdominio puede usar, y cruzar es trabajo del producto. El mensaje de un cruce nombra los dos subdominios y dice la salida, que es declarar un puerto propio u orquestar en la capa de aplicación del producto.
+
+**La composición.** Los tres archivos de la raíz de `src/` forman una capa propia que alcanza a todas, porque unir las capas es su función y es el único lugar que las conoce a la vez.
 
 | Dónde vive un caso de uso | Cuándo |
 | :---- | :---- |
 | `contexts/<subdominio>/application/` | Pertenece a un subdominio y alcanza su propio dominio |
-| `application/` | Cruza subdominios: toma el puerto que cada uno declara y compone lo que lee |
+| `application/` | Cruza subdominios, tomando el puerto que cada uno declara y componiendo lo que lee |
 | `infrastructure/` | El adaptador de lo anterior, cuando la ruta no cuelga de un recurso de un subdominio |
 
-**Verificación.** Las dos reglas se comprueban por análisis estático sobre las rutas de importación, con el subdominio leído de la ruta del archivo. La herramienta concreta y su configuración son del doc 2 §4.
+**Cómo se comprueba.** Las dos condiciones se comprueban por análisis estático sobre las rutas de importación, con el subdominio leído de la ruta del archivo. Un archivo bajo `src/` que pertenezca a una capa declarada es condición de la comprobación, así que uno que no la declare se rechaza por su nombre.
 
-El mensaje de un cruce entre subdominios nombra los dos y dice la salida, que es declarar un puerto propio u orquestar en la capa de aplicación del producto.
-
-El punto de composición queda fuera de la restricción, porque su función es unir las capas y es el único lugar que las conoce todas a la vez.
-
-**Severidad.** La violación se reporta como error, de modo que un proyecto que la incumpla queda sin superar su verificación. Esa severidad es la que da contenido a RNF-03, porque una regla que solo advierte deja de restringir.
+**Severidad.** El incumplimiento se reporta como error, de modo que un proyecto que lo tenga queda sin superar su verificación. Esa severidad es la que da contenido a RNF-03, porque una regla que solo advierte deja de restringir.
 
 ## 3. Convenciones de nomenclatura
 
