@@ -36,19 +36,17 @@ test/
 
 ## 2. Reglas de dependencia
 
-Cada capa declara a qué capas alcanza, y lo que no está declarado queda rechazado.
+Cada capa declara a qué capas alcanza, y lo que no está declarado queda rechazado. La capa de un archivo la decide la carpeta en que vive, y varias carpetas son la misma capa.
 
-Una capa es un rol que el producto tiene en más de un lugar, en `shared/` y en `platform/` para lo que sirve a todos, en `application/` y en `infrastructure/` para lo que cruza subdominios, y uno de cada dentro de cada subdominio. Todas esas escrituras son la misma capa, de modo que las reglas nombran capas y nunca carpetas.
+| Capa | Qué carpetas la forman | A qué capas alcanza |
+| :---- | :---- | :---- |
+| `domain` | `shared/domain/` y el `domain/` de cada subdominio | Únicamente `domain` |
+| `application` | `application/` y el `application/` de cada subdominio | `application` y `domain` |
+| `infrastructure` | `platform/`, `infrastructure/` y el `infrastructure/` de cada subdominio | `infrastructure`, `application`, `domain` y `config` |
+| `config` | `config/` | Únicamente `config` |
+| Composición | `main.ts`, `app.module.ts` y `platform.module.ts` | Todas, porque unir las capas es su función |
 
-| Capa | A qué capas alcanza |
-| :---- | :---- |
-| `domain` | Únicamente `domain` |
-| `application` | `application` y `domain` |
-| `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
-| `config` | Únicamente `config` |
-| Composición | Todas, porque unir las capas es su función |
-
-Dentro de `contexts/`, cada destino de la tabla se resuelve en el subdominio del propio archivo, de modo que un subdominio alcanza lo suyo y lo que todo subdominio puede usar. Cruzar dos subdominios es trabajo de la capa de aplicación del producto, que toma el puerto que cada uno declara.
+Dentro de `contexts/`, cada destino se resuelve en el subdominio del propio archivo, y cruzar dos subdominios es trabajo de la capa de aplicación del producto.
 
 **Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con la capa y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` pertenezca a una capa declarada es condición de la comprobación, así que uno que no la declare se rechaza por su nombre.
 
