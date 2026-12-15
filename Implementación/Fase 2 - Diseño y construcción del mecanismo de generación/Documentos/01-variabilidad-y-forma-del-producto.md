@@ -36,35 +36,21 @@ test/
 
 ## 2. Reglas de dependencia
 
-La dirección entre capas y la frontera del subdominio deciden qué puede importar un archivo.
+Cada capa declara a qué capas alcanza, y lo que no está declarado queda rechazado.
 
-**La capa.** Es un rol, y el producto lo tiene en más de un lugar: en `shared/` y en `platform/` para lo que sirve a todos, en `application/` y en `infrastructure/` para lo que cruza subdominios, y uno de cada dentro de cada subdominio. Todas esas escrituras son la misma capa, de modo que las reglas nombran capas y nunca carpetas.
+Una capa es un rol que el producto tiene en más de un lugar, en `shared/` y en `platform/` para lo que sirve a todos, en `application/` y en `infrastructure/` para lo que cruza subdominios, y uno de cada dentro de cada subdominio. Todas esas escrituras son la misma capa, de modo que las reglas nombran capas y nunca carpetas.
 
-**La dirección.** Cada capa declara a cuáles alcanza, y lo que no está declarado queda rechazado.
-
-| Origen | Destino permitido |
+| Capa | A qué capas alcanza |
 | :---- | :---- |
 | `domain` | Únicamente `domain` |
 | `application` | `application` y `domain` |
 | `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
 | `config` | Únicamente `config` |
-| Composición | Todas |
+| Composición | Todas, porque unir las capas es su función |
 
-**El criterio verificable.** De esas direcciones se sigue que ningún archivo de `domain` importa uno de `application` o de `infrastructure`, con lo que el dominio opera sin conocer el framework de aplicación, el motor de persistencia ni el protocolo de transporte.
+Dentro de `contexts/`, cada destino de la tabla se resuelve en el subdominio del propio archivo, de modo que un subdominio alcanza lo suyo y lo que todo subdominio puede usar. Cruzar dos subdominios es trabajo de la capa de aplicación del producto, que toma el puerto que cada uno declara.
 
-**El framework.** El dominio y la aplicación declaran un puerto para lo que necesitan del entorno, y el artefacto de contratos es alcanzable desde cualquier capa, porque lleva tipos y un símbolo por puerto.
-
-**La frontera del subdominio.** Un archivo de un subdominio alcanza lo suyo y lo que todo subdominio puede usar, y cruzar es trabajo del producto. El mensaje de un cruce nombra los dos subdominios y dice la salida, que es declarar un puerto propio u orquestar en la capa de aplicación del producto.
-
-**La composición.** Los tres archivos de la raíz de `src/` forman una capa propia que alcanza a todas, porque unir las capas es su función y es el único lugar que las conoce a la vez.
-
-| Dónde vive un caso de uso | Cuándo |
-| :---- | :---- |
-| `contexts/<subdominio>/application/` | Pertenece a un subdominio y alcanza su propio dominio |
-| `application/` | Cruza subdominios, tomando el puerto que cada uno declara y componiendo lo que lee |
-| `infrastructure/` | El adaptador de lo anterior, cuando la ruta no cuelga de un recurso de un subdominio |
-
-**Cómo se comprueba.** Las dos condiciones se comprueban por análisis estático sobre las rutas de importación, con el subdominio leído de la ruta del archivo. Un archivo bajo `src/` que pertenezca a una capa declarada es condición de la comprobación, así que uno que no la declare se rechaza por su nombre.
+**Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con la capa y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` pertenezca a una capa declarada es condición de la comprobación, así que uno que no la declare se rechaza por su nombre.
 
 **Severidad.** El incumplimiento se reporta como error, de modo que un proyecto que lo tenga queda sin superar su verificación. Esa severidad es la que da contenido a RNF-03, porque una regla que solo advierte deja de restringir.
 
