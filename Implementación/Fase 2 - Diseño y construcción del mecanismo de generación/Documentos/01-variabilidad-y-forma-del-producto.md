@@ -78,19 +78,17 @@ Los tipos que un adaptador de entrada expone al exterior son distintos de los ob
 
 El modelo de variabilidad declara también lo que no varía, que es lo que todo producto de la familia comparte cualquiera sea la selección con que se derive.
 
-Un invariante es una regla que ningún punto de variación alcanza. La selección decide el nombre del producto, el dominio que realiza y la superficie que abre sobre él, y estas reglas fijan la forma en que todo eso queda escrito.
-
 | Invariante | Qué conserva en todo producto |
 | :---- | :---- |
-| Estructura canónica | La organización por subdominio y, dentro de cada uno, por rol |
-| Reglas de dependencia | La dirección entre capas y la frontera del subdominio, con su incumplimiento reportado como error |
-| Convenciones de nomenclatura | El idioma y la forma de cada nombre de carpeta, de archivo y de identificador |
-| Frontera del contrato externo | Los tipos expuestos declarados aparte de los objetos de dominio |
-| Un bounded context por producto | Un solo contexto alojado por producto, que realiza una o más capacidades del estándar |
-| Metadato de dominio | El área, el grupo y la capacidad que el producto registra |
-| Configuración externalizada | La lectura validada del entorno, sin valores de configuración escritos en el código |
-| Lenguaje y gestor de paquetes | TypeScript y npm en todo producto, que es la homogeneidad que la línea existe para dar |
-| Protocolo del adaptador de entrada | REST, con el núcleo sin conocerlo, de modo que otro protocolo entra como un adaptador más |
+| Estructura canónica | Un subdominio por capacidad bajo `src/contexts/`, con `domain/`, `application/` e `infrastructure/` adentro y una carpeta por rol en cada una |
+| Reglas de dependencia | `domain` alcanza únicamente `domain`, cada subdominio alcanza lo suyo, y el incumplimiento se reporta como error |
+| Convenciones de nomenclatura | Inglés, kebab-case con el rol como sufijo en carpetas y archivos, y PascalCase en clases y tipos |
+| Frontera del contrato externo | Un tipo de entrada por operación que recibe datos y uno de salida por agregado, declarados en `infrastructure/http/dtos/` |
+| Un bounded context por producto | Un contexto por producto, que realiza una o más capacidades del estándar, cada una con su propio agregado |
+| Metadato de dominio | `project.json` con el área, el grupo y la capacidad del producto, y por cada capacidad realizada su control record, su agregado y sus operaciones |
+| Configuración externalizada | `config/` con el esquema de las variables del entorno y su validación al arrancar, que falla nombrando cada variable que no cumple |
+| Lenguaje y gestor de paquetes | TypeScript y npm, con un solo archivo de bloqueo y un solo registro privado que verificar |
+| Protocolo del adaptador de entrada | REST sobre HTTP, con el núcleo declarando puertos y otro protocolo entrando como un adaptador más |
 
 ## 6. Clases de variabilidad
 
