@@ -367,15 +367,6 @@ Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacio
 | Plantilla | la de servidor propio, que realiza los eventos de dominio y las pruebas de ejemplo |
 | Capacidades reutilizables | persistencia |
 
-*Dos configuraciones inválidas, con la regla que las rechaza*
-
-| Selección | Por qué no vale |
-| :---- | :---- |
-| La misma de arriba, con dos capacidades que nombran igual su agregado | La tercera condición, comprobada antes de construir el plan |
-| La misma de arriba, con la plantilla de funciones | La cuarta condición, porque los módulos del catálogo declaran servir a la forma hexagonal y la composición lo rechaza antes de tocar un archivo |
-
-**Cómo se comprueba que esto siga siendo cierto.** La validación de los artefactos exige que el árbol tenga una sola raíz, que todo padre exista y que toda característica llegue a la raíz, y que cada tiempo de ligado del árbol sea uno de los que el modelo de variabilidad usa. Las tres comprobaciones se probaron rompiéndolas.
-
 ## 11. Cómo se decide que una configuración es válida
 
 La definición de la sección anterior la aplica una función del núcleo que recibe el árbol y la selección resuelta, que son las respuestas del cuestionario, la plantilla elegida y las capacidades reutilizables, y devuelve toda razón por la que esa selección deja de ser válida.
