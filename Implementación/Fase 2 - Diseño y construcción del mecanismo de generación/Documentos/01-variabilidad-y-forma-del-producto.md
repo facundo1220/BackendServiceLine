@@ -228,6 +228,8 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 | `template` | Exactamente una plantilla, que decide el modelo de ejecución y la forma del código del producto | Las entradas de tipo plantilla del catálogo, de las que se ofrecen las activas |
 | `modules` | Cualquier número de capacidades reutilizables, cada una detrás de un puerto del producto | Las entradas de tipo módulo del catálogo que sirven a la forma del producto |
 
+**Cómo se ve el archivo.** Las tres listas son tres claves del mismo archivo. `variationPoints` lleva los puntos del producto, `perCapability` los de la capacidad, con `over` nombrando el punto sobre el que se repiten, y `assets` los dos cuyas opciones publica el catálogo.
+
 *Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
 
 ```json
@@ -251,7 +253,9 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 }
 ```
 
-*El punto del agregado completo, que es el de la lista de capacidad*
+**Qué declara un punto.** Toda entrada de esas listas tiene la misma forma, y la del agregado es la que más campos usa.
+
+*Archivo: `src/model/variability-model.json` - la entrada de `aggregateName`, en la lista de la capacidad*
 
 ```json
 {
@@ -281,6 +285,20 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
   ]
 }
 ```
+
+| Campo | Qué declara |
+| :---- | :---- |
+| `id` | El nombre del punto, con el que se guarda su respuesta |
+| `class` | La clase de la decisión, identidad o selección |
+| `type` | La forma de la respuesta, un valor escrito o uno elegido |
+| `required` | Que la operación corre con el valor presente |
+| `bindingTime` | El momento en que el valor queda ligado |
+| `stage` | La etapa del cuestionario en que se pregunta |
+| `prompt` | La pregunta que se muestra |
+| `defaultFrom` | De dónde sale el valor por defecto |
+| `derivedWhen` | La condición bajo la cual el valor se escribe, el punto del que se lee y la transformación aplicada |
+| `validation` | El patrón que el valor cumple, su tope, el nombre de la forma y un ejemplo |
+| `affects` | Qué archivos del producto toca el punto |
 
 ![][image2]
 
