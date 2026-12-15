@@ -249,7 +249,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | De dominio | Un puerto cuya firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
 | Técnico | Un puerto cuya firma se expresa sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
-**El contrato declara cinco puertos técnicos.** Entra el que un producto necesita para operar o el que una capacidad del catálogo implementa, porque un puerto que nadie implementa es una declaración sin realización.
+**Los cinco puertos técnicos del contrato.** Entra el que un producto necesita para operar o el que una capacidad del catálogo implementa, porque un puerto que nadie implementa es una declaración sin realización.
 
 | Puerto | Qué operación declara | Quién lo implementa |
 | :---- | :---- | :---- |
@@ -273,10 +273,6 @@ export interface LoggerPort {
 
 export const LOGGER_PORT = Symbol('LoggerPort');
 ```
-
-**Los dos últimos puertos no los satisface ningún adaptador de la plantilla.** Lo que el marco prohíbe es que un producto declare un puerto de **dominio** sin realización, y un puerto técnico cuya capacidad vive en el catálogo es otra cosa.
-
-El producto los declara ausentes y los inyecta opcionales donde reporta, de modo que responde igual sin ellos. La alternativa sería peor, porque un adaptador que no hace nada quedaría ligado en el módulo global y la capacidad del catálogo tendría que reemplazarlo.
 
 ## 6. Las capas de la plantilla y el análisis estático
 
