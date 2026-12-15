@@ -249,15 +249,15 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | De dominio | Un puerto cuya firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
 | Técnico | Un puerto cuya firma se expresa sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
-**Los cinco puertos de la versión inicial.** Entran los que permiten que la plantilla opere y que el mecanismo quede ejercitado de extremo a extremo, porque anticipar puertos que nadie implementa produciría declaraciones sin realización.
+**El contrato declara cinco puertos técnicos.** Entra el que un producto necesita para operar o el que una capacidad del catálogo implementa, porque un puerto que nadie implementa es una declaración sin realización.
 
-| Puerto | Qué declara | Por qué entra |
+| Puerto | Qué operación declara | Quién lo implementa |
 | :---- | :---- | :---- |
-| `LoggerPort` | Registro de eventos de aplicación | Todo producto lo usa desde su arranque |
-| `ConfigPort<TConfig>` | Acceso a la configuración externalizada | RNF-05 exige que los valores residan fuera del código |
-| `EventPublisherPort` | Publicación de eventos de dominio | Lo realizan las dos plantillas, en todo producto que derivan |
-| `DatabasePort` | Conexión y ejecución de sentencias en una transacción | Lo implementa la capacidad de persistencia |
-| `TelemetryPort` | Entrega de entradas, spans y mediciones a un colector | Lo implementa la capacidad de observabilidad |
+| `LoggerPort` | Escribir una entrada de log | El producto, desde su arranque |
+| `ConfigPort<TConfig>` | Leer la configuración externalizada | El producto |
+| `EventPublisherPort` | Publicar un evento de dominio | El producto, en proceso |
+| `DatabasePort` | Conectar y ejecutar sentencias en una transacción | La capacidad de persistencia |
+| `TelemetryPort` | Entregar entradas, spans y mediciones a un colector | La capacidad de observabilidad |
 
 *Archivo: `src/logging/logger.port.ts`*
 
@@ -273,8 +273,6 @@ export interface LoggerPort {
 
 export const LOGGER_PORT = Symbol('LoggerPort');
 ```
-
-Cada puerto exporta un símbolo junto a su interfaz, porque la interfaz desaparece al compilar y el contenedor de dependencias necesita un identificador que exista en ejecución.
 
 **Los dos últimos puertos no los satisface ningún adaptador de la plantilla.** Lo que el marco prohíbe es que un producto declare un puerto de **dominio** sin realización, y un puerto técnico cuya capacidad vive en el catálogo es otra cosa.
 
