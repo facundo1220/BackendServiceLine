@@ -44,15 +44,15 @@ El paquete trae junto al manifiesto un segundo archivo, `bsl-template.schema.jso
 
 El esquema declara qué secciones son obligatorias, de qué tipo es cada una y qué valores admite, y rechaza un campo escrito con un nombre que no declara. La verificación del paquete comprueba el manifiesto contra él, de modo que un error aparece al verificar la plantilla y no al derivar un producto.
 
-| Sección | Qué declara |
-| :-- | :-- |
-| `schemaVersion`, `id`, `package`, `description` | Identidad. El `id` es el del catálogo, y es también el nombre por el que se la nombra al derivar |
-| `realises` | Las cinco características del modelo que la plantilla realiza, que son la plantilla misma, la arquitectura común, la API HTTP documentada, los eventos de dominio y las pruebas de ejemplo |
-| `contract` | Paquete y versión exacta del contrato contra el que se construyó |
-| `productShape` | La forma del producto que deriva, en §5 |
-| `files` | `assetRoot` y `templates`, relativos al paquete |
-| `vocabulary` | Cómo se arma el scope con que se renderiza: `lists`, `groups`, `derived`, `picks` |
-| `catalog` | De qué está hecho el producto, entrada por entrada |
+| Sección | Qué declara | Qué le permite a la plantilla |
+| :-- | :-- | :-- |
+| `schemaVersion`, `id`, `package`, `description` | Su identidad, con el `id` que el catálogo usa | Que el catálogo la publique y que se la nombre al derivar |
+| `realises` | Las cinco características del modelo que realiza | Que su producto nazca con esas características cumplidas |
+| `contract` | El paquete de contratos y su versión exacta | Que su producto se construya contra una versión conocida del contrato |
+| `productShape` | La forma del producto que deriva, en §5 | Que un módulo decida si cabe, sin tener la plantilla instalada |
+| `files` | Dónde están sus archivos dentro del paquete | Que la herramienta los encuentre sin conocer su estructura |
+| `vocabulary` | Las primitivas con que arma el scope del render, que son `lists`, `groups`, `derived` y `picks` | Que sus archivos nombren listas y elecciones que el modelo no trae |
+| `catalog` | De qué está hecho el producto, entrada por entrada | Que cada archivo se escriba del modo que su clase declara |
 
 *Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - sus ocho secciones, con el contenido de las largas elidido*
 
@@ -146,14 +146,6 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 }
 ```
 
-**Las tres clases de entrada del catálogo** son las mismas tres clases de archivo que toda derivación distingue, y no hay archivo del producto que no salga de una de ellas.
-
-| Clase | Campos | Qué hace |
-| :-- | :-- | :-- |
-| `copy` | `from`, `to`, `when` | Los bytes viajan sin leerse |
-| `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | El contenido se rinde desde una plantilla. `forEach` escribe un archivo por ítem de una lista; `forItem` lo escribe una vez, para el ítem que un `pick` eligió. Los dos a la vez están prohibidos por el esquema |
-| `json` | `from`, `to`, `when`, `set`, `unset` | Se lee un JSON del activo y se cambian campos concretos |
-
 ## 3. Qué hace válida a una plantilla
 
 Ocho condiciones hacen válida a una plantilla, cada una con su forma concreta y quién la comprueba.
@@ -193,6 +185,14 @@ Esta es la parte que impide que el manifiesto se vuelva un lenguaje de programac
 **Lo que no es expresable, con su destino.** La morfología del idioma queda en la herramienta y se expone como el vocabulario de transforms; la cirugía sobre un JSON queda como la clase `json`; las huellas, el reloj, la inicialización del repositorio, la instalación de dependencias, el respaldo, las preguntas, el registro, el catálogo y los códigos de salida quedan en la herramienta, porque son el mecanismo y no el producto. Dos cosas se **eliminaron** en vez de expresarse: el formato por ancho de línea, que es formato y lo comprueba el `prettier --check` del propio producto, y el impresor de literales del documento OpenAPI, que pasó a ser texto en su plantilla.
 
 **Lo que todavía no es dato, como punto de extensión.** Los nombres que el estándar impone sobre una operación —su término de acción, su ruta, su método, su evento— y el modelo de variabilidad, que sigue siendo de la herramienta. Mover los dos exige transforms encadenados en el motor.
+
+**Lo que una entrada del catálogo puede pedir** está enumerado del mismo modo, y no hay archivo del producto que salga de otra parte.
+
+| Clase | Campos | Qué hace |
+| :-- | :-- | :-- |
+| `copy` | `from`, `to`, `when` | Copia el archivo sin leer su contenido |
+| `render` | `from`, `to`, `when`, `forEach`, `forItem`, `collapseBlankLines` | Rinde el contenido desde una plantilla. `forEach` escribe un archivo por ítem de una lista, y `forItem` lo escribe una vez para el ítem que un `pick` eligió; los dos a la vez están prohibidos por el esquema |
+| `json` | `from`, `to`, `when`, `set`, `unset` | Lee un JSON ya copiado y cambia los campos que nombra |
 
 ## 5. El contrato de forma del producto
 
