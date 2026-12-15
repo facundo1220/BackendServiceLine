@@ -126,7 +126,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia sobre un documento anterior.** La fila de RF-11 de la validación del marco quedaba incorrecta y debe decir que el marco aporta las condiciones de validez y la frontera entre lo empaquetado y lo generado, y que la elección de la capacidad es de esta fase. La corrección se aplica al cerrar ese documento, que sigue abierto por P-02, y queda anotada en `PENDIENTES.md`.
 
-**Traza.** RF-11, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8, §10.
+**Traza.** RF-11, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8 y §9.
 
 ---
 
@@ -414,7 +414,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Por qué.** Si el formateador reescribe el archivo, el activo deja de ser idéntico a lo que la herramienta produce y la prueba de regeneración falla en cada formateo. La alternativa, reproducir el algoritmo del formateador dentro del generador, es trabajo sin fin para un archivo que nadie edita a mano.
 
-**Traza.** ADR-066, Doc 4 §8.
+**Traza.** ADR-066, Doc 4.
 
 ---
 
@@ -680,7 +680,7 @@ El circuito de generación gana una comprobación por producto: cada operación 
 
 **Estado:** Revisada · 2026-11-05 · Doc 1 · revisa ADR-095
 
-**Contexto.** ADR-095 construyó un módulo y dejó el resto del catálogo declarado como crecimiento, con el orden del doc 1 §10. RF-11 pide un módulo funcional y su criterio de aceptación declara que las demás capacidades quedan como catálogo a construir después, así que un segundo módulo no es deuda: es alcance que el autor abre.
+**Contexto.** ADR-095 construyó un módulo y dejó el resto del catálogo declarado como crecimiento, con el orden del doc 1 §9. RF-11 pide un módulo funcional y su criterio de aceptación declara que las demás capacidades quedan como catálogo a construir después, así que un segundo módulo no es deuda: es alcance que el autor abre.
 
 La primera de ese orden es **C-02, observabilidad**, y lo que le faltaba, según la tabla, era «decidir qué parte es independiente de la plataforma corporativa». Entre el cierre de la fase y hoy esa decisión se tomó tres veces desde el otro lado: **ADR-151** metió la traza del estándar W3C al activo base, **ADR-152** fijó lo que dice cada asiento con el modelo de datos de OpenTelemetry, y **ADR-153** puso todo fallo en un solo lugar. Las tres dejaron escrito, con el mismo argumento, qué queda del lado del módulo: exportar, el muestreo y las métricas.
 
@@ -696,7 +696,7 @@ Lo que **no** entra, y la razón es del marco: un endpoint para que la plataform
 
 **Verificación (2026-11-05).** `verify:composition` incorpora `@bsl/observability` al mismo producto que ya tenía `@bsl/persistence`, con el registro del producto declarando los dos módulos, y el producto pasa su propia verificación con ambos.
 
-**Traza.** RF-11, RF-16, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §10, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
+**Traza.** RF-11, RF-16, T-08, T-09, C-02, ADR-095, ADR-097, ADR-100, ADR-111, ADR-151, ADR-152, ADR-153, Doc 1 §6, Doc 1 §9, Doc 2 §12, `Fase 4 .../Insumos/Revision externa/seguimiento-de-mejoras.md` G11.
 
 ---
 
