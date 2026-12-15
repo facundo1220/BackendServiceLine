@@ -115,6 +115,37 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
 }
 ```
 
+*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.schema.json` - las secciones que exige y la forma de una de ellas, con el resto elidido*
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What a template of the line declares about itself",
+  "type": "object",
+  "additionalProperties": false,
+  // Las ocho secciones sin las que un manifiesto no es válido
+  "required": [
+    "schemaVersion",
+    "id",
+    "package",
+    "description",
+    "contract",
+    "productShape",
+    "files",
+    "catalog"
+  ],
+  // La forma de cada sección, una por una
+  "properties": {
+    "id": {
+      "description": "Identifier of the template in the catalog of the line, in kebab-case.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    // ...
+  }
+}
+```
+
 **Las tres clases de entrada del catálogo** son las mismas tres clases de archivo que toda derivación distingue, y no hay archivo del producto que no salga de una de ellas.
 
 | Clase | Campos | Qué hace |
