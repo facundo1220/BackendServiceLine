@@ -126,7 +126,7 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 
 **Consecuencia sobre un documento anterior.** La fila de RF-11 de la validación del marco quedaba incorrecta y debe decir que el marco aporta las condiciones de validez y la frontera entre lo empaquetado y lo generado, y que la elección de la capacidad es de esta fase. La corrección se aplica al cerrar ese documento, que sigue abierto por P-02, y queda anotada en `PENDIENTES.md`.
 
-**Traza.** RF-11, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8, §11.
+**Traza.** RF-11, T-05, T-08, T-09, T-04, ADR-082, ADR-095, MR-04 §5, P-02, P-14, Doc 1 §6, §7, §8, §10.
 
 ---
 
