@@ -166,19 +166,11 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 ## 4. Los puntos de inserción y los puertos reemplazables del producto
 
-Toda plantilla deja en el producto que deriva puntos de inserción en sus archivos y puertos cuyo adaptador admite ser reemplazado, y las dos cosas sirven para recibir algo después.
+Toda plantilla deja en el producto que deriva puntos de inserción en sus archivos y puertos cuyo adaptador admite ser reemplazado. Eso es lo que después ocupan las capacidades reutilizables, que construye la fase del gestor de módulos reutilizables.
 
-Lo que después ocupa esos lugares son las capacidades reutilizables, que la fase del gestor de módulos reutilizables construye y compone.
+Un punto de inserción es un lugar declarado de un archivo donde la herramienta escribe, y lo hay de dos clases. Una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado que se reemplaza entero. Un puerto reemplazable es aquel cuyo adaptador mínimo puede ser ocupado por otro.
 
-Un punto de inserción es un lugar declarado de un archivo del producto donde la herramienta escribe. Los hay de dos clases: una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado por un comentario de apertura y otro de cierre, que se reemplaza entero. Cada punto declara el archivo donde vive, su clase, el rol de lo que ahí se escribe y la sintaxis de comentario de ese archivo.
-
-Un puerto reemplazable es un puerto del producto cuyo adaptador puede ser ocupado por otro. El producto nace con el adaptador mínimo que lo deja ejecutable, y la declaración dice cuál admite ser sustituido y en qué punto de inserción está ligado.
-
-La plantilla los escribe al derivar, de modo que todo producto los tiene desde su primer commit aunque nunca llegue a incorporar nada. Agregar un punto después obligaría a modificar todos los productos ya derivados.
-
-Los puntos y los puertos de una plantilla se resumen en un nombre y una versión entera, que la plantilla declara en `productShape` y el producto copia en el campo `shape` de su registro el día que nace. La versión sube cuando lo que el producto ofrece cambia, porque agregar un punto o retirar un puerto cambia aquello contra lo que algo se escribió.
-
-El producto lo lleva encima porque la plantilla que lo derivó puede estar desinstalada, despublicada o no existir, y el producto sigue vivo. Es la misma razón por la que registra con qué versión de cada activo fue derivado.
+Los puntos y los puertos de una plantilla se resumen en un nombre y una versión, que el producto copia en su registro al nacer. Lo lleva encima porque la plantilla que lo derivó puede ya no existir y el producto sigue vivo.
 
 La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos de inserción y dos puertos reemplazables.
 
