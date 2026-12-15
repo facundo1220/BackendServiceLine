@@ -164,30 +164,11 @@ Declarar las secciones del manifiesto es la primera condición, y el esquema la 
 
 **El catálogo coincide con los archivos que el paquete tiene.** Todo archivo que copia o reescribe existe en el activo, toda plantilla que rinde existe en el paquete, y ninguna plantilla del paquete queda sin usar.
 
-## 4. La forma del producto y la compatibilidad de una capacidad reutilizable
+## 4. Los puntos de inserción y los puertos reemplazables del producto
 
-Una capacidad reutilizable del catálogo se incorpora a un producto escribiendo en lugares concretos de sus archivos, así que antes de incorporarla hay que saber si ese producto tiene esos lugares. Eso es la forma del producto, y la plantilla es la que la decide.
+Todo producto nace con lugares marcados en sus archivos y con puertos que admiten otro adaptador. La plantilla los escribe al derivar, y es lo que el producto ofrece para recibir algo después.
 
-**Una forma es un nombre, una versión y lo que ofrece.** La de la plantilla hexagonal es `nestjs-hexagonal@4`, y declara cuatro cosas.
-
-| Qué declara | Para qué sirve |
-| :-- | :-- |
-| Los puntos de inserción | Los lugares de los archivos del producto donde una capacidad reutilizable escribe |
-| Los puertos reemplazables | Los puertos cuyo adaptador una capacidad reutilizable puede ocupar |
-| Las ranuras de disposición | Las carpetas del producto donde una capacidad reutilizable deja sus archivos |
-| Los hechos del producto | Lo que el producto cumple, como llevar manifiesto de npm o aislar sus subdominios |
-
-**La forma se declara en tres lugares que se comparan entre sí.**
-
-| Quién | Dónde | Qué dice |
-| :-- | :-- | :-- |
-| La plantilla | `productShape` de su manifiesto | Qué forma derivan sus productos |
-| El producto | `shape` de su `project.json` | La misma forma, copiada al derivar |
-| La capacidad reutilizable | `serves` de su `bsl-module.json` | A qué formas sirve |
-
-**Por qué se decide contra el producto y no contra la plantilla.** La plantilla que derivó un producto puede no estar instalada, no estar publicada o no existir, y el producto sigue ahí. Lo que un producto es se lee del producto, que es la misma razón por la que registra con qué versión de cada activo fue derivado.
-
-**Los ocho puntos de inserción de `nestjs-hexagonal@4`.** Una marca es una línea de comentario donde se agregan líneas, y una región es un bloque delimitado que se reemplaza entero.
+**Los ocho puntos de inserción que la plantilla hexagonal escribe.** Una marca es una línea de comentario donde se agregan líneas, y una región es un bloque delimitado que se reemplaza entero.
 
 | Punto | Archivo | Clase | Rol | Comentario |
 | :-- | :-- | :-- | :-- | :-- |
@@ -200,7 +181,13 @@ Una capacidad reutilizable del catálogo se incorpora a un producto escribiendo 
 | `bsl:persistence` | `README.md` | región | — | `<!--` … `-->` |
 | `bsl:telemetry` | `README.md` | región | — | `<!--` … `-->` |
 
-**La versión de la forma es un entero y sube cuando lo que ofrece cambia.** Una capacidad reutilizable que sirve a `nestjs-hexagonal@4` declara que escribió su cableado contra esos ocho puntos y esos puertos, así que un producto de otra versión se rechaza antes de tocar un archivo.
+**Los puertos reemplazables.** `DATABASE_PORT`, que el producto liga a su adaptador en memoria por la región que lo nombra, y `TELEMETRY_PORT`, que el producto inyecta opcional donde reporta.
+
+**Todo eso se resume en un nombre y una versión**, que es `nestjs-hexagonal@4` para esta plantilla. La plantilla lo declara en `productShape` y el producto lo copia en el campo `shape` de su registro el día que nace.
+
+**Por qué el producto lo lleva encima.** La plantilla que derivó un producto puede estar desinstalada, despublicada o no existir, y el producto sigue vivo, así que lo que un producto ofrece se lee del producto. Es la misma razón por la que registra con qué versión de cada activo fue derivado.
+
+**La versión es un entero y sube cuando lo que el producto ofrece cambia.** Agregar un punto de inserción o retirar un puerto reemplazable cambia aquello contra lo que algo se escribió, de modo que la versión es lo que permite comprobarlo sin leer el código.
 
 ## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
