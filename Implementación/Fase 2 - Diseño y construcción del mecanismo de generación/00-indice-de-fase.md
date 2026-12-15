@@ -64,7 +64,7 @@ proyecto, en un documento propio.
 
 **Requerimiento no satisfecho al cerrar:** RF-04, la documentación OpenAPI del producto, excluido por
 decisión de alcance y construido después, en la ronda que lo reasignó. Su decisión y su construcción
-viven hoy en el doc 2 §12, porque es una pieza de la plantilla. RNF-02 y RNF-06 quedaron satisfechos a
+viven hoy en el doc 2 §11, porque es una pieza de la plantilla. RNF-02 y RNF-06 quedaron satisfechos a
 medias por la misma frontera: su otra mitad necesita las operaciones que la Fase 3 introduce.
 
 ---
@@ -107,12 +107,12 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §9, con lo que no varía, las dos clases en que se reparte lo que varía, el espacio de selección de dominio, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
 | Qué hace válida a una configuración | Doc 1 §10, con las tres condiciones que una selección cumple, un ejemplo válido y dos inválidos con la regla que los rechaza, y la comprobación contra el árbol antes de derivar, que reparte lo que decide qué se ofrece y lo que decide qué vale |
 | Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package como artefacto neutral |
-| La plantilla como validación del marco | Doc 2 §6 a §12, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta |
-| El almacén de plantillas: manifiesto, condiciones de validez y contrato de forma | Doc 2 §1 a §4 y §14 a §15. La evidencia de genericidad se narra por lo que demuestra, en sus dos formas |
+| La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta |
+| El almacén de plantillas: manifiesto, condiciones de validez y contrato de forma | Doc 2 §1 a §4 y §13 a §14. La evidencia de genericidad se narra por lo que demuestra, en sus dos formas |
 | Gobierno de los activos, catálogo y distribución | Doc 3, con las vistas de contexto y de contenedores de la línea |
 | Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la figura del contrato de operación y la vista de componentes de la herramienta |
 | La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la del activo como salida de sus plantillas. **Agregado el 22 de noviembre de 2026:** la selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición (doc 4 §5) |
-| La documentación de API del producto | Doc 2 §12, resumido |
+| La documentación de API del producto | Doc 2 §11, resumido |
 | Verificación y conformidad | Doc 5, citando la evidencia y no reproduciéndola |
 | Instalación y uso | `packages/cli/TUTORIAL.md`, resumido: el capítulo no es un manual |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
