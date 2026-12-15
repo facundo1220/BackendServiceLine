@@ -204,29 +204,29 @@ Un punto de variación es una pieza que la derivación resuelve preguntando o le
 
 **La lista del producto.** Seis puntos, resueltos una vez para el producto entero.
 
-| Identificador | Etapa | Obligatorio | Valores | Por defecto |
-| :---- | :---- | :---- | :---- | :---- |
-| `productCapability` | Capability | Sí | Nombre del bounded context, cada palabra capitalizada | — |
-| `serviceDomains` | Capability | Sí, al menos una | Subconjunto del espacio de selección, o una capacidad declarada | — |
-| `projectName` | Project | Sí | Cadena en kebab-case | — |
-| `description` | Project | Sí | Texto breve | — |
-| `owner` | Project | Sí | Equipo responsable | — |
-| `authorEmail` | Project | Sí | Dirección de correo | — |
+| Identificador | Obligatorio | Valores |
+| :---- | :---- | :---- |
+| `productCapability` | Sí | Nombre, cada palabra capitalizada, hasta 60 caracteres |
+| `serviceDomains` | Sí, al menos una | Capacidades del espacio de selección, o una declarada |
+| `projectName` | Sí | kebab-case, hasta 50 caracteres |
+| `description` | Sí | Texto de una línea, hasta 160 caracteres |
+| `owner` | Sí | Nombre del equipo responsable, hasta 60 caracteres |
+| `authorEmail` | Sí | Dirección de correo |
 
 **La lista de la capacidad.** Tres puntos, resueltos una vez por cada capacidad que el producto realiza, y con su valor por defecto tomado de la que se está resolviendo, que el modelo nombra `capability`.
 
-| Identificador | Etapa | Obligatorio | Valores | Por defecto |
-| :---- | :---- | :---- | :---- | :---- |
-| `businessDomain` | Capability | Sí | Uno de los nueve grupos del estándar | — |
-| `capabilityName` | Capability | Sí | Nombre, cada palabra capitalizada | — |
-| `aggregateName` | Capability | Sí | Identificador en PascalCase | `suggestedAggregate` de la capacidad, o su nombre en PascalCase cuando se declara |
+| Identificador | Obligatorio | Valores |
+| :---- | :---- | :---- |
+| `businessDomain` | Sí | Uno de los nueve grupos del estándar |
+| `capabilityName` | Sí | Nombre, cada palabra capitalizada, hasta 60 caracteres |
+| `aggregateName` | Sí | PascalCase, hasta 40 caracteres |
 
 **La lista de los activos.** Dos puntos que declaran el origen de sus opciones en lugar de listarlas, porque las publica el catálogo.
 
 | Identificador | Qué elige | De dónde salen sus opciones |
 | :---- | :---- | :---- |
-| `template` | La plantilla de la que nace el producto | Las entradas de tipo plantilla del catálogo |
-| `modules` | Las capacidades reutilizables que el producto incorpora | Las entradas de tipo módulo del catálogo |
+| `template` | Exactamente una plantilla, que decide el modelo de ejecución y la forma del código del producto | Las entradas de tipo plantilla del catálogo, de las que se ofrecen las activas |
+| `modules` | Cualquier número de capacidades reutilizables, cada una detrás de un puerto del producto | Las entradas de tipo módulo del catálogo que sirven a la forma del producto |
 
 *Archivo: `src/model/variability-model.json` - las tres listas, con sus entradas elididas*
 
