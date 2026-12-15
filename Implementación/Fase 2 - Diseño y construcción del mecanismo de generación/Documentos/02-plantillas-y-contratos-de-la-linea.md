@@ -208,7 +208,7 @@ import { InMemoryPartyReferenceRepository } from '@/contexts/party-reference/inf
 })
 ```
 
-La marca `bsl:modules` es una línea sola bajo la cual se agregan líneas, y la región `bsl:repository-binding` tiene apertura y cierre porque lo que hay entre las dos se reemplaza entero. Lo de adentro de una región es de la herramienta y lo de afuera es del equipo.
+La marca `bsl:modules` es una línea sola bajo la cual se agregan líneas, y la región `bsl:repository-binding` tiene apertura y cierre porque lo que hay entre las dos se reemplaza entero.
 
 **Sus puertos reemplazables**
 
@@ -216,6 +216,24 @@ La marca `bsl:modules` es una línea sola bajo la cual se agregan líneas, y la 
 | :-- | :-- |
 | `DATABASE_PORT` | Por la región `bsl:repository-binding`, donde queda su adaptador en memoria |
 | `TELEMETRY_PORT` | Inyectado opcional donde el producto reporta, sin adaptador propio |
+
+*Archivo: `packages/templates/nestjs-hexagonal-api/bsl-template.json` - los dos puertos, dentro de `productShape`*
+
+```json
+    "ports": [
+      {
+        "token": "DATABASE_PORT",
+        "boundBy": "bsl:repository-binding",
+        "replaceable": true
+      },
+      {
+        "token": "TELEMETRY_PORT",
+        "replaceable": true
+      }
+    ],
+```
+
+El `boundBy` es lo que ata un puerto a su punto de inserción, y su ausencia dice que el producto no liga ningún adaptador para ese puerto.
 
 ## 5. El contrato de puertos, entre un producto y una capacidad reutilizable
 
