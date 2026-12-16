@@ -106,7 +106,7 @@ El catálogo vive en un repositorio bajo control de versiones y se publica desde
 
 Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni operar una aplicación, que es lo que RF-16 exige.
 
-**Cómo entra una entrada**, en cinco pasos.
+**Cómo se incorpora un activo al catálogo**, en cinco pasos.
 
 | # | Paso |
 | :---- | :---- |
