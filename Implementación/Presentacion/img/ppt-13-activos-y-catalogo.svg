@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="893" viewBox="0 0 660 634" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="660" height="634" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="428" y="24" width="208" height="54" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="532" y="50" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Gobierno de la línea</text>
+<rect x="24" y="124" width="380" height="250" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="214" y="150" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl-assets</text>
+<rect x="40" y="164" width="167" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="123.5" y="190" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Contrato</text>
+<text x="123.5" y="212" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">@bsl/contracts</text>
+<text x="123.5" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Los puertos comunes</text>
+<rect x="221" y="164" width="167" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="304.5" y="190" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantillas</text>
+<text x="304.5" y="212" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">packages/templates/</text>
+<text x="304.5" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Cada una, una forma</text>
+<rect x="40" y="268" width="167" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="123.5" y="294" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Módulos</text>
+<text x="123.5" y="316" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">packages/modules/</text>
+<text x="123.5" y="334" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Capacidad transversal</text>
+<rect x="221" y="268" width="167" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="304.5" y="294" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Herramienta</text>
+<text x="304.5" y="316" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">@bsl/cli</text>
+<text x="304.5" y="334" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Deriva y compone</text>
+<rect x="428" y="124" width="208" height="250" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="532" y="150" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl-catalog</text>
+<rect x="444" y="216" width="176" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="532" y="242" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Manifiesto</text>
+<text x="532" y="264" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">@bsl/catalog</text>
+<text x="532" y="282" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Qué existe y su estado</text>
+<rect x="24" y="422" width="612" height="72" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="330" y="448" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro de paquetes privado</text>
+<text x="330" y="470" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Sirve cada activo publicado</text>
+<rect x="24" y="538" width="612" height="72" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="330" y="564" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
+<text x="330" y="586" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Copia la plantilla e instala lo que incorpora</text>
+<polyline points="532,78 532,124" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="470.1" y="90" width="123.8" height="22" fill="#ffffff" stroke="none"/>
+<text x="532" y="106" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">aprueba la entrada</text>
+<polyline points="214,374 214,422" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="103.3" y="387" width="221.4" height="22" fill="#ffffff" stroke="none"/>
+<text x="214" y="403" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">publica, si supera su verificación</text>
+<polyline points="532,374 532,422" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="503.6" y="387" width="56.7" height="22" fill="#ffffff" stroke="none"/>
+<text x="532" y="403" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">publica</text>
+<polyline points="330,494 330,538" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="265.1" y="505" width="129.9" height="22" fill="#ffffff" stroke="none"/>
+<text x="330" y="521" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">entrega los activos</text>
+</svg>
