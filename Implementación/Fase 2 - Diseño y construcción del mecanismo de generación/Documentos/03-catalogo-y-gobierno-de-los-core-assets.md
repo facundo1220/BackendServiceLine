@@ -42,7 +42,7 @@ La herramienta CLI no es un core asset, porque es el mecanismo que los usa y no 
 | `bsl-catalog` | El manifiesto del catálogo y sus políticas de revisión |
 | `bsl-assets` | El contrato, las plantillas bajo `packages/templates/`, los módulos bajo `packages/modules/` y la herramienta, como paquetes independientes |
 
-La vista de contenedores muestra las piezas que se publican y por dónde llega cada una al equipo, con los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta CLI los resuelve.
+La vista muestra las piezas que se publican y por dónde llega cada una al equipo, con los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta CLI los resuelve.
 
 ![][image2]
 
@@ -162,10 +162,6 @@ Lo que no depende de quién publique es que el activo esté sano, porque eso lo 
   // ...
 }
 ```
-
-**La puerta rechaza dos cosas.** Un activo que no supera el análisis estático, que falla una prueba o que no compila, y un activo que se publica fuera de orden, porque el contrato se publica primero y nada que lo declare se publica antes que él.
-
-**Y el `files` es lo que decide qué llega al producto.** Un archivo que no esté nombrado ahí no viaja en el paquete, aunque exista en el repositorio, y por eso cada activo se empaqueta y se instala en un proyecto de prueba antes de publicarse por primera vez.
 
 ## 6. Escala de adaptación de un activo instalado
 
