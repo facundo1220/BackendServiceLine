@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="390" viewBox="0 0 1080 260" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="1080" height="260" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="98" width="214" height="90" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="139" y="124" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">La plantilla interna</text>
+<text x="139" y="146" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Todo proyecto del equipo</text>
+<text x="139" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">nace al clonarla</text>
+<rect x="306" y="89" width="237.33333333333334" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="424.6666666666667" y="115" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Módulos de negocio</text>
+<text x="424.6666666666667" y="137" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Uno por funcionalidad, con su</text>
+<text x="424.6666666666667" y="155" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">módulo, controlador y sus</text>
+<text x="424.6666666666667" y="173" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">servicios, modelos, entidades</text>
+<rect x="573.3333333333334" y="89" width="237.33333333333334" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="692" y="115" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Lo transversal</text>
+<text x="692" y="137" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Guards, interceptores y pipes</text>
+<text x="692" y="155" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">en un lugar común, con el</text>
+<text x="692" y="173" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">logger y la conexión</text>
+<rect x="840.6666666666667" y="89" width="237.33333333333334" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="959.3333333333334" y="115" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">El entorno de trabajo</text>
+<text x="959.3333333333334" y="137" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Analizador, formateador,</text>
+<text x="959.3333333333334" y="155" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">hooks de commit, compilador,</text>
+<text x="959.3333333333334" y="173" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">pruebas y pipelines</text>
+<polyline points="246,143 276,143 276,63 424.6666666666667,63 424.6666666666667,89" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="246,143 276,143 276,63 692,63 692,89" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="246,143 276,143 276,63 959.3333333333334,63 959.3333333333334,89" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>

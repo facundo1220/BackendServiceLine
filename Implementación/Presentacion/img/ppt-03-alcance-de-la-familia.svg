@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="560" viewBox="0 0 470 337" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="470" height="337" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="48" width="406" height="108" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="235" y="74" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Un producto de la línea</text>
+<text x="235" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un servicio backend sobre Node y TypeScript</text>
+<text x="235" y="114" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un solo bounded context</text>
+<text x="235" y="132" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Al menos una API HTTP documentada</text>
+<rect x="32" y="182" width="406" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="235" y="208" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Resuelve en sus bordes</text>
+<text x="235" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Transporte, persistencia y mensajería</text>
+<text x="235" y="248" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Servicios externos y observabilidad</text>
+<text x="235" y="266" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">cada uno detrás de un puerto</text>
+<polyline points="235,156 235,182" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>
