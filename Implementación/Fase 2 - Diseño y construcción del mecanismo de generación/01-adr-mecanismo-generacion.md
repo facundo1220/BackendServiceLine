@@ -2035,7 +2035,7 @@ Dos reglas quedan fijadas con su razón:
 
 **Verificación (2026-11-05).** 98 pruebas del activo base, con la entrada reportada y la descartada, el span de un `4xx` y el de un `5xx`, y el caso sin módulo. En ejecución, el circuito de composición: el producto compuesto exportó sus entradas, los spans de sus requests y su histograma de duración a un colector, continuando la traza que el llamador mandó.
 
-**Traza.** T-08, T-09, RNF-02, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-157, ADR-159, Doc 2 §7, Doc 2 §8, Fase 3 doc 1 C-02, Fase 3 doc 2 §12.
+**Traza.** T-08, T-09, RNF-02, ADR-128, ADR-151, ADR-152, ADR-153, ADR-156, ADR-157, ADR-159, Doc 2 §7, Doc 2 §8, Fase 3 doc 1 C-02, Fase 3 doc 2 §10.
 
 ---
 
@@ -2091,7 +2091,7 @@ informa `from the copy installed with the tool` y lista lo mismo. Seis pruebas n
 fuentes, el reuso del caché y los dos rechazos.
 
 **Traza.** RF-05, RF-12, RF-13, RF-14, RF-16, RF-17, ADR-050, ADR-100, ADR-104, ADR-120, ADR-156,
-ADR-160, P-30, Doc 3 §2, Doc 4, Fase 3 doc 2 §11.
+ADR-160, P-30, Doc 3 §2, Doc 4, Fase 3 doc 2 §9.
 
 ---
 
