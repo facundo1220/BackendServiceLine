@@ -440,7 +440,17 @@ El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el est
 | El título y la versión | La configuración del producto | Que dos despliegues del mismo producto se vean iguales |
 | Los endpoints de salud | La plantilla, que los escribe en todo producto | Que quien lee el documento no sepa cómo comprobar el servicio |
 
-**Cómo se mantiene mientras el producto vive.** Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución, porque las rutas las fija la selección de operaciones y los esquemas los edita el equipo mientras desarrolla. Un campo agregado a un esquema aparece en el documento solo, y una ruta agregada a mano al controlador aparece cuando se agrega también al archivo del documento. El README del producto lo dice con esas palabras, para que la ausencia no se lea como un fallo.
+**Qué pasa cuando el producto crece.** Un producto nace con las operaciones de su base y el equipo le agrega las suyas, así que conviene saber qué se actualiza solo y qué no.
+
+| Lo que el equipo hace | Qué pasa en el documento |
+| :-- | :-- |
+| Agrega o cambia un campo de un esquema de entrada o de salida | Aparece solo, porque el documento convierte ese esquema al servirse |
+| Agrega un endpoint nuevo al controlador | Se agrega a mano en `src/infrastructure/http/openapi.ts`, con su ruta, su método y sus respuestas |
+| Cambia el nombre o la versión del producto | Aparece solo, porque el documento los lee de la configuración |
+
+La asimetría tiene una razón. Los esquemas los edita el equipo todos los días, así que el documento los lee en ejecución, mientras que las rutas las fijó la selección de operaciones al derivar y quedaron escritas como literal, que es lo que permite leer el archivo y saber qué expone el producto sin ejecutarlo.
+
+El propio archivo lo advierte en su encabezado, y el README del producto lo repite, para que un endpoint ausente del documento se lea como un paso pendiente y no como un fallo.
 
 ## 12. Entorno de trabajo
 
