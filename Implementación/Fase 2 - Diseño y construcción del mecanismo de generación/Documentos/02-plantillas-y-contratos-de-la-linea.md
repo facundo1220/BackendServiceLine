@@ -301,15 +301,45 @@ Una plantilla que trae producto de referencia necesita un agregado, porque sin �
 
 ## 7. Configuración externalizada
 
-RNF-05 exige que ningún valor susceptible de cambiar entre entornos resida en el código, y se resuelve con un punto central de configuración, leído y validado una sola vez al arrancar.
+RNF-05 exige que ningún valor que cambie entre entornos resida en el código del producto. La plantilla lo resuelve con tres archivos.
 
-**Por qué un módulo propio y no el del framework.** Con el mecanismo del framework, el código que consulta la configuración dependería de él, y esa dependencia alcanzaría capas donde la regla la prohíbe. El módulo propio mantiene la declaración de variables en un solo lugar y deja el framework confinado a la infraestructura.
+| Archivo | Qué hace |
+| :-- | :-- |
+| `src/config/config.schema.ts` | Declara cada variable con su tipo y su valor por defecto |
+| `src/config/config.ts` | Lee el entorno y lo valida contra ese esquema, una sola vez al arrancar |
+| `env.example` | Lista los nombres de las variables sin sus valores, para copiarlo a `.env` antes de arrancar |
 
-**Qué aporta la validación.** Sin ella, una variable ausente produce un fallo tardío en la primera operación que la necesite; con ella, el proceso no arranca y nombra la variable y el problema. El esquema además convierte los tipos, así que el puerto devuelve el puerto de escucha como número.
+*Archivo: `template/env.example` del producto derivado*
 
-El adaptador es la única pieza que conoce el módulo central, y las capas de dominio y aplicación consultan el puerto sin saber de dónde viene el valor. El archivo de ejemplo declara los nombres de las variables sin sus valores, de modo que dice qué hay que definir antes de arrancar.
+```
+# bsl:module-env
+# Execution environment: development, test or production.
+NODE_ENV=development
+# Port the HTTP server listens on.
+PORT=3000
+# Name that identifies the service in its log entries. Defaults to the package name when run through npm.
+SERVICE_NAME=
+# Version published in the OpenAPI document. Defaults to the package version when run through npm.
+SERVICE_VERSION=
+# Minimum severity written to the log: debug, info, warn or error.
+LOG_LEVEL=info
+# Shape of each log entry: json for a collector, pretty to read it, auto to decide by environment.
+LOG_FORMAT=auto
+# Streams the log is written to: split sends warnings and errors to stderr, stdout sends them all together.
+LOG_DESTINATION=split
+# Whether the service serves its API documentation as a page: on, off, or auto to decide by environment.
+API_DOCS=auto
+```
 
-`SERVICE_NAME` toma por defecto el nombre del paquete, que es lo que permite que un producto derivado arranque sin completar nada.
+La primera línea es el punto de inserción `bsl:module-env`, donde una capacidad reutilizable agrega las variables que necesita.
+
+**Qué aporta validar al arrancar.** Una variable ausente detiene el proceso y lo dice nombrándola, en lugar de fallar más tarde en la primera operación que la necesite. El esquema además convierte los tipos, así que el puerto entrega el puerto de escucha como número y no como texto.
+
+**Quién conoce estos archivos.** Solo el adaptador de `platform/configuration/`, que es el que realiza `ConfigPort`. El dominio y la aplicación piden el valor por el puerto, sin saber de dónde viene.
+
+**Por qué un módulo propio y no el del framework.** Con el mecanismo del framework, el código que consulta la configuración dependería de él, y esa dependencia alcanzaría capas donde la regla la prohíbe.
+
+`SERVICE_NAME` y `SERVICE_VERSION` toman por defecto el nombre y la versión del paquete, que es lo que permite que un producto derivado arranque sin que nadie complete un archivo.
 
 ## 8. Adaptadores iniciales
 
