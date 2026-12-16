@@ -134,25 +134,38 @@ Publicar un activo es subir su paquete al registro, que es el acto que lo pone a
 
 **Hoy se publica de forma local**, con la credencial de quien publica, porque la línea tiene un solo responsable y eso alcanza para construirla y verificarla.
 
-**La forma esperada en la organización es un flujo gobernado**, donde la publicación la dispara la integración del cambio y la credencial vive en ese flujo y no en una máquina. Lo que la línea deja listo para eso es que la condición de validez no dependa de quién publique, porque se aplica sola.
+**La forma esperada en la organización es un flujo gobernado**, donde la publicación la dispara la integración del cambio y la credencial vive en ese flujo y no en una máquina.
 
-*Archivo: `package.json` de cada activo publicable, extracto*
+Lo que no depende de quién publique es que el activo esté sano, porque eso lo declara el propio paquete y el gestor lo ejecuta antes de subirlo.
+
+*Archivo: `packages/modules/persistence/package.json` - lo que declara un activo publicable, con el resto recortado*
 
 ```json
 {
+  // Identidad del paquete en el registro
+  "name": "@bsl/persistence",
+  "version": "0.8.0",
+  // Qué viaja dentro del paquete publicado
+  "files": [
+    "dist",
+    "bsl-module.json",
+    "bsl-module.schema.json",
+    "templates"
+  ],
   "scripts": {
+    // Lo que el activo debe superar para considerarse válido
     "verify": "npm run lint && npm run test && npm run build",
-    "prepublishOnly": "npm run verify && node ../../scripts/verify-publish-order.mjs"
+    // La puerta que el gestor ejecuta antes de subirlo al registro
+    "prepublishOnly": "npm run verify && node ../../../scripts/verify-publish-order.mjs"
+    // ...
   }
+  // ...
 }
 ```
 
-`prepublishOnly` se ejecuta antes de publicar, así que un activo que no supera el análisis estático, que falla una prueba o que no compila no llega al registro, y por lo tanto tampoco al catálogo. Es la condición de validez del marco hecha exigible por construcción, y vale igual si quien publica es una persona o un flujo automatizado.
+**La puerta rechaza dos cosas.** Un activo que no supera el análisis estático, que falla una prueba o que no compila, y un activo que se publica fuera de orden, porque el contrato se publica primero y nada que lo declare se publica antes que él.
 
-El segundo script hace exigible la regla de orden que ya estaba escrita, que es que **el contrato se publica primero y nada que lo declare se publica antes que él**. Rechaza publicar lo que declara un rango que el feed no sirve, comprobado rompiéndolo.
-
-**Verificación previa del empaquetado.** Antes de publicar por primera vez, cada activo se empaqueta y se instala desde el archivo resultante en un proyecto de prueba. Es la única comprobación que detecta los problemas de empaquetado —archivos que quedaron fuera y nombres neutralizados que no se restituyen—, porque un paquete que funciona por enlace local puede fallar al publicarse por no incluir un archivo.
-
+**Y el `files` es lo que decide qué llega al producto.** Un archivo que no esté nombrado ahí no viaja en el paquete, aunque exista en el repositorio, y por eso cada activo se empaqueta y se instala en un proyecto de prueba antes de publicarse por primera vez.
 
 ## 6. Escala de adaptación de un activo instalado
 
