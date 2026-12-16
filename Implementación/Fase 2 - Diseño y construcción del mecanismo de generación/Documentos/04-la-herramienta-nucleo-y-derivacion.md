@@ -201,8 +201,6 @@ Una operación no escribe en el disco: produce un plan y el núcleo lo aplica. E
 
 Una operación no elige cómo se escribe: declara qué cambio quiere. Eso es lo que permite que la vista previa muestre el plan sin tocar el disco, y que un rechazo ocurra antes de abrir un archivo.
 
-**Por qué la tercera clase existe desde esta fase.** La plantilla lleva los marcadores del punto de composición desde su construcción, porque un punto de inserción agregado después obligaría a modificar todos los productos ya derivados. Por la misma razón el núcleo trae el mecanismo que los usa: la Fase 3 inserta el registro de un módulo sin construir infraestructura de escritura, y sin que el núcleo conozca ningún marcador concreto.
-
 | Situación | Comportamiento del escritor |
 | :---- | :---- |
 | El plan solo crea archivos y el destino no existe o está vacío | Se materializa en un directorio temporal y se mueve al destino al terminar |
@@ -210,8 +208,6 @@ Una operación no elige cómo se escribe: declara qué cambio quiere. Eso es lo 
 | El plan edita un archivo existente | El archivo se lee del destino, se edita en el temporal y se reemplaza al final, cuando todas las ediciones tuvieron éxito |
 | Falla cualquier cambio | No queda nada escrito en el destino |
 | Vista previa | Se imprime el plan, ordenado por ruta, y no se escribe nada |
-
-**Límite asumido.** Cuando un plan edita varios archivos existentes, el reemplazo final se hace archivo por archivo: un fallo del sistema de archivos en medio de esa secuencia podría dejar algunos reemplazados y otros no. El caso no se da en esta fase, donde la derivación solo crea archivos sobre un destino vacío; la Fase 3, que es la que edita productos existentes, resuelve la atomicidad con una copia de respaldo del conjunto de archivos tocados.
 
 ## 10. Errores y códigos de salida
 
