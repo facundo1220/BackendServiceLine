@@ -430,17 +430,15 @@ El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el est
 
 *Captura: `GET /docs` de un producto de crédito al consumo que realiza tres capacidades del estándar, con sus operaciones agrupadas por el control record de cada una.*
 
-**De dónde sale el documento.** El riesgo de toda documentación de API es que describa algo distinto de lo que el servicio hace, y acá se ataca por el origen, porque el documento se arma con los mismos esquemas que el servicio usa para aceptar y devolver datos.
+**Cómo se construye el documento.** El riesgo de toda documentación de API es que diga una cosa y el código haga otra. Para evitarlo, cada parte del documento se arma leyendo la pieza del producto que de verdad la decide, en lugar de escribirse aparte.
 
-| Parte del documento | De dónde sale | Qué garantiza |
+| Parte del documento | De qué pieza del producto sale | Qué se evita |
 | :-- | :-- | :-- |
-| El cuerpo de una operación | El tipo expuesto de entrada, convertido en ejecución | Si el servicio rechaza un campo, el documento no lo ofrece |
-| La respuesta | El tipo expuesto de salida | Un campo agregado aparece sin escribirlo dos veces |
-| Rutas, métodos y códigos de estado | La derivación, con las operaciones que escribieron el controlador | El documento y el controlador salen de la misma selección |
-| Título y versión | La configuración del producto | Dos despliegues del mismo producto se distinguen |
-| Los endpoints de salud | Fijos en todo producto de la línea | Quien lee el documento sabe cómo comprobar el servicio |
-
-Los códigos de estado los deriva el término de acción, igual que el controlador. Los tres que crean el agregado responden `201` y `400`; `Update`, `200`, `400` y `404`; `Retrieve`, `200` y `404`; `Execute` y `Control`, `200` y `404`.
+| El cuerpo de cada operación | El esquema con que el servicio valida lo que recibe | Que el documento ofrezca un campo que el servicio rechaza |
+| La respuesta de cada operación | El esquema con que el servicio arma lo que devuelve | Escribir la respuesta dos veces y que las dos versiones se separen |
+| Las rutas, los métodos y los códigos de estado | Las operaciones con que el producto se derivó, las mismas que escribieron el controlador | Que una ruta exista en el controlador y falte en el documento |
+| El título y la versión | La configuración del producto | Que dos despliegues del mismo producto se vean iguales |
+| Los endpoints de salud | La plantilla, que los escribe en todo producto | Que quien lee el documento no sepa cómo comprobar el servicio |
 
 **Cómo se mantiene mientras el producto vive.** Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución, porque las rutas las fija la selección de operaciones y los esquemas los edita el equipo mientras desarrolla. Un campo agregado a un esquema aparece en el documento solo, y una ruta agregada a mano al controlador aparece cuando se agrega también al archivo del documento. El README del producto lo dice con esas palabras, para que la ausencia no se lea como un fallo.
 
