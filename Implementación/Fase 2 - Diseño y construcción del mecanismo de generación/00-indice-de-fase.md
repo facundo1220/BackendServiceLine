@@ -40,7 +40,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 4 | La herramienta: núcleo y derivación | El contrato de una operación y el punto de extensión, los seis puertos, la resolución de la entrada, el plan de cambios, los códigos de salida, la superficie de comandos, el motor de plantillas y el intérprete que deriva | `04-la-herramienta-nucleo-y-derivacion.md` | hecho |
+| 4 | La herramienta: núcleo y derivación | El reparto entre el núcleo y una operación, lo que una operación declara y la ayuda que genera, los seis puertos, la resolución de la entrada con su evaluador de reglas, la obtención de un activo, el plan de cambios, el motor de plantillas, la derivación con su reporte y los códigos de salida | `04-la-herramienta-nucleo-y-derivacion.md` | hecho |
 
 ## Bloque C. Verificación y cierre de la fase
 
@@ -110,8 +110,8 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas |
 | El almacén de plantillas: manifiesto, condiciones de validez y forma del producto | Doc 2 §1 a §4, con las dos plantillas publicadas y la condición con que entra una tercera |
 | Los core assets, su catálogo y su gobierno | Doc 3, con la vista de contenedores de la línea |
-| Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la vista de componentes de la herramienta |
-| La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
+| Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §8 y §11, con la vista de componentes de la herramienta |
+| La operación de derivación y el motor | Doc 4 §9 y §10, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
 | La documentación de API del producto | Doc 2 §10, resumido |
 | Verificación y conformidad | Doc 5, citando la evidencia y no reproduciéndola |
 | Instalación y uso | `packages/cli/TUTORIAL.md`, resumido: el capítulo no es un manual |
