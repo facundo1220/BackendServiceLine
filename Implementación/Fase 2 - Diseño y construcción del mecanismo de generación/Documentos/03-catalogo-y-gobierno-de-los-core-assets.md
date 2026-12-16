@@ -46,19 +46,6 @@ La vista de contenedores muestra las piezas que se publican y por dónde llega c
 
 ![][image2]
 
-Los activos se distribuyen mediante un registro de paquetes privado compatible con el gestor del ecosistema. El marco exige que esa distribución sea agnóstica del proveedor: sustituir el registro es un cambio de configuración y no afecta a ningún activo ni a ningún producto.
-
-El espacio de nombres, el feed y el nombre del comando coinciden deliberadamente, de modo que quien ve `@bsl/contracts` en un manifiesto deduce dónde reside sin consultar nada.
-
-**La declaración se separa de la credencial.** El gestor de paquetes consulta el registro público por defecto, así que para que el espacio de nombres se resuelva hay que declarar que reside en otro sitio.
-
-| Elemento | Dónde reside | Por qué |
-| :---- | :---- | :---- |
-| Asociación del espacio de nombres al feed | En el producto generado, en un archivo de configuración de registro versionado | Es una dirección, no un secreto. Hace el producto instalable sin configuración previa |
-| Credencial de acceso | En la configuración del usuario o del proceso de publicación | Es un secreto y no puede residir en un repositorio |
-
-Podría objetarse que ese archivo ata el producto a un proveedor. La dirección del feed es precisamente el punto de configuración que el marco declaró sustituible: cambiar de registro es cambiar esa línea, y que la sustitución sea un cambio de configuración es lo que el marco pide.
-
 ## 3. El catálogo
 
 El catálogo es un manifiesto declarativo, y una entrada no contiene el activo sino que lo describe y señala dónde reside.
@@ -74,28 +61,39 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 | `serves` | Las formas de producto que el manifiesto del módulo declara servir. Admitida solo para un módulo |
 | `status` | `proposed`, `active` o `deprecated` |
 
-*Archivo: `catalog.json` en `bsl-catalog`, una entrada*
+*Archivo: `catalog.json` en `bsl-catalog` - un arreglo `assets` con una entrada por activo, con dos de las cinco*
 
 ```json
 {
-  "id": "persistence",
-  "type": "module",
-  "package": "@bsl/persistence",
-  "owner": "Line governance",
-  "description": "Relational persistence capability: connection to the product store and execution of statements inside a transaction. The product writes its own repository adapter on top of it.",
-  "contractVersion": 0,
-  "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
-  "status": "active"
+  "$schema": "./catalog.schema.json",
+  "schemaVersion": "1.0",
+  "assets": [
+    {
+      "id": "contracts",
+      "type": "contract-package",
+      "package": "@bsl/contracts",
+      "owner": "Line governance",
+      "description": "Declaration of the technical ports of the line.",
+      "status": "active"
+    },
+    // ...
+    {
+      "id": "persistence",
+      "type": "module",
+      "package": "@bsl/persistence",
+      "owner": "Line governance",
+      "description": "Relational persistence capability: connection to the product store and execution of statements inside a transaction. The product writes its own repository adapter on top of it.",
+      "contractVersion": 0,
+      "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
+      "status": "active"
+    }
+  ]
 }
 ```
 
-El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `additionalProperties: false` convierte un campo mal escrito en un error en lugar de ignorarlo en silencio, y una regla condicional declara `contractVersion` obligatoria para un módulo y prohibida para los dos tipos que no la tienen. El manifiesto apunta a su esquema y la validación corre en su `verify`.
+Las dos entradas muestran la diferencia entre los tipos. El contrato declara los seis campos comunes, y un módulo suma los dos que solo él puede llevar, que son la versión mayor del contrato que implementa y las formas de producto a las que sirve.
 
-| Estado | Se ofrece al derivar o al componer | Efecto sobre los productos que lo consumen |
-| :---- | :---- | :---- |
-| `proposed` | No | No aplica |
-| `active` | Sí | Reciben propagación |
-| `deprecated` | No | Siguen funcionando y reciben correcciones |
+El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `additionalProperties: false` convierte un campo mal escrito en un error en lugar de ignorarlo en silencio, y una regla condicional declara `contractVersion` obligatoria para un módulo y prohibida para los dos tipos que no la tienen. El manifiesto apunta a su esquema y la validación corre en su `verify`.
 
 ![][cap1]
 
