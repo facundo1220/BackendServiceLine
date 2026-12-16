@@ -1,87 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1139" viewBox="0 0 860 1139" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="860" height="1139" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="858" height="855" viewBox="0 0 858 855" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="858" height="855" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
-<text x="208.5" y="26" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio del problema</text>
-<text x="651.5" y="26" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio de la solución</text>
-<rect x="32" y="48" width="353" height="455" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="208.5" y="74" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis del dominio</text>
-<rect x="54" y="94" width="309" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="208.5" y="120" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Delimitación del alcance</text>
-<text x="208.5" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un servicio backend sobre Node y</text>
-<text x="208.5" y="160" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">TypeScript, con una API HTTP</text>
-<text x="208.5" y="178" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">documentada y un solo bounded context</text>
-<rect x="54" y="220" width="309" height="261" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="208.5" y="246" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Modelado de la variabilidad</text>
-<text x="208.5" y="268" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Igual en todos los productos: capas y</text>
-<text x="208.5" y="286" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">regla de dependencia, nomenclatura, un</text>
-<text x="208.5" y="304" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">bounded context, API HTTP documentada,</text>
-<text x="208.5" y="322" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">configuración externalizada, eventos de</text>
-<text x="208.5" y="340" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">dominio y pruebas de ejemplo</text>
-<text x="208.5" y="367" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Cambia entre productos: la capacidad</text>
-<text x="208.5" y="385" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">que nombra el contexto, qué capacidades</text>
-<text x="208.5" y="403" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">del estándar realiza y cuántas, el</text>
-<text x="208.5" y="421" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">agregado de cada una, el modelo de</text>
-<text x="208.5" y="439" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ejecución y las capacidades técnicas</text>
-<text x="208.5" y="457" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">que incorpora</text>
-<rect x="475" y="48" width="353" height="428" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="651.5" y="74" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Implementación del dominio</text>
-<rect x="497" y="94" width="309" height="126" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="651.5" y="120" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Arquitectura común</text>
-<text x="651.5" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La forma que todo producto comparte,</text>
-<text x="651.5" y="160" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">con capas y regla de dependencia</text>
-<text x="651.5" y="178" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">(hexagonal) y la organización del</text>
-<text x="651.5" y="196" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">dominio (DDD)</text>
-<rect x="497" y="238" width="309" height="216" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="651.5" y="264" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos reutilizables</text>
-<text x="651.5" y="286" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Plantillas: el código de los proyectos</text>
-<text x="651.5" y="304" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">que se pueden generar</text>
-<text x="651.5" y="331" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Módulos: capacidades que los</text>
-<text x="651.5" y="349" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">proyectos reutilizan</text>
-<text x="651.5" y="376" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Contrato de puertos: la interfaz y el</text>
-<text x="651.5" y="394" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">símbolo de cada puerto, que comparten</text>
-<text x="651.5" y="412" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">productos y módulos y que mantienen</text>
-<text x="651.5" y="430" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">independientes a los dos</text>
-<rect x="32" y="607" width="353" height="212" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="208.5" y="633" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis de requerimientos</text>
-<rect x="54" y="653" width="309" height="144" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="208.5" y="679" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección de características</text>
-<text x="208.5" y="701" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Se elige el nombre del contexto, qué</text>
-<text x="208.5" y="719" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidades del estándar realiza y el</text>
-<text x="208.5" y="737" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">agregado de cada una, la plantilla de</text>
-<text x="208.5" y="755" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la que deriva y los módulos que</text>
-<text x="208.5" y="773" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">incorpora</text>
-<rect x="475" y="607" width="353" height="500" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="651.5" y="633" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Derivación del producto</text>
-<rect x="497" y="653" width="309" height="126" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="651.5" y="679" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Validación de la configuración</text>
-<text x="651.5" y="701" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Juzga la selección contra el modelo de</text>
-<text x="651.5" y="719" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">características y rechaza la que la</text>
-<text x="651.5" y="737" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">línea no admite, antes de que exista</text>
-<text x="651.5" y="755" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">un solo archivo</text>
-<rect x="497" y="797" width="309" height="144" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="651.5" y="823" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Ensamblaje</text>
-<text x="651.5" y="845" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Combina los activos según la</text>
-<text x="651.5" y="863" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">configuración validada y escribe el</text>
-<text x="651.5" y="881" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">proyecto, con el plan de cambios</text>
-<text x="651.5" y="899" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">completo, la plantilla completada y los</text>
-<text x="651.5" y="917" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">módulos pedidos</text>
-<rect x="497" y="959" width="309" height="126" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="651.5" y="985" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Verificación del producto</text>
-<text x="651.5" y="1007" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comprueba que el proyecto generado</text>
-<text x="651.5" y="1025" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">arranca sin editar nada, cumple la</text>
-<text x="651.5" y="1043" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">arquitectura común y es siempre el</text>
-<text x="651.5" y="1061" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">mismo para la misma configuración</text>
-<polyline points="385,262 475,262" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="430" y="252" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">qué construir</text>
-<polyline points="385,713 475,713" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="430" y="703" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">configuración</text>
-<polyline points="130.5,503 130.5,607" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="77.8" y="544" width="105.5" height="22" fill="#ffffff" stroke="none"/>
-<text x="130.5" y="560" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ofrece opciones</text>
-<polyline points="286.5,607 286.5,503" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="227.7" y="544" width="117.7" height="22" fill="#ffffff" stroke="none"/>
-<text x="286.5" y="560" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">hallazgos del uso</text>
-<polyline points="651.5,476 651.5,607" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="598.8" y="544" width="105.5" height="22" fill="#ffffff" stroke="none"/>
-<text x="651.5" y="560" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">activos comunes</text>
+<line x1="396" y1="36" x2="396" y2="831" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<line x1="44" y1="429" x2="826" y2="429" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="201" y="26" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio del problema</text>
+<text x="591" y="26" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio de la solución</text>
+<text x="30" y="210.5" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 30 210.5)">Ingeniería de dominio</text>
+<text x="30" y="652" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 30 652)">Ingeniería de aplicación</text>
+<text x="201" y="64" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis del dominio</text>
+<rect x="56" y="80" width="290" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="201" y="106" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Delimitación del alcance</text>
+<text x="201" y="128" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un servicio backend sobre Node y</text>
+<text x="201" y="146" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">TypeScript, con API HTTP documentada</text>
+<text x="201" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y un solo bounded context</text>
+<rect x="56" y="206" width="290" height="171" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="201" y="232" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Modelado de la variabilidad</text>
+<text x="201" y="254" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Igual en todos: capas y regla de</text>
+<text x="201" y="272" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">dependencia, nomenclatura, API HTTP</text>
+<text x="201" y="290" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">documentada y configuración externa</text>
+<text x="201" y="317" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Cambia: la capacidad que nombra el</text>
+<text x="201" y="335" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">contexto, las capacidades que</text>
+<text x="201" y="353" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">realiza, su agregado y sus módulos</text>
+<text x="591" y="64" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Implementación del dominio</text>
+<rect x="446" y="80" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="591" y="106" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Arquitectura común</text>
+<text x="591" y="128" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Capas y regla de dependencia</text>
+<text x="591" y="146" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">(hexagonal) y dominio (DDD)</text>
+<rect x="446" y="188" width="290" height="126" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="591" y="214" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos reutilizables</text>
+<text x="591" y="236" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Plantillas: el código que se genera</text>
+<text x="591" y="254" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Módulos: capacidades reutilizables</text>
+<text x="591" y="272" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Contrato de puertos: lo que</text>
+<text x="591" y="290" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">comparten productos y módulos</text>
+<text x="201" y="501" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis de requerimientos</text>
+<rect x="56" y="517" width="290" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="201" y="543" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección de características</text>
+<text x="201" y="565" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El nombre del contexto, las</text>
+<text x="201" y="583" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidades del estándar y su</text>
+<text x="201" y="601" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">agregado, la plantilla y los módulos</text>
+<text x="591" y="501" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Derivación del producto</text>
+<rect x="446" y="517" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="591" y="543" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Validación de la configuración</text>
+<text x="591" y="565" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Rechaza la selección que la línea no</text>
+<text x="591" y="583" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">admite, antes del primer archivo</text>
+<rect x="446" y="625" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="591" y="651" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Ensamblaje</text>
+<text x="591" y="673" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Combina los activos y escribe el</text>
+<text x="591" y="691" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">proyecto completo</text>
+<rect x="446" y="733" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="591" y="759" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Verificación del producto</text>
+<text x="591" y="781" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Arranca sin editar nada, cumple la</text>
+<text x="591" y="799" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">arquitectura y siempre es el mismo</text>
+<polyline points="346,291.5 446,291.5" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="349.4" y="269.5" width="93.3" height="22" fill="#ffffff" stroke="none"/>
+<text x="396" y="285.5" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">qué construir</text>
+<polyline points="346,571 446,571" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="349.4" y="549" width="93.3" height="22" fill="#ffffff" stroke="none"/>
+<text x="396" y="565" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">configuración</text>
+<polyline points="129,377 129,517" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="76.3" y="436" width="105.5" height="22" fill="#ffffff" stroke="none"/>
+<text x="129" y="452" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ofrece opciones</text>
+<polyline points="273,517 273,377" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="214.2" y="436" width="117.7" height="22" fill="#ffffff" stroke="none"/>
+<text x="273" y="452" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">hallazgos del uso</text>
+<polyline points="591,314 591,517" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="538.3" y="436" width="105.5" height="22" fill="#ffffff" stroke="none"/>
+<text x="591" y="452" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">activos comunes</text>
+<polyline points="736,778 826,778" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="740.5" y="756" width="81.1" height="22" fill="#ffffff" stroke="none"/>
+<text x="781" y="772" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el producto</text>
 </svg>
