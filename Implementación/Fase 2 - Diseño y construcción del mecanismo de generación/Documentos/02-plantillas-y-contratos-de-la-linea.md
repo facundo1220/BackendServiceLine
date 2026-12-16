@@ -367,8 +367,6 @@ Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin 
 
 Todo producto lleva en su raíz un archivo `project.json`, que es su registro. Ahí queda escrito qué es el producto, qué dominio realiza, de qué plantilla nació y qué activos incorpora con su versión, que es lo que RF-12 exige.
 
-La plantilla lo lleva como parte de su estructura y la derivación lo rellena, de modo que un producto puede responder por sí mismo sin consultar nada externo.
-
 | Campo | Qué guarda |
 | :---- | :---- |
 | `schemaVersion` | La versión del formato del archivo |
@@ -379,10 +377,6 @@ La plantilla lo lleva como parte de su estructura y la derivación lo rellena, d
 | `derivation` | Las operaciones con que se derivó y lo que cada una dejó escrito |
 | `assets` | La plantilla y el contrato con que se derivó, con su versión y la fecha |
 | `modules` | Cada capacidad reutilizable incorporada, con su versión y su cableado |
-
-Dentro de `domain`, `productCapability` nombra el contexto y `realises` lleva una entrada por capacidad, con su grupo, la entidad que gobierna, el agregado y sus operaciones. Un contexto puede alcanzar grupos distintos, así que el área y el grupo de arriba son los de la primera capacidad y cada entrada registra los suyos.
-
-El agregado se registra aparte porque es el vocabulario del producto, y puede diferir del que la capacidad sugiere.
 
 *Archivo: `project.json` del activo de la plantilla*
 
@@ -417,54 +411,42 @@ El agregado se registra aparte porque es el vocabulario del producto, y puede di
 }
 ```
 
-El de un producto derivado lleva los mismos campos con `kind: "product"`, más los tres que solo tienen sentido después de derivar, que son la forma, la derivación y los activos.
+## 11. La API documentada del producto
 
-**El formato se fija completo desde el principio**, incluidos los campos que la Fase 3 utiliza, porque cambiarlo después invalidaría los productos ya derivados. El arreglo `modules` se declara vacío desde el primer día, que es lo que permitió que la Fase 3 escribiera en él sin tocar el formato.
+Publicar la API documentada es una de las capacidades que la plantilla trae fijas, de modo que todo producto derivado la sirve desde su primer commit sin que nadie escriba el documento ni instale nada.
 
-**El formato es aditivo**, así que `schemaVersion` no sube cuando se agrega un campo. Lo que se comparó pasó a ser la versión mayor y no la igualdad exacta, en los tres lectores que la leen, porque una mayor distinta significa que el archivo dice algo distinto, y una menor posterior significa que dice más, y más se lee.
+El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el estándar OpenAPI, que es lo que consume un generador de clientes o una colección de pruebas, y `GET /docs` lo muestra como página navegable, donde se leen las operaciones, sus cuerpos y sus respuestas. RF-04 pide exactamente eso, disponible sin configuración adicional.
 
-## 11. Documentación OpenAPI del producto
+**Dónde vive en el producto.**
 
-RF-04 pide que el producto genere su documentación de API bajo el estándar OpenAPI, disponible sin configuración adicional y reflejando sus endpoints. Se resuelve como **pieza de la plantilla, generada al derivar**.
-
-| Opción | Veredicto |
+| Archivo | Qué hace |
 | :-- | :-- |
-| Capacidad del catálogo | Descartada, porque un activo genérico tendría que conocer las rutas y los tipos expuestos de cada producto |
-| Pieza de la plantilla, generada al derivar | **Elegida** |
-| Herramienta externa que lee el código del producto | Descartada, porque agrega un paso que alguien tiene que ejecutar |
+| `src/infrastructure/http/openapi.ts` | El documento, escrito al derivar con las operaciones del producto |
+| `src/platform/http/openapi.port.ts` | El puerto por el que el controlador recibe ese documento |
+| `src/platform/http/endpoints/openapi.controller.ts` | Responde `GET /openapi.json`, con el nombre y la versión que el puerto de configuración entrega |
+| `src/platform/http/endpoints/api-docs.controller.ts` | Responde `GET /docs` con el visor y sus dos archivos |
 
-Un documento de API describe la superficie de **entrada** del producto, y una capacidad reutilizable no aporta adaptadores de entrada. La consecuencia es que la documentación no depende de incorporar nada y que el catálogo no gana una entrada acoplada al dominio de cada producto.
+El visor se carga de la copia instalada con el producto y **nunca de internet**, y su dependencia es de desarrollo, así que lo que un servicio desplegado carga no cambia. La variable `API_DOCS` decide si la ruta existe, con `auto` por defecto, que la deja disponible salvo en producción.
 
 **De dónde sale el documento.** El riesgo de toda documentación de API es que describa algo distinto de lo que el servicio hace, y acá se ataca por el origen, porque el documento se arma con los mismos esquemas que el servicio usa para aceptar y devolver datos.
 
 | Parte del documento | De dónde sale | Qué garantiza |
 | :-- | :-- | :-- |
-| Esquema del cuerpo de una operación | El tipo expuesto de entrada, convertido en ejecución | Si el servicio rechaza un campo, el documento no lo ofrece |
-| Esquema de la respuesta | El tipo expuesto de salida | Un campo agregado aparece sin escribirlo dos veces |
+| El cuerpo de una operación | El tipo expuesto de entrada, convertido en ejecución | Si el servicio rechaza un campo, el documento no lo ofrece |
+| La respuesta | El tipo expuesto de salida | Un campo agregado aparece sin escribirlo dos veces |
 | Rutas, métodos y códigos de estado | La derivación, con las operaciones que escribieron el controlador | El documento y el controlador salen de la misma selección |
 | Título y versión | La configuración del producto | Dos despliegues del mismo producto se distinguen |
-| Sondas de estado | Fijas en todo producto de la línea | Quien lee el documento sabe cómo comprobar el servicio |
+| Los endpoints de salud | Fijos en todo producto de la línea | Quien lee el documento sabe cómo comprobar el servicio |
 
-El tipo expuesto de salida se declara como esquema y no como tipo, porque un tipo de TypeScript no existe en ejecución y habría que escribir la respuesta por segunda vez. El esquema sirve para las dos cosas y el tipo se infiere de él.
+Los códigos de estado los deriva el término de acción, igual que el controlador. Los tres que crean el agregado responden `201` y `400`; `Update`, `200`, `400` y `404`; `Retrieve`, `200` y `404`; `Execute` y `Control`, `200` y `404`.
 
-**Los códigos de estado los deriva el término de acción**, igual que el controlador. Los tres que crean el agregado responden `201` y `400`; `Update`, `200`, `400` y `404`; `Retrieve`, `200` y `404`; `Execute` y `Control`, `200` y `404`.
+**Lo que el documento lleva del estándar.** El grupo del control record, `CR - <control record>`, que es lo que permite leer el documento del producto contra el publicado, y el `operationId` con el término de acción calificado por el agregado, porque la especificación exige nombrar cada operación una sola vez y un producto realiza más de una capacidad.
 
-**Lo que el documento lleva del estándar.** El grupo del control record, `CR - <control record>`, que es lo que permite leer el documento del producto contra el publicado, y el `operationId` con el término de acción **calificado por el agregado**, porque la especificación exige nombrar cada operación una sola vez y un producto realiza más de una capacidad. El `summary` lo deriva la línea del término y del agregado.
+**Cómo se mantiene mientras el producto vive.** Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución, porque las rutas las fija la selección de operaciones y los esquemas los edita el equipo mientras desarrolla. Un campo agregado a un esquema aparece en el documento solo, y una ruta agregada a mano al controlador aparece cuando se agrega también al archivo del documento. El README del producto lo dice con esas palabras, para que la ausencia no se lea como un fallo.
 
-**La API como página.** El producto sirve `GET /docs`, que renderiza con el visor de OpenAPI el mismo documento que `/openapi.json` ya sirve, **cargado de la copia instalada con el producto y nunca de internet**. La dependencia es de desarrollo, así que no cambia lo que un servicio desplegado carga. `API_DOCS` decide si la ruta existe, con `auto` por defecto, que la deja prendida salvo en producción.
-
-| Pieza | Clase | Qué hace |
-| :-- | :-- | :-- |
-| `openapi.controller.ts` | Copiada | Responde `GET /openapi.json` leyendo nombre y versión por el puerto de configuración |
-| `api-docs.controller.ts` | Copiada | Responde `GET /docs` con el visor, en dos rutas explícitas |
-| `openapi.ts` | Rendida por producto | El documento, con rutas literales y esquemas convertidos en ejecución |
-| `SERVICE_VERSION`, `API_DOCS` | Copiadas al esquema de configuración | Versión publicada en el documento, y existencia de la página |
-
-Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución, porque las rutas las fija la selección de operaciones y los esquemas los edita el equipo mientras desarrolla. El documento generado queda fuera del formateador del repositorio, para que no haya una diferencia permanente entre el activo y lo que la plantilla produce.
+**Por qué es de la plantilla y no una capacidad del catálogo.** Un documento de API describe la superficie de entrada del producto, y una capacidad reutilizable no aporta adaptadores de entrada. Un activo genérico tendría además que conocer las rutas y los tipos expuestos de cada producto, que es justo el acoplamiento que el catálogo evita.
 
 **Qué queda fuera, con su razón.** Los decoradores de documentación en el controlador, porque serían una segunda declaración de lo que el esquema ya dice. La documentación de los eventos de dominio, porque OpenAPI describe una API HTTP. Y las rutas que una capacidad reutilizable agregue, porque no aporta adaptadores de entrada.
-
-**Límite declarado.** Una ruta agregada a mano al controlador aparece en el documento cuando se agrega también al archivo del documento. Las dos piezas salen de la misma derivación y a partir de ahí son código del producto, y el README lo dice con esas palabras.
 
 ## 12. Entorno de trabajo
 
