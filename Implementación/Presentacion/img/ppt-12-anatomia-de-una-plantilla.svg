@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1035" viewBox="0 0 1080 690" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="1080" height="690" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="200" y="32" width="848" height="174" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="624" y="58" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">El manifiesto de la plantilla</text>
+<rect x="222" y="78" width="256" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="350" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">La forma del producto</text>
+<text x="350" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">nestjs-hexagonal@4, con ocho</text>
+<text x="350" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">puntos de inserción, dos</text>
+<text x="350" y="162" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">puertos y una ranura</text>
+<rect x="496" y="78" width="256" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="624" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">El catálogo de archivos</text>
+<text x="624" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Sesenta entradas, cada una con</text>
+<text x="624" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">su clase y su destino en el</text>
+<text x="624" y="162" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">producto</text>
+<rect x="770" y="78" width="256" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="898" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Vocabulario y contrato</text>
+<text x="898" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Las primitivas que arman el</text>
+<text x="898" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">scope, y la versión mayor del</text>
+<text x="898" y="162" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">contrato que implementa</text>
+<text x="107" y="119" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Declara</text>
+<rect x="200" y="276" width="848" height="156" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="624" y="302" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">El paquete publicado</text>
+<rect x="222" y="322" width="393" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="418.5" y="348" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">templates/</text>
+<text x="418.5" y="370" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Veintiún plantillas que el motor</text>
+<text x="418.5" y="388" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">completa con las respuestas</text>
+<rect x="633" y="322" width="393" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="829.5" y="348" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">template/</text>
+<text x="829.5" y="370" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El producto de referencia, de donde</text>
+<text x="829.5" y="388" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">salen las copias y el oráculo</text>
+<text x="107" y="354" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Lleva</text>
+<rect x="200" y="502" width="848" height="156" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="624" y="528" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">El producto derivado</text>
+<rect x="222" y="548" width="256" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="350" y="574" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">src/contexts/</text>
+<text x="350" y="596" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un subdominio por capacidad,</text>
+<text x="350" y="614" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">con sus tres capas</text>
+<rect x="496" y="548" width="256" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="624" y="574" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">platform/ y test/</text>
+<text x="624" y="596" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Lo transversal, la</text>
+<text x="624" y="614" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">configuración y las pruebas</text>
+<rect x="770" y="548" width="256" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="898" y="574" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">project.json</text>
+<text x="898" y="596" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La plantilla, su versión</text>
+<text x="898" y="614" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y la entrada resuelta</text>
+<text x="107" y="580" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Escribe</text>
+<polyline points="624,206 624,276" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="534.6" y="230" width="178.7" height="22" fill="#ffffff" stroke="none"/>
+<text x="624" y="246" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">declara qué es cada archivo</text>
+<polyline points="418.5,432 418.5,502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="350.5" y="456" width="136.0" height="22" fill="#ffffff" stroke="none"/>
+<text x="418.5" y="472" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">render · 21 archivos</text>
+<polyline points="829.5,432 829.5,502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="761.5" y="456" width="136.0" height="22" fill="#ffffff" stroke="none"/>
+<text x="829.5" y="472" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">copy · 38 y json · 1</text>
+</svg>

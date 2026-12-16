@@ -462,3 +462,87 @@ const cerrar = (c, archivo) => {
 
   cerrar(c, 'ppt-11-arquitectura-de-la-herramienta.svg');
 }
+
+// ---------------------------------------------------------------- 9. Anatomía de una plantilla
+{
+  const ANCHO = 1080;
+  const c = lienzo(1620, Math.round((1620 * 690) / ANCHO), ANCHO);
+  const M = 32;
+  const ROTULO_W = 150;
+  const X = M + ROTULO_W + 18;
+  const CONT_W = c.w - M - X;
+  const PAD = 22;
+  const GAP = 18;
+
+  const tres = (CONT_W - PAD * 2 - GAP * 2) / 3;
+  const dos = (CONT_W - PAD * 2 - GAP) / 2;
+
+  const declara = [
+    {
+      t: 'La forma del producto',
+      l: ['nestjs-hexagonal@4, con ocho', 'puntos de inserción, dos', 'puertos y una ranura']
+    },
+    {
+      t: 'El catálogo de archivos',
+      l: ['Sesenta entradas, cada una con', 'su clase y su destino en el', 'producto']
+    },
+    {
+      t: 'Vocabulario y contrato',
+      l: ['Las primitivas que arman el', 'scope, y la versión mayor del', 'contrato que implementa']
+    }
+  ];
+  const lleva = [
+    { t: 'templates/', l: ['Veintiún plantillas que el motor', 'completa con las respuestas'] },
+    { t: 'template/', l: ['El producto de referencia, de donde', 'salen las copias y el oráculo'] }
+  ];
+  const escribe = [
+    { t: 'src/contexts/', l: ['Un subdominio por capacidad,', 'con sus tres capas'] },
+    { t: 'platform/ y test/', l: ['Lo transversal, la', 'configuración y las pruebas'] },
+    { t: 'project.json', l: ['La plantilla, su versión', 'y la entrada resuelta'] }
+  ];
+
+  const hDeclara = altoNodo(declara[0].t, declara[0].l);
+  const hLleva = altoNodo(lleva[0].t, lleva[0].l);
+  const hEscribe = altoNodo(escribe[0].t, escribe[0].l);
+
+  const Y1 = M;
+  const H1 = 46 + hDeclara + 20;
+  const Y2 = Y1 + H1 + 70;
+  const H2 = 46 + hLleva + 20;
+  const Y3 = Y2 + H2 + 70;
+  const H3 = 46 + hEscribe + 20;
+
+  const fila = (y, h, titulo, nodos, ancho, rotulo) => {
+    contenedor(c, X, y, CONT_W, h, titulo);
+    nodos.forEach((n, i) => nodo(c, X + PAD + i * (ancho + GAP), y + 46, ancho, n.t, n.l));
+    texto(c, M + ROTULO_W / 2, y + h / 2, rotulo, { size: 13, weight: 700, fill: TINTA });
+  };
+
+  fila(Y1, H1, 'El manifiesto de la plantilla', declara, tres, 'Declara');
+  fila(Y2, H2, 'El paquete publicado', lleva, dos, 'Lleva');
+  fila(Y3, H3, 'El producto derivado', escribe, tres, 'Escribe');
+
+  // El manifiesto gobierna lo que el paquete lleva.
+  const cxCont = X + CONT_W / 2;
+  flecha(c, [
+    [cxCont, Y1 + H1],
+    [cxCont, Y2]
+  ]);
+  etiqueta(c, cxCont, (Y1 + H1 + Y2) / 2 + 5, 'declara qué es cada archivo');
+
+  // Las dos clases con que cada pieza del paquete llega al producto.
+  const cx1 = X + PAD + dos / 2;
+  const cx2 = X + PAD + dos + GAP + dos / 2;
+  flecha(c, [
+    [cx1, Y2 + H2],
+    [cx1, Y3]
+  ]);
+  etiqueta(c, cx1, (Y2 + H2 + Y3) / 2 + 5, 'render · 21 archivos');
+  flecha(c, [
+    [cx2, Y2 + H2],
+    [cx2, Y3]
+  ]);
+  etiqueta(c, cx2, (Y2 + H2 + Y3) / 2 + 5, 'copy · 38 y json · 1');
+
+  cerrar(c, 'ppt-12-anatomia-de-una-plantilla.svg');
+}
