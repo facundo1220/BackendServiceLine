@@ -107,10 +107,10 @@ Se enumeran para que su ausencia no se lea como olvido. Ninguna se resuelve en e
 | :-- | :-- |
 | Cómo se evalúa sin el caso de estudio en el contexto de aplicación, y qué se pierde con ello | este índice |
 | Qué sostiene la medición hecha por quien construyó el artefacto, y cómo se acota su sesgo | Doc 2 §2 |
-| Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §7 |
-| **RF-18**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §11 y doc 3 §2.5. El custodio natural del catálogo participa en la evaluación |
-| **RNF-03**: con qué herramientas se analiza el producto generado | Doc 2 §11 y doc 3 §1.6 |
-| El noveno criterio de la rúbrica, que pide un rol no técnico | Lo sostiene la mirada de negocio del líder técnico, que no usa la herramienta sino que observa y reacciona. Se mide en el doc 3 §4.4 |
+| Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §5 |
+| **RF-18**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §9 y doc 3 §3.4. El custodio natural del catálogo participa en la evaluación |
+| **RNF-03**: con qué herramientas se analiza el producto generado | Doc 2 §9 y doc 3 §2.4 |
+| El noveno criterio de la rúbrica, que pide un rol no técnico | Lo sostiene la mirada de negocio del líder técnico, que no usa la herramienta sino que observa y reacciona. Se mide en el doc 3 §5.4 |
 | El hito `1.0.0` de la línea, que retira las tres cláusulas de lectura | este índice, al cerrar |
 
 ## Frontera con lo ya cerrado
@@ -159,10 +159,10 @@ El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita
 | Diseño de la evaluación: criterios, participantes e instrumento | Doc 2 |
 | La desviación respecto del caso de estudio comprometido | este índice y el doc 2 |
 | La línea base contra la que se compara | Doc 1 |
-| Resultados del criterio 1 | Doc 3 §1 |
-| Resultados del criterio 2 | Doc 3 §2 |
-| Resultados del criterio 3 | Doc 3 §3 |
-| El antes y el después de la rúbrica externa | Doc 3 §4 |
+| Resultados del criterio 1 | Doc 3 §2 |
+| Resultados del criterio 2 | Doc 3 §3 |
+| Resultados del criterio 3 | Doc 3 §4 |
+| El antes y el después de la rúbrica externa | Doc 3 §5 |
 | Hallazgos y recomendaciones | Doc 4 §4 y §5 |
 | Pertinencia del artefacto | Doc 4 §8 |
 | Límites de la evaluación | Doc 4 §9 |
