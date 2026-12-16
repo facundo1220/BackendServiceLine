@@ -442,15 +442,13 @@ El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el est
 
 **Qué pasa cuando el producto crece.** Un producto nace con las operaciones de su base y el equipo le agrega las suyas, así que conviene saber qué se actualiza solo y qué no.
 
-| Lo que el equipo hace | Qué pasa en el documento |
-| :-- | :-- |
-| Agrega o cambia un campo de un esquema de entrada o de salida | Aparece solo, porque el documento convierte ese esquema al servirse |
-| Agrega un endpoint nuevo al controlador | Se agrega a mano en `src/infrastructure/http/openapi.ts`, con su ruta, su método y sus respuestas |
-| Cambia el nombre o la versión del producto | Aparece solo, porque el documento los lee de la configuración |
+Los campos se actualizan solos. Agregar o cambiar un campo de un esquema de entrada o de salida aparece en el documento sin tocar nada más, porque el documento convierte ese esquema cada vez que se sirve. Lo mismo vale para el nombre y la versión del producto, que los lee de la configuración.
 
-La asimetría tiene una razón. Los esquemas los edita el equipo todos los días, así que el documento los lee en ejecución, mientras que las rutas las fijó la selección de operaciones al derivar y quedaron escritas como literal, que es lo que permite leer el archivo y saber qué expone el producto sin ejecutarlo.
+Un endpoint nuevo se agrega a mano. Cuando el equipo escribe una operación propia en el controlador, su ruta se declara también en `src/infrastructure/http/openapi.ts`, con su método y sus respuestas, y recién ahí aparece en la página.
 
-El propio archivo lo advierte en su encabezado, y el README del producto lo repite, para que un endpoint ausente del documento se lea como un paso pendiente y no como un fallo.
+La diferencia tiene una razón. Los esquemas los edita el equipo todos los días, así que el documento los lee en ejecución; las rutas las fijó la selección de operaciones al derivar y quedaron escritas como literal, que es lo que permite saber qué expone el producto leyendo el archivo sin ejecutarlo.
+
+El propio archivo lo advierte en su encabezado y el README del producto lo repite, para que un endpoint ausente del documento se lea como un paso pendiente y no como un fallo.
 
 ## 12. Entorno de trabajo
 
