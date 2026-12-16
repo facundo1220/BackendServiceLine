@@ -356,47 +356,16 @@ Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin 
 | `TelemetryPort` | Enviar log, traza y medición a un colector | Sin adaptador, porque el producto no envía nada fuera | La capacidad de observabilidad del catálogo |
 | Repositorio del agregado | Guardar y recuperar el agregado | Almacenamiento en memoria | El adaptador que el equipo escribe sobre `DatabasePort` |
 
-Los dos puertos sin adaptador se inyectan opcionales, de modo que el producto responde igual mientras nadie los realice.
+**Los dos endpoints de salud.** La plantilla escribe además un adaptador de entrada que no realiza ningún puerto, que es el controlador montado en `health`. Es lo que la plataforma donde el producto corre consulta para saber si el proceso sirve.
 
-El almacenamiento en memoria es provisional por diseño, y el archivo lo declara en su encabezado nombrando qué lo reemplaza. Permite arrancar sin base de datos y desaparece cuando el equipo escribe el suyo.
-
-El logger no lo reemplaza una capacidad del catálogo, porque el formato de cada entrada y lo que se redacta de ella están fijados en el producto. Una capacidad que reemplazara ese adaptador tendría que reimplementarlos, y el día que uno de los dos cambiara, lo escrito en el log y lo exportado dirían cosas distintas.
-
-**La superficie que el controlador abre.** Una operación de la base produce su método en el controlador con su ruta, cuya raíz es el agregado en plural y en kebab-case, y el término de acción vive en el método HTTP y en el documento de la API.
-
-| Operación | Ruta |
+| Endpoint | Qué responde |
 | :---- | :---- |
-| `Initiate`, `Register`, `Evaluate` | `POST /term-deposits` |
-| `Update` | `PATCH /term-deposits/:id` |
-| `Retrieve` | `GET /term-deposits/:id` |
-| `Control` | `POST /term-deposits/:id/control` |
-| `Execute` | `POST /term-deposits/:id/execute` |
+| `GET /health/live` | Que el proceso está vivo |
+| `GET /health/ready` | Que el producto puede atender, y `503` en cuanto una comprobación falla |
 
-El parámetro del control record se llama `:id`, porque la estructura y los términos son del estándar y el nombre del parámetro es local al producto.
+Son dos preguntas distintas y por eso son dos endpoints. Responderlas con uno solo haría que la plataforma reiniciara un proceso sano cada vez que una dependencia suya estuviera caída.
 
-De los diecisiete términos que el estándar normaliza, la línea escribe **siete**. `Initiate`, `Register` y `Evaluate` crean el agregado, y `Update`, `Retrieve`, `Execute` y `Control` actúan sobre uno que existe. La validación de los artefactos exige que una base nombre términos de esos siete, declare exactamente una creación y lea el agregado de vuelta.
-
-**Sondas de salud.** La plantilla incorpora un adaptador de entrada que no realiza ningún puerto, que es el controlador montado en `health`. `GET /health/live` responde mientras el proceso vive y `GET /health/ready` mientras el producto puede atender, y confundirlas en una sola convierte una dependencia caída en un ciclo de reinicios.
-
-Ninguna de las dos respuestas lleva variables de entorno, versiones, direcciones internas ni trazas de error, porque una sonda es alcanzable antes de que se pida credencial alguna. La lista de comprobaciones de disponibilidad nace vacía y el lugar donde una capacidad reutilizable registra la suya queda marcado en el archivo.
-
-**Una entrada de log por request, y todo fallo en un solo lugar.** El contexto de la request se abre en un middleware y no en el interceptor, porque un interceptor corre después de los guards y una request rechazada por un guard quedaría sin nombre. El interceptor escribe el asiento cuando el servicio respondió, y un filtro registrado para toda ruta lo escribe cuando falló, incluida una ruta que el servicio no tiene.
-
-Al llamador el filtro le responde siempre la misma forma, con estado, razón, una línea de mensaje, la lista de problemas cuando lo que está mal es el request, y el identificador para que pueda citarlo; un `5xx` responde una línea genérica, porque el mensaje de un error interno nombra tablas y hosts. Al log le escribe lo contrario, con un `4xx` como `warn` nombrando campo y regla, y un `5xx` como `error` con el `code`, el stack y la cadena de causas.
-
-**El cuerpo no se registra, ni cuando falla.** Lo que se registra es qué campo y qué regla, nunca el valor, y tampoco la dirección del llamador, que es dato personal. Las rutas bajo `health` se escriben en `debug`, de modo que al nivel con que corre un servicio desplegado no se ve ninguna.
-
-**Qué dice cada asiento.** De qué despliegue viene, con `service`, `serviceVersion`, `environment`, `host`, `pid` y el número de severidad del modelo de datos de logs de OpenTelemetry. Lo que un operador consulta se iza al nivel superior en un conjunto cerrado, y lo que un caso de uso adjunta se queda en `context`, donde no puede chocar con un campo de la línea.
-
-Lo adjuntado pasa por una redacción por nombre de clave y queda acotado en profundidad, en largo y en cantidad, porque `LogContext` es abierto por diseño. La clave no alcanza para distinguir dato de negocio, así que de no adjuntarlo responde quien escribe la entrada.
-
-**Dos formas del asiento, una por entorno.** `LOG_FORMAT` resuelve a `json`, una línea por evento para un colector, o a `pretty`, en columnas para quien desarrolla. Su valor por defecto es `auto`, que da `pretty` solo mientras el entorno sea de desarrollo y la salida sea un terminal.
-
-**El framework también escribe por el puerto.** NestJS registra lo que carga y las rutas que monta con su propio formato, lo que dejaría dos idiomas en el mismo flujo. Un adaptador implementa su interfaz de registro y delega en el puerto.
-
-**El ciclo de vida del proceso.** El servicio dice qué es al arrancar, dice que le pidieron parar y dice por qué se muere ante una excepción o un rechazo sin manejar. Sin esa última entrada, una caída y un reinicio ordenado se leen igual en un stream.
-
-**Límite asumido.** No hay métricas ni exportación de señales, que son propias de una capacidad transversal del catálogo. Lo que el producto hace es reportar en los tres lugares donde produce telemetría, con el puerto inyectado opcional, y lo que `LOG_LEVEL` descartó tampoco se exporta.
+Ninguna de las dos respuestas lleva variables de entorno, versiones, direcciones internas ni trazas de error, porque las dos son alcanzables antes de que se pida credencial alguna. La lista de comprobaciones de `ready` nace vacía, y el lugar donde una capacidad reutilizable registra la suya queda marcado en el archivo.
 
 ## 9. Punto de composición
 
