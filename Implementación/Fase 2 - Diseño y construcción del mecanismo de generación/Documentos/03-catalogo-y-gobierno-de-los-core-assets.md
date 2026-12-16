@@ -2,18 +2,18 @@
 
 ## 1. Qué es un core asset
 
-Un core asset es un artefacto que la línea publica para que los productos lo reutilicen, en lugar de que cada equipo lo escriba de nuevo. Es lo que hace que la familia tenga algo en común y que ese algo pueda evolucionar en un solo lugar.
+Un core asset es un artefacto que la línea publica para que los productos lo reutilicen, en lugar de que cada equipo lo escriba de nuevo.
 
-Todos viven como paquetes publicados en el registro de la organización, bajo el espacio de nombres `@bsl`, y el catálogo es el manifiesto que declara cuáles existen, quién responde por cada uno y en qué versión se sirven. El catálogo describe los activos y no los contiene, de modo que un activo de otro equipo vive en el repositorio de ese equipo.
+Todos viven como paquetes publicados en el registro de la organización, bajo el espacio de nombres `@bsl`, y el catálogo es el manifiesto que declara cuáles existen, quién responde por cada uno y en qué versión se sirven.
 
 **Los cuatro tipos que el catálogo reconoce.**
 
 | Tipo | Qué aporta | Cuándo lo usa un producto |
 | :---- | :---- | :---- |
-| Plantilla | Los archivos de los que se hace un producto entero, y la forma que ese producto tendrá | Al derivarse |
-| Módulo | La realización de una o más capacidades técnicas transversales | Al incorporarlo sobre el producto ya escrito |
-| Contract package | Las declaraciones de los puertos técnicos de la línea | Siempre, porque todo producto depende de él |
-| Activo base | El tipo que tuvo la plantilla antes de que la línea admitiera más de una. Se conserva porque hay entradas publicadas que lo usaron | — |
+| Plantilla | Los archivos de un producto entero y su forma | Al derivarse |
+| Módulo | Una o más capacidades técnicas transversales | Al incorporarlo |
+| Contract package | Los puertos técnicos de la línea | Siempre |
+| Activo base | El tipo que tuvo la plantilla antes de que hubiera más de una | Lo conservan las entradas que ya lo usaron |
 
 **Tres condiciones son comunes a todo activo**, con independencia de su tipo.
 
