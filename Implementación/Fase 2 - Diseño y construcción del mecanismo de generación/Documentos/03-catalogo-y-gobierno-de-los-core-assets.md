@@ -23,15 +23,23 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Versionado | Todo activo se distribuye con una versión que sigue la política de §3 |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-## 2. Escala de adaptación
+## 2. Hasta dónde puede cambiar un equipo lo que recibe
 
-El producto derivado se entrega a un equipo que conserva autonomía para modificarlo (RNF-02), y al mismo tiempo la línea debe poder propagarle cambios.
+Un producto derivado recibe los core assets de dos maneras distintas, y de eso depende qué puede cambiar el equipo y qué le sigue llegando de la línea.
 
-| Nivel | En qué consiste | Efecto sobre la propagación |
+**Lo que queda copiado dentro del producto** son los archivos que la plantilla escribe. El paquete de la plantilla no queda como dependencia, así que esos archivos son código del equipo desde el primer commit y se editan sin pedir permiso. A cambio, nada de lo que la plantilla publique después le llega a ese producto.
+
+**Lo que queda instalado como dependencia** son el contrato y los módulos que el producto incorpore. Ese código vive en `node_modules`, el equipo no lo edita, y una versión nueva del activo le llega al producto actualizando la dependencia.
+
+La escala de adaptación es para lo segundo, y dice de qué formas un equipo puede cambiar el comportamiento de un activo instalado, con lo que cada una cuesta.
+
+| Forma | Qué hace el equipo | Qué pasa con las versiones nuevas del activo |
 | :---- | :---- | :---- |
-| Configurar | Alterar el comportamiento del activo mediante configuración externa | Ninguno. El producto sigue recibiendo actualizaciones |
-| Sustituir el adaptador | Implementar el mismo puerto con código propio y registrarlo en lugar del que provee el módulo | Ninguno sobre el producto. Lo que cambió es la elección de adaptador, no el activo. El mantenimiento del adaptador propio corresponde al equipo |
-| Bifurcar | Copiar los fuentes del activo al producto, retirar la dependencia y editarlos | El activo deja de recibir propagación. Queda marcado como bifurcado en el registro de versiones |
+| Configurar | Cambia el comportamiento con las variables de entorno que el activo declara | Siguen llegando |
+| Sustituir el adaptador | Escribe su propia implementación del puerto y la registra en lugar de la que trae el activo | Siguen llegando, porque el activo no se tocó. El adaptador propio lo mantiene el equipo |
+| Bifurcar | Copia los fuentes del activo al producto y retira la dependencia | Dejan de llegar. El registro del producto lo marca como bifurcado |
+
+**Bifurcar está permitido a propósito.** Prohibirlo no impediría que ocurra, solo lo dejaría sin registro, y una bifurcación declarada es además una señal de que al activo le falta un punto de configuración o de sustitución, que es lo que alimenta el requerimiento siguiente. La marca se retira si el producto vuelve a consumir el activo del catálogo.
 
 ## 3. Versionado y cambio incompatible
 
@@ -44,8 +52,6 @@ Se adopta versionado semántico, y la política fija qué constituye cada clase 
 | Parche | Corregir comportamiento sin alterar el contrato |
 
 **Cómo se verifica.** La compatibilidad se determina por inspección de lo declarado: la firma de las operaciones, el esquema de configuración y el identificador de registro. Toda la evidencia necesaria está en el contrato, sin recurrir a ejecución. Con el lenguaje adoptado, además, el compilador detecta por sí mismo los cambios de firma que rompen a un consumidor.
-
-**Limitación asumida.** La verificación por ejecución queda despriorizada, de modo que un cambio de comportamiento que conserve la firma intacta no se detecta por inspección. Se registra como limitación del marco y como punto de extensión.
 
 **Declaración de compatibilidad de un módulo.** Un módulo declara la versión **mayor** del contrato que implementa, no una versión exacta ni un rango. Un cambio menor del contrato no obliga a republicar el módulo, porque por definición no rompe implementaciones existentes; solo un cambio mayor lo obliga.
 
