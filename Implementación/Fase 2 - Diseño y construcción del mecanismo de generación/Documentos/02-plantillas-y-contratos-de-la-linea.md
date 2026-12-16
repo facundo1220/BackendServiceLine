@@ -340,27 +340,27 @@ La primera línea es el punto de inserción `bsl:module-env`, y es donde una cap
 - **Un solo lugar donde mirar.** Quien quiere saber qué se configura abre el esquema, y quien va a desplegar copia el archivo de ejemplo.
 - **El proceso no arranca mal configurado.** Si falta una variable o llega con un valor que no corresponde, el arranque se detiene nombrándola, en lugar de fallar más tarde en la primera operación que la necesite.
 - **Los valores llegan con su tipo.** Las variables de entorno son texto, y el esquema las convierte, así que el puerto entrega el puerto de escucha como número.
-- **El código no lee el entorno.** Solo el adaptador de `platform/configuration/` conoce estos archivos, y el resto del producto pide el valor por `ConfigPort`, de modo que la regla de dependencia se cumple sin esfuerzo.
-- **Un producto recién derivado arranca sin completar nada**, porque `SERVICE_NAME` y `SERVICE_VERSION` toman el nombre y la versión del paquete.
-
-**Por qué no el mecanismo de configuración del framework.** El código que consultara la configuración dependería del framework, y esa dependencia alcanzaría capas donde la regla la prohíbe.
 
 ## 8. Adaptadores iniciales
 
-Un producto válido no puede declarar un puerto de dominio sin adaptador, y la condición de llegada de la fase exige que arranque sin edición previa. La plantilla provee entonces los adaptadores de todo puerto de dominio y de los puertos técnicos que no dependen de la organización.
+Un producto habla con el exterior por puertos, y un puerto sin adaptador deja al producto sin arrancar. Como la fase exige que un producto derivado corra sin que nadie edite un archivo, la plantilla escribe un adaptador inicial para cada puerto que el producto necesita desde el primer día.
 
-| Puerto | Adaptador de la plantilla | Qué lo sustituye |
-| :---- | :---- | :---- |
-| `LoggerPort` | Registro por salida estándar | Nada, el asiento es del producto |
-| `ConfigPort` | Lectura del entorno de ejecución | Nada, es infraestructura propia del producto |
-| `EventPublisherPort` | Publicación en proceso | Una capacidad de mensajería del catálogo |
-| `DatabasePort` | Ninguno | La capacidad de persistencia del catálogo |
-| `TelemetryPort` | Ninguno | La capacidad de observabilidad del catálogo |
-| Repositorio del agregado | Implementación en memoria | El adaptador que el equipo escribe sobre `DatabasePort` |
+Un adaptador inicial resuelve el puerto con lo que el proceso tiene a mano, sin depender de nada instalado fuera. Es suficiente para desarrollar y para probar, y está previsto que lo reemplace otro cuando el producto salga de ahí.
 
-El adaptador en memoria es provisional por diseño y lo declara en su encabezado, nombrando qué lo sustituye. Permite arrancar sin base de datos y tiene reemplazo previsto.
+| Puerto | Qué resuelve | Adaptador inicial | Quién lo reemplaza |
+| :---- | :---- | :---- | :---- |
+| `LoggerPort` | Escribir una entrada de log | Escritura por la salida estándar del proceso | Nadie, porque el formato del asiento lo fija el producto |
+| `ConfigPort` | Leer la configuración | Lectura de las variables de entorno | Nadie, porque la configuración es del producto |
+| `EventPublisherPort` | Publicar un evento de dominio | Entrega en el mismo proceso, a quien esté suscrito | Una capacidad de mensajería del catálogo |
+| `DatabasePort` | Conectar con la base de datos | Sin adaptador, porque el producto no persiste fuera del proceso | La capacidad de persistencia del catálogo |
+| `TelemetryPort` | Enviar log, traza y medición a un colector | Sin adaptador, porque el producto no envía nada fuera | La capacidad de observabilidad del catálogo |
+| Repositorio del agregado | Guardar y recuperar el agregado | Almacenamiento en memoria | El adaptador que el equipo escribe sobre `DatabasePort` |
 
-El logger, en cambio, no lo sustituye una capacidad del catálogo. El asiento del log es del producto, y una capacidad que reemplazara el adaptador tendría que reimplementar el formato y la redacción, de modo que el día que una de las dos cambiara, lo escrito y lo exportado dirían cosas distintas.
+Los dos puertos sin adaptador se inyectan opcionales, de modo que el producto responde igual mientras nadie los realice.
+
+El almacenamiento en memoria es provisional por diseño, y el archivo lo declara en su encabezado nombrando qué lo reemplaza. Permite arrancar sin base de datos y desaparece cuando el equipo escribe el suyo.
+
+El logger no lo reemplaza una capacidad del catálogo, porque el formato de cada entrada y lo que se redacta de ella están fijados en el producto. Una capacidad que reemplazara ese adaptador tendría que reimplementarlos, y el día que uno de los dos cambiara, lo escrito en el log y lo exportado dirían cosas distintas.
 
 **La superficie que el controlador abre.** Una operación de la base produce su método en el controlador con su ruta, cuya raíz es el agregado en plural y en kebab-case, y el término de acción vive en el método HTTP y en el documento de la API.
 
