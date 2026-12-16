@@ -55,6 +55,10 @@ Cada producto es responsable de un único bounded context, que es una capacidad 
 
 Esa exposición es la condición mínima de pertenencia, y es la que garantiza que todos los productos comparten la misma superficie de entrada.
 
+Dos productos de la familia realizan capacidades distintas del estándar y reciben el mismo activo del catálogo por el mismo puerto, que es lo que esa condición hace posible.
+
+![][image3]
+
 **Hasta dónde llega el gobierno de la línea.** Un producto derivado pertenece al equipo que lo recibe, que conserva autonomía para modificarlo (RNF-02).
 
 Lo que la línea conserva sobre él es el **vínculo**. El registro que el producto lleva dice de qué activos nació, las operaciones del gestor propagan una versión nueva preservando lo que el equipo cambió, y aceptar esa propagación es del equipo.
@@ -78,3 +82,4 @@ El esquema ubica, y sobre esa ubicación este trabajo aborda dos aspectos propio
 
 [image1]: <../Insumos/Diagramas/MR-01_fig1_modelo_de_referencia.svg>
 [image2]: <../Insumos/Diagramas/MR-01_fig2_cuadrantes_de_la_linea.svg>
+[image3]: <../Insumos/Diagramas/MR-01_fig3_alcance_de_la_familia.svg>

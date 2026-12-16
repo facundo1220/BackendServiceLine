@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="496" viewBox="0 0 700 496" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="700" height="496" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="32" width="636" height="156" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="350" y="58" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">El producto derivado</text>
+<rect x="48" y="78" width="188" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="142" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Del equipo</text>
+<text x="142" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Lo que el equipo</text>
+<text x="142" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">escribió</text>
+<rect x="256" y="78" width="188" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="350" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Generados</text>
+<text x="350" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Con la huella que la</text>
+<text x="350" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">herramienta guardó</text>
+<rect x="464" y="78" width="188" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="558" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">De cableado</text>
+<text x="558" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Las regiones que el</text>
+<text x="558" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">módulo reemplaza</text>
+<rect x="32" y="250" width="636" height="72" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="350" y="276" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">La actualización</text>
+<text x="350" y="298" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reescribe lo que la herramienta escribió</text>
+<polyline points="142,250 142,168" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="98.4" y="198" width="87.2" height="22" fill="#ffffff" stroke="none"/>
+<text x="142" y="214" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los conserva</text>
+<polyline points="350,250 350,168" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="303.4" y="198" width="93.3" height="22" fill="#ffffff" stroke="none"/>
+<text x="350" y="214" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los reescribe</text>
+<polyline points="558,250 558,168" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="511.4" y="198" width="93.3" height="22" fill="#ffffff" stroke="none"/>
+<text x="558" y="214" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los reemplaza</text>
+<rect x="32" y="374" width="308" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="186" y="400" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Un rechazo</text>
+<text x="186" y="422" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El producto queda idéntico,</text>
+<text x="186" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">antes de escribir nada</text>
+<polyline points="186,322 186,374" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="360" y="374" width="308" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="514" y="400" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">La vista previa</text>
+<text x="514" y="422" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Imprime el plan y deja</text>
+<text x="514" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el disco intacto</text>
+<polyline points="514,322 514,374" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>

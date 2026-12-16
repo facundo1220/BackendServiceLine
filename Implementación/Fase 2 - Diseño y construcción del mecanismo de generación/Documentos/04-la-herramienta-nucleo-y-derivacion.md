@@ -190,6 +190,10 @@ La captura es esa primera pantalla, con la herramienta instalada del feed, y mue
 
 **Cada punto se resuelve por separado**, y el núcleo aporta además una función que vuelve a preguntar uno. Es lo que permite que la derivación cierre con una revisión enmendable, en la que corregir una respuesta conserva todas las demás.
 
+![][cap3]
+
+La revisión con los nueve puntos ya resueltos, que es la última pantalla del recorrido. Lo que muestra es lo que la derivación va a escribir, con la capacidad del estándar y su grupo, el agregado y las capacidades reutilizables a incorporar, y una opción por respuesta para corregirla sin perder las demás.
+
 **La validación nombra la forma que el punto declara.** Aplica el patrón y la longitud máxima del modelo, y cuando el valor no la cumple, el mensaje da un ejemplo que la satisface y repite lo que llegó.
 
 ```
@@ -330,6 +334,10 @@ export function render(template: string, context: RenderContext): string {
 
 El activo de una plantilla contiene un agregado real con sus operaciones, y un producto derivado puede pedir otro agregado con operaciones que el activo no trae. Derivar es entonces interpretar la plantilla con los valores de la entrada resuelta, de modo que el producto salga de la misma fuente que el activo.
 
+El ensamblaje recorre seis etapas, de resolver los activos del catálogo a reportar los pasos que siguen.
+
+![][image3]
+
 **La derivación es un intérprete.** Lee el catálogo de archivos del manifiesto de la plantilla, arma el scope con las cuatro primitivas del vocabulario, que son `lists`, `groups`, `derived` y `picks`, y por cada entrada produce un cambio del plan según su clase, con una firma que no nombra framework, estándar ni carpeta de un producto. El catálogo de archivos de un producto es dato de la plantilla y no código de la herramienta, y el intérprete que lo recorre ocupa 242 líneas.
 
 **Los nombres que el estándar impone son el último trozo de lógica de dominio en la herramienta**, y quedan declarados como punto de extensión.
@@ -401,5 +409,7 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 
 [image1]: <../Insumos/Diagramas/MG-04_fig1_derivacion_de_una_operacion.svg>
 [image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>
+[image3]: <../Insumos/Diagramas/MG-04_fig3_etapas_del_ensamblaje.svg>
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
+[cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="292" viewBox="0 0 860 292" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="860" height="292" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<polyline points="32,48 828,48" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="110" y="36" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ligado temprano</text>
+<text x="758" y="36" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ligado tardío</text>
+<rect x="32" y="74" width="241.33333333333334" height="72" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="152.66666666666669" y="100" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Antes de derivar</text>
+<text x="152.66666666666669" y="122" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Una pieza: la plantilla</text>
+<rect x="32" y="190" width="241.33333333333334" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="152.66666666666669" y="218" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Cambiarla pide derivar</text>
+<text x="152.66666666666669" y="236" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">un producto nuevo</text>
+<polyline points="152.66666666666669,146 152.66666666666669,190" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="309.33333333333337" y="74" width="241.33333333333334" height="90" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="430.00000000000006" y="100" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Al derivar</text>
+<text x="430.00000000000006" y="122" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Nueve piezas: el producto</text>
+<text x="430.00000000000006" y="140" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y cada capacidad</text>
+<rect x="309.33333333333337" y="190" width="241.33333333333334" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="430.00000000000006" y="218" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Se cambian editando el</text>
+<text x="430.00000000000006" y="236" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">archivo y derivando otra vez</text>
+<polyline points="430.00000000000006,164 430.00000000000006,190" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="586.6666666666667" y="74" width="241.33333333333334" height="72" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="707.3333333333334" y="100" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Al componer</text>
+<text x="707.3333333333334" y="122" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Una pieza: los módulos</text>
+<rect x="586.6666666666667" y="190" width="241.33333333333334" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="707.3333333333334" y="218" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un comando sobre el</text>
+<text x="707.3333333333334" y="236" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">producto que ya vive</text>
+<polyline points="707.3333333333334,146 707.3333333333334,190" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>

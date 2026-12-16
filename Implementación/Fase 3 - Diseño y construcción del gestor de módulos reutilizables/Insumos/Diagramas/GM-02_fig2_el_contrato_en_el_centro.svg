@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="270" viewBox="0 0 860 270" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="860" height="270" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="32" width="226.66666666666666" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="145.33333333333331" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
+<text x="145.33333333333331" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Pide el puerto por su</text>
+<text x="145.33333333333331" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">símbolo, y declara su</text>
+<text x="145.33333333333331" y="116" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">versión mayor</text>
+<rect x="316.66666666666663" y="32" width="226.66666666666666" height="90" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="429.99999999999994" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/contracts</text>
+<text x="429.99999999999994" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">DatabasePort</text>
+<text x="429.99999999999994" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y su símbolo</text>
+<rect x="601.3333333333333" y="32" width="226.66666666666666" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="714.6666666666666" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/persistence</text>
+<text x="714.6666666666666" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Realiza el puerto y declara</text>
+<text x="714.6666666666666" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la misma versión mayor</text>
+<polyline points="258.66666666666663,86 316.66666666666663,86" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="287.66666666666663" y="76" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">consume</text>
+<polyline points="601.3333333333333,86 543.3333333333333,86" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="572.3333333333333" y="76" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">implementa</text>
+<text x="430" y="176" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Lo que el marco deja fuera</text>
+<rect x="32" y="192" width="160" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="112" y="220" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un módulo</text>
+<rect x="262" y="192" width="160" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="342" y="220" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Otro módulo</text>
+<polyline points="192,215 262,215" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="215" y="203" width="24" height="24" fill="#ffffff" stroke="none"/>
+<path d="M218,206 L236,224 M236,206 L218,224" stroke="#323232" stroke-width="2.4" fill="none"/>
+<rect x="438" y="192" width="160" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="518" y="220" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un módulo</text>
+<rect x="668" y="192" width="160" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="748" y="220" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El dominio del producto</text>
+<polyline points="598,215 668,215" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="621" y="203" width="24" height="24" fill="#ffffff" stroke="none"/>
+<path d="M624,206 L642,224 M642,206 L624,224" stroke="#323232" stroke-width="2.4" fill="none"/>
+</svg>

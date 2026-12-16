@@ -175,6 +175,10 @@ Son nueve cambios y no diez porque el archivo generado quedó fuera del plan, da
 
 **El criterio de preservación es la huella que la incorporación guardó.** Antes de reescribir un archivo que generó, la operación compara la huella de lo que hay en disco con la que registró.
 
+Las tres clases de archivo del producto, lo que la actualización hace con cada una y las dos salidas que dejan el disco intacto.
+
+![][image2]
+
 | Caso | Qué hace | Por qué |
 | :-- | :-- | :-- |
 | La huella coincide | Reescribe con la plantilla de la versión nueva | Nadie lo tocó, y el equipo recibe la mejora sin hacer nada |
@@ -237,3 +241,4 @@ Es una ampliación del alcance de la línea, decidida por el autor, con el argum
 **Las pruebas de la actualización trabajan sobre un producto compuesto por la propia operación de composición**, en lugar de un árbol escrito a mano, de modo que nunca prueban contra una forma que la composición ya no produce.
 
 [image1]: <../Insumos/Diagramas/GM-03_fig1_camino_de_la_composicion.svg>
+[image2]: <../Insumos/Diagramas/GM-03_fig2_la_actualizacion_y_los_archivos.svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="382" viewBox="0 0 520 382" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="520" height="382" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="32" width="456" height="156" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="260" y="58" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Dos productos de la familia</text>
+<rect x="48" y="78" width="203" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="149.5" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Term Deposit</text>
+<text x="149.5" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">term-deposit-api</text>
+<text x="149.5" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Agregado TermDeposit</text>
+<rect x="269" y="78" width="203" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="370.5" y="104" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Consumer Loan</text>
+<text x="370.5" y="126" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">consumer-loan-api</text>
+<text x="370.5" y="144" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Agregado Loan</text>
+<rect x="48" y="242" width="424" height="108" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="260" y="268" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/persistence</text>
+<text x="260" y="290" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un activo del catálogo que</text>
+<text x="260" y="308" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">realiza DatabasePort</text>
+<text x="260" y="326" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">para los dos productos</text>
+<polyline points="149.5,168 149.5,242" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="370.5,168 370.5,242" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>
