@@ -10,16 +10,16 @@ La herramienta CLI se reparte en dos piezas, que son el núcleo y las operacione
 
 | Pieza | Núcleo | Operación |
 | :---- | :---- | :---- |
-| Punto de entrada, análisis de argumentos y ayuda | Sí | Declara sus parámetros |
-| Contrato de operación y el registro que las enumera | Sí | — |
-| Resolución de la entrada por banderas, archivo y preguntas | El mecanismo | Declara qué puntos resuelve |
-| Evaluación de las reglas del modelo de variabilidad | Sí | — |
-| Normalización de nombres | Las funciones | Decide dónde se aplica cada forma |
-| Catálogo, pin de versiones y obtención de un activo | Sí | Invoca el resolutor |
-| Lectura del registro de un producto derivado | Lectura y validación | Escribe lo que corresponda |
-| Plan de cambios y escritura transaccional | Sí | Produce el plan |
+| Punto de entrada, argumentos y ayuda | Sí | Declara sus parámetros |
+| Contrato de operación y su registro | Sí | — |
+| Resolución de la entrada | El mecanismo | Declara qué puntos resuelve |
+| Reglas del modelo de variabilidad | Sí | — |
+| Normalización de nombres | Las funciones | Dónde se aplica cada forma |
+| Catálogo, pin y obtención de un activo | Sí | Invoca el resolutor |
+| Registro de un producto derivado | Lo lee y lo valida | Escribe lo que corresponda |
+| Plan de cambios y escritura | Lo aplica | Lo produce |
 | Contenido de cada archivo generado | — | Sí |
-| Errores y códigos de salida | Las clases | Usa las clases existentes |
+| Errores y códigos de salida | Las clases | Usa las existentes |
 
 ## 2. Organización del paquete
 
@@ -27,12 +27,12 @@ La herramienta CLI se organiza por responsabilidad, en seis grupos. La estructur
 
 | Grupo | Qué contiene |
 | :---- | :---- |
-| `core/` | Lo común a toda operación, con el contrato, los puertos, la resolución de la entrada, el evaluador de reglas, los nombres del estándar, el motor de plantillas, los activos, la lectura del registro de un producto, el plan de cambios y las clases de error |
+| `core/` | El contrato, los puertos, la resolución de la entrada, el evaluador, los nombres del estándar, el motor de plantillas, los activos y el plan de cambios |
 | `operations/` | Una carpeta por operación, y el registro que las enumera |
-| `adapters/` | La realización de cada puerto contra el entorno donde corre la herramienta |
-| `cli/` | La composición, con el análisis de argumentos, el despacho, la ayuda y la traducción de un error a su código de salida |
-| `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección de dominio y el pin de versiones |
-| `main.ts` | El punto de entrada, que comprueba la versión del entorno y despacha |
+| `adapters/` | Un adaptador por puerto |
+| `cli/` | Argumentos, despacho, ayuda y código de salida |
+| `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección y el pin de versiones |
+| `main.ts` | El punto de entrada, que comprueba la versión del entorno |
 
 Los grupos, los puertos por los que el núcleo alcanza el exterior y los adaptadores que los satisfacen son lo que la vista de componentes muestra.
 
@@ -79,12 +79,12 @@ export interface Operation {
 
 | Bandera | Qué hace |
 | :---- | :---- |
-| `--help` | Muestra la ayuda general o la del comando |
-| `--version` | Muestra la versión de la herramienta |
-| `--dry-run` | Imprime el plan de cambios y deja el disco intacto |
+| `--help` | La ayuda general, o la de un comando |
+| `--version` | La versión de la herramienta |
+| `--dry-run` | Imprime el plan y deja el disco intacto |
 | `--non-interactive` | Resuelve sin preguntar, y falla nombrando lo que falta |
-| `--registry <url>` | Fija la dirección del registro de paquetes |
-| `--asset-source <id>=<ruta>` | Resuelve un activo desde una ruta local, repetible y resuelta contra el directorio desde el que se invocó el comando |
+| `--registry <url>` | Fija la dirección del registro |
+| `--asset-source <id>=<ruta>` | Toma un activo de una ruta local, repetible y relativa al directorio de la invocación |
 
 El análisis de argumentos se apoya en la biblioteca estándar del entorno y valida cada valor contra la declaración de la operación, de modo que una bandera desconocida, una obligatoria ausente o un valor con el tipo equivocado producen un error de uso que la nombra.
 
@@ -134,9 +134,9 @@ La salida es la de la versión `0.40.0`, con el banner recortado. Cada pieza de 
 
 | Lo que la operación declara | Lo que produce en la ayuda |
 | :---- | :---- |
-| Un argumento sin bandera | La línea de invocación y su bloque, con el argumento entre ángulos si es obligatorio y entre corchetes si no |
+| Un argumento sin bandera | La línea de invocación, con el argumento entre ángulos si es obligatorio |
 | `required` y `asked` | La marca `(required)` o `(required; asked when omitted)` |
-| `group` | El título bajo el cual se lista un parámetro, y lo que no declara grupo va al final |
+| `group` | El título bajo el cual se lista un parámetro |
 | `examples` | El bloque con que cierra la ayuda |
 
 La ayuda de la derivación queda así en cuatro bloques, con sus nueve parámetros obligatorios marcados y sus quince banderas repartidas por etapa del modelo.
@@ -147,12 +147,12 @@ El núcleo alcanza el exterior por seis puertos, uno por clase de efecto, y cada
 
 | Puerto | Qué hace su adaptador |
 | :---- | :---- |
-| Sistema de archivos | Lee y escribe sobre el sistema de archivos del entorno |
-| Registro de paquetes | Consulta y descarga un paquete con el gestor de paquetes, que resuelve la autenticación con la configuración de quien ejecuta |
-| Preguntas | Conduce el recorrido interactivo en la terminal |
-| Reporte | Escribe en la salida estándar y en la de error, con color ANSI |
+| Sistema de archivos | Lee y escribe archivos |
+| Registro de paquetes | Consulta y descarga un paquete con el gestor, que ya resuelve la autenticación |
+| Preguntas | Conduce el recorrido en la terminal |
+| Reporte | Escribe la salida estándar y la de error |
 | Reloj | Entrega la fecha del sistema |
-| Ejecutor de comandos | Inicia un proceso hijo y espera su resultado |
+| Ejecutor de comandos | Inicia un proceso hijo |
 
 **El ejecutor de comandos recibe el ejecutable y sus argumentos por separado**, en lugar de una línea de shell, de modo que cada argumento viaje tal como se escribió y un directorio con un espacio en el nombre llegue entero. Como puerto, una prueba comprueba con qué argumentos se habría invocado al gestor o a git sin ejecutar ninguno.
 
@@ -174,9 +174,9 @@ Una operación con variabilidad recibe sus valores por tres vías, y las tres al
 
 | Vía | Forma | Para qué |
 | :---- | :---- | :---- |
-| Banderas | `--project-name term-deposit-api` | Una línea reproducible en un script, sin archivo intermedio |
-| Archivo | `--input product.json`, con el documento del modelo de variabilidad | Automatización y repetición de una derivación |
-| Preguntas | Sin nada declarado, o para completar lo que falta | Uso asistido en terminal |
+| Banderas | `--project-name term-deposit-api` | Una línea reproducible en un script |
+| Archivo | `--input product.json` | Repetir una derivación |
+| Preguntas | El recorrido en la terminal | Uso asistido, y lo que falta |
 
 **La precedencia va de mayor a menor en cuatro escalones**, que son la bandera, el archivo, el valor por defecto del modelo y la pregunta. Con eso `--input product.json --project-name otro-nombre` deriva con todo lo del archivo salvo el nombre, y `--project-name x` en una terminal pregunta solo lo que falta.
 
@@ -235,9 +235,9 @@ El resolutor recibe el identificador de una entrada del catálogo y devuelve un 
 
 | Fuente | Cuándo responde |
 | :---- | :---- |
-| La ruta que da la invocación | Siempre que la invocación la nombre, que es el camino de desarrollo y de los circuitos |
+| La ruta que da la invocación | Cuando la invocación la nombra |
 | La última versión que sirve el registro | Cuando el registro responde, cacheada por versión |
-| La copia instalada con la herramienta | Cuando el registro no responde, que es el piso que deja operar sin red |
+| La copia instalada con la herramienta | Cuando el registro no responde |
 
 Cuál de las tres respondió se informa en la salida. La dependencia que la herramienta declara sobre el catálogo es ese piso y no la fuente, de modo que el catálogo gana una entrada sin que la versión fijada se mueva. Lo que determina la estructura de un producto es el contenido de la plantilla, que sigue fijada por el pin, y lo que el catálogo decide es qué activos existen.
 
@@ -259,23 +259,23 @@ Toda operación posterior a la derivación trabaja sobre un producto derivado qu
 
 | Clase | Qué hace | Quién la introduce |
 | :---- | :---- | :---- |
-| `write` | Escribe un archivo nuevo con el contenido que la operación entrega | Fase 2 |
-| `copy` | Copia los bytes del origen, sin leer el contenido | Fase 2 |
-| `edit-at-marker` | Inserta texto en un marcador declarado de un archivo existente, o falla si el marcador no está | Fase 2 |
-| `rewrite` | Reemplaza el contenido completo de un archivo que ya existe | Fase 3 |
-| `replace-region` | Reemplaza lo que hay entre las marcas de apertura y cierre de una región | Fase 3 |
-| `delete` | Retira un archivo generado del producto, y solo mientras conserve la huella que la herramienta registró | Fase 3 |
-| `delete-region` | Retira una región generada entera, marcas incluidas, dejando el archivo sin rastro de ella | Fase 3 |
+| `write` | Escribe un archivo nuevo | Fase 2 |
+| `copy` | Copia los bytes del origen | Fase 2 |
+| `edit-at-marker` | Inserta texto en un marcador declarado, o falla si falta | Fase 2 |
+| `rewrite` | Reemplaza el contenido de un archivo existente | Fase 3 |
+| `replace-region` | Reemplaza lo que hay entre las dos marcas de una región | Fase 3 |
+| `delete` | Retira un archivo generado que conserva su huella | Fase 3 |
+| `delete-region` | Retira una región generada, marcas incluidas | Fase 3 |
 
 **El escritor decide cómo se materializa el plan**, con lo que un rechazo ocurre antes de abrir un archivo.
 
 | Situación | Comportamiento del escritor |
 | :---- | :---- |
-| El plan solo crea archivos y el destino no existe o está vacío | Se materializa en un directorio temporal y se mueve al destino al terminar |
-| El plan solo crea archivos y el destino tiene contenido | Falla antes de escribir, nombrando el destino. No sobrescribe ni fusiona |
-| El plan edita un archivo existente | El archivo se lee del destino, se edita en el temporal y se reemplaza al final, cuando todas las ediciones tuvieron éxito |
-| Falla cualquier cambio | No queda nada escrito en el destino |
-| Vista previa | Se imprime el plan, ordenado por ruta, y no se escribe nada |
+| Crea archivos sobre un destino vacío | Se materializa en un temporal y se mueve al destino al terminar |
+| Crea archivos sobre un destino con contenido | Falla antes de escribir, nombrando el destino |
+| Edita un archivo existente | Se edita en el temporal y se reemplaza cuando todas las ediciones tuvieron éxito |
+| Falla cualquier cambio | El destino queda intacto |
+| Vista previa | Imprime el plan ordenado por ruta |
 
 ## 9. El motor de plantillas
 
@@ -350,9 +350,9 @@ El calificador es lo que queda del identificador de la operación después de qu
 
 | Regla | Qué asegura |
 | :---- | :---- |
-| Las listas se ordenan por el orden en que la línea declara sus términos de acción | Que dos bases con los mismos términos en distinto orden escriban los mismos archivos |
-| Los fragmentos se componen en orden fijo y se unen con un separador fijo | Que el orden de los métodos de un archivo sea el mismo en cada corrida |
-| El renderizado trabaja solo con los valores de la entrada resuelta | Que el contenido no dependa del momento ni del entorno |
+| Las listas se ordenan por los términos de acción de la línea | Que el orden en que se eligieron no cambie los archivos |
+| Los fragmentos se unen en orden fijo con un separador fijo | Que el orden dentro de un archivo sea el mismo en cada corrida |
+| El renderizado usa solo los valores de la entrada resuelta | Que el contenido no dependa del momento ni del entorno |
 
 **El momento de la derivación es el único valor que difiere entre dos corridas**, y el registro del producto lo guarda para que se pueda auditar cuándo se derivó, así que la comparación de determinismo corre sobre el árbol completo con ese campo apartado.
 
@@ -368,10 +368,10 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 
 | Paso | De dónde sale |
 | :---- | :---- |
-| Instalar las dependencias | Aparece cuando el producto trae un manifiesto de paquete |
-| Copiar el archivo de entorno | Del archivo que el plan creó terminado en `.example`, al mismo nombre sin el sufijo |
-| Arrancar el producto | Del script de desarrollo del producto, y del de arranque cuando no declara el primero |
-| Verificarlo | Aparece cuando el producto declara ese script |
+| Instalar las dependencias | Cuando el producto trae un manifiesto de paquete |
+| Copiar el archivo de entorno | Del archivo creado terminado en `.example`, al mismo nombre sin el sufijo |
+| Arrancar el producto | Del script de desarrollo, y del de arranque cuando no declara el primero |
+| Verificarlo | Cuando el producto declara ese script |
 
 **Un paso que corre un script muestra el comando que corre**, leído de los scripts del producto, de modo que la herramienta externa que una forma necesita se nombre antes de que el paso la pida.
 
@@ -388,10 +388,10 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 | Clase | Código | Qué agrupa |
 | :---- | :---- | :---- |
 | Éxito | 0 | La operación terminó |
-| Error de uso | 1 | Bandera desconocida, valor que no cumple su patrón, regla del modelo incumplida, dato obligatorio ausente, directorio que no es un producto |
-| Error de entorno | 2 | Registro sin configurar, activo inexistente o retirado, versión sin pin, destino con contenido, fallo al obtener un paquete |
-| Cancelado | 130 | Quien corrió el comando pidió salir antes de que se escribiera algo |
-| Error interno | 70 | Cualquier fallo no previsto. Se informa como defecto de la herramienta |
+| Error de uso | 1 | Bandera desconocida, valor fuera de su patrón, regla incumplida, dato obligatorio ausente, directorio que no es un producto |
+| Error de entorno | 2 | Registro sin configurar, activo inexistente, versión sin pin, destino con contenido, fallo al obtener un paquete |
+| Cancelado | 130 | Quien lo corrió pidió salir antes de que se escribiera algo |
+| Error interno | 70 | Un fallo no previsto, informado como defecto de la herramienta |
 
 **La versión del entorno se comprueba antes de importar nada**, en el punto de entrada, porque el manifiesto declara el piso de Node y el gestor de paquetes se limita a advertirlo. Cuando la versión es anterior, la herramienta escribe cuál necesita y cuál encontró, y termina con el código de error de entorno.
 
