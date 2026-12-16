@@ -67,13 +67,18 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 {
   "$schema": "./catalog.schema.json",
   "schemaVersion": "1.0",
+  // Una entrada por activo, y ninguna contiene el activo
   "assets": [
     {
+      // El nombre con que se lo pide, y su tipo
       "id": "contracts",
       "type": "contract-package",
+      // Dónde reside el artefacto distribuible
       "package": "@bsl/contracts",
+      // Quién responde por él
       "owner": "Line governance",
       "description": "Declaration of the technical ports of the line.",
+      // Si se ofrece al derivar o al componer
       "status": "active"
     },
     // ...
@@ -83,6 +88,8 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
       "package": "@bsl/persistence",
       "owner": "Line governance",
       "description": "Relational persistence capability: connection to the product store and execution of statements inside a transaction. The product writes its own repository adapter on top of it.",
+      // Los dos campos que solo un módulo lleva: la versión mayor del contrato
+      // que implementa, y las formas de producto a las que sirve
       "contractVersion": 0,
       "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
       "status": "active"
@@ -92,8 +99,6 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 ```
 
 Las dos entradas muestran la diferencia entre los tipos. El contrato declara los seis campos comunes, y un módulo suma los dos que solo él puede llevar, que son la versión mayor del contrato que implementa y las formas de producto a las que sirve.
-
-El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `additionalProperties: false` convierte un campo mal escrito en un error en lugar de ignorarlo en silencio, y una regla condicional declara `contractVersion` obligatoria para un módulo y prohibida para los dos tipos que no la tienen. El manifiesto apunta a su esquema y la validación corre en su `verify`.
 
 ![][cap1]
 
