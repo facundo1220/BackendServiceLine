@@ -116,8 +116,6 @@ Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni op
 | 4 | La entrada pasa a `active` |
 | 5 | Se publica una versión nueva del catálogo |
 
-**El cuarto paso es explícito porque su ausencia costó un rechazo.** Un paquete servido por el feed con su entrada todavía en `proposed` existe y no se puede usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
-
 ## 5. Cómo se publica un activo
 
 La publicación se realiza de forma local, con credencial del usuario. La condición de validez que el marco exige no se delega en la memoria de quien publica: se aplica automáticamente.
