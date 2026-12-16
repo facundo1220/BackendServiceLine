@@ -1,6 +1,6 @@
 # Figuras de la presentación
 
-Cinco figuras dibujadas con la identidad de `Estandares/ESTANDAR-DE-DIAGRAMACION.md` y medidas
+Ocho figuras dibujadas con la identidad de `Estandares/ESTANDAR-DE-DIAGRAMACION.md` y medidas
 para el recuadro de su diapositiva. Viajan en SVG, que es vectorial y se inserta en la diapositiva
 a cualquier tamaño sin perder definición.
 
@@ -10,9 +10,12 @@ a cualquier tamaño sin perder definición.
 | `ppt-02-diseno-del-estudio` | 10 | 1620 × 340 | Los cuatro pasos del análisis del problema, de la caracterización a los requerimientos |
 | `ppt-03-alcance-de-la-familia` | 17 | 780 × 560 | Qué es un producto de la línea y qué resuelve en sus bordes |
 | `ppt-04-mecanismo-de-derivacion` | 23 | 1620 × 326 | Las seis etapas del ensamblaje, de resolver los activos a reportar los pasos |
-| `ppt-07-modelo-de-variabilidad` | — | 1620 × 390 | Las once piezas de la variabilidad, agrupadas por el momento en que se ligan |
+| `ppt-07-modelo-de-variabilidad` | — | 1620 × 470 | Las once piezas sobre el eje de ligado, y lo que cuesta cambiar cada una después |
+| `ppt-09-modulos-reutilizables` | — | 1620 × 390 | El contrato en el centro, con las dos flechas que apuntan a él y las dos relaciones que el marco deja fuera |
+| `ppt-10-composicion-de-modulos` | — | 1400 × 1000 | Las tres clases de archivo del producto, qué hace la actualización con cada una y sus dos salidas |
+| `ppt-11-arquitectura-de-la-herramienta` | — | 1620 × 620 | El núcleo en el centro, sus seis puertos y las dos filas de adaptadores, la del entorno y la de las pruebas |
 
-**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los cinco SVG.
+**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los ocho SVG en `img/`.
 
 **Por qué el dibujo mide menos que el recuadro.** El `viewBox` lleva el dibujo en su tamaño de
 diseño y el `width` y el `height` lo escalan al recuadro de la diapositiva, de modo que el texto se
@@ -30,6 +33,7 @@ junto al original, en la carpeta de evidencias de su fase.
 | :---- | :---- | :---- |
 | `ppt-05-recorrido-interactivo` | 1968 × 386 | La primera pantalla de `bsl new`, donde se elige la plantilla |
 | `ppt-06-rechazo-composicion` | 1968 × 342 | El rechazo de un módulo que no sirve a la forma del producto |
+| `ppt-08-espacio-de-seleccion` | 1776 × 1398 | La revisión que cierra el recorrido, con los nueve puntos resueltos |
 | `MG-02_cap1_api_documentada` | — | La página de API que un producto derivado sirve en `/docs` |
 | `MG-03_cap1_almacen_de_plantillas` | — | El listado del almacén, con el estado de cada plantilla |
 | `MG-04_cap2_derivacion_de_un_producto` | — | La derivación completa de un producto, con sus pasos siguientes |

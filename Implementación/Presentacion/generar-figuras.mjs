@@ -48,9 +48,48 @@ const flecha = (c, pts) =>
     `<polyline points="${pts.map(([a, b]) => `${a},${b}`).join(' ')}" fill="none" stroke="${BORDE}" stroke-width="1.6" marker-end="url(#p)"/>`
   );
 
+const contenedor = (c, x, y, w, h, titulo) => {
+  c.out.push(
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="${BORDE}" stroke-width="1.6" stroke-dasharray="7 5"/>`
+  );
+  if (titulo) texto(c, x + w / 2, y + 26, titulo, { size: 13, weight: 700, fill: TINTA });
+};
+
+/** Una ficha compacta: una línea de texto dentro de un recuadro de 36 de alto. */
+const ficha = (c, x, y, w, s, relleno = SUB, grosor = 1.4) => {
+  c.out.push(
+    `<rect x="${x}" y="${y}" width="${w}" height="46" rx="6" fill="${relleno}" stroke="${BORDE}" stroke-width="${grosor}"/>`
+  );
+  texto(c, x + w / 2, y + 28, s);
+  return 46;
+};
+
+const rotulo = (c, x, y, s) => texto(c, x, y, s, { size: 13, weight: 700, fill: TINTA });
+
+const etiqueta = (c, x, y, s, interrumpe = true) => {
+  if (interrumpe) {
+    const w = s.length * 6.1 + 14;
+    c.out.push(
+      `<rect x="${(x - w / 2).toFixed(1)}" y="${y - 16}" width="${w.toFixed(1)}" height="22" fill="#ffffff" stroke="none"/>`
+    );
+  }
+  texto(c, x, y, s);
+};
+
+/** La cruz que marca una relación prohibida, sobre el tramo de su flecha. */
+const cruz = (c, x, y) => {
+  const r = 9;
+  c.out.push(
+    `<rect x="${x - r - 3}" y="${y - r - 3}" width="${(r + 3) * 2}" height="${(r + 3) * 2}" fill="#ffffff" stroke="none"/>`
+  );
+  c.out.push(
+    `<path d="M${x - r},${y - r} L${x + r},${y + r} M${x + r},${y - r} L${x - r},${y + r}" stroke="${BORDE}" stroke-width="2.4" fill="none"/>`
+  );
+};
+
 const cerrar = (c, archivo) => {
   c.out.push('</svg>');
-  writeFileSync(archivo, c.out.join('\n') + '\n');
+  writeFileSync(new URL(`img/${archivo}`, import.meta.url), c.out.join('\n') + '\n');
   console.log('escrito', archivo);
 };
 
@@ -135,27 +174,39 @@ const cerrar = (c, archivo) => {
 
 // ---------------------------------------------------------------- 3. Alcance de la familia
 {
-  const c = lienzo(780, 560, 470);
+  const c = lienzo(780, 560, 500);
   const M = 32;
-  const N_W = c.w - M * 2;
-  const a = {
-    t: 'Un producto de la línea',
-    l: ['Un servicio backend sobre Node y TypeScript', 'Un solo bounded context', 'Al menos una API HTTP documentada']
+  const CONT_W = c.w - M * 2;
+  const PAD = 16;
+  const GAP = 20;
+  const N_W = (CONT_W - PAD * 2 - GAP) / 2;
+
+  const productos = [
+    { t: 'Term Deposit', l: ['term-deposit-api', 'Agregado TermDeposit'] },
+    { t: 'Consumer Loan', l: ['consumer-loan-api', 'Agregado Loan'] }
+  ];
+  const hP = altoNodo(productos[0].t, productos[0].l);
+  const CONT_H = 46 + hP + 20;
+  contenedor(c, M, M, CONT_W, CONT_H, 'Dos productos de la familia');
+  productos.forEach((n, i) =>
+    nodo(c, M + PAD + i * (N_W + GAP), M + 46, N_W, n.t, n.l)
+  );
+
+  const activo = {
+    t: '@bsl/persistence',
+    l: ['Un activo del catálogo que', 'realiza DatabasePort', 'para los dos productos']
   };
-  const b = {
-    t: 'Resuelve en sus bordes',
-    l: ['Transporte, persistencia y mensajería', 'Servicios externos y observabilidad', 'cada uno detrás de un puerto']
-  };
-  const hA = altoNodo(a.t, a.l);
-  const hB = altoNodo(b.t, b.l);
-  const GAP = 26;
-  const Y = Math.round((c.h - hA - hB - GAP) / 2);
-  nodo(c, M, Y, N_W, a.t, a.l, SOLIDO, 2.6);
-  nodo(c, M, Y + hA + GAP, N_W, b.t, b.l);
-  flecha(c, [
-    [M + N_W / 2, Y + hA],
-    [M + N_W / 2, Y + hA + GAP]
-  ]);
+  const hA = altoNodo(activo.t, activo.l);
+  const yA = c.h - M - hA;
+  nodo(c, M + PAD, yA, CONT_W - PAD * 2, activo.t, activo.l, SOLIDO, 2.6);
+
+  productos.forEach((_, i) => {
+    const cx = M + PAD + i * (N_W + GAP) + N_W / 2;
+    flecha(c, [
+      [cx, M + 46 + hP],
+      [cx, yA]
+    ]);
+  });
 
   cerrar(c, 'ppt-03-alcance-de-la-familia.svg');
 }
@@ -193,49 +244,221 @@ const cerrar = (c, archivo) => {
 
 // ---------------------------------------------------------------- 5. Modelo de variabilidad
 {
-  const c = lienzo(1620, 390, 1080);
+  const c = lienzo(1620, 470, 1080);
   const M = 32;
-  const GAP = 28;
-  const W1 = 280;
-  const W2 = c.w - M * 2 - GAP * 2 - W1 * 2;
+  const GAP = 44;
+  const N_W = (c.w - M * 2 - GAP * 2) / 3;
 
   const momentos = [
     {
       t: 'Antes de derivar',
-      w: W1,
-      l: ['Una pieza', 'La plantilla de la que', 'deriva el producto']
+      pieza: ['Una pieza: la plantilla'],
+      costo: ['Cambiarla pide derivar', 'un producto nuevo']
     },
     {
       t: 'Al derivar',
-      w: W2,
-      l: [
-        'Nueve piezas',
-        'Del producto: su capacidad, las que realiza,',
-        'nombre, descripción, responsable y correo',
-        'De cada capacidad: grupo, nombre y agregado'
-      ]
+      pieza: ['Nueve piezas: el producto', 'y cada capacidad'],
+      costo: ['Se cambian editando el archivo', 'de entrada y derivando otra vez']
     },
     {
       t: 'Al componer',
-      w: W1,
-      l: ['Una pieza', 'Las capacidades reutilizables', 'que el producto incorpora']
+      pieza: ['Una pieza: los módulos'],
+      costo: ['Un comando sobre el', 'producto que ya vive']
     }
   ];
 
-  const alturas = momentos.map((m) => altoNodo(m.t, m.l));
-  const eje = Math.round(c.h / 2);
-  let x = M;
+  const EJE_Y = 54;
+  flecha(c, [
+    [M, EJE_Y],
+    [c.w - M, EJE_Y]
+  ]);
+  texto(c, M + 92, EJE_Y - 12, 'ligado temprano');
+  texto(c, c.w - M - 84, EJE_Y - 12, 'ligado tardío');
+
+  const Y1 = EJE_Y + 26;
+  const hPieza = Math.max(...momentos.map((m) => altoNodo(m.t, m.pieza)));
+  const Y2 = Y1 + hPieza + 26;
+
   momentos.forEach((m, i) => {
-    const y = eje - alturas[i] / 2;
-    nodo(c, x, y, m.w, m.t, m.l, i === 1 ? SOLIDO : SUB, i === 1 ? 2.6 : 1.4);
-    if (i > 0) {
-      flecha(c, [
-        [x - GAP, eje],
-        [x, eje]
-      ]);
-    }
-    x += m.w + GAP;
+    const x = M + i * (N_W + GAP);
+    nodo(c, x, Y1, N_W, m.t, m.pieza, SOLIDO, 2.6);
+    nodo(c, x, Y2, N_W, null, m.costo);
+    flecha(c, [
+      [x + N_W / 2, Y1 + altoNodo(m.t, m.pieza)],
+      [x + N_W / 2, Y2]
+    ]);
   });
+  rotulo(c, c.w / 2, Y2 + altoNodo(null, momentos[1].costo) + 24, 'Lo que cuesta cambiarla después');
 
   cerrar(c, 'ppt-07-modelo-de-variabilidad.svg');
+}
+
+// ---------------------------------------------------------------- 6. Módulos reutilizables
+{
+  const c = lienzo(1620, 390, 1080);
+  const M = 32;
+  const GAP = 73;
+  const N_W = (c.w - M * 2 - GAP * 2) / 3;
+
+  const izq = {
+    t: 'Producto derivado',
+    l: ['Pide el puerto por su símbolo', 'y declara la versión mayor']
+  };
+  const centro = { t: '@bsl/contracts', l: ['DatabasePort', 'y su símbolo'] };
+  const der = {
+    t: '@bsl/persistence',
+    l: ['Realiza el puerto y declara', 'la misma versión mayor']
+  };
+
+  const h = altoNodo(izq.t, izq.l);
+  const Y = 40;
+  nodo(c, M, Y, N_W, izq.t, izq.l);
+  nodo(c, M + N_W + GAP, Y, N_W, centro.t, centro.l, SOLIDO, 2.6);
+  nodo(c, M + (N_W + GAP) * 2, Y, N_W, der.t, der.l);
+
+  flecha(c, [
+    [M + N_W, Y + h / 2],
+    [M + N_W + GAP, Y + h / 2]
+  ]);
+  etiqueta(c, M + N_W + GAP / 2, Y + h / 2 - 10, 'consume', false);
+  flecha(c, [
+    [M + (N_W + GAP) * 2, Y + h / 2],
+    [M + N_W + GAP + N_W, Y + h / 2]
+  ]);
+  etiqueta(c, M + N_W + GAP + N_W + GAP / 2, Y + h / 2 - 10, 'implementa', false);
+
+  const YP = Y + h + 40;
+  rotulo(c, c.w / 2, YP, 'Lo que el marco deja fuera');
+  const YF = YP + 18;
+  const CH_W = 200;
+  const SALTO = 86;
+  const grupos = [
+    { a: 'Un módulo', b: 'Otro módulo' },
+    { a: 'Un módulo', b: 'El dominio del producto' }
+  ];
+  const ANCHO = CH_W * 2 + SALTO;
+  const SEP = (c.w - M * 2 - ANCHO * 2) ;
+  grupos.forEach((g, i) => {
+    const x = M + i * (ANCHO + SEP);
+    ficha(c, x, YF, CH_W, g.a);
+    ficha(c, x + CH_W + SALTO, YF, CH_W, g.b);
+    flecha(c, [
+      [x + CH_W, YF + 23],
+      [x + CH_W + SALTO, YF + 23]
+    ]);
+    cruz(c, x + CH_W + SALTO / 2, YF + 23);
+  });
+
+  cerrar(c, 'ppt-09-modulos-reutilizables.svg');
+}
+
+// ---------------------------------------------------------------- 7. Composición de módulos
+{
+  const ANCHO = 760;
+  const c = lienzo(1400, Math.round((1400 * 543) / ANCHO), ANCHO);
+  const M = 32;
+  const CONT_W = c.w - M * 2;
+  const PAD = 16;
+  const GAP = 20;
+  const N_W = (CONT_W - PAD * 2 - GAP * 2) / 3;
+
+  const clases = [
+    { t: 'Del equipo', l: ['Lo que el equipo', 'escribió en el producto'] },
+    { t: 'Generados', l: ['Con la huella que la', 'herramienta guardó'] },
+    { t: 'De cableado', l: ['Las regiones que el', 'módulo reemplaza'] }
+  ];
+  const hC = altoNodo(clases[0].t, clases[0].l);
+  contenedor(c, M, M, CONT_W, 46 + hC + 20, 'El producto derivado');
+  clases.forEach((n, i) => nodo(c, M + PAD + i * (N_W + GAP), M + 46, N_W, n.t, n.l));
+  const yClases = M + 46 + hC;
+
+  const Y_UP = yClases + 86;
+  const hUp = nodo(c, M, Y_UP, CONT_W, 'bsl modules update', ['Reescribe lo que la herramienta escribió'], SOLIDO, 2.6);
+
+  const dice = ['los conserva', 'los reescribe', 'los reemplaza'];
+  clases.forEach((_, i) => {
+    const cx = M + PAD + i * (N_W + GAP) + N_W / 2;
+    flecha(c, [
+      [cx, Y_UP],
+      [cx, yClases]
+    ]);
+    etiqueta(c, cx, (Y_UP + yClases) / 2 + 5, dice[i]);
+  });
+
+  const Y_SAL = Y_UP + hUp + 68;
+  const S_W = (CONT_W - GAP) / 2;
+  const salidas = [
+    { t: 'Un rechazo', l: ['El producto queda idéntico,', 'antes de escribir nada'] },
+    { t: 'La vista previa', l: ['Imprime el plan y deja', 'el disco intacto'] }
+  ];
+  salidas.forEach((n, i) => {
+    const x = M + i * (S_W + GAP);
+    nodo(c, x, Y_SAL, S_W, n.t, n.l);
+    flecha(c, [
+      [x + S_W / 2, Y_UP + hUp],
+      [x + S_W / 2, Y_SAL]
+    ]);
+  });
+
+  cerrar(c, 'ppt-10-composicion-de-modulos.svg');
+}
+
+// ---------------------------------------------------------------- 8. Arquitectura de la herramienta
+{
+  const c = lienzo(1620, 620, 1080);
+  const M = 32;
+  const USABLE = c.w - M * 2;
+  const LADO = 230;
+  const GAP = 28;
+  const CORE_W = USABLE - LADO * 2 - GAP * 2;
+
+  const ops = {
+    t: 'operations/',
+    l: ['new, de la Fase 2', 'modules add, list, update', 'y remove, de la Fase 3']
+  };
+  const core = { t: 'core/', l: ['Lo común a toda operación,', 'sin efecto propio'] };
+  const cli = { t: 'cli/', l: ['Argumentos, despacho,', 'ayuda y código de salida'] };
+
+  const Y = 40;
+  const hOps = altoNodo(ops.t, ops.l);
+  const hCore = altoNodo(core.t, core.l);
+  const hCli = altoNodo(cli.t, cli.l);
+  const eje = Y + hOps / 2;
+
+  nodo(c, M, Y, LADO, ops.t, ops.l);
+  nodo(c, M + LADO + GAP, Y + (hOps - hCore) / 2, CORE_W, core.t, core.l, SOLIDO, 2.6);
+  nodo(c, M + LADO + GAP + CORE_W + GAP, Y + (hOps - hCli) / 2, LADO, cli.t, cli.l);
+
+  flecha(c, [
+    [M + LADO, eje],
+    [M + LADO + GAP, eje]
+  ]);
+  flecha(c, [
+    [M + LADO + GAP + CORE_W + GAP, eje],
+    [M + LADO + GAP + CORE_W, eje]
+  ]);
+
+  const COLS = 6;
+  const CH_GAP = 12;
+  const CH_W = (USABLE - CH_GAP * (COLS - 1)) / COLS;
+  const fila = (y, titulo, celdas, relleno, grosor) => {
+    rotulo(c, c.w / 2, y, titulo);
+    celdas.forEach((s, i) => ficha(c, M + i * (CH_W + CH_GAP), y + 8, CH_W, s, relleno, grosor));
+    return y + 8 + 46;
+  };
+
+  // Los puertos cuelgan del núcleo, y la línea lo dice.
+  const xCore = M + LADO + GAP + CORE_W / 2;
+  c.out.push(
+    `<polyline points="${xCore},${Y + (hOps - hCore) / 2 + hCore} ${xCore},${Y + hOps + 4}" fill="none" stroke="${BORDE}" stroke-width="1.6"/>`
+  );
+
+  const yPuertos = fila(Y + hOps + 18, 'Los seis puertos del núcleo',
+    ['Archivos', 'Paquetes', 'Preguntas', 'Reporte', 'Reloj', 'Comandos'], SOLIDO, 1.6);
+  const yEntorno = fila(yPuertos + 18, 'Un adaptador por puerto, contra el entorno',
+    ['El disco', 'El gestor npm', 'La terminal', 'La consola', 'La fecha', 'Proceso hijo'], SUB, 1.4);
+  fila(yEntorno + 18, 'Los mismos puertos, en pruebas',
+    ['En memoria', 'Falso, anota', 'Con guion', 'Acumulador', 'Fijo', 'Falso, anota'], SUB, 1.4);
+
+  cerrar(c, 'ppt-11-arquitectura-de-la-herramienta.svg');
 }

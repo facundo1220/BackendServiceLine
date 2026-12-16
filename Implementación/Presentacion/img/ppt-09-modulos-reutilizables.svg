@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="390" viewBox="0 0 1080 260" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="1080" height="260" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="40" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="177" y="66" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
+<text x="177" y="88" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Pide el puerto por su símbolo</text>
+<text x="177" y="106" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y declara la versión mayor</text>
+<rect x="395" y="40" width="290" height="90" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="540" y="66" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/contracts</text>
+<text x="540" y="88" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">DatabasePort</text>
+<text x="540" y="106" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y su símbolo</text>
+<rect x="758" y="40" width="290" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="903" y="66" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/persistence</text>
+<text x="903" y="88" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Realiza el puerto y declara</text>
+<text x="903" y="106" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la misma versión mayor</text>
+<polyline points="322,85 395,85" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="358.5" y="75" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">consume</text>
+<polyline points="758,85 685,85" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="721.5" y="75" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">implementa</text>
+<text x="540" y="170" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Lo que el marco deja fuera</text>
+<rect x="32" y="188" width="200" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="132" y="216" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un módulo</text>
+<rect x="318" y="188" width="200" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="418" y="216" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Otro módulo</text>
+<polyline points="232,211 318,211" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="263" y="199" width="24" height="24" fill="#ffffff" stroke="none"/>
+<path d="M266,202 L284,220 M284,202 L266,220" stroke="#323232" stroke-width="2.4" fill="none"/>
+<rect x="562" y="188" width="200" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="662" y="216" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un módulo</text>
+<rect x="848" y="188" width="200" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="948" y="216" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El dominio del producto</text>
+<polyline points="762,211 848,211" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="793" y="199" width="24" height="24" fill="#ffffff" stroke="none"/>
+<path d="M796,202 L814,220 M814,202 L796,220" stroke="#323232" stroke-width="2.4" fill="none"/>
+</svg>
