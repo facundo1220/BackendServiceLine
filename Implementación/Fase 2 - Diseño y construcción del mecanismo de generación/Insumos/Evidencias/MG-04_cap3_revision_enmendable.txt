@@ -1,0 +1,47 @@
+Comando: bsl new --template nestjs-hexagonal-api --product-capability Term Deposit --service-domains Term Deposit --aggregate-name TermDeposit --project-name term-deposit-api --description Term deposit service domain API --owner Deposits team --author-email team@example.org --modules persistence --skip-git
+Herramienta: @bsl/cli 0.39.0
+Columnas: 90   Lineas: 38   Lienzo: 896x853 px
+Impreso: 8.13pt con fraccion 1.00
+Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
+Fecha: 2026-12-16
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.39.0
+
+  >   Catalog 0.8.0 from the cache
+  >   Resolving @bsl/nestjs-hexagonal-api@0.26.0
+  ok  @bsl/nestjs-hexagonal-api@0.26.0 resolved  1ms
+
+What this derivation produces
+─────────────────────────────
+  Result           a technical bootstrap of the line, not a finished business product
+  Bounded context  Term Deposit
+  Service domain   Term Deposit (Operations and Execution / Loans and Deposits)
+    Aggregate      TermDeposit
+    Operations     initiate, retrieve
+    Routes         Resource routes, hanging from /term-deposits
+  Business effect  2 of 2 operations carry one
+  Persistence      in-memory, data is lost when the process stops
+  Events           in-process, no external consumers configured
+  Capabilities     persistence, incorporated once the product is written
+  Written to       ~/proyectos/term-deposit-api
+? What do you want to do
+❯ Create the project
+  Change: business capability the product realises
+  Change: project name
+  Change: project description
+  Change: accountable team
+  Change: contact email
+  Change: name of the aggregate of this capability, of Term Deposit
+  Change: reusable capabilities to incorporate
+  Cancel, and write nothing
+
+~/proyectos/term-depo
+sit-api
+↑↓ navigate • ⏎ select

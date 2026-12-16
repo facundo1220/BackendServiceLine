@@ -249,6 +249,10 @@ export const DATABASE_PORT = Symbol('DatabasePort');
 
 **El reparto que esto respeta** pone el repositorio del agregado como puerto de dominio del producto, la conexión y la transacción como puertos técnicos del contrato, y el adaptador que los une del lado del equipo. Con eso el dominio del producto desconoce el motor.
 
+Las dos dependencias apuntan al contrato, y entre el producto y el módulo no hay ninguna.
+
+![][image2]
+
 ## 9. El módulo de persistencia construido
 
 El adaptador usa el motor relacional que la plataforma de ejecución trae consigo, elegido entre cuatro opciones.
@@ -326,3 +330,4 @@ El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segund
 **Construirlo dejó una regla nueva.** Un módulo recibe por constructor los puertos que consume, y el puerto al que el producto le reporta lo que ese módulo exporta queda fuera: el adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**, con el producto arrancando, atendiendo y sin exportar nada. Queda entre los límites del doc 4 §7, con su prueba de regresión en la plantilla.
 
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
+[image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>

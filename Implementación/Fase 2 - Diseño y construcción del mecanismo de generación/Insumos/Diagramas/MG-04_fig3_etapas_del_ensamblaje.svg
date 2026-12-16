@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="152" viewBox="0 0 860 152" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="860" height="152" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="32" width="122.66666666666667" height="88" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="93.33333333333334" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Resolver</text>
+<text x="93.33333333333334" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los activos</text>
+<text x="93.33333333333334" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">del catálogo</text>
+<rect x="166.66666666666669" y="32" width="122.66666666666667" height="88" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="228.00000000000003" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Armar</text>
+<text x="228.00000000000003" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el scope</text>
+<text x="228.00000000000003" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">de la entrada</text>
+<polyline points="154.66666666666669,76 166.66666666666669,76" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="301.33333333333337" y="32" width="122.66666666666667" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="362.6666666666667" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Armar el plan</text>
+<text x="362.6666666666667" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">de cambios</text>
+<polyline points="289.33333333333337,76 301.33333333333337,76" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="436.00000000000006" y="32" width="122.66666666666667" height="88" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="497.33333333333337" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Aplicar</text>
+<text x="497.33333333333337" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el plan</text>
+<text x="497.33333333333337" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">en temporal</text>
+<polyline points="424.00000000000006,76 436.00000000000006,76" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="570.6666666666667" y="32" width="122.66666666666667" height="88" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="632.0000000000001" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Incorporar</text>
+<text x="632.0000000000001" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los módulos</text>
+<text x="632.0000000000001" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">elegidos</text>
+<polyline points="558.6666666666667,76 570.6666666666667,76" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="705.3333333333335" y="32" width="122.66666666666667" height="88" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="766.6666666666669" y="60" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reportar</text>
+<text x="766.6666666666669" y="78" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los pasos</text>
+<text x="766.6666666666669" y="96" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">del producto</text>
+<polyline points="693.3333333333335,76 705.3333333333335,76" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>
