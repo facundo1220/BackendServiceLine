@@ -469,4 +469,5 @@ La alternativa descartada era fijar el ejecutor de pruebas en una versión anter
 **El comando `verify`** reúne las cuatro comprobaciones que el producto debe superar, que son análisis estático, tipos, pruebas y compilación.
 
 Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `test/` incluido, mientras la compilación corre con la configuración de build, que deja las pruebas fuera. El caso aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración, y por eso un doble de la configuración declara las variables que su prueba lee.
+
 [cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>
