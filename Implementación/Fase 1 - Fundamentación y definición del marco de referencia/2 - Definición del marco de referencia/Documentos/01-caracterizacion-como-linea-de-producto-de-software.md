@@ -34,6 +34,10 @@ Para articular esos cuatro elementos entre sí se adopta el modelo de referencia
 
 ![][image1]
 
+Los cuatro cuadrantes que ese cruce produce quedan ocupados por el trabajo de esta línea, con los artefactos que fluyen de uno a otro.
+
+![][image2]
+
 | Cuadrante | Qué contiene |
 | :---- | :---- |
 | Análisis del dominio | El alcance de la familia, el modelo de dominio y el de variabilidad |
@@ -73,3 +77,4 @@ El esquema ubica, y sobre esa ubicación este trabajo aborda dos aspectos propio
 **La selección completada en varias etapas.** El esquema dibuja la selección una vez. Acá ocurre al crear el producto, en el cuadrante que el modelo le asigna, y **puede repetirse** sobre un producto ya derivado para incorporar o retirar una capacidad reutilizable (RF-08).
 
 [image1]: <../Insumos/Diagramas/MR-01_fig1_modelo_de_referencia.svg>
+[image2]: <../Insumos/Diagramas/MR-01_fig2_cuadrantes_de_la_linea.svg>
