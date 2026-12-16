@@ -116,6 +116,18 @@ Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni op
 | 4 | La entrada pasa a `active` |
 | 5 | Se publica una versión nueva del catálogo |
 
+**El recorrido de `azure-functions-api`**, que es la última plantilla que entró al catálogo, muestra los cinco pasos sobre un activo real.
+
+| Paso | Qué ocurrió |
+| :---- | :---- |
+| 1 | El paquete `@bsl/azure-functions-api` superó su verificación y se publicó en el registro |
+| 2 | Se propuso su entrada en el manifiesto, con `status: "proposed"` |
+| 3 | El responsable del gobierno revisó la propuesta sobre el repositorio del catálogo |
+| 4 | La entrada pasó a `active`, con lo que `bsl new --template azure-functions-api` dejó de rechazarse |
+| 5 | Se publicó la versión nueva del catálogo, y desde ahí la plantilla quedó ofrecida a quien instale la herramienta CLI |
+
+**El cuarto paso es explícito porque su ausencia costó un rechazo.** Ese mismo paquete estuvo servido por el feed con su entrada todavía en `proposed`, de modo que existía y no se podía usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
+
 ## 5. Cómo se publica un activo
 
 La publicación se realiza de forma local, con credencial del usuario. La condición de validez que el marco exige no se delega en la memoria de quien publica: se aplica automáticamente.
