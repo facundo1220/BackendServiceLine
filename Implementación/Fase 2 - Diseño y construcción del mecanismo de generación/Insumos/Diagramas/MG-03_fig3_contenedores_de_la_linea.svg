@@ -5,29 +5,29 @@
 <text x="282" y="102" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl-assets</text>
 <rect x="56" y="122" width="215" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="163.5" y="148" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Contrato</text>
-<text x="163.5" y="170" font-size="12.5" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/contracts</text>
+<text x="163.5" y="170" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/contracts</text>
 <text x="163.5" y="188" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Puertos que producto y</text>
 <text x="163.5" y="206" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">módulo comparten</text>
 <rect x="293" y="122" width="215" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="400.5" y="148" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantillas</text>
-<text x="400.5" y="170" font-size="12.5" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">packages/templates/</text>
+<text x="400.5" y="170" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">packages/templates/</text>
 <text x="400.5" y="188" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Cada una deriva una</text>
 <text x="400.5" y="206" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">forma de producto</text>
 <rect x="56" y="248" width="215" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="163.5" y="274" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Módulos</text>
-<text x="163.5" y="296" font-size="12.5" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">packages/modules/</text>
+<text x="163.5" y="296" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">packages/modules/</text>
 <text x="163.5" y="314" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Capacidad transversal que</text>
 <text x="163.5" y="332" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">un producto incorpora</text>
 <rect x="293" y="248" width="215" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="400.5" y="274" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Herramienta</text>
-<text x="400.5" y="296" font-size="12.5" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/cli</text>
+<text x="400.5" y="296" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/cli</text>
 <text x="400.5" y="314" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Deriva, compone y</text>
 <text x="400.5" y="332" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">consulta el catálogo</text>
 <rect x="566" y="120" width="262" height="178" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="697" y="146" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl-catalog</text>
 <rect x="590" y="166" width="214" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
 <text x="697" y="192" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Manifiesto</text>
-<text x="697" y="214" font-size="12.5" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/catalog</text>
+<text x="697" y="214" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">@bsl/catalog</text>
 <text x="697" y="232" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Qué activos existen</text>
 <text x="697" y="250" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y en qué estado</text>
 <rect x="590" y="12" width="214" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
