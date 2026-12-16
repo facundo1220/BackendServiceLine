@@ -196,11 +196,11 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2 / Doc 3
 
-**Contexto.** El extracto de `package.json` del doc 2 §9 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 §4 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
+**Contexto.** El extracto de `package.json` del doc 2 §9 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
 
-**Decisión.** Mientras la fase esté en construcción, el activo base depende de `@bsl/contracts` con `^0.1.0`, coherente con la política del doc 3 §4. El rango sube a `^1.0.0` cuando se publique la versión `1.0.0` del contrato, al cerrar la fase.
+**Decisión.** Mientras la fase esté en construcción, el activo base depende de `@bsl/contracts` con `^0.1.0`, coherente con la política del doc 3 . El rango sube a `^1.0.0` cuando se publique la versión `1.0.0` del contrato, al cerrar la fase.
 
-**Traza.** Doc 2 §9, Doc 3 §4.
+**Traza.** Doc 2 §9, Doc 3 .
 
 ---
 
@@ -228,7 +228,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** Los fragmentos de texto en español que los docs 2, 3 y 4 citan literalmente (`prompt`, `description`, mensajes de validación, `owner` del catálogo) no coinciden con el texto real del código, que está en inglés. Se registra como ajuste pendiente a esos documentos.
 
-**Traza.** Doc 1 §5-6, Doc 2 (mensajes citados en §6-7), Doc 3 §6-7.
+**Traza.** Doc 1 §5-6, Doc 2 (mensajes citados en §6-7), Doc 3 §4-7.
 
 ---
 
@@ -236,13 +236,13 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Revisada · 2026-10-19 · Doc 3 · **revisada el 2026-11-09 por ADR-171**
 
-**Contexto.** El doc 3 §6 describe los campos de una entrada del catálogo en una tabla de prosa, pero no define un esquema JSON que los haga cumplir mecánicamente. Sin un esquema, nada impide que una entrada incorporada por propuesta de cambio (doc 3 §7) tenga un campo con el nombre mal escrito, o que un módulo omita `contractVersion`.
+**Contexto.** El doc 3 §4 describe los campos de una entrada del catálogo en una tabla de prosa, pero no define un esquema JSON que los haga cumplir mecánicamente. Sin un esquema, nada impide que una entrada incorporada por propuesta de cambio (doc 3 ) tenga un campo con el nombre mal escrito, o que un módulo omita `contractVersion`.
 
 **Decisión.** Se agrega `catalog.schema.json`, con `additionalProperties: false` y la regla condicional de que `contractVersion` es obligatorio solo para `type: "module"` y está prohibido para los demás tipos. `catalog.json` declara `"$schema": "./catalog.schema.json"`. La validación corre en `verify` con ajv.
 
 **Qué cambió (2026-11-09, ADR-171).** El enumerado de tipos gana `template`, y la regla condicional de `contractVersion` se reescribió porque no sabía decir lo que hace falta ahora: es **obligatorio** para un módulo, **admitido** para una plantilla —que declara el contrato contra el que se construyó— y **prohibido** para un activo base o para el paquete del contrato. El `if/then/else` original solo distinguía módulo de no-módulo, así que una plantilla no habría podido declararlo; quedó como un `allOf` de tres cláusulas. `base-template` pasó de `type: base-asset` a `type: template`. La validación con ajv no cambia.
 
-**Traza.** Doc 3 §6-7, ADR-171.
+**Traza.** Doc 3 §4-7, ADR-171.
 
 ---
 
@@ -262,7 +262,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 3 / Doc 4
 
-**Contexto.** El doc 3 §8 resolvió cómo la herramienta obtiene el catálogo: como dependencia propia con versión fija, lo que sostiene el determinismo de RF-05. No resolvió cómo obtiene el contenido de un activo. Una entrada del catálogo declara el paquete, no su versión. A ello se suma que la Fase 3 debe incorporar y actualizar módulos publicados después que la herramienta (RF-13, RF-14), que por definición no pueden viajar dentro de ella.
+**Contexto.** El doc 3 §2 resolvió cómo la herramienta obtiene el catálogo: como dependencia propia con versión fija, lo que sostiene el determinismo de RF-05. No resolvió cómo obtiene el contenido de un activo. Una entrada del catálogo declara el paquete, no su versión. A ello se suma que la Fase 3 debe incorporar y actualizar módulos publicados después que la herramienta (RF-13, RF-14), que por definición no pueden viajar dentro de ella.
 
 **Decisión.** El núcleo resuelve cualquier activo del catálogo contra el registro en tiempo de ejecución, mediante el propio gestor de paquetes, con caché local por paquete y versión. La versión que esta versión de la herramienta ofrece se declara en un artefacto propio, `asset-pins.json`, con su esquema. Un segundo modo, de ruta local a un directorio o a un tarball, permite desarrollar y probar sin red y sin publicar.
 
@@ -270,9 +270,9 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El determinismo no lo da el empaquetado sino el pin: dos ejecuciones de la misma versión de la herramienta resuelven la misma versión del activo. El requisito de red no agrega ninguna restricción nueva, porque el producto derivado depende de `@bsl/contracts`, que vive en el registro: sin acceso al feed, RF-01 no se cumple con activo empaquetado ni sin él.
 
-**Consecuencia.** El doc 3 §8 incorpora la nota del pin. El doc 4 construye el resolutor genérico con los dos modos, indiferente a si el activo es `base-asset` o `module`. La Fase 3 lo reutiliza sin modificarlo.
+**Consecuencia.** El doc 3 §2 incorpora la nota del pin. El doc 4 construye el resolutor genérico con los dos modos, indiferente a si el activo es `base-asset` o `module`. La Fase 3 lo reutiliza sin modificarlo.
 
-**Traza.** el índice de la fase (frontera con la Fase 3), Doc 3 §6 y §8, RF-05, RF-12, RF-13, RF-14, RF-17.
+**Traza.** el índice de la fase (frontera con la Fase 3), Doc 3 §2 y §4, RF-05, RF-12, RF-13, RF-14, RF-17.
 
 ---
 
@@ -280,7 +280,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 3 / Doc 4
 
-**Contexto.** El activo base almacena su configuración de registro con un marcador, `@bsl:registry=https://<direccion-del-feed>/`, y el doc 3 §3 establece que el mecanismo de derivación la reescribe con la dirección real. Ningún documento declara de dónde toma la herramienta esa dirección.
+**Contexto.** El activo base almacena su configuración de registro con un marcador, `@bsl:registry=https://<direccion-del-feed>/`, y el doc 3 §1 establece que el mecanismo de derivación la reescribe con la dirección real. Ningún documento declara de dónde toma la herramienta esa dirección.
 
 **Decisión.** El núcleo la lee de la configuración de npm del entorno donde se ejecuta, admite sobreescribirla por bandera, y cuando no está configurada falla nombrando el dato que falta en lugar de generar un producto que no instala.
 
@@ -288,7 +288,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Consecuencia.** El doc 4 construye la lectura y el fallo con nombre. El producto derivado queda instalable sin configuración previa en el entorno de quien lo derivó.
 
-**Traza.** Doc 3 §3, RF-17, RNF-05.
+**Traza.** Doc 3 §1, RF-17, RNF-05.
 
 ---
 
@@ -580,7 +580,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El rango es lo que la política de versionado del marco prevé y lo que RNF-06 necesita para que dos proyectos convivan con versiones distintas de un mismo activo. La trazabilidad no se pierde porque vive en el registro del producto, que es su lugar.
 
-**Traza.** Doc 2 §9 y §9, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
+**Traza.** Doc 2 §9 y §9, Doc 3 , Doc 5 §10, RNF-06, RF-12.
 
 ---
 
@@ -1004,7 +1004,7 @@ Dos formatos en el mismo flujo de salida. Un colector de logs puede interpretar 
 
 **Consecuencia.** El `packages/cli/TUTORIAL.md` encontró dos huecos y los cerró en el README de la herramienta: la forma del archivo de entrada, que estaba nombrada como opción y no documentada, y lo que la herramienta dice cuando algo falla, que no existía en ningún README. El resto de los READMEs no se tocó. El README del producto en particular no documenta la herramienta: un producto derivado no la necesita para compilar, correr ni desplegarse, y es código del equipo que lo recibe desde el primer commit (RNF-02).
 
-**Traza.** RNF-01, RNF-02, ADR-047, P-21, Doc 3 §9, `packages/cli/TUTORIAL.md`, `packages/cli/TUTORIAL.md`.
+**Traza.** RNF-01, RNF-02, ADR-047, P-21, Doc 3 §2, `packages/cli/TUTORIAL.md`, `packages/cli/TUTORIAL.md`.
 
 ---
 
@@ -2041,9 +2041,9 @@ Dos reglas quedan fijadas con su razón:
 
 ## ADR-162 · El catálogo se resuelve como un activo más; la copia instalada con la herramienta es el piso
 
-**Estado:** Revisada · 2026-11-06 · Doc 3 / Doc 4 · revisa ADR-050 y el doc 3 §8
+**Estado:** Revisada · 2026-11-06 · Doc 3 / Doc 4 · revisa ADR-050 y el doc 3 §2
 
-**Contexto.** El doc 3 §8 decidió que la herramienta declara `@bsl/catalog` como dependencia con versión
+**Contexto.** El doc 3 §2 decidió que la herramienta declara `@bsl/catalog` como dependencia con versión
 fija, y dejó escrita la salida con su condición: «la resolución dinámica se registra como punto de
 extensión, **aplicable si en operación el costo de publicar pesa más que el beneficio del
 determinismo**».
@@ -2068,7 +2068,7 @@ resuelve un conjunto de activos distinto al de la anterior tiene que poder decir
 estructuras equivalentes, y lo que determina la estructura es el **contenido** del activo base, que
 sigue fijado por `asset-pins.json`. Lo que el catálogo decide es **qué activos existen**, que por
 definición cambia cuando el gobierno agrega uno, y que **ya era dinámico para los módulos**: un módulo
-nunca tuvo pin. La tabla del doc 3 §8 trataba las dos cosas como una sola.
+nunca tuvo pin. La tabla del doc 3 §2 trataba las dos cosas como una sola.
 
 **Las otras tres filas de esa tabla.** La operación sin red la resuelve el piso, y la salida lo dice. El
 alcance de una entrada publicada por error lo cubren tres cosas que no existían cuando esa tabla se
@@ -2091,7 +2091,7 @@ informa `from the copy installed with the tool` y lista lo mismo. Seis pruebas n
 fuentes, el reuso del caché y los dos rechazos.
 
 **Traza.** RF-05, RF-12, RF-13, RF-14, RF-16, RF-17, ADR-050, ADR-100, ADR-104, ADR-120, ADR-156,
-ADR-160, P-30, Doc 3 §8, Doc 4, Fase 3 doc 2 §11.
+ADR-160, P-30, Doc 3 §2, Doc 4, Fase 3 doc 2 §11.
 
 ---
 
@@ -2109,13 +2109,13 @@ Quién decide si un rango está satisfecho es el gestor de paquetes —se le pre
 
 **Por qué en `prepublishOnly` y no en la puerta de push.** Al empujar, el contrato legítimamente puede no estar publicado todavía: subir el código y publicar son dos actos distintos y en ese orden. La condición que importa es la del momento de publicar, y es exactamente ahí donde se comprueba.
 
-**Por qué no basta con documentar el orden.** Ya estaba documentado, en el propio doc 3 §5, que la condición de validez «no se delega en la memoria de quien publica: se aplica automáticamente». El episodio mostró que esa frase cubría la validez del paquete y no la de sus dependencias. Esta decisión extiende la misma idea al único hueco que quedaba.
+**Por qué no basta con documentar el orden.** Ya estaba documentado, en el propio doc 3 §3, que la condición de validez «no se delega en la memoria de quien publica: se aplica automáticamente». El episodio mostró que esa frase cubría la validez del paquete y no la de sus dependencias. Esta decisión extiende la misma idea al único hueco que quedaba.
 
 **Consecuencia.** Publicar sin red deja de ser posible, que ya no lo era: publicar necesita el feed. La comprobación añade una consulta por rango declarado, que son entre cero y dos por activo. El `package.json` de los cinco activos cambia su `prepublishOnly`, y eso no mueve ninguna versión: el script no viaja en el paquete y lo que hace no cambia para quien instala.
 
 **Verificación (2026-11-06).** Los cinco activos pasan la comprobación con el feed de hoy, nombrando qué satisface cada rango. Comprobado rompiéndolo, como pide **ADR-126**: apuntado el rango de la plantilla a `^0.9.0`, el `publish` se rechaza con `@bsl/base-template@0.19.0 cannot be published yet: nothing in the registry satisfies what it declares on the line.` y nombra el rango; restaurado, vuelve a pasar.
 
-**Traza.** RF-17, RNF-06, ADR-126, ADR-160, ADR-162, P-50, P-52, Doc 3 §5, Doc 6.
+**Traza.** RF-17, RNF-06, ADR-126, ADR-160, ADR-162, P-50, P-52, Doc 3 §3, Doc 6.
 
 ---
 
@@ -2360,7 +2360,7 @@ y `verify:generation` los tres productos de la fase. Once pruebas nuevas, dos pa
 identificadores y nueve para la elección de plantilla y el rechazo a adivinar.
 
 **Traza.** Alcance del anteproyecto, OE2, RF-01, RF-02, RF-05, RF-16, RF-17, RF-18, ADR-002, ADR-017,
-ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §4, MR-05 §1, el índice de la fase, Doc 3 §6 y §7.
+ADR-035, ADR-048, ADR-101, ADR-162, MR-01 §4, MR-05 §1, el índice de la fase, Doc 3 §4.
 
 ---
 
@@ -2591,7 +2591,7 @@ Hay dos razones distintas para estar en esa lista, y se tratan distinto. `add` y
 
 **Lo que el renombre descubrió, y vale la pena por sí solo.** Al mover la carpeta fallaron cuatro rutas que se calculaban por posición relativa y que ninguna prueba cubría: el `contractsDir` del script de verificación de la plantilla, sus dos rutas a `scripts/` de la raíz, el `assetDir` de los dos circuitos, y las rutas de tres pruebas y un doble. Las atrapó `check:push` una por una, lo que dice dos cosas: que la puerta vale, y que **una ruta relativa por posición es una dependencia que nadie declara**. Quedan como están, porque convertirlas en resolución por nombre de workspace es trabajo de otra ronda.
 
-**Traza.** RF-16, RF-18, RNF-01, ADR-035, ADR-171, ADR-172, ADR-191, ADR-194, MR-05 §1, P-60, Doc 3 §7, Doc 7 §3 y §8.
+**Traza.** RF-16, RF-18, RNF-01, ADR-035, ADR-171, ADR-172, ADR-191, ADR-194, MR-05 §1, P-60, Doc 3 , Doc 7 §3 y §8.
 
 ---
 
@@ -2717,7 +2717,7 @@ siendo la de derivar y rechaza una plantilla que no se ofrece, porque derivar de
 registro no sirve produce un producto que nadie puede instalar; entra `templateToInspect`, que es la de
 leer y acepta cualquier estado. **Un rechazo por un nombre que no existe nombra lo que el catálogo
 tiene, con el estado de cada uno:** `The catalog holds: nestjs-hexagonal-api, azure-functions-api
-(proposed).` **Y activar la entrada es un paso explícito** del procedimiento de publicación del doc 3 §7.
+(proposed).` **Y activar la entrada es un paso explícito** del procedimiento de publicación del doc 3 .
 
 **Alternativas.** Que el `prepublishOnly` moviera la entrada. Se descarta: el catálogo vive en otro
 repositorio y es la pieza que **ADR-035** pone bajo revisión del gobierno de la línea, así que un
@@ -2742,7 +2742,7 @@ plantilla, y los 22 pasos y 8 rechazos de la composición. `npm view` confirma l
 servidos.
 
 **Traza.** RF-16, RF-17, RF-18, RNF-06, ADR-035, ADR-100, ADR-162, ADR-163, ADR-171, ADR-195, P-63,
-Doc 3 §7, Doc 4 §5, Doc 6 §10.
+Doc 3 , Doc 4 §5, Doc 6 §10.
 
 ---
 

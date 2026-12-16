@@ -28,7 +28,7 @@ Carpeta: `Documentos/`
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y toda la variabilidad de la línea con su tiempo de ligado —lo que se decide al derivar, lo que se decide antes y lo que se decide al componer—, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
 | 2 | Plantillas y contratos de la línea | Qué es una plantilla, qué declara en su manifiesto y qué la hace válida; el contrato de puertos con sus dos clases; y lo que la plantilla escribe en el producto, que son sus puntos de inserción y sus puertos reemplazables, su configuración centralizada, sus adaptadores iniciales, su registro, su API documentada y su entorno de trabajo | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
-| 3 | Catálogo y gobierno de los core assets | Qué es un core asset y sus cuatro tipos, qué lo hace válido, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-core-assets.md` | hecho |
+| 3 | Catálogo y gobierno de los core assets | Qué es un core asset y sus cuatro tipos, dónde viven y cómo se distribuyen, qué declara una entrada del catálogo con sus estados, quién gobierna su incorporación, cómo se publica un activo y hasta dónde puede adaptarlo un equipo | `03-catalogo-y-gobierno-de-los-core-assets.md` | hecho |
 
 ## Bloque B. La herramienta de línea de comandos
 
@@ -109,7 +109,7 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package |
 | La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas |
 | El almacén de plantillas: manifiesto, condiciones de validez y forma del producto | Doc 2 §1 a §4, con las dos plantillas publicadas y la condición con que entra una tercera |
-| Gobierno de los activos, catálogo y distribución | Doc 3, con las vistas de contexto y de contenedores de la línea |
+| Los core assets, su catálogo y su gobierno | Doc 3, con la vista de contenedores de la línea |
 | Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la vista de componentes de la herramienta |
 | La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
 | La documentación de API del producto | Doc 2 §10, resumido |
