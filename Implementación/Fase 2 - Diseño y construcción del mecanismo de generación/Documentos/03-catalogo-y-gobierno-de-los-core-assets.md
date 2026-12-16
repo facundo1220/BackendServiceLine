@@ -25,19 +25,19 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 
 ## 2. Escala de adaptación de un activo instalado
 
-Un proyecto generado recibe los core assets de dos maneras distintas, y de eso depende qué puede cambiar el equipo y qué puede traer de la línea más adelante.
+Un producto derivado recibe los core assets de dos maneras distintas, y de eso depende qué puede cambiar el equipo y qué puede traer de la línea más adelante.
 
-**Lo que queda copiado dentro del proyecto** son los archivos que la plantilla escribe al generarlo. El paquete de la plantilla no queda como dependencia, así que esos archivos son código del equipo desde el primer commit y se editan sin pedir permiso.
+**Lo que queda copiado dentro del producto derivado** son los archivos que la plantilla escribe al derivarlo. El paquete de la plantilla no queda como dependencia, así que esos archivos son código del equipo desde el primer commit y se editan sin pedir permiso.
 
-**Lo que queda instalado como dependencia** son el contrato y los módulos que se incorporen. Ese código vive en `node_modules`, el equipo no lo edita, y cuando la línea publica una versión nueva el equipo la trae actualizando esa dependencia, con `bsl modules update` en el caso de un módulo.
+**Lo que queda instalado como dependencia** son el contrato y los módulos que se incorporen. Ese código vive en `node_modules`, el equipo no lo edita, y cuando se publica una versión nueva del activo el equipo la trae actualizando esa dependencia, con la herramienta CLI en el caso de un módulo.
 
-Un equipo puede adaptar un activo instalado de tres formas, y cada una determina si después podrá actualizar esa dependencia a las versiones que la línea publique.
+Un equipo puede adaptar un activo instalado de tres formas, y cada una determina si después podrá actualizar esa dependencia a las versiones que se publiquen del activo.
 
 | Nivel | En qué consiste | Qué pasa con las versiones posteriores del activo |
 | :---- | :---- | :---- |
 | Configurar | Fijar los valores que el activo declara como configurables | El equipo puede actualizar la dependencia cuando quiera |
 | Sustituir el adaptador | Realizar el puerto con una implementación propia y registrarla en lugar de la que el activo provee | El equipo puede actualizarla igual, porque el activo no se modificó. El mantenimiento de esa implementación es suyo |
-| Bifurcar | Copiar los fuentes del activo al proyecto y retirar la dependencia | Ya no hay dependencia que actualizar, y el registro del proyecto declara el activo como bifurcado |
+| Bifurcar | Copiar los fuentes del activo al producto derivado y retirar la dependencia | Ya no hay dependencia que actualizar, y el registro del producto declara el activo como bifurcado |
 
 
 ## 3. Versionado y cambio incompatible
