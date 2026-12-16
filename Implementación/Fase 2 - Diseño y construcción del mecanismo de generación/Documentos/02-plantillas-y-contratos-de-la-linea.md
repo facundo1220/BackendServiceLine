@@ -426,7 +426,9 @@ El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el est
 | `src/platform/http/endpoints/openapi.controller.ts` | Responde `GET /openapi.json`, con el nombre y la versión que el puerto de configuración entrega |
 | `src/platform/http/endpoints/api-docs.controller.ts` | Responde `GET /docs` con el visor y sus dos archivos |
 
-El visor se carga de la copia instalada con el producto y **nunca de internet**, y su dependencia es de desarrollo, así que lo que un servicio desplegado carga no cambia. La variable `API_DOCS` decide si la ruta existe, con `auto` por defecto, que la deja disponible salvo en producción.
+![][cap1]
+
+*Captura: `GET /docs` de un producto de crédito al consumo que realiza tres capacidades del estándar, con sus operaciones agrupadas por el control record de cada una.*
 
 **De dónde sale el documento.** El riesgo de toda documentación de API es que describa algo distinto de lo que el servicio hace, y acá se ataca por el origen, porque el documento se arma con los mismos esquemas que el servicio usa para aceptar y devolver datos.
 
@@ -440,13 +442,7 @@ El visor se carga de la copia instalada con el producto y **nunca de internet**,
 
 Los códigos de estado los deriva el término de acción, igual que el controlador. Los tres que crean el agregado responden `201` y `400`; `Update`, `200`, `400` y `404`; `Retrieve`, `200` y `404`; `Execute` y `Control`, `200` y `404`.
 
-**Lo que el documento lleva del estándar.** El grupo del control record, `CR - <control record>`, que es lo que permite leer el documento del producto contra el publicado, y el `operationId` con el término de acción calificado por el agregado, porque la especificación exige nombrar cada operación una sola vez y un producto realiza más de una capacidad.
-
 **Cómo se mantiene mientras el producto vive.** Las rutas se escriben como literal al derivar y los esquemas se convierten en ejecución, porque las rutas las fija la selección de operaciones y los esquemas los edita el equipo mientras desarrolla. Un campo agregado a un esquema aparece en el documento solo, y una ruta agregada a mano al controlador aparece cuando se agrega también al archivo del documento. El README del producto lo dice con esas palabras, para que la ausencia no se lea como un fallo.
-
-**Por qué es de la plantilla y no una capacidad del catálogo.** Un documento de API describe la superficie de entrada del producto, y una capacidad reutilizable no aporta adaptadores de entrada. Un activo genérico tendría además que conocer las rutas y los tipos expuestos de cada producto, que es justo el acoplamiento que el catálogo evita.
-
-**Qué queda fuera, con su razón.** Los decoradores de documentación en el controlador, porque serían una segunda declaración de lo que el esquema ya dice. La documentación de los eventos de dominio, porque OpenAPI describe una API HTTP. Y las rutas que una capacidad reutilizable agregue, porque no aporta adaptadores de entrada.
 
 ## 12. Entorno de trabajo
 
@@ -473,3 +469,4 @@ La alternativa descartada era fijar el ejecutor de pruebas en una versión anter
 **El comando `verify`** reúne las cuatro comprobaciones que el producto debe superar, que son análisis estático, tipos, pruebas y compilación.
 
 Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `test/` incluido, mientras la compilación corre con la configuración de build, que deja las pruebas fuera. El caso aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración, y por eso un doble de la configuración declara las variables que su prueba lee.
+[cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>

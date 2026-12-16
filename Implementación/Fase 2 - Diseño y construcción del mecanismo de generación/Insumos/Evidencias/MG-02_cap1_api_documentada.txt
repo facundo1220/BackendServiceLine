@@ -1,0 +1,40 @@
+Clase: captura de pagina
+Que muestra: la pagina que todo producto derivado sirve en GET /docs, sobre un
+producto de credito al consumo que realiza tres capacidades del estandar.
+
+Como se produjo, en orden:
+
+  bsl new consumer-credit-api --template nestjs-hexagonal-api \
+    --product-capability 'Consumer Credit' \
+    --service-domains 'Consumer Loan,Underwriting,Customer Billing' \
+    --description 'Consumer credit service: loan origination, risk assessment and billing' \
+    --owner 'Credit team' --author-email 'team@example.org' --skip-git --non-interactive
+  npm install
+  cp .env.example .env
+  PORT=3123 API_DOCS=on npm start
+
+  Navegador headless, viewport 1180x990 a doble densidad, sobre
+  http://localhost:3123/docs
+
+Herramienta: @bsl/cli 0.40.0
+Plantilla: @bsl/nestjs-hexagonal-api 0.26.0
+Producto: 79 archivos, tres subdominios
+Lienzo: 2360x1980 px
+Fecha: 2026-12-15
+
+Recorte: la pagina sigue debajo con la seccion Schemas, que lista los esquemas de
+cada agregado y de cada tipo expuesto. Lo capturado llega hasta el final del grupo
+Health, que es el ultimo de las operaciones.
+
+Lo que la captura muestra, leido de la propia pagina:
+
+  Tres grupos nombrados por el control record de cada capacidad:
+    CR - ConsumerLoanFacility       POST /consumer-loans
+                                    GET  /consumer-loans/{id}
+    CR - CustomerBillingProcedure   POST /customer-billings
+                                    GET  /customer-billings/{id}
+                                    POST /customer-billings/{id}/execute
+    CR - UnderwritingAssessment     POST /underwriting-assessments
+                                    GET  /underwriting-assessments/{id}
+                                    POST /underwriting-assessments/{id}/execute
+  Un grupo Health con las dos rutas que todo producto de la linea responde.
