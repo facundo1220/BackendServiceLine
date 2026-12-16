@@ -31,13 +31,13 @@ Un producto derivado recibe los core assets de dos maneras distintas, y de eso d
 
 **Lo que queda instalado como dependencia** son el contrato y los módulos que el producto incorpore. Ese código vive en `node_modules`, el equipo no lo edita, y una versión nueva del activo le llega al producto actualizando la dependencia.
 
-Sobre un activo instalado, la adaptación admite tres niveles, y cada uno determina si el producto conserva la propagación de versiones.
+Un equipo puede adaptar un activo instalado de tres formas, y cada una determina si el producto podrá seguir actualizando ese activo a las versiones que la línea publique después.
 
-| Nivel | En qué consiste | Propagación de versiones |
+| Nivel | En qué consiste | Qué pasa con las versiones posteriores del activo |
 | :---- | :---- | :---- |
-| Configurar | Fijar los valores que el activo declara como configurables | Se conserva |
-| Sustituir el adaptador | Realizar el puerto con una implementación propia y registrarla en lugar de la que el activo provee | Se conserva. El mantenimiento de esa implementación es del equipo |
-| Bifurcar | Copiar los fuentes del activo al producto y retirar la dependencia | Se interrumpe. El registro del producto declara el activo como bifurcado |
+| Configurar | Fijar los valores que el activo declara como configurables | El producto las sigue recibiendo |
+| Sustituir el adaptador | Realizar el puerto con una implementación propia y registrarla en lugar de la que el activo provee | El producto las sigue recibiendo, porque el activo no se modificó. El mantenimiento de esa implementación es del equipo |
+| Bifurcar | Copiar los fuentes del activo al producto y retirar la dependencia | El producto deja de recibirlas, y su registro declara el activo como bifurcado |
 
 
 ## 3. Versionado y cambio incompatible
