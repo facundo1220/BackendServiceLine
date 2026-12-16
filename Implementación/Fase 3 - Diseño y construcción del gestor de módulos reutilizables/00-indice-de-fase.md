@@ -51,7 +51,7 @@ Carpeta: `Documentos/`
 **Qué se movió a la Fase 2.** La documentación OpenAPI del producto fue el documento 4 de este bloque A
 mientras RF-04 estaba reasignado acá. Es una pieza de la plantilla y no del gestor —un documento de API
 describe la superficie de entrada del producto, y un módulo no aporta adaptadores de entrada—, así que
-vive en el doc 2 §12 de la Fase 2, con la decisión que lo resolvió.
+vive en el doc 2 §10 de la Fase 2, con la decisión que lo resolvió.
 
 ---
 
