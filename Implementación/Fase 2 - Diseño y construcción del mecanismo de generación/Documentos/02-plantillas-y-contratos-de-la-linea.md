@@ -343,9 +343,9 @@ La primera línea es el punto de inserción `bsl:module-env`, y es donde una cap
 
 ## 8. Adaptadores iniciales
 
-Un producto accede a los recursos de su entorno a través de puertos, y un puerto sin adaptador impide que el proceso se construya. La condición de llegada de la fase establece que un producto derivado se ejecute sin edición previa, de modo que la plantilla provee un adaptador inicial para cada puerto que el producto requiere desde su primera ejecución.
+Un producto se comunica con su entorno a través de puertos, según la arquitectura hexagonal que la línea adopta, y un puerto sin adaptador impide que el proyecto se ejecute. Como la fase exige que un producto derivado se ejecute sin edición previa, la plantilla provee un adaptador inicial para cada puerto que el producto necesita desde el primer día.
 
-Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin depender de infraestructura externa. Cubre el desarrollo y la prueba, y su reemplazo está previsto para cuando el producto opere fuera de ese entorno.
+Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin depender de nada instalado fuera. Cubre el desarrollo y la prueba, y su reemplazo está previsto para cuando el producto opere fuera de ese entorno.
 
 | Puerto | Qué resuelve | Adaptador inicial | Quién lo reemplaza |
 | :---- | :---- | :---- | :---- |
