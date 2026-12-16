@@ -23,7 +23,7 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Versionado | Todo activo se distribuye con una versión que sigue el versionado semántico |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-**Los cinco activos publicados hoy**, leídos del catálogo.
+**Los cinco activos publicados hoy**.
 
 | Entrada | Tipo | Paquete |
 | :---- | :---- | :---- |
@@ -42,13 +42,13 @@ La herramienta CLI no es un core asset, porque es el mecanismo que los usa y no 
 | `bsl-catalog` | El manifiesto del catálogo y sus políticas de revisión |
 | `bsl-assets` | El contrato, las plantillas bajo `packages/templates/`, los módulos bajo `packages/modules/` y la herramienta, como paquetes independientes |
 
-Las piezas que se publican y por dónde llega cada una al equipo son lo que la vista de contenedores muestra: los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta los resuelve.
+La vista de contenedores muestra las piezas que se publican y por dónde llega cada una al equipo, con los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta CLI los resuelve.
 
 ![][image2]
 
 Los activos se distribuyen mediante un registro de paquetes privado compatible con el gestor del ecosistema. El marco exige que esa distribución sea agnóstica del proveedor: sustituir el registro es un cambio de configuración y no afecta a ningún activo ni a ningún producto.
 
-El espacio de nombres, el feed y el nombre del comando coinciden deliberadamente: quien ve `@bsl/contracts` en un manifiesto deduce dónde reside sin consultar nada.
+El espacio de nombres, el feed y el nombre del comando coinciden deliberadamente, de modo que quien ve `@bsl/contracts` en un manifiesto deduce dónde reside sin consultar nada.
 
 **La declaración se separa de la credencial.** El gestor de paquetes consulta el registro público por defecto, así que para que el espacio de nombres se resuelva hay que declarar que reside en otro sitio.
 
@@ -61,7 +61,7 @@ Podría objetarse que ese archivo ata el producto a un proveedor. La dirección 
 
 ## 3. El catálogo
 
-El catálogo es un manifiesto declarativo. Una entrada no contiene el activo: lo describe y señala dónde reside.
+El catálogo es un manifiesto declarativo, y una entrada no contiene el activo sino que lo describe y señala dónde reside.
 
 | Campo | Contenido |
 | :---- | :---- |
@@ -101,15 +101,15 @@ El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `a
 
 El listado del almacén muestra las dos cosas que esta sección decide. La primera línea nombra la versión del catálogo y de qué fuente salió, y las dos filas traen el estado de cada entrada, que es lo que decide si una plantilla se puede derivar o solo mirar.
 
-**No se admite retirar un activo.** Un activo del que dependen productos existentes no puede eliminarse del catálogo sin romperlos. `deprecated` es el estado terminal: el activo deja de ofrecerse y permanece en el catálogo indefinidamente. El retiro acompañado de un procedimiento de migración queda como trabajo futuro.
+**No se admite retirar un activo.** Un activo del que dependen productos existentes no puede eliminarse del catálogo sin romperlos. `deprecated` es el estado terminal, en el que el activo deja de ofrecerse y permanece en el catálogo indefinidamente. El retiro acompañado de un procedimiento de migración queda como trabajo futuro.
 
 **Un activo nuevo cuesta una sola publicación.** Basta publicar el catálogo, porque la herramienta CLI lo resuelve en ejecución y la copia que trae instalada es solo el respaldo.
 
-**Un archivo único y no un directorio por activo.** Con el número de activos previsto, la división en archivos añadiría navegación sin aportar aislamiento: la política de revisión opera igual sobre una ruta que sobre muchas. La división queda como punto de extensión si el catálogo crece.
+**Un archivo único y no un directorio por activo.** Con el número de activos previsto, la división en archivos añadiría navegación sin aportar aislamiento, porque la política de revisión opera igual sobre una ruta que sobre muchas. La división queda como punto de extensión si el catálogo crece.
 
 ## 4. Quién gobierna y cómo entra una entrada
 
-El catálogo se materializa en dos capas: el repositorio bajo control de versiones aporta la **gobernanza**, y el artefacto versionado publicado desde él aporta la **distribución**.
+El catálogo se materializa en dos capas, donde el repositorio bajo control de versiones aporta la **gobernanza** y el artefacto versionado publicado desde él aporta la **distribución**.
 
 | Capa | Qué aporta |
 | :---- | :---- |
@@ -130,7 +130,7 @@ Esta combinación reproduce el patrón de catálogo con modelo de propiedad iden
 | 4 | **La entrada pasa a `active`**, que es lo que la vuelve ofrecible al derivar o al componer |
 | 5 | Se publica una versión nueva del catálogo |
 
-El cuarto paso es explícito porque su ausencia costó un rechazo: un paquete servido por el feed con su entrada todavía en `proposed` existe y no se puede usar, y el mensaje de la herramienta decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
+El cuarto paso es explícito porque su ausencia costó un rechazo. Un paquete servido por el feed con su entrada todavía en `proposed` existe y no se puede usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
 
 ## 5. Cómo se publica un activo
 
