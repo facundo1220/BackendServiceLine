@@ -98,42 +98,25 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 }
 ```
 
-Las dos entradas muestran la diferencia entre los tipos. El contrato declara los seis campos comunes, y un módulo suma los dos que solo él puede llevar, que son la versión mayor del contrato que implementa y las formas de producto a las que sirve.
+## 4. Quién gobierna el catálogo
 
-![][cap1]
+El catálogo vive en un repositorio bajo control de versiones y se publica desde ahí como paquete. El repositorio es lo que lo vuelve gobernable, porque agregar o modificar una entrada pasa a ser una propuesta de cambio sujeta a revisión.
 
-El listado del almacén muestra las dos cosas que esta sección decide. La primera línea nombra la versión del catálogo y de qué fuente salió, y las dos filas traen el estado de cada entrada, que es lo que decide si una plantilla se puede derivar o solo mirar.
+**Quién aprueba.** El rol responsable del gobierno de la línea, declarado en un `CODEOWNERS` sobre la ruta del manifiesto. El marco fija que ese rol existe y que su revisión es obligatoria, y cada organización decide a quién se lo asigna.
 
-**No se admite retirar un activo.** Un activo del que dependen productos existentes no puede eliminarse del catálogo sin romperlos. `deprecated` es el estado terminal, en el que el activo deja de ofrecerse y permanece en el catálogo indefinidamente. El retiro acompañado de un procedimiento de migración queda como trabajo futuro.
+Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni operar una aplicación, que es lo que RF-16 exige.
 
-**Un activo nuevo cuesta una sola publicación.** Basta publicar el catálogo, porque la herramienta CLI lo resuelve en ejecución y la copia que trae instalada es solo el respaldo.
-
-**Un archivo único y no un directorio por activo.** Con el número de activos previsto, la división en archivos añadiría navegación sin aportar aislamiento, porque la política de revisión opera igual sobre una ruta que sobre muchas. La división queda como punto de extensión si el catálogo crece.
-
-## 4. Quién gobierna y cómo entra una entrada
-
-El catálogo se materializa en dos capas, donde el repositorio bajo control de versiones aporta la **gobernanza** y el artefacto versionado publicado desde él aporta la **distribución**.
-
-| Capa | Qué aporta |
-| :---- | :---- |
-| Repositorio | La incorporación de una entrada es una propuesta de cambio sujeta a revisión, y la propiedad declarada se hace exigible mediante políticas sobre las rutas del manifiesto |
-| Distribución | Resolución versionada, inmutabilidad y uso del mismo canal, credenciales y red que los demás activos |
-
-Esta combinación reproduce el patrón de catálogo con modelo de propiedad identificado en el estudio comparativo, sin desplegar ni operar una aplicación, que es precisamente lo que RF-16 exige.
-
-**Regla de incorporación.** Agregar o modificar una entrada exige una propuesta de cambio sobre el manifiesto, aprobada por el rol responsable del gobierno de la línea. La política se declara sobre la ruta del archivo, con un `CODEOWNERS` que nombra a ese rol. El marco define la existencia del rol y la obligatoriedad de la revisión; su asignación concreta dentro de la organización corresponde a cada instanciación.
-
-**Procedimiento, en cinco pasos.**
+**Cómo entra una entrada**, en cinco pasos.
 
 | # | Paso |
 | :---- | :---- |
-| 1 | El activo satisface las condiciones de validez de su tipo y **está publicado en el registro** |
-| 2 | Se propone la entrada sobre el manifiesto, en `proposed` |
-| 3 | El responsable del gobierno la revisa y aprueba |
-| 4 | **La entrada pasa a `active`**, que es lo que la vuelve ofrecible al derivar o al componer |
+| 1 | El activo cumple las condiciones de validez de su tipo y está publicado en el registro |
+| 2 | Se propone su entrada en el manifiesto, con estado `proposed` |
+| 3 | El responsable del gobierno la revisa y la aprueba |
+| 4 | La entrada pasa a `active` |
 | 5 | Se publica una versión nueva del catálogo |
 
-El cuarto paso es explícito porque su ausencia costó un rechazo. Un paquete servido por el feed con su entrada todavía en `proposed` existe y no se puede usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
+**El cuarto paso es explícito porque su ausencia costó un rechazo.** Un paquete servido por el feed con su entrada todavía en `proposed` existe y no se puede usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
 
 ## 5. Cómo se publica un activo
 
