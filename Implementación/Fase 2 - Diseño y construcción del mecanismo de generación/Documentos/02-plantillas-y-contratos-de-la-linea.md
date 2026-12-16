@@ -363,27 +363,26 @@ Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin 
 | `GET /health/live` | Que el proceso está vivo |
 | `GET /health/ready` | Que el producto puede atender, y `503` en cuanto una comprobación falla |
 
-Son dos preguntas distintas y por eso son dos endpoints. Responderlas con uno solo haría que la plataforma reiniciara un proceso sano cada vez que una dependencia suya estuviera caída.
+## 10. El registro del producto
 
-Ninguna de las dos respuestas lleva variables de entorno, versiones, direcciones internas ni trazas de error, porque las dos son alcanzables antes de que se pida credencial alguna. La lista de comprobaciones de `ready` nace vacía, y el lugar donde una capacidad reutilizable registra la suya queda marcado en el archivo.
+Todo producto lleva en su raíz un archivo `project.json`, que es su registro. Ahí queda escrito qué es el producto, qué dominio realiza, de qué plantilla nació y qué activos incorpora con su versión, que es lo que RF-12 exige.
 
-## 9. Punto de composición
+La plantilla lo lleva como parte de su estructura y la derivación lo rellena, de modo que un producto puede responder por sí mismo sin consultar nada externo.
 
-El punto de composición es el único lugar que conoce todas las capas a la vez, y son dos archivos. `platform.module.ts` asocia los puertos técnicos de la línea, que son los mismos en todo producto, y `app.module.ts` asocia lo que este producto decidió sobre su dominio y registra las capacidades que se incorporen.
+| Campo | Qué guarda |
+| :---- | :---- |
+| `schemaVersion` | La versión del formato del archivo |
+| `kind` | Si es una plantilla o un producto, para que el activo no se tome por uno |
+| `project` | El nombre del producto, su descripción, su equipo responsable y su contacto |
+| `domain` | El bounded context que el producto aloja y una entrada por cada capacidad que realiza |
+| `shape` | La forma del producto, copiada del manifiesto de la plantilla |
+| `derivation` | Las operaciones con que se derivó y lo que cada una dejó escrito |
+| `assets` | La plantilla y el contrato con que se derivó, con su versión y la fecha |
+| `modules` | Cada capacidad reutilizable incorporada, con su versión y su cableado |
 
-**El módulo de plataforma es global**, porque sin eso una capacidad del catálogo no alcanza el puerto de configuración ni el de registro, ya que el contenedor resuelve dentro del módulo que pide.
+Dentro de `domain`, `productCapability` nombra el contexto y `realises` lleva una entrada por capacidad, con su grupo, la entidad que gobierna, el agregado y sus operaciones. Un contexto puede alcanzar grupos distintos, así que el área y el grupo de arriba son los de la primera capacidad y cada entrada registra los suyos.
 
-**El arranque informa dónde escucha y retiene lo escrito antes.** `main.ts` escribe la dirección en la que responde por el puerto de registro y no por la salida estándar, porque el activo no puede exigir puertos a los productos y saltárselos en su propio arranque. La aplicación retiene las entradas que el framework escribe antes de que el contenedor exista, y las vuelca por el puerto en cuanto el adaptador existe.
-
-**El interceptor y el filtro se registran acá**, como proveedores de ámbito de aplicación, que es lo que permite que la inyección les entregue el puerto de registro.
-
-**Los puntos de inserción existen desde la derivación**, porque un punto agregado después obligaría a modificar todos los productos ya derivados.
-
-## 10. Registro de versiones del producto
-
-RF-12 exige que el producto declare qué activos incorpora y en qué versión. El archivo reside en la raíz, la plantilla lo lleva y la derivación lo rellena, y se define acá porque es contenido del producto.
-
-Su formato se fija completo desde el principio, incluidas las secciones que la Fase 3 utiliza, porque un cambio posterior invalidaría los productos ya derivados.
+El agregado se registra aparte porque es el vocabulario del producto, y puede diferir del que la capacidad sugiere.
 
 *Archivo: `project.json` del activo de la plantilla*
 
@@ -418,23 +417,11 @@ Su formato se fija completo desde el principio, incluidas las secciones que la F
 }
 ```
 
-El registro de un producto derivado lleva los mismos campos con `kind: "product"`, más los tres que solo tienen sentido después de derivar, que son la forma, la entrada con que se derivó y los activos que incorporó.
+El de un producto derivado lleva los mismos campos con `kind: "product"`, más los tres que solo tienen sentido después de derivar, que son la forma, la derivación y los activos.
 
-El bloque `domain` nombra el bounded context en `productCapability` y lleva en `realises` una entrada por capacidad realizada. Un contexto puede alcanzar grupos distintos, así que el área y el grupo de arriba son los de la primera y cada entrada registra los suyos.
+**El formato se fija completo desde el principio**, incluidos los campos que la Fase 3 utiliza, porque cambiarlo después invalidaría los productos ya derivados. El arreglo `modules` se declara vacío desde el primer día, que es lo que permitió que la Fase 3 escribiera en él sin tocar el formato.
 
-| Campo | Para qué existe |
-| :---- | :---- |
-| `kind` | Distingue la plantilla del producto; impide tomar el activo por un producto |
-| `domain` | Metadato de dominio exigido por el marco |
-| `aggregate` | Nombre del agregado raíz, que es el vocabulario del producto y puede diferir del que la capacidad sugiere |
-| `shape` | La forma del producto, copiada del manifiesto de la plantilla |
-| `derivation` | Con qué se derivó: las operaciones elegidas y lo que cada una hace |
-| `assets` | Qué activos y versiones incorporó el producto y cuándo |
-| `modules` | Cada capacidad reutilizable incorporada, su versión y su cableado. Lo escribe la Fase 3 |
-
-El formato es **aditivo** y `schemaVersion` no sube. Lo que cambió es cómo se compara esa versión, que pasa a ser **por versión mayor y no por igualdad exacta**, en los tres lectores que la hacen. Una mayor distinta significa que el archivo dice algo distinto, y una menor posterior significa que dice más, y más se lee.
-
-El arreglo `modules` se declara vacío desde el principio, que es lo que permitió que la Fase 3 escribiera en él sin cambiar el formato.
+**El formato es aditivo**, así que `schemaVersion` no sube cuando se agrega un campo. Lo que se comparó pasó a ser la versión mayor y no la igualdad exacta, en los tres lectores que la leen, porque una mayor distinta significa que el archivo dice algo distinto, y una menor posterior significa que dice más, y más se lee.
 
 ## 11. Documentación OpenAPI del producto
 
