@@ -23,31 +23,15 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Versionado | Todo activo se distribuye con una versión que sigue la política de §3 |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-La tercera es la que hace gobernable al conjunto, porque permite responder qué se ve afectado por un cambio consultando el catálogo, sin abrir los repositorios de los productos.
-
-**El responsable es un equipo y no una persona.** Un activo cuyo responsable fuera una persona quedaría huérfano al salir esa persona de la organización, y un equipo sobrevive a la rotación de sus integrantes.
-
-**Y cada tipo suma las suyas.**
-
-| Tipo | Condiciones específicas |
-| :---- | :---- |
-| Plantilla | Las ocho del doc 2 §3, cada una con quién la comprueba |
-| Módulo | Provee al menos un adaptador de un puerto técnico declarado, declara la versión de contrato que implementa, y no declara ni se apropia de puertos de dominio |
-| Contract package | Contiene únicamente declaraciones de tipo y el símbolo de cada puerto, sin implementación |
-
 ## 2. Escala de adaptación
 
-El producto derivado se entrega a un equipo que conserva autonomía para modificarlo (RNF-02), y al mismo tiempo la línea debe poder propagarle cambios. La escala de adaptación resuelve esa tensión declarando tres niveles con consecuencias distintas.
+El producto derivado se entrega a un equipo que conserva autonomía para modificarlo (RNF-02), y al mismo tiempo la línea debe poder propagarle cambios.
 
 | Nivel | En qué consiste | Efecto sobre la propagación |
 | :---- | :---- | :---- |
 | Configurar | Alterar el comportamiento del activo mediante configuración externa | Ninguno. El producto sigue recibiendo actualizaciones |
 | Sustituir el adaptador | Implementar el mismo puerto con código propio y registrarlo en lugar del que provee el módulo | Ninguno sobre el producto. Lo que cambió es la elección de adaptador, no el activo. El mantenimiento del adaptador propio corresponde al equipo |
 | Bifurcar | Copiar los fuentes del activo al producto, retirar la dependencia y editarlos | El activo deja de recibir propagación. Queda marcado como bifurcado en el registro de versiones |
-
-**Por qué la bifurcación se admite.** Prohibirla no impediría que ocurra; solo la dejaría sin registro. Declararla con su consecuencia explícita es preferible a una prohibición que el marco no puede hacer cumplir.
-
-**Reversión y señal.** La marca de bifurcación se retira cuando el producto vuelve a consumir el activo del catálogo. El marco no garantiza que eso sea posible, porque depende de que el activo llegue a cubrir lo que motivó la bifurcación. Por esa razón una bifurcación se interpreta como señal de que al activo le falta un punto de configuración o de sustitución, y alimenta el flujo de nuevos requerimientos hacia el análisis del dominio.
 
 ## 3. Versionado y cambio incompatible
 
@@ -169,7 +153,6 @@ La herramienta sigue declarando el catálogo como dependencia con versión exact
 
 Quiénes participan y con qué habla la herramienta es lo que la vista de contexto muestra: el equipo que deriva, el gobierno de la línea, el registro de paquetes de la organización y los dos repositorios que publican en él.
 
-![][image1]
 
 ![][cap1]
 
@@ -238,15 +221,5 @@ La publicación se realiza de forma local, con credencial del usuario. La condic
 
 **Punto de extensión: publicación automatizada.** La publicación mediante una canalización, disparada por una marca de versión en el repositorio, aportaría dos propiedades que el procedimiento local no da: la trazabilidad entre versión publicada y revisión del repositorio, y la garantía de que lo publicado procede del repositorio y no del equipo de quien publica. No cambia qué se publica ni bajo qué condiciones, porque la verificación ya es automática. Queda diferida como punto de extensión del entorno, no del mecanismo.
 
-## 11. Límites declarados
-
-| Límite | Razón |
-| :---- | :---- |
-| El catálogo no distribuye activos, solo los describe | Una entrada nombra el paquete y su responsable, de modo que un activo de otro equipo vive en el repositorio de ese equipo |
-| Ningún producto se gobierna después de derivado | La línea mantiene un vínculo que permite propagar cambios, pero no impone su aceptación (RNF-02) |
-| La verificación de compatibilidad no corre el activo | Un cambio de comportamiento con la firma intacta no se detecta por inspección: §3 |
-| Un activo no se retira del catálogo | `deprecated` es terminal mientras no exista un procedimiento de migración de sus consumidores |
-
 [cap1]: <../Insumos/Evidencias/MG-03_cap1_almacen_de_plantillas.png>
-[image1]: <../Insumos/Diagramas/MG-03_fig2_contexto_de_la_linea.svg>
 [image2]: <../Insumos/Diagramas/MG-03_fig3_contenedores_de_la_linea.svg>
