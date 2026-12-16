@@ -6,6 +6,15 @@ Una plantilla es el activo que lleva los archivos de los que se hace un producto
 
 Es un paquete publicado en el catálogo, del mismo rango que una capacidad reutilizable, y se describe a sí misma en un manifiesto que viaja dentro del paquete.
 
+**Las dos plantillas publicadas.** El almacén sirve hoy dos, y las dos derivan un API HTTP de una capacidad del estándar con las mismas capas y el mismo contrato.
+
+| Plantilla | Qué deriva | Forma del producto |
+| :-- | :-- | :-- |
+| `nestjs-hexagonal-api` | Un servicio con su propio servidor, sobre NestJS | `nestjs-hexagonal@4` |
+| `azure-functions-api` | Una función con disparador HTTP en un host de funciones, sin servidor propio | `azure-functions@4` |
+
+Una plantilla nueva entra al almacén cuando su producto cumple la condición de pertenencia de la familia, que es exponer un API HTTP documentada bajo OpenAPI, y cuando se describe a sí misma con las ocho condiciones de validez. El modelo de ejecución lo elige ella.
+
 **Qué declara de sí misma.** 
 
 | Declaración | Qué dice |
@@ -170,7 +179,9 @@ Toda plantilla deja en el producto que deriva puntos de inserción en sus archiv
 
 Un punto de inserción es un lugar declarado de un archivo donde la herramienta escribe, y lo hay de dos clases. Una marca es una línea de comentario bajo la cual se agregan líneas, y una región es un bloque delimitado que se reemplaza entero. Un puerto reemplazable es aquel cuyo adaptador mínimo puede ser ocupado por otro.
 
-La plantilla hexagonal lo materializa en `nestjs-hexagonal@4`, con ocho puntos de inserción y dos puertos reemplazables.
+Cada plantilla declara la suya, y las dos publicadas difieren en lo que ofrecen. `nestjs-hexagonal@4` tiene ocho puntos de inserción y dos puertos reemplazables, mientras que `azure-functions@4` tiene cinco y los mismos dos puertos, porque su producto no lleva contenedor de inyección y su archivo de configuración es JSON estricto, donde un marcador sería un comentario que el formato no admite.
+
+La materialización de la hexagonal es ésta.
 
 **Sus puntos de inserción**
 
@@ -291,7 +302,7 @@ export const LOGGER_PORT = Symbol('LoggerPort');
 
 ## 6. El agregado de referencia
 
-Una plantilla que trae producto de referencia necesita un agregado, porque sin él ese producto no compila ni arranca. La plantilla hexagonal adopta la capacidad **Party Reference Data Directory**, con el agregado `PartyReference` y las tres operaciones de su base, que son `register`, `retrieve` y `update`.
+Una plantilla que trae producto de referencia necesita un agregado, porque sin él ese producto no compila ni arranca. De las dos publicadas lo trae solo la hexagonal, que adopta la capacidad **Party Reference Data Directory**, con el agregado `PartyReference` y las tres operaciones de su base, que son `register`, `retrieve` y `update`.
 
 **Por qué una capacidad real del estándar.** El producto de referencia es también la demostración de que la cadena del estándar se materializa, con el metadato de dominio registrado, el agregado tomado del control record y cada operación convertida en caso de uso y ruta. Una capacidad inventada rompería esa demostración en el artefacto que debe darla.
 
@@ -480,7 +491,5 @@ Un producto derivado no son archivos sueltos con una forma acordada. Llega con e
 **Las pruebas vienen escritas.** El producto nace con **diecisiete** archivos de prueba que espejan a `src/`, entre ellos el ida y vuelta por HTTP de una operación de la base, de modo que el equipo tiene un ejemplo de cada clase de prueba antes de escribir la primera suya.
 
 **El rango de Node del producto es `>=24.9.0`**, y lo pide un solo script suyo, que es el de las pruebas, porque el ejecutor alcanza los paquetes del framework por el `require(esm)` nativo. La herramienta que deriva el producto corre desde Node 22, y el producto de la plantilla de funciones declara 22 porque sus dependencias se resuelven como CommonJS.
-
-**Lo que el producto no trae, con su razón.** La contenedorización y la integración continua son infraestructura de despliegue, excluida del alcance del marco, y su forma depende de la plataforma de cada equipo.
 
 [cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>
