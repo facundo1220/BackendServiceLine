@@ -13,7 +13,7 @@ a cualquier tamaño sin perder definición.
 | `ppt-07-modelo-de-variabilidad` | — | 1620 × 470 | Las once piezas sobre el eje de ligado, y lo que cuesta cambiar cada una después |
 | `ppt-09-modulos-reutilizables` | — | 1620 × 390 | El contrato en el centro, con las dos flechas que apuntan a él y las dos relaciones que el marco deja fuera |
 | `ppt-10-composicion-de-modulos` | — | 1400 × 1000 | Las tres clases de archivo del producto, qué hace la actualización con cada una y sus dos salidas |
-| `ppt-11-arquitectura-de-la-herramienta` | — | 1620 × 620 | El núcleo en el centro, sus seis puertos y las dos filas de adaptadores, la del entorno y la de las pruebas |
+| `ppt-11-arquitectura-de-la-herramienta` | — | 1620 × 744 | La vista de componentes: lo que invoca al núcleo, sus piezas con los seis puertos en el borde, y un adaptador por puerto |
 | `ppt-12-anatomia-de-una-plantilla` | — | 1620 × 1035 | Lo que una plantilla declara, lo que lleva dentro del paquete y lo que escribe en el producto |
 | `ppt-13-activos-y-catalogo` | — | 930 × 893 | Los dos repositorios, el registro privado del que se sirven y el producto que los recibe |
 

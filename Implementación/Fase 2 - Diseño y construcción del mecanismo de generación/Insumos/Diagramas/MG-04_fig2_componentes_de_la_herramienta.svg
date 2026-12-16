@@ -1,39 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="464" viewBox="0 0 860 464" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="860" height="464" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="496" viewBox="0 0 860 496" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="860" height="496" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
-<rect x="32" y="32" width="180" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="122" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">operations/</text>
-<text x="122" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Derivación, Fase 2</text>
-<text x="122" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Módulos, Fase 3</text>
-<rect x="230" y="32" width="400" height="90" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
-<text x="430" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">core/</text>
-<text x="430" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Lo común a toda operación,</text>
-<text x="430" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">sin efecto propio</text>
-<rect x="648" y="32" width="180" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="738" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">cli/</text>
-<text x="738" y="80" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Argumentos, despacho,</text>
-<text x="738" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">ayuda y salida</text>
-<polyline points="212,77 230,77" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="648,77 630,77" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<polyline points="430,122 430,164" fill="none" stroke="#323232" stroke-width="1.6"/>
-<rect x="32" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="94.16666666666666" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Archivos</text>
-<rect x="166.33333333333331" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="228.49999999999997" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Paquetes</text>
-<rect x="300.66666666666663" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="362.8333333333333" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Preguntas</text>
-<rect x="434.99999999999994" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="497.16666666666663" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reporte</text>
-<rect x="569.3333333333333" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="631.4999999999999" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reloj</text>
-<rect x="703.6666666666665" y="164" width="124.33333333333333" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="765.8333333333331" y="192" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comandos</text>
-<rect x="32" y="234" width="796" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="430" y="260" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Un adaptador por puerto, contra el entorno</text>
-<text x="430" y="282" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El disco, el gestor de paquetes, la terminal,</text>
-<text x="430" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la consola, la fecha y un proceso hijo</text>
-<rect x="32" y="342" width="796" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="430" y="368" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Los mismos puertos, en pruebas</text>
-<text x="430" y="390" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Un árbol en memoria, un guion de respuestas,</text>
-<text x="430" y="408" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">un reloj fijo y dobles que anotan lo que se pidió</text>
+<rect x="24" y="24" width="258.6666666666667" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="153.33333333333334" y="50" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">main.ts y cli/</text>
+<text x="153.33333333333334" y="72" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Entrada, argumentos y despacho</text>
+<rect x="300.6666666666667" y="24" width="258.6666666666667" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="430" y="50" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">operations/</text>
+<text x="430" y="72" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Una por acto, con lo que declara</text>
+<rect x="577.3333333333334" y="24" width="258.6666666666667" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="706.6666666666667" y="50" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Lo declarativo</text>
+<text x="706.6666666666667" y="72" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">model/, domain-space/ y assets/</text>
+<rect x="24" y="136" width="812" height="198" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="430" y="162" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">core/</text>
+<rect x="28" y="140" width="804" height="190" rx="6" fill="none" stroke="#323232" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="42" y="182" width="248" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="166" y="208" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Contrato y entrada</text>
+<text x="166" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Analiza, pregunta y valida</text>
+<rect x="306" y="182" width="248" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="430" y="208" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reglas y nombres</text>
+<text x="430" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El evaluador y el estándar</text>
+<rect x="570" y="182" width="248" height="72" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="694" y="208" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos, motor y plan</text>
+<text x="694" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Trae, renderiza y aplica</text>
+<rect x="42" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="102.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Archivos</text>
+<rect x="173" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="233.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Paquetes</text>
+<rect x="304" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="364.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Preguntas</text>
+<rect x="435" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="495.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reporte</text>
+<rect x="566" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="626.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Reloj</text>
+<rect x="697" y="272" width="121" height="46" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="757.5" y="300" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comandos</text>
+<rect x="24" y="370" width="812" height="102" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="430" y="396" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">adapters/ · uno por puerto</text>
+<rect x="42" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="102.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El disco</text>
+<rect x="173" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="233.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El gestor npm</text>
+<rect x="304" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="364.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La terminal</text>
+<rect x="435" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="495.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La consola</text>
+<rect x="566" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="626.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La fecha</text>
+<rect x="697" y="412" width="121" height="46" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="757.5" y="440" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Proceso hijo</text>
+<polyline points="153.33333333333334,96 153.33333333333334,136" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="121.9" y="105" width="62.8" height="22" fill="#ffffff" stroke="none"/>
+<text x="153.33333333333334" y="121" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">despacha</text>
+<polyline points="430,96 430,136" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="383.4" y="105" width="93.3" height="22" fill="#ffffff" stroke="none"/>
+<text x="430" y="121" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">usa el núcleo</text>
+<polyline points="706.6666666666667,96 706.6666666666667,136" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="647.8" y="105" width="117.7" height="22" fill="#ffffff" stroke="none"/>
+<text x="706.6666666666667" y="121" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los lee el núcleo</text>
+<polyline points="102.5,334 102.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="233.5,334 233.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="364.5,334 364.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="495.5,334 495.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="626.5,334 626.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<polyline points="757.5,334 757.5,370" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 </svg>

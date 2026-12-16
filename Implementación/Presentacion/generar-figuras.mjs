@@ -404,61 +404,81 @@ const cerrar = (c, archivo) => {
 }
 
 // ---------------------------------------------------------------- 8. Arquitectura de la herramienta
+// Vista de componentes: los grupos que invocan, el núcleo con sus puertos en el borde,
+// y un adaptador por puerto contra el entorno.
 {
-  const c = lienzo(1620, 620, 1080);
-  const M = 32;
-  const USABLE = c.w - M * 2;
-  const LADO = 230;
-  const GAP = 28;
-  const CORE_W = USABLE - LADO * 2 - GAP * 2;
+  const ANCHO = 1080;
+  const M = 30;
+  const USABLE = ANCHO - M * 2;
+  const PAD = 20;
 
-  const ops = {
-    t: 'operations/',
-    l: ['new, de la Fase 2', 'modules add, list, update', 'y remove, de la Fase 3']
-  };
-  const core = { t: 'core/', l: ['Lo común a toda operación,', 'sin efecto propio'] };
-  const cli = { t: 'cli/', l: ['Argumentos, despacho,', 'ayuda y código de salida'] };
+  const invocan = [
+    { t: 'main.ts y cli/', l: ['Entrada, argumentos y despacho'] },
+    { t: 'operations/', l: ['Una por acto, con lo que declara'] },
+    { t: 'Lo declarativo', l: ['model/, domain-space/ y assets/'] }
+  ];
+  const piezas = [
+    { t: 'Contrato y entrada', l: ['Analiza, pregunta y valida'] },
+    { t: 'Reglas y nombres', l: ['El evaluador y el estándar'] },
+    { t: 'Activos, motor y plan', l: ['Trae, renderiza y aplica'] }
+  ];
+  const puertos = ['Archivos', 'Paquetes', 'Preguntas', 'Reporte', 'Reloj', 'Comandos'];
+  const adaptadores = ['El disco', 'El gestor npm', 'La terminal', 'La consola', 'La fecha', 'Proceso hijo'];
 
-  const Y = 40;
-  const hOps = altoNodo(ops.t, ops.l);
-  const hCore = altoNodo(core.t, core.l);
-  const hCli = altoNodo(cli.t, cli.l);
-  const eje = Y + hOps / 2;
+  const GAP3 = 22;
+  const W3 = (USABLE - GAP3 * 2) / 3;
+  const GAP_IN = 18;
+  const W_IN = (USABLE - PAD * 2 - GAP_IN * 2) / 3;
+  const GAP6 = 12;
+  const W6 = (USABLE - PAD * 2 - GAP6 * 5) / 6;
 
-  nodo(c, M, Y, LADO, ops.t, ops.l);
-  nodo(c, M + LADO + GAP, Y + (hOps - hCore) / 2, CORE_W, core.t, core.l, SOLIDO, 2.6);
-  nodo(c, M + LADO + GAP + CORE_W + GAP, Y + (hOps - hCli) / 2, LADO, cli.t, cli.l);
+  const hArriba = altoNodo(invocan[0].t, invocan[0].l);
+  const hPieza = altoNodo(piezas[0].t, piezas[0].l);
 
-  flecha(c, [
-    [M + LADO, eje],
-    [M + LADO + GAP, eje]
-  ]);
-  flecha(c, [
-    [M + LADO + GAP + CORE_W + GAP, eje],
-    [M + LADO + GAP + CORE_W, eje]
-  ]);
+  const Y_ARR = 24;
+  const Y_CORE = Y_ARR + hArriba + 40;
+  const H_CORE = 46 + hPieza + 18 + 46 + 16;
+  const Y_ADAP = Y_CORE + H_CORE + 36;
+  const H_ADAP = 42 + 46 + 14;
+  const ALTO = Y_ADAP + H_ADAP + 24;
 
-  const COLS = 6;
-  const CH_GAP = 12;
-  const CH_W = (USABLE - CH_GAP * (COLS - 1)) / COLS;
-  const fila = (y, titulo, celdas, relleno, grosor) => {
-    rotulo(c, c.w / 2, y, titulo);
-    celdas.forEach((s, i) => ficha(c, M + i * (CH_W + CH_GAP), y + 8, CH_W, s, relleno, grosor));
-    return y + 8 + 46;
-  };
+  const c = lienzo(1620, Math.round((1620 * ALTO) / ANCHO), ANCHO);
 
-  // Los puertos cuelgan del núcleo, y la línea lo dice.
-  const xCore = M + LADO + GAP + CORE_W / 2;
+  invocan.forEach((n, i) => nodo(c, M + i * (W3 + GAP3), Y_ARR, W3, n.t, n.l));
+
+  contenedor(c, M, Y_CORE, USABLE, H_CORE, 'core/');
   c.out.push(
-    `<polyline points="${xCore},${Y + (hOps - hCore) / 2 + hCore} ${xCore},${Y + hOps + 4}" fill="none" stroke="${BORDE}" stroke-width="1.6"/>`
+    `<rect x="${M + 4}" y="${Y_CORE + 4}" width="${USABLE - 8}" height="${H_CORE - 8}" rx="6" fill="none" stroke="${BORDE}" stroke-width="1.2" stroke-dasharray="7 5"/>`
   );
+  piezas.forEach((n, i) =>
+    nodo(c, M + PAD + i * (W_IN + GAP_IN), Y_CORE + 46, W_IN, n.t, n.l)
+  );
+  const xCol = (i) => M + PAD + i * (W6 + GAP6);
+  const Y_PUERTOS = Y_CORE + 46 + hPieza + 18;
+  puertos.forEach((s, i) => ficha(c, xCol(i), Y_PUERTOS, W6, s, SOLIDO, 1.6));
 
-  const yPuertos = fila(Y + hOps + 18, 'Los seis puertos del núcleo',
-    ['Archivos', 'Paquetes', 'Preguntas', 'Reporte', 'Reloj', 'Comandos'], SOLIDO, 1.6);
-  const yEntorno = fila(yPuertos + 18, 'Un adaptador por puerto, contra el entorno',
-    ['El disco', 'El gestor npm', 'La terminal', 'La consola', 'La fecha', 'Proceso hijo'], SUB, 1.4);
-  fila(yEntorno + 18, 'Los mismos puertos, en pruebas',
-    ['En memoria', 'Falso, anota', 'Con guion', 'Acumulador', 'Fijo', 'Falso, anota'], SUB, 1.4);
+  contenedor(c, M, Y_ADAP, USABLE, H_ADAP, 'adapters/ · uno por puerto');
+  adaptadores.forEach((s, i) => ficha(c, xCol(i), Y_ADAP + 42, W6, s));
+
+  // Lo que invoca y lo que se lee entran al núcleo por arriba.
+  const rotulos = ['despacha', 'usa el núcleo', 'los lee el núcleo'];
+  invocan.forEach((_, i) => {
+    const x = M + i * (W3 + GAP3) + W3 / 2;
+    flecha(c, [
+      [x, Y_ARR + hArriba],
+      [x, Y_CORE]
+    ]);
+    etiqueta(c, x, (Y_ARR + hArriba + Y_CORE) / 2 + 5, rotulos[i]);
+  });
+
+  // Cada puerto encuentra su adaptador justo debajo.
+  adaptadores.forEach((_, i) => {
+    const x = xCol(i) + W6 / 2;
+    flecha(c, [
+      [x, Y_CORE + H_CORE],
+      [x, Y_ADAP]
+    ]);
+  });
 
   cerrar(c, 'ppt-11-arquitectura-de-la-herramienta.svg');
 }
