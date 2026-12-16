@@ -17,8 +17,6 @@ El criterio es uno: el núcleo decide **cómo** se hace algo que toda operación
 | Contenido de cada archivo generado, reglas de derivación | — | Sí |
 | Errores y códigos de salida | Sí, las clases | Usa las clases existentes |
 
-**Lo que queda fuera del núcleo, con su destino.** El descubrimiento dinámico de operaciones desde paquetes instalados y la salida estructurada para consumo por otros programas quedan como puntos de extensión declarados. La carga dinámica, además, haría que el comportamiento de la herramienta dependiera de lo que haya instalado, lo que rompe el determinismo que RF-05 exige.
-
 ## 2. Organización del paquete
 
 La herramienta no es un producto de la familia: no expone una API HTTP ni modela un bounded context, así que la estructura canónica no la obliga y aplicarla produciría una capa de dominio vacía. Se organiza por responsabilidad, con la misma disciplina de fondo: el centro es puro y los efectos quedan confinados en adaptadores detrás de puertos.
