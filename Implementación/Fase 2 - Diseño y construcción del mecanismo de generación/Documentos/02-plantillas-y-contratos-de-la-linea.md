@@ -299,15 +299,17 @@ Una plantilla que trae producto de referencia necesita un agregado, porque sin �
 
 **Qué ocurre con el agregado al derivar.** No llega al producto, porque la derivación escribe el agregado que la entrada resuelta declara en lugar del de referencia. Un producto de `TermDeposit` contiene `term-deposit.entity.ts` con sus casos de uso, y ningún archivo que nombre `PartyReference`.
 
-## 7. Configuración externalizada
+## 7. Configuración centralizada
 
-RNF-05 exige que ningún valor que cambie entre entornos resida en el código del producto. La plantilla lo resuelve con tres archivos.
+Todo proyecto tiene valores que cambian según dónde corra, como el puerto en que escucha, el entorno o el nivel de detalle de su log. La plantilla los reúne en un punto central, de modo que un producto derivado se configura por variables de entorno y en un solo lugar.
+
+Son tres archivos, y la plantilla los escribe en todo producto que deriva.
 
 | Archivo | Qué hace |
 | :-- | :-- |
-| `src/config/config.schema.ts` | Declara cada variable con su tipo y su valor por defecto |
-| `src/config/config.ts` | Lee el entorno y lo valida contra ese esquema, una sola vez al arrancar |
-| `env.example` | Lista los nombres de las variables sin sus valores, para copiarlo a `.env` antes de arrancar |
+| `src/config/config.schema.ts` | Declara cada variable, con su tipo y su valor por defecto |
+| `src/config/config.ts` | Lee el entorno y lo valida contra ese esquema al arrancar |
+| `env.example` | Lista los nombres de las variables sin sus valores, para copiarlo a `.env` |
 
 *Archivo: `template/env.example` del producto derivado*
 
@@ -331,15 +333,17 @@ LOG_DESTINATION=split
 API_DOCS=auto
 ```
 
-La primera línea es el punto de inserción `bsl:module-env`, donde una capacidad reutilizable agrega las variables que necesita.
+La primera línea es el punto de inserción `bsl:module-env`, y es donde una capacidad reutilizable agrega las variables que necesita.
 
-**Qué aporta validar al arrancar.** Una variable ausente detiene el proceso y lo dice nombrándola, en lugar de fallar más tarde en la primera operación que la necesite. El esquema además convierte los tipos, así que el puerto entrega el puerto de escucha como número y no como texto.
+**Qué gana el producto con esto.**
 
-**Quién conoce estos archivos.** Solo el adaptador de `platform/configuration/`, que es el que realiza `ConfigPort`. El dominio y la aplicación piden el valor por el puerto, sin saber de dónde viene.
+- **Un solo lugar donde mirar.** Quien quiere saber qué se configura abre el esquema, y quien va a desplegar copia el archivo de ejemplo.
+- **El proceso no arranca mal configurado.** Si falta una variable o llega con un valor que no corresponde, el arranque se detiene nombrándola, en lugar de fallar más tarde en la primera operación que la necesite.
+- **Los valores llegan con su tipo.** Las variables de entorno son texto, y el esquema las convierte, así que el puerto entrega el puerto de escucha como número.
+- **El código no lee el entorno.** Solo el adaptador de `platform/configuration/` conoce estos archivos, y el resto del producto pide el valor por `ConfigPort`, de modo que la regla de dependencia se cumple sin esfuerzo.
+- **Un producto recién derivado arranca sin completar nada**, porque `SERVICE_NAME` y `SERVICE_VERSION` toman el nombre y la versión del paquete.
 
-**Por qué un módulo propio y no el del framework.** Con el mecanismo del framework, el código que consulta la configuración dependería de él, y esa dependencia alcanzaría capas donde la regla la prohíbe.
-
-`SERVICE_NAME` y `SERVICE_VERSION` toman por defecto el nombre y la versión del paquete, que es lo que permite que un producto derivado arranque sin que nadie complete un archivo.
+**Por qué no el mecanismo de configuración del framework.** El código que consultara la configuración dependería del framework, y esa dependencia alcanzaría capas donde la regla la prohíbe.
 
 ## 8. Adaptadores iniciales
 
