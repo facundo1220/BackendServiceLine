@@ -142,16 +142,21 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Alcance de la fase y frontera con la evaluación | este índice |
 | Qué capacidades transversales existen y cuál se construyó | Doc 1, con el criterio de elección y lo descartado |
-| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §7, con la figura del paquete al producto. **Agregado el 22 de noviembre de 2026:** el manifiesto declara qué característica del modelo realiza el módulo, y su entrada del catálogo declara como pista las formas que sirve (doc 2 §3) |
-| El módulo de persistencia como caso de referencia del marco | Doc 2 §8 y §9, con la figura de las dos clases de puerto |
-| A qué forma de producto sirve un módulo | Doc 2 §6, con la regla que rechaza antes de tocar nada. **Agregado el 6 de diciembre de 2026:** la forma declara además **dónde** escribe un módulo, y el manifiesto nombra esa ranura en vez de una carpeta del producto, de modo que la forma deja de estar afirmada de memoria en cada módulo |
-| El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición. **Agregado el 22 de noviembre de 2026:** la composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
+| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §7, con la figura del paquete al producto. El manifiesto declara además qué característica del modelo realiza el módulo, y su entrada del catálogo declara como pista las formas que sirve (doc 2 §3) |
+| El puerto técnico y el crecimiento del contrato | Doc 2 §8, con la figura del contrato en el centro y el costo de una menor en el tramo `0.x` |
+| El módulo de persistencia como caso de referencia del marco | Doc 2 §9 |
+| A qué forma de producto sirve un módulo | Doc 2 §6, con la regla que rechaza antes de tocar nada. La forma declara además **dónde** escribe un módulo, y el manifiesto nombra esa ranura en vez de una carpeta del producto |
+| El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición y la de las tres clases de archivo. La composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
 | El segundo módulo del catálogo, y lo que prueba del mecanismo | Doc 2 §10 |
-| Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla |
+| Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla, con la captura del rechazo por forma de producto |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
 plantilla, el motor y el intérprete se narran en el capítulo 4, y lo dice el índice de la Fase 2.
 
-**Por qué queda anotado y no escrito.** La tesis se escribe al cerrar una fase (`GUIA-DE-TRABAJO.md`
-Parte VI). La deuda vive en `PENDIENTES.md`.
+**El capítulo está escrito y alineado contra estos cuatro documentos**, en catorce secciones planas, con
+cinco tablas, cinco figuras y dos fragmentos de código. Sus cuatro figuras conceptuales salen de los SVG
+de esta fase —del paquete al producto, el contrato en el centro, el camino de la composición y la
+actualización frente a las tres clases de archivo— y su figura de evidencia es la captura del rechazo por
+forma de producto. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md` Parte VI), y lo que una
+ronda posterior mueva se anota acá y se cobra en `PENDIENTES.md`.

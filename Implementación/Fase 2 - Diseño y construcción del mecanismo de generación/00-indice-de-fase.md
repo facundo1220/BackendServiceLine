@@ -103,7 +103,7 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Sección del capítulo | De dónde se destila |
 | :-- | :-- |
 | Alcance del mecanismo y frontera entre fases | este índice |
-| La forma de un producto de la familia: estructura, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie. El capítulo narra el reparto anterior, así que al alinearlo se rehace esa subsección |
+| La forma de un producto de la familia: estructura, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie |
 | Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §9, con lo que no varía, las dos clases en que se reparte lo que varía, el espacio de selección de dominio, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
 | Qué hace válida a una configuración | Doc 1 §10, con las cuatro condiciones que una selección cumple, un ejemplo válido y dos inválidos con la regla que los rechaza, y la comprobación contra el árbol antes de derivar, que reparte lo que decide qué se ofrece y lo que decide qué vale |
 | Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package |
@@ -125,5 +125,10 @@ de exenciones de cobertura; y los números de decisión y de documento.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**Por qué queda anotado y no escrito.** La tesis se escribe al cerrar una fase, nunca en paralelo
-(`GUIA-DE-TRABAJO.md` Parte VI). La deuda vive en `PENDIENTES.md`.
+**El capítulo está escrito y alineado contra estos cinco documentos**, en dieciséis secciones planas, con
+siete tablas, siete figuras y dos fragmentos de código. Sus cinco figuras conceptuales salen de los SVG
+de esta fase —las piezas con su momento de ligado, los contenedores de la línea, los componentes de la
+herramienta, las etapas del ensamblaje y la derivación de una operación— y sus dos capturas de evidencia
+del almacén de plantillas y del recorrido interactivo. La tesis se narra al cerrar una fase, nunca en
+paralelo (`GUIA-DE-TRABAJO.md` Parte VI), y lo que una ronda posterior mueva se anota acá y se cobra en
+`PENDIENTES.md`.
