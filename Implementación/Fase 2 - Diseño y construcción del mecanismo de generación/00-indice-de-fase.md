@@ -50,7 +50,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 5 | Pruebas y conformidad del proyecto generado | Las nueve comprobaciones de conformidad del producto, el arranque y las sondas en ejecución, la prueba negativa de la regla de dependencia, el barrido de configurabilidad, las puertas del repositorio y la evidencia fechada | `05-pruebas-y-conformidad.md` | hecho |
+| 5 | Pruebas y conformidad | Los tres niveles de prueba de la herramienta con sus dobles, lo que queda exento, la equivalencia ante la misma entrada, las trece comprobaciones de conformidad del producto, lo que exige ejecutarlo, las puertas del repositorio, la comprobación de que una prueba falla cuando debe, la evidencia fechada y los límites | `05-pruebas-y-conformidad.md` | hecho |
 
 ---
 
@@ -59,7 +59,7 @@ Carpeta: `Documentos/`
 **Condición de llegada, comprobada el 2026-10-31 por `check:push`:** un comando produce un producto que
 arranca sin que nadie edite un archivo, supera su análisis estático con la regla de dependencia activa
 —comprobada con una prueba negativa— y declara con qué versión del activo fue derivado. La evidencia, con
-comando y fecha, está en el doc 5 §10; el estado de cada requerimiento se consolida al cerrar el
+comando y fecha, está en el doc 5 §9; el estado de cada requerimiento se consolida al cerrar el
 proyecto, en un documento propio.
 
 **Requerimiento no satisfecho al cerrar:** RF-04, la documentación OpenAPI del producto, excluido por
