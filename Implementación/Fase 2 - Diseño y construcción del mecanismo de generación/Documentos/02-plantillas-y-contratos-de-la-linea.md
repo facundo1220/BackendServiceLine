@@ -363,7 +363,7 @@ Un adaptador inicial realiza el puerto con los recursos del propio proceso, sin 
 | `GET /health/live` | Que el proceso está vivo |
 | `GET /health/ready` | Que el producto puede atender, y `503` en cuanto una comprobación falla |
 
-## 10. El registro del producto
+## 9. El registro del producto
 
 Todo producto lleva en su raíz un archivo `project.json`, que es su registro. Ahí queda escrito qué es el producto, qué dominio realiza, de qué plantilla nació y qué activos incorpora con su versión, que es lo que RF-12 exige.
 
@@ -411,7 +411,7 @@ Todo producto lleva en su raíz un archivo `project.json`, que es su registro. A
 }
 ```
 
-## 11. La API documentada del producto
+## 10. La API documentada del producto
 
 Publicar la API documentada es una de las capacidades que la plantilla trae fijas, de modo que todo producto derivado la sirve desde su primer commit sin que nadie escriba el documento ni instale nada.
 
@@ -440,7 +440,7 @@ El producto expone dos rutas. `GET /openapi.json` sirve el documento bajo el est
 | El título y la versión | La configuración del producto | Que dos despliegues del mismo producto se vean iguales |
 | Los endpoints de salud | La plantilla, que los escribe en todo producto | Que quien lee el documento no sepa cómo comprobar el servicio |
 
-**Qué pasa cuando el producto crece.** Un producto nace con las operaciones de su base y el equipo le agrega las suyas. Parte del documento acompaña ese crecimiento sola, y otra parte la escribe quien agrega la operación.
+**Qué pasa cuando el producto crece.** Un producto nace con las operaciones de su base y el equipo le agrega las suyas.
 
 Los campos se actualizan solos. Agregar o cambiar un campo de un esquema de entrada o de salida aparece en el documento sin tocar nada más, porque el documento convierte ese esquema cada vez que se sirve. Lo mismo vale para el nombre y la versión del producto, que los lee de la configuración.
 
@@ -448,30 +448,39 @@ Un endpoint nuevo se agrega a mano. Cuando el equipo escribe una operación prop
 
 La diferencia tiene una razón. Los esquemas los edita el equipo todos los días, así que el documento los lee en ejecución; las rutas las fijó la selección de operaciones al derivar y quedaron escritas como literal, que es lo que permite saber qué expone el producto leyendo el archivo sin ejecutarlo.
 
-## 12. Entorno de trabajo
+## 11. El entorno de trabajo que el producto hereda
 
-El manifiesto del activo lleva nombre neutro y `private: true` para que no se publique por error, y la derivación lo reescribe con el nombre del producto, que sí es publicable por su equipo.
+Un producto derivado no son archivos sueltos con una forma acordada. Llega con el entorno de trabajo armado, de modo que el equipo clona, instala y ya puede escribir código, correr sus pruebas y comprobar que el proyecto está sano.
 
-| Decisión | Contenido |
+**Las herramientas, elegidas una sola vez para toda la familia.**
+
+| Herramienta | Qué resuelve en el producto |
 | :---- | :---- |
-| Ejecutor de pruebas | Jest con `ts-jest`, el que el contexto ya utiliza, invocado con la bandera que habilita módulos ESM |
-| Rango de Node | 24.9 o superior, que es lo que exige el ejecutor de pruebas para cargar los paquetes del framework. Es el piso de este producto y de un solo script suyo: la herramienta que lo deriva corre desde 22, y el producto de la plantilla de funciones declara 22 porque sus dependencias se cargan como CommonJS |
-| Versión del framework | La estable vigente de NestJS, y la línea permanece en ese major |
-| Resto del toolchain | TypeScript, ESLint, `eslint-plugin-boundaries`, Zod |
-| Formato | Prettier, con configuración incluida en el activo |
+| Jest con `ts-jest` | Corre las pruebas sobre TypeScript, sin compilar aparte |
+| TypeScript | El lenguaje y la comprobación de tipos del proyecto entero |
+| ESLint con `eslint-plugin-boundaries` | El análisis estático, con la regla de dependencia entre capas |
+| Prettier | El formato, con su configuración incluida en el producto |
+| Zod | El esquema con que se valida la configuración y lo que entra y sale por HTTP |
+| NestJS | El framework del adaptador de entrada, en la versión estable vigente |
 
-**Criterio de versión.** La versión del framework que el activo adopta alcanza a todos los productos a la vez. El criterio conservador anterior mostró su costo cuando un aviso de severidad alta sobre una dependencia transitiva, sin arreglo dentro de la mayor anterior, dejó a la línea sin poder publicar.
+**Los comandos que el producto trae.** El equipo no los escribe, los ejecuta.
 
-Lo sustituyen dos reglas, que son adoptar la estable vigente y permanecer en ese major resolviendo dentro de él los avisos que aparezcan. Lo que controla el riesgo es que el activo supere su verificación completa con esa versión.
+| Comando | Qué hace |
+| :---- | :---- |
+| `npm start` · `npm run start:dev` | Arranca el servicio, en el segundo caso recargando al guardar |
+| `npm test` · `npm run test:cov` | Corre las pruebas, en el segundo caso con cobertura |
+| `npm run lint` | Analiza `src` sin admitir advertencias |
+| `npm run typecheck` | Comprueba los tipos del proyecto entero, pruebas incluidas |
+| `npm run build` | Compila a `dist` |
+| `npm run format` | Aplica el formato a `src` |
+| `npm run verify` | Encadena lint, tipos, pruebas y compilación |
 
-**Módulos de CommonJS sobre paquetes ESM.** El framework publica sus paquetes como ESM y el producto sigue siendo CommonJS, que es lo que su propia versión declara soportado. De ahí dos ajustes, que son invocar el binario de Jest con la bandera experimental y resolver los módulos con el modo que admite esa importación emitiendo CommonJS.
+**`verify` es el comando que dice si el producto está sano**, y es el mismo que la línea usa en sus propias puertas. Los tipos son un paso aparte de la compilación porque se comprueban sobre el proyecto entero, mientras que la compilación corre con una configuración que deja `test/` fuera; sin ese paso, un error de tipos en una prueba pasaba sin que nadie lo viera.
 
-La alternativa descartada era fijar el ejecutor de pruebas en una versión anterior, que no carga los paquetes del framework.
+**Las pruebas vienen escritas.** El producto nace con **diecisiete** archivos de prueba que espejan a `src/`, entre ellos el ida y vuelta por HTTP de una operación de la base, de modo que el equipo tiene un ejemplo de cada clase de prueba antes de escribir la primera suya.
 
-**Fuera del activo.** La contenedorización y la integración continua son infraestructura de despliegue, excluida del alcance del marco, y su forma depende de la plataforma de cada equipo. Queda declarado para que la ausencia no se lea como omisión.
+**El rango de Node del producto es `>=24.9.0`**, y lo pide un solo script suyo, que es el de las pruebas, porque el ejecutor alcanza los paquetes del framework por el `require(esm)` nativo. La herramienta que deriva el producto corre desde Node 22, y el producto de la plantilla de funciones declara 22 porque sus dependencias se resuelven como CommonJS.
 
-**El comando `verify`** reúne las cuatro comprobaciones que el producto debe superar, que son análisis estático, tipos, pruebas y compilación.
-
-Los tipos son un paso propio porque se comprueban sobre el proyecto entero, `test/` incluido, mientras la compilación corre con la configuración de build, que deja las pruebas fuera. El caso aparece al incorporar una capacidad reutilizable, que agrega una variable al esquema de configuración, y por eso un doble de la configuración declara las variables que su prueba lee.
+**Lo que el producto no trae, con su razón.** La contenedorización y la integración continua son infraestructura de despliegue, excluida del alcance del marco, y su forma depende de la plataforma de cada equipo.
 
 [cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>

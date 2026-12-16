@@ -154,13 +154,13 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2
 
-**Contexto.** El doc 2 §10 fija el criterio de versión solo para el framework destino: "descartando una versión mayor publicada en los últimos meses". Al construir, Node, TypeScript, ESLint, `eslint-plugin-boundaries` y Jest tenían también mayores recién publicadas (TypeScript 6/7, ESLint 10 recién salido de 9, boundaries 6/7).
+**Contexto.** El doc 2 §9 fija el criterio de versión solo para el framework destino: "descartando una versión mayor publicada en los últimos meses". Al construir, Node, TypeScript, ESLint, `eslint-plugin-boundaries` y Jest tenían también mayores recién publicadas (TypeScript 6/7, ESLint 10 recién salido de 9, boundaries 6/7).
 
 **Decisión.** El criterio de madurez del doc 2 se aplica a todo el toolchain, no solo al framework: Node 24 LTS, TypeScript `~5.9`, NestJS `^11.2`, ESLint `~10.13` (9 quedó sin soporte), `typescript-eslint` `^8`, `eslint-plugin-boundaries` `~5.4`, Jest `^30`, Zod `^4`, ajv `^8`.
 
-**Consecuencia.** El doc 2 §10 queda parcialmente desactualizado: su extracto de `package.json` fija `zod: "^3.0.0"` y no declara el resto de versiones. Se registra como ajuste pendiente al documento.
+**Consecuencia.** El doc 2 §9 queda parcialmente desactualizado: su extracto de `package.json` fija `zod: "^3.0.0"` y no declara el resto de versiones. Se registra como ajuste pendiente al documento.
 
-**Traza.** Doc 2 §10.
+**Traza.** Doc 2 §9.
 
 ---
 
@@ -196,11 +196,11 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Estado:** Aceptada · 2026-10-19 · Doc 2 / Doc 3
 
-**Contexto.** El extracto de `package.json` del doc 2 §10 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 §4 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
+**Contexto.** El extracto de `package.json` del doc 2 §9 fija `"@bsl/contracts": "^1.0.0"`. El doc 3 §4 fija la política de versionado de la fase: `0.x` durante la construcción, `1.0.0` solo al cerrarla. Un rango `^1.0.0` no resuelve ninguna versión `0.x` publicada.
 
 **Decisión.** Mientras la fase esté en construcción, el activo base depende de `@bsl/contracts` con `^0.1.0`, coherente con la política del doc 3 §4. El rango sube a `^1.0.0` cuando se publique la versión `1.0.0` del contrato, al cerrar la fase.
 
-**Traza.** Doc 2 §10, Doc 3 §4.
+**Traza.** Doc 2 §9, Doc 3 §4.
 
 ---
 
@@ -580,7 +580,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** El rango es lo que la política de versionado del marco prevé y lo que RNF-06 necesita para que dos proyectos convivan con versiones distintas de un mismo activo. La trazabilidad no se pierde porque vive en el registro del producto, que es su lugar.
 
-**Traza.** Doc 2 §9 y §10, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
+**Traza.** Doc 2 §9 y §9, Doc 3 §4, Doc 5 §10, RNF-06, RF-12.
 
 ---
 
@@ -674,7 +674,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 
 **Por qué.** Es información que solo el proceso conoce en ese momento, porque el puerto puede venir del entorno. Y se escribe por el puerto de registro, no por la salida estándar: el activo no puede exigir puertos a los productos y saltárselos en su propio arranque.
 
-**Consecuencia.** `main.ts` viaja tal cual a cada producto derivado, de modo que el cambio alcanza a todos sin tocar ninguna plantilla. El doc 2 §4 y §10 describen ese archivo y quedan por ajustar.
+**Consecuencia.** `main.ts` viaja tal cual a cada producto derivado, de modo que el cambio alcanza a todos sin tocar ninguna plantilla. El doc 2 §4 y §9 describen ese archivo y quedan por ajustar.
 
 **Traza.** el índice de la fase (condición de llegada), Doc 2 §4, MR-04, RNF-01.
 
@@ -739,9 +739,9 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Por qué se abandona el criterio anterior.** Quedarse en una mayor anterior no es la opción conservadora que parecía. Un major viejo deja de recibir las actualizaciones de sus propias dependencias antes de quedar sin soporte, y entonces un aviso de severidad alta no tiene salida dentro de ese major: la línea queda sin poder publicar, que es exactamente lo que ocurrió. El riesgo que el criterio de madurez buscaba evitar —adoptar algo inmaduro— se controla mejor exigiendo que el activo pase su propia verificación completa con la versión nueva, que es una comprobación y no un pronóstico.
 
-**Consecuencia.** El activo base pasa a NestJS `^12.3.2` y a `@nestjs/cli` `^12.0.11`, lo que resuelve el aviso: la auditoría de las dependencias de producción de la plantilla vuelve a dar cero vulnerabilidades. El activo sube a `0.3.0` y la herramienta a `0.4.0`. El `overrides` sobre `multer` queda descartado para este caso y registrado como el mecanismo de la regla 2. La tabla de versiones de `ESTANDAR-DE-CODIGO.md` y el doc 2 §10 y §11 quedan por ajustar, igual que la nota de ADR-042.
+**Consecuencia.** El activo base pasa a NestJS `^12.3.2` y a `@nestjs/cli` `^12.0.11`, lo que resuelve el aviso: la auditoría de las dependencias de producción de la plantilla vuelve a dar cero vulnerabilidades. El activo sube a `0.3.0` y la herramienta a `0.4.0`. El `overrides` sobre `multer` queda descartado para este caso y registrado como el mecanismo de la regla 2. La tabla de versiones de `ESTANDAR-DE-CODIGO.md` y el doc 2 §9 y §10 quedan por ajustar, igual que la nota de ADR-042.
 
-**Traza.** ADR-042, Doc 2 §10, Doc 2 §11, RNF-04, P-20.
+**Traza.** ADR-042, Doc 2 §9, Doc 2 §10, RNF-04, P-20.
 
 ---
 
@@ -767,7 +767,7 @@ La entidad y el puerto de repositorio siguen en la raíz de la carpeta del agreg
 
 **Verificación.** Con NestJS 12.3.2, la plantilla instalada aparte supera su lint, sus tres suites con siete pruebas y su compilación; la auditoría de producción da cero vulnerabilidades; y `verify:generation` deriva `term-deposit-api` con 39 archivos y `party-directory-api` con 25, cada uno superando su propia verificación. Un producto derivado con dependencias instaladas arranca, informa por el puerto de registro en qué dirección escucha, y sus dos sondas responden `200`: resuelve `@nestjs/core` 12.3.2 y `multer` 2.5.0.
 
-**Traza.** ADR-042, ADR-073, ADR-079, Doc 2 §10, Doc 4 §11, RNF-02, RNF-06.
+**Traza.** ADR-042, ADR-073, ADR-079, Doc 2 §9, Doc 4 §11, RNF-02, RNF-06.
 
 ---
 
@@ -813,7 +813,7 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Consecuencia.** Cambia lo que el producto dice de sí mismo, no lo que hace: ningún archivo de código del producto cambia por esta decisión. El doc 5 debe recoger el README nuevo y su composición.
 
-**Traza.** T-02, T-10, T-07, T-08, RNF-02, ADR-072, Doc 2 §11, Doc 5 §9, Doc 5 §12.
+**Traza.** T-02, T-10, T-07, T-08, RNF-02, ADR-072, Doc 2 §10, Doc 5 §9, Doc 5 §12.
 
 ---
 
@@ -845,7 +845,7 @@ El **README del producto** gana: un párrafo de apertura que dice que es un punt
 
 **Límite asumido.** No hay identificador de correlación ni métricas. Propagar un identificador entre servicios y exponer métricas son capacidades de un módulo transversal de observabilidad, que es lo que T-09 nombra y lo que la Fase 3 construye. Esta decisión cubre el mínimo que no puede faltar el primer día.
 
-**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §4, §7 y §11 y el doc 5 §3 y §10 quedan por ajustar.
+**Consecuencia.** El activo sube a `0.4.0` y la herramienta a `0.5.0`. El interceptor viaja copiado, igual que las sondas, y su prueba viaja con las de ejemplo: los conteos del producto de referencia pasan de 39 y 25 a 41 y 26. El doc 2 §4, §7 y §10 y el doc 5 §3 y §10 quedan por ajustar.
 
 **Verificación.** Un producto en ejecución escribe `POST /bolsillos 201`, `GET /bolsillos/<id> 200` y `GET /bolsillos/no-existe 404` con su duración, y ninguna entrada para `/health/live` ni `/health/ready`.
 
@@ -3410,7 +3410,7 @@ en **57, 59, 57 y 80** archivos y los **8 rechazos** de la composición · el pr
 regenerado desde la plantilla local y pasando su propia verificación.
 
 **Traza.** RF-01, RF-02, RF-05, ADR-141, ADR-205, ADR-214, ADR-217, ADR-218, Doc 1 §2, §7, §8,
-§9 y §10, Doc 2 §12.
+§9 y §10, Doc 2 §11.
 
 ## ADR-220 · npm se inicia con el Node que corre la herramienta
 
@@ -3531,7 +3531,7 @@ redeclarar el manifiesto del segundo producto con un solo archivo de diferencia.
 capacidades** derivadas, compuestas con la persistencia, instaladas y pasando su propia
 verificación, y `check:push` en verde con código 0.
 
-**Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §12, Doc 5 §2.
+**Traza.** RF-01, RF-03, ADR-210, ADR-219, ADR-221, Doc 2 §11, Doc 5 §2.
 
 ## ADR-224 · La plantilla de funciones califica su `operationId` por el agregado
 
@@ -3586,7 +3586,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Verificación (2026-12-11).** La misma invocación en **v22.14.0** y en **v24.22.0** deriva el mismo producto de **57 archivos byte a byte**, con la sola diferencia del momento de la derivación; el producto supera su lint, su typecheck y su build, arranca, sirve su documento de API y completa una ida y vuelta de crear y leer, en los dos. **Comprobada rompiéndola**, que es lo que ADR-126 pide: anulada la condición, la prueba del reporte falla; leído el piso de un rango que no lo declara, falla la del núcleo. Más `check:push` en verde con código 0 y cero vulnerabilidades, **361 pruebas** de la herramienta con seis nuevas, **107** del producto de referencia, **10** del de Azure, y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos y los **8 rechazos** de la composición.
 
-**Traza.** RNF-01, ADR-073, ADR-080, ADR-126, ADR-198, Doc 2 §12, Doc 4 §5.
+**Traza.** RNF-01, ADR-073, ADR-080, ADR-126, ADR-198, Doc 2 §11, Doc 4 §5.
 
 ---
 
@@ -3604,7 +3604,7 @@ con su documento sin un identificador repetido, y `check:push` en verde con cód
 
 **Verificación (2026-12-11).** **Atribuido midiendo**: con la bandera de vuelta el fallo es el mismo, de modo que la causa es la dependencia y no el script. Con `ts-node` declarado, la verificación de la plantilla en **v22.14.0** deriva su producto, lo instala y lo pasa entero —lint, typecheck, **10 pruebas** y build—, con lo que su `main` nombra resolviendo a cinco archivos construidos. `check:push` en verde con código 0.
 
-**Traza.** RF-18, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §12.
+**Traza.** RF-18, RNF-04, ADR-194, ADR-224, ADR-227, Doc 2 §11.
 
 ---
 

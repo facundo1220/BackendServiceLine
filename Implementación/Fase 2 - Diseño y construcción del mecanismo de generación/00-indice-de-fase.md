@@ -64,7 +64,7 @@ proyecto, en un documento propio.
 
 **Requerimiento no satisfecho al cerrar:** RF-04, la documentación OpenAPI del producto, excluido por
 decisión de alcance y construido después, en la ronda que lo reasignó. Su decisión y su construcción
-viven hoy en el doc 2 §11, porque es una pieza de la plantilla. RNF-02 y RNF-06 quedaron satisfechos a
+viven hoy en el doc 2 §10, porque es una pieza de la plantilla. RNF-02 y RNF-06 quedaron satisfechos a
 medias por la misma frontera: su otra mitad necesita las operaciones que la Fase 3 introduce.
 
 ---
@@ -112,7 +112,7 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Gobierno de los activos, catálogo y distribución | Doc 3, con las vistas de contexto y de contenedores de la línea |
 | Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la vista de componentes de la herramienta |
 | La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
-| La documentación de API del producto | Doc 2 §11, resumido |
+| La documentación de API del producto | Doc 2 §10, resumido |
 | Verificación y conformidad | Doc 5, citando la evidencia y no reproduciéndola |
 | Instalación y uso | `packages/cli/TUTORIAL.md`, resumido: el capítulo no es un manual |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
