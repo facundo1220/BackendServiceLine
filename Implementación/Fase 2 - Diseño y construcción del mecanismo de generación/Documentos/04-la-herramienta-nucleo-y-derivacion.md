@@ -169,6 +169,12 @@ El resolutor es genérico sobre el catálogo: recibe el identificador de una ent
 
 **Por qué del entorno y no de un archivo de configuración propio.** Quien deriva un producto necesita de todos modos resolver el artefacto de contratos desde el registro, así que su entorno ya tiene el espacio de nombres configurado; pedir el dato otra vez sería pedir lo que el entorno conoce. Además la dirección no queda escrita en el código de la herramienta, lo que mantiene la agnosticidad del registro que el marco exige.
 
+**Cómo se resuelve el catálogo.** Con tres fuentes en orden, que son la ruta que dé la invocación, la última versión que sirve el registro —cacheada por versión— y, cuando el registro no puede responder, la copia instalada con la herramienta. Cuál respondió se informa en la salida.
+
+La herramienta declara el catálogo como dependencia con versión exacta, y eso **no es la fuente sino el respaldo**, de modo que el catálogo puede ganar una entrada sin mover la versión fijada. El determinismo queda intacto, porque lo que determina la estructura de un producto es el contenido de la plantilla, que sigue fijada por el pin, mientras que el catálogo decide qué activos existen.
+
+Operar sin red es posible, porque la copia instalada es el piso de la resolución y la salida lo dice.
+
 **Los artefactos declarativos se cargan, no se leen.** El modelo, el espacio de selección y el pin son datos que la herramienta consulta en memoria, y la operación los necesita al declarar sus parámetros, antes de que exista contexto o puerto alguno. Por eso se cargan con el módulo y viajan compilados, mientras que las plantillas se leen del disco y viajan como archivos.
 
 ## 8. Contexto de proyecto
