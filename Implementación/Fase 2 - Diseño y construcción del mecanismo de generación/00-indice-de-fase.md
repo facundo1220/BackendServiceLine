@@ -27,7 +27,7 @@ Carpeta: `Documentos/`
 | # | Documento | Qué resuelve | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y toda la variabilidad de la línea con su tiempo de ligado —lo que se decide al derivar, lo que se decide antes y lo que se decide al componer—, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
-| 2 | Plantillas y contratos de la línea | Qué es una plantilla, qué declara en su manifiesto y qué la hace válida; los puntos de inserción y los puertos reemplazables que deja en el producto; y el contrato de puertos, con sus dos clases y el artefacto que las declara | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
+| 2 | Plantillas y contratos de la línea | Qué es una plantilla, qué declara en su manifiesto y qué la hace válida; el contrato de puertos con sus dos clases; y lo que la plantilla escribe en el producto, que son sus puntos de inserción y sus puertos reemplazables, su configuración centralizada, sus adaptadores iniciales, su registro, su API documentada y su entorno de trabajo | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
 | 3 | Catálogo y gobierno de los activos | Qué hace válido a un activo, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-activos.md` | hecho |
 
 ## Bloque B. La herramienta de línea de comandos
@@ -107,8 +107,8 @@ narra qué se construyó y por qué, y remite a los documentos de implementació
 | Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §9, con lo que no varía, las dos clases en que se reparte lo que varía, el espacio de selección de dominio, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
 | Qué hace válida a una configuración | Doc 1 §10, con las tres condiciones que una selección cumple, un ejemplo válido y dos inválidos con la regla que los rechaza, y la comprobación contra el árbol antes de derivar, que reparte lo que decide qué se ofrece y lo que decide qué vale |
 | Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package |
-| La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta |
-| El almacén de plantillas: manifiesto, condiciones de validez y contrato de forma | Doc 2 §1 a §4 y §13 a §14. La evidencia de genericidad se narra por lo que demuestra, en sus dos formas |
+| La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas |
+| El almacén de plantillas: manifiesto, condiciones de validez y forma del producto | Doc 2 §1 a §4, con las dos plantillas publicadas y la condición con que entra una tercera |
 | Gobierno de los activos, catálogo y distribución | Doc 3, con las vistas de contexto y de contenedores de la línea |
 | Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §11, con la vista de componentes de la herramienta |
 | La operación de derivación y el motor | Doc 4 §12 a §14, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
