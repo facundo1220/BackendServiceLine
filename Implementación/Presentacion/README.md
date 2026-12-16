@@ -1,6 +1,6 @@
 # Figuras de la presentación
 
-Ocho figuras dibujadas con la identidad de `Estandares/ESTANDAR-DE-DIAGRAMACION.md` y medidas
+Nueve figuras dibujadas con la identidad de `Estandares/ESTANDAR-DE-DIAGRAMACION.md` y medidas
 para el recuadro de su diapositiva. Viajan en SVG, que es vectorial y se inserta en la diapositiva
 a cualquier tamaño sin perder definición.
 
@@ -14,8 +14,9 @@ a cualquier tamaño sin perder definición.
 | `ppt-09-modulos-reutilizables` | — | 1620 × 390 | El contrato en el centro, con las dos flechas que apuntan a él y las dos relaciones que el marco deja fuera |
 | `ppt-10-composicion-de-modulos` | — | 1400 × 1000 | Las tres clases de archivo del producto, qué hace la actualización con cada una y sus dos salidas |
 | `ppt-11-arquitectura-de-la-herramienta` | — | 1620 × 620 | El núcleo en el centro, sus seis puertos y las dos filas de adaptadores, la del entorno y la de las pruebas |
+| `ppt-12-anatomia-de-una-plantilla` | — | 1620 × 1035 | Lo que una plantilla declara, lo que lleva dentro del paquete y lo que escribe en el producto |
 
-**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los ocho SVG en `img/`.
+**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los nueve SVG en `img/`.
 
 **Por qué el dibujo mide menos que el recuadro.** El `viewBox` lleva el dibujo en su tamaño de
 diseño y el `width` y el `height` lo escalan al recuadro de la diapositiva, de modo que el texto se
