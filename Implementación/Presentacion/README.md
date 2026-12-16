@@ -23,7 +23,8 @@ cambia el tamaño del texto proyectado.
 
 Cada una es la salida real de un comando o la pantalla real de un producto derivado, copiada de
 `Insumos/Evidencias/` de su fase. Se insertan tal como están, porque una salida editada deja de ser
-evidencia, y su `.txt` declara con qué comando, versión y fecha se tomó.
+evidencia, y el manifiesto que declara con qué comando, versión y fecha se tomó cada una vive
+junto al original, en la carpeta de evidencias de su fase.
 
 | Archivo | Qué muestra |
 | :---- | :---- |
