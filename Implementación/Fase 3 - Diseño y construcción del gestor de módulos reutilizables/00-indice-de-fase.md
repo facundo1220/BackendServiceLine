@@ -25,7 +25,7 @@ Carpeta: `Documentos/`
 
 | # | Documento | Qué resuelve | Requisitos | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| 1 | Capacidades transversales y la capacidad elegida | Identifica y categoriza las doce capacidades transversales, fija su relación con BIAN y su límite, y **elige la que esta fase construye** con sus alternativas descartadas y el orden de crecimiento del catálogo | RF-11 | `01-capacidades-transversales.md` | hecho |
+| 1 | Capacidades transversales y la capacidad elegida | Identifica y categoriza las doce capacidades transversales con sus cuatro ejes, declara por qué la categorización no se apoya en el estándar bancario, y **elige la que esta fase construye** con sus alternativas descartadas y el orden de crecimiento del catálogo | RF-11 | `01-capacidades-transversales.md` | hecho |
 | 2 | El módulo: anatomía, reglas de composición y construcción | El módulo como artefacto —paquete, manifiesto, frontera entre lo empaquetado y lo generado, puntos de inserción, las nueve reglas y la entrada del registro del producto— y el módulo real construido, con su puerto técnico, su adaptador y su plantilla | RF-09, RF-11, RF-12, RF-16, RF-18 | `02-el-modulo-anatomia-composicion-y-construccion.md` | hecho |
 
 ## Bloque B. Las operaciones del gestor
@@ -142,11 +142,11 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Alcance de la fase y frontera con la evaluación | este índice |
 | Qué capacidades transversales existen y cuál se construyó | Doc 1, con el criterio de elección y lo descartado |
-| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §8, con la figura del paquete al producto. **Agregado el 22 de noviembre de 2026:** el manifiesto declara qué característica del modelo realiza el módulo, y su entrada del catálogo declara como pista las formas que sirve (doc 2 §3) |
-| El módulo de persistencia como caso de referencia del marco | Doc 2 §9 a §13, con la figura de las dos clases de puerto |
+| Qué es un módulo: contrato, manifiesto y frontera entre lo empaquetado y lo generado | Doc 2 §1 a §7, con la figura del paquete al producto. **Agregado el 22 de noviembre de 2026:** el manifiesto declara qué característica del modelo realiza el módulo, y su entrada del catálogo declara como pista las formas que sirve (doc 2 §3) |
+| El módulo de persistencia como caso de referencia del marco | Doc 2 §8 y §9, con la figura de las dos clases de puerto |
 | A qué forma de producto sirve un módulo | Doc 2 §6, con la regla que rechaza antes de tocar nada. **Agregado el 6 de diciembre de 2026:** la forma declara además **dónde** escribe un módulo, y el manifiesto nombra esa ranura en vez de una carpeta del producto, de modo que la forma deja de estar afirmada de memoria en cada módulo |
 | El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición. **Agregado el 22 de noviembre de 2026:** la composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
-| El segundo módulo del catálogo, y lo que prueba del mecanismo | Doc 2 §14 |
+| El segundo módulo del catálogo, y lo que prueba del mecanismo | Doc 2 §10 |
 | Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 

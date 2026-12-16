@@ -1,22 +1,24 @@
 # El módulo: anatomía, reglas de composición y construcción
 
-## 1. Qué es un módulo, en la forma del artefacto
+## 1. Qué es un módulo
 
-Un módulo es un core asset que aporta la realización de una o más capacidades técnicas a un producto de la familia. Tres condiciones lo hacen válido, y cada una tiene su forma concreta y quién la comprueba.
+Un módulo es un core asset que aporta a un producto de la familia la realización de una o más capacidades técnicas. Tres condiciones lo hacen válido, y cada una tiene su forma en el artefacto y quién la comprueba.
 
-| Condición | Forma en el artefacto | Cómo se comprueba |
+| Condición | Forma en el artefacto | Quién la comprueba |
 | :-- | :-- | :-- |
-| Implementa contrato | El paquete exporta un módulo del framework que registra al menos un adaptador de un puerto técnico declarado en el contract package | El manifiesto declara qué puertos provee; la operación verifica que el producto no tenga ya un adaptador de ese puerto |
-| Declara versión de contrato | El manifiesto trae la versión **mayor** del contrato que implementa, y la entrada del catálogo repite el mismo número | La operación la compara con la versión mayor del contrato que el producto declara en su registro |
-| No invade el dominio | El contract package es su única dependencia de la línea; no declara puertos propios ni nombra conceptos del dominio de ningún producto | El análisis estático del módulo lo comprueba en su propio repositorio, y la revisión de la entrada de catálogo al incorporarla |
+| Implementa contrato | Exporta un módulo del framework que registra al menos un adaptador de un puerto técnico del contrato | El manifiesto declara qué puertos provee, y la operación comprueba que el producto no tenga ya un adaptador de ese puerto |
+| Declara versión de contrato | Su manifiesto trae la versión mayor del contrato que implementa, y la entrada del catálogo repite ese número | La operación la compara con la que el producto declara en su registro |
+| Mantiene el dominio fuera | El contrato es su única dependencia de la línea, y nombra conceptos técnicos | El análisis estático del módulo en su repositorio, y la revisión de su entrada del catálogo |
 
-**Un módulo no depende de otro módulo.** Si necesita una capacidad de otro, la declara como puerto en el contract package y el producto decide qué adaptador la satisface. La regla es del marco; su consecuencia operativa es que la operación de composición nunca resuelve un grafo: incorpora un módulo y solo uno.
+**Un módulo depende del contrato y de nada más de la línea.** Cuando necesita una capacidad de otro módulo, la declara como puerto en el contrato y el producto decide qué adaptador la satisface, de modo que la composición incorpora un módulo por vez y nunca resuelve un grafo.
 
-**Ningún módulo puede declarar ni apropiarse de un puerto de dominio.** Un repositorio expresa intención de negocio en el lenguaje del producto y no puede provenir de un activo genérico sin arrastrar el dominio hacia el catálogo. Y **ningún módulo aporta adaptadores de entrada**: la superficie externa del producto es contrato con terceros, y la única excepción que el marco declara son las sondas de estado, que ya viajan en la plantilla.
+**Un puerto de dominio es del producto.** Un repositorio expresa intención de negocio en el lenguaje del producto, así que proviene del producto y no de un activo genérico.
+
+**La superficie de entrada del producto también es suya.** Un módulo aporta adaptadores de salida, y las sondas de estado son la excepción que el marco declara, que viaja en la plantilla.
 
 ## 2. Anatomía del paquete
 
-Un módulo es un paquete publicado en el feed de la línea, con la forma del contract package: compila a su directorio de salida, publica solo lo necesario y se verifica solo.
+Un módulo es un paquete publicado en el feed de la línea, con la forma del contrato, que compila a su directorio de salida, publica lo necesario y se verifica solo.
 
 ```
 packages/modules/<capacidad>/
@@ -32,20 +34,20 @@ packages/modules/<capacidad>/
   test/                     pruebas del módulo, sin producto alrededor
 ```
 
-| Campo obligatorio del manifiesto de paquete | Valor | Por qué |
+| Campo del manifiesto de paquete | Valor | Qué sostiene |
 | :-- | :-- | :-- |
 | `name` | El espacio de nombres de la línea más el identificador del catálogo | Quien lee el nombre sabe de qué entrada se trata |
-| `peerDependencies` | El contract package y el framework | El módulo no instala su propia copia: usa la del producto. Dos copias del contrato producen dos símbolos distintos y el producto no resuelve el adaptador |
-| `files` | El compilado, el manifiesto y las plantillas | El manifiesto y las plantillas viajan al producto; el código fuente no |
+| `peerDependencies` | El contrato y el framework | El módulo usa la copia del producto, porque dos copias del contrato producen dos símbolos y el adaptador queda sin resolver |
+| `files` | El compilado, el manifiesto y las plantillas | Lo que viaja al producto, con el código fuente fuera |
 | `engines.node` | El mismo piso que la plantilla | Un módulo que exija más que el producto lo rompe al instalarse |
 
-**Un módulo puede no traer plantillas**, y uno de los dos construidos no las trae: no todo módulo genera un archivo en el producto.
+**Las plantillas de cableado son opcionales**, y de los dos módulos construidos solo uno las trae, porque un módulo puede aportar su capacidad sin escribir un archivo en el producto.
 
 ## 3. El manifiesto del módulo
 
-Es la pieza que hace genérica a la operación. Un módulo declara acá qué provee y qué cableado necesita, y la herramienta traduce esa declaración a cambios sobre el producto sin saber qué es la persistencia.
+Es la pieza que hace genérica a la operación. El módulo declara qué provee y qué cableado necesita, y la herramienta traduce esa declaración a cambios sobre el producto sin saber qué es la persistencia.
 
-*Archivo: `bsl-module.json`*
+*Archivo: `bsl-module.json` - el manifiesto del módulo de persistencia*
 
 ```json
 {
@@ -53,22 +55,28 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
   "schemaVersion": "1.1",
   "id": "persistence",
   "package": "@bsl/persistence",
+  // La versión mayor del contrato que implementa
   "contractVersion": 0,
+  // La característica del modelo de la línea que construye
   "realises": ["reusable-capabilities"],
   "provides": ["DATABASE_PORT"],
+  // Las formas de producto a las que sirve
   "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
+  // Las dos líneas que el producto escribe en su punto de composición
   "composition": {
     "import": "import { PersistenceModule } from '@bsl/persistence';",
     "register": "PersistenceModule.register(),"
   },
+  // Lo que el producto agrega a su esquema de configuración
   "configuration": [
     {
       "name": "DATABASE_FILE",
       "schema": "z.string().min(1).default('./data/store.db')",
       "example": "./data/store.db",
-      "comment": "File the relational store writes to. A relative path resolves from the working directory of the service."
+      "comment": "File the relational store writes to."
     }
   ],
+  // Los archivos que el módulo escribe en el producto, desde sus plantillas
   "scaffolds": [
     {
       "template": "templates/sql-repository.ts.tpl",
@@ -76,6 +84,7 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
       "describe": "Repository adapter of the aggregate, written on the database port"
     }
   ],
+  // Las regiones del producto que el módulo reemplaza
   "bindings": [
     {
       "region": "bsl:repository-binding",
@@ -88,86 +97,84 @@ Es la pieza que hace genérica a la operación. Un módulo declara acá qué pro
 
 | Nivel | Campos obligatorios |
 | :---- | :---- |
-| Raíz | `schemaVersion`, `id`, `package`, `contractVersion`, `provides`, `serves`, `composition`. `realises` es admitido |
-| Una forma servida | `shape`, `version` |
-| `composition` | `import`, `register` |
-| Una variable de configuración | `name`, `schema`, `example`, `comment` |
-| Un scaffold | `template`, `target`, `describe` |
-| Un cableado | `region`, `path`, `replace` |
+| Raíz | `schemaVersion`, `id`, `package`, `contractVersion`, `provides`, `serves` y `composition`, con `realises` admitido |
+| Una forma servida | `shape` y `version` |
+| `composition` | `import` y `register` |
+| Una variable de configuración | `name`, `schema`, `example` y `comment` |
+| Un scaffold | `template`, `target` y `describe` |
+| Un cableado | `region`, `path` y `replace` |
 
-Un manifiesto que no las cumpla falla al verificar el paquete del módulo, no al incorporarlo a un producto.
+Un manifiesto que no los cumpla falla al verificar el paquete del módulo, antes de que nadie lo incorpore a un producto.
 
-**Qué declara `realises`, y por qué lo declara el módulo.** Nombra la característica del modelo de la línea que el módulo construye —las capacidades reutilizables— y es el mapeo que el modelo de referencia pide entre el espacio del problema y el activo que lo implementa. Lo declara el activo por la misma razón por la que la característica no lista sus opciones: publicar un módulo no toca el modelo. La validación de los artefactos exige que el nombre sea una característica que existe y que ninguna característica quede sin activo que la realice. El campo es opcional al leer, porque un módulo escrito contra otro modelo no realiza ninguna de estas características y lo dice dejándolo fuera.
+**`realises` nombra la característica del modelo que el módulo construye**, que es el mapeo entre el espacio del problema y el activo que lo implementa. Lo declara el activo porque publicar un módulo no toca el modelo, y la validación de artefactos exige que el nombre sea una característica que existe. Al leer es opcional, porque un módulo escrito contra otro modelo lo deja fuera.
 
-**Y las formas que sirve se declaran dos veces, a propósito.** El manifiesto es el veredicto y la entrada del catálogo es la pista: el comando que crea un producto ofrece las capacidades que sirven a la forma que va a derivar, y responderlo desde los manifiestos exigiría descargar cada módulo del catálogo para dibujar una lista. La validación de los artefactos compara las dos declaraciones y falla si difieren, porque una pista divergente ofrecería una capacidad que la composición después rechaza.
+**Las formas que sirve se declaran dos veces a propósito.** El manifiesto es el veredicto y la entrada del catálogo es la pista con que el comando que crea un producto ofrece las capacidades que sirven a la forma que va a derivar, porque responderlo desde los manifiestos exigiría descargar cada módulo para dibujar una lista. La validación compara las dos declaraciones y falla si difieren.
 
-**Dónde vive el esquema, y quién decide.** El esquema viaja junto al manifiesto, dentro del paquete, para que el editor ayude y valide mientras se escribe, y la prueba del propio módulo lo valida contra él. En ejecución, quien decide si la herramienta compone es la comprobación que la herramienta hace en código, campo por campo, con mensajes que nombran lo que falta y dan un ejemplo. Un esquema responde «no válido»; quien escribe un módulo necesita saber qué campo y cómo.
+**El esquema viaja junto al manifiesto**, dentro del paquete, para que el editor ayude mientras se escribe y la prueba del módulo valide contra él. En ejecución decide la comprobación que la herramienta hace campo por campo, con mensajes que nombran lo que falta y dan un ejemplo, porque un esquema responde que algo no es válido y quien escribe un módulo necesita saber qué campo y cómo.
 
-**Por qué el manifiesto viaja dentro del paquete y no en el catálogo.** El catálogo gobierna qué activos ofrece la línea; el cableado es parte del activo y cambia con él. Si viviera en el catálogo, incorporar una versión nueva de un módulo exigiría cambiar dos repositorios coordinadamente, y una desincronización dejaría a la herramienta aplicando el cableado de otra versión.
+**El manifiesto viaja dentro del paquete y no en el catálogo**, porque el cableado es parte del activo y cambia con él. En el catálogo, incorporar una versión nueva exigiría cambiar dos repositorios de forma coordinada, y una desincronización dejaría a la herramienta aplicando el cableado de otra versión.
 
-**Lo que el manifiesto no admite.** No hay condicionales, bucles ni expresiones evaluables. Las únicas sustituciones posibles son los nombres del producto que §5 enumera. Un manifiesto capaz de ejecutar lógica sería código del módulo corriendo dentro de la herramienta, y la herramienta dejaría de poder prever qué va a cambiar.
+**La gramática del manifiesto es la sustitución de nombres**, y las admitidas son las que el apartado de puntos de inserción enumera. Un manifiesto capaz de ejecutar lógica sería código del módulo corriendo dentro de la herramienta, y la herramienta dejaría de poder prever qué va a cambiar.
 
-**Dos cláusulas de lectura, con su fecha y su fin.** El nombre anterior de la sección de composición se sigue leyendo como alias de la actual, y un manifiesto que no declara a qué formas sirve se lee como si sirviera a la forma hexagonal, porque cuando los dos módulos se publicaron existía una sola. Las dos se retiran en `1.0.0`, y son lo que hizo que el orden de publicación de esa ronda no tuviera ninguna restricción nueva: la herramienta nueva lee los módulos viejos, y los módulos nuevos entran en los productos viejos por la cláusula gemela del registro del producto.
+**Dos cláusulas de lectura tienen fecha de retiro.** El nombre anterior de la sección de composición se lee como alias de la actual, y un manifiesto que no declara a qué formas sirve se lee como si sirviera a la forma hexagonal, porque cuando los dos módulos se publicaron existía una sola. Las dos se retiran en `1.0.0`.
 
 ## 4. Frontera entre lo empaquetado y lo generado
 
-*Todo lo que es implementación va en el paquete. Todo lo que es cableado o configuración específica del producto se genera.*
+Lo que es implementación viaja en el paquete, y lo que es cableado o configuración del producto se genera.
 
 | Pieza | Dónde vive | Por qué |
 | :-- | :-- | :-- |
-| Adaptadores del puerto técnico | Paquete | Es implementación. Actualizarla no debe tocar el producto |
-| El módulo del framework y su método de registro | Paquete | Es parte de la implementación: decide cómo se construyen sus proveedores |
-| Línea que registra el módulo en el punto de composición | Generado en el producto | Es cableado: nombra al módulo dentro del árbol del producto |
-| Entrada del esquema de configuración y variable de entorno | Generado en el producto | La configuración es del producto. El módulo declara qué necesita, no dónde se guarda |
-| Adaptador del repositorio del agregado | Generado en el producto, desde una plantilla del módulo | Es realización de un puerto de dominio, que es del producto. El módulo aporta la plantilla, nunca una clase base que el producto extienda |
-| Dependencia del paquete en el manifiesto del producto | Generado en el producto | Es la declaración de consumo, y debe quedar bajo control de versiones del producto |
-| Entrada en el registro del producto | Generado en el producto | Es la memoria de lo incorporado |
+| Adaptadores del puerto técnico | Paquete | Es implementación, y actualizarla deja el producto intacto |
+| El módulo del framework y su registro | Paquete | Decide cómo se construyen sus proveedores |
+| La línea que registra el módulo | Producto | Es cableado, y nombra al módulo dentro del árbol del producto |
+| La variable y su entrada del esquema | Producto | La configuración es del producto, y el módulo declara qué necesita |
+| El adaptador del repositorio | Producto, desde una plantilla del módulo | Realiza un puerto de dominio, que es del producto |
+| La dependencia en el manifiesto del producto | Producto | Es la declaración de consumo, bajo su control de versiones |
+| La entrada del registro | Producto | Es la memoria de lo incorporado |
 
 ![][image1]
 
-**Por qué el módulo no aporta una clase base.** La herencia entre un activo del catálogo y el código del producto crea un acoplamiento que ninguna de las dos partes controla por completo. Una plantilla renderizada produce código que desde ese momento es del equipo: puede editarlo sin pedir permiso, y la herramienta lo sabe porque guarda su huella.
+**El módulo aporta una plantilla y no una clase base.** La herencia entre un activo del catálogo y el código del producto crea un acoplamiento que ninguna de las dos partes controla entera, mientras que una plantilla renderizada produce código que desde ese momento es del equipo, que puede editarlo sin pedir permiso porque la herramienta guarda su huella.
 
-## 5. Los puntos de inserción del producto
+## 5. Los puntos de inserción y las sustituciones del cableado
 
-Un producto derivado trae marcas en los archivos que el cableado toca, escritas por la derivación, así que todo producto las tiene desde su primer commit. Son los ocho que la forma del producto declara, y el contrato de forma del doc 2 §4 de la Fase 2 los enumera con su clase, su rol y su estilo de comentario.
+Un producto derivado trae marcas en los archivos que el cableado toca, escritas por la derivación, así que las tiene desde su primer commit. Son los ocho que la forma del producto declara, con su clase, su rol y su estilo de comentario en el doc 2 §4 de la Fase 2. De esos ocho, el de registrar un módulo es el que existía al cerrar la Fase 2, y los otros siete se agregaron a las plantillas.
 
-De esos ocho, **solo el de registrar un módulo existía al cerrar la Fase 2**. Los otros siete se agregaron a las plantillas y, por tanto, al activo, que es la salida de esas plantillas.
+**El import es una región y no una inserción.** Reemplazar la ligadura del repositorio deja sin uso el import del adaptador anterior, y el producto compuesto dejaría de pasar su propio análisis estático, así que el módulo reemplaza la región que contiene los dos.
 
-**Por qué el import es una región y no una inserción.** Reemplazar la ligadura del repositorio deja sin uso el import del adaptador anterior, y el producto compuesto dejaría de pasar su propio análisis estático. Un módulo no inserta imports sueltos para sus reemplazos: reemplaza la región que los contiene.
+**Una región delimitada reemplaza por marcas y no por texto.** Buscar la línea por su contenido obligaría a la herramienta a adivinar sobre código que el equipo pudo tocar, mientras que una región con marcas de apertura y cierre declara en el archivo qué parte es cableado generado y cuál es del equipo.
 
-**Por qué una región delimitada y no una sustitución por texto.** Cambiar la ligadura del repositorio es reemplazar una línea que ya existe. Buscarla por su contenido obligaría a la herramienta a adivinar sobre código que el equipo pudo haber tocado. Una región con marcas de apertura y cierre declara qué parte del archivo es cableado generado: lo de adentro es de la herramienta, lo de afuera es del equipo, y la frontera está escrita en el archivo.
+**Las sustituciones admitidas salen del registro del producto**, y son las mismas que la derivación resuelve. El nombre del agregado en sus seis formas, el nombre del producto, las ranuras de disposición que la forma declara y las palabras con que el agregado nombra su creación.
 
-**Sustituciones admitidas dentro del manifiesto**, las mismas que la derivación ya resuelve, tomadas del registro del producto: el nombre del agregado en sus seis formas —PascalCase, kebab, camel, mayúsculas con guión bajo para un token, minúsculas con guión bajo para un nombre de tabla, y separado en palabras para la prosa de la documentación—, el nombre del producto, las ranuras de disposición que la forma declara y **las palabras con que el agregado nombra su creación**.
+**Las palabras de la creación salen del registro porque las decidió la base de la capacidad.** El estándar inicia un depósito, registra una entrada de directorio y evalúa una suscripción, de modo que el registro del producto declara las operaciones con que se derivó y de ahí salen la fábrica que el adaptador llama, el campo del momento, la columna que lo almacena y la palabra de su prosa. Una capacidad declarada fuera del catálogo no tiene entrada que consultar, y el producto sí la tiene.
 
-**Por qué las palabras de la creación salen del registro.** Un módulo escribe sobre una entidad que ya existe, y el término con que esa entidad se crea lo decidió la base de su capacidad: el estándar inicia un depósito, registra una entrada de directorio y evalúa una suscripción. El registro del producto declara las operaciones con que se derivó, así que de ahí salen la fábrica que el adaptador llama, el campo del momento, la columna con que lo almacena y la palabra de su prosa. Una capacidad declarada fuera del catálogo no tiene entrada que consultar y el producto sí la tiene, que es la razón por la que la fuente es el producto. Un identificador que la versión instalada no escribe se deja fuera al leer, porque el registro pudo escribirlo una versión posterior.
+## 6. Las nueve reglas que la composición comprueba
 
-## 6. Las nueve reglas que la operación comprueba
+Se comprueban antes de producir un solo cambio, de modo que un rechazo deja el producto exactamente como estaba.
 
-Se comprueban **antes de producir un solo cambio**, así que un rechazo deja el producto exactamente como estaba. Ninguna se comprueba a mitad de la escritura.
+| # | Regla | Qué dice el rechazo |
+| :-- | :-- | :-- |
+| 1 | El módulo sirve a la forma del producto | Nombra las dos formas. Va primero porque es la más general |
+| 2 | El destino es un producto derivado y su registro lo declara | Nombra el archivo que buscó |
+| 3 | El activo pedido está en el catálogo y es un módulo | Lista los módulos que el catálogo tiene |
+| 4 | Su entrada está activa | Dice en qué estado está |
+| 5 | El módulo todavía no está incorporado | Dice qué versión tiene el producto y cuál el catálogo, y nombra la actualización |
+| 6 | Cada puerto que provee sigue sin adaptador en el producto | Nombra el puerto y el módulo que lo provee hoy |
+| 7 | Su versión de contrato coincide con la del producto | Nombra las dos versiones y qué actualizar primero |
+| 8 | Los puntos de inserción que el cableado necesita existen y los declara la forma | Nombra la marca y el archivo, y rechaza también la región que la forma no declara |
+| 9 | Ningún archivo que el módulo genera existe ya en el producto | Nombra el archivo, porque lo que el equipo escribió se conserva |
 
-| # | Regla | Origen | Qué hace si no se cumple |
-| :-- | :-- | :-- | :-- |
-| 1 | El módulo sirve a la forma del producto | El contrato de forma | Rechaza nombrando las dos formas. Va primero porque es la más general: si el módulo no cabe en esta clase de producto, las demás responden preguntas que no vienen al caso |
-| 2 | El destino es un producto derivado: existe y su registro lo declara producto | Esta fase | Rechaza nombrando el archivo que buscó |
-| 3 | El activo pedido está en el catálogo y es de tipo módulo | RF-16 | Rechaza y lista los módulos que el catálogo tiene |
-| 4 | El activo está activo | El estado de su entrada | Rechaza diciendo en qué estado está |
-| 5 | El módulo no está ya incorporado | RF-08 | Rechaza diciendo qué versión tiene el producto y cuál es la del catálogo, y nombra la operación de actualización |
-| 6 | Ningún puerto que el módulo provee tiene ya un adaptador de otro módulo | Un adaptador por puerto | Rechaza nombrando el puerto y el módulo que lo provee hoy |
-| 7 | La versión de contrato del módulo coincide con la versión mayor que el producto declara | El versionado del marco | Rechaza nombrando las dos versiones y qué habría que actualizar primero |
-| 8 | Están los puntos de inserción que el cableado necesita, **y los declara la forma del producto** | La forma del producto | Rechaza nombrando la marca y el archivo. Y rechaza también el caso inverso: un módulo que reemplaza una región que la forma del producto no declara, donde el producto y el módulo no están de acuerdo sobre de qué está hecho el producto y la herramienta no adivina cuál tiene razón |
-| 9 | Ningún archivo que el módulo genera existe ya en el producto | RF-09 | Rechaza nombrando el archivo. Lo que el equipo escribió no se pisa |
+**Una condición más es del producto**, y es que su registro declare el agregado, porque de ahí salen los nombres del cableado. Un producto derivado antes de que el registro lo guardara se rechaza diciéndolo.
 
-Hay una condición más, del producto y no del módulo: su registro tiene que declarar el agregado, porque de ahí salen los nombres del cableado. Un producto derivado antes de que el registro lo guardara se rechaza diciéndolo.
+**Las reglas 1, 6 y 7 las comprueba también la actualización.** Sin ellas, un cambio de versión podía mover un módulo a una versión construida contra otra mayor del contrato, o que cambió de forma, sin que nadie lo mirara.
 
-**Las reglas 1, 6 y 7 las comprueba también la actualización**, que no repetía ninguna: un cambio de versión podía mover un módulo a una versión construida contra otra mayor del contrato, o que cambió de forma, sin que nadie lo mirara.
-
-**Por qué rechazar en lugar de arreglar.** Cada regla describe un producto que la herramienta no sabe componer sin suponer algo sobre código que no escribió. Suponer en código ajeno es el modo más caro de equivocarse: el daño aparece después, en un producto que ya nadie relaciona con el comando que lo tocó.
+**La composición rechaza en lugar de arreglar.** Cada regla describe un producto que la herramienta sabría componer solo suponiendo algo sobre código que no escribió, y suponer en código ajeno deja el daño para después, en un producto que ya nadie relaciona con el comando que lo tocó.
 
 ## 7. Qué queda registrado en el producto
 
-El registro del producto reserva su arreglo de módulos desde la Fase 2, con el formato fijado. Esta es la forma de una entrada.
+El registro del producto reserva su arreglo de módulos desde la Fase 2, y una entrada tiene esta forma.
 
-*Archivo: `project.json` de un producto que incorporó el módulo, fragmento*
+*Archivo: `project.json` de un producto que incorporó el módulo - la entrada de un módulo, con el resto recortado*
 
 ```json
 {
@@ -175,13 +182,15 @@ El registro del producto reserva su arreglo de módulos desde la Fase 2, con el 
     {
       "id": "persistence",
       "name": "@bsl/persistence",
-      "version": "0.1.0",
+      "version": "0.8.0",
       "contractVersion": 0,
       "provides": ["DATABASE_PORT"],
-      "incorporatedAt": "2026-10-31T18:20:14.000Z",
+      "incorporatedAt": "2026-12-15T18:20:14.000Z",
+      // Dónde quedó el cableado, para la actualización y la remoción
       "wiring": {
         "edits": [{ "path": "src/app.module.ts", "marker": "bsl:module-imports", "region": "bsl:module:persistence:module-imports" }],
         "regions": [{ "path": "src/app.module.ts", "region": "bsl:repository-binding" }],
+        // La huella dice si el equipo editó el archivo generado
         "files": [{ "path": "src/contexts/party-reference/infrastructure/persistence/sql-party-reference.repository.ts", "digest": "sha256:4f1c0d8b…" }],
         "configuration": ["DATABASE_FILE"]
       }
@@ -192,34 +201,30 @@ El registro del producto reserva su arreglo de módulos desde la Fase 2, con el 
 
 | Campo | Para qué sirve después |
 | :-- | :-- |
-| `version` y `contractVersion` | La consulta informa qué hay incorporado y la comparación con el catálogo detecta lo desactualizado (RF-10, RF-14) |
-| `provides` | Permite comprobar la regla del adaptador único en la siguiente incorporación sin volver a resolver el módulo que ya está |
-| `incorporatedAt` | Desde cuándo el producto tiene la capacidad. No participa de ninguna comparación |
-| `wiring.edits` y `wiring.regions` | La actualización y la remoción saben dónde quedó el cableado, en lugar de volver a buscarlo |
-| `wiring.files` con su huella | La actualización compara la huella antes de tocar un archivo generado. Si el equipo lo editó, no lo pisa: lo informa (RF-15) |
+| `version` y `contractVersion` | La consulta informa qué hay incorporado, y la comparación con el catálogo detecta lo desactualizado |
+| `provides` | Comprueba la regla del adaptador único en la siguiente incorporación sin resolver de nuevo el módulo |
+| `incorporatedAt` | Dice desde cuándo el producto tiene la capacidad |
+| `wiring.edits` y `wiring.regions` | La actualización y la remoción saben dónde quedó el cableado |
+| `wiring.files` con su huella | La actualización compara la huella antes de tocar un archivo generado, y lo conserva cuando el equipo lo editó |
 | `wiring.configuration` | Enumera las variables que el producto necesita por causa del módulo |
 
-**Por qué se guarda la huella y no una copia.** Una copia del archivo generado duplicaría código del producto dentro de su propio registro, y envejecería con cada edición. La huella responde la única pregunta que importa al actualizar: ¿esto sigue siendo lo que la herramienta escribió?
+**Se guarda la huella y no una copia.** Una copia duplicaría código del producto dentro de su propio registro y envejecería con cada edición, mientras que la huella responde la única pregunta que importa al actualizar, que es si el archivo sigue siendo el que la herramienta escribió.
 
-## 8. Cómo crece el contract package
+## 8. El puerto técnico, y cómo crece el contrato
 
-Un módulo nuevo normalmente necesita puertos que todavía no existen.
+Un módulo nuevo normalmente necesita puertos que todavía no existen, y cada clase de cambio mueve la versión del contrato de una forma.
 
-| Cambio | Efecto en la versión | Por qué |
+| Cambio en el contrato | Efecto en la versión | Por qué |
 | :-- | :-- | :-- |
-| Agregar un submódulo con un puerto nuevo y su token | Menor | Nada de lo publicado cambia de forma. Un producto que no lo importa no se entera |
-| Agregar un método opcional a un puerto existente | Menor | Las implementaciones existentes siguen siendo válidas |
-| Cambiar la firma de un método, quitar un método o renombrar un token | Mayor | Rompe toda implementación existente |
+| Un submódulo con un puerto nuevo y su token | Menor | Nada de lo publicado cambia de forma |
+| Un método opcional en un puerto existente | Menor | Las implementaciones existentes siguen siendo válidas |
+| Una firma distinta, un método menos o un token renombrado | Mayor | Rompe toda implementación existente |
 
-Los puertos de los dos módulos entraron como submódulo nuevo, que es la primera fila: ninguna implementación existente dejó de ser válida. La versión de contrato que un módulo declara sigue siendo la **mayor**, no la exacta.
+Los puertos de los dos módulos entraron como submódulo nuevo, que es la primera fila, y la versión que un módulo declara sigue siendo la mayor.
 
-**Lo que el rango `0.x` cobra.** Un cambio menor del contrato no obliga a republicar un módulo *por compatibilidad*, pero en `0.x` sí obliga a republicar por el rango: un intervalo sobre `0.2.0` no acepta `0.3.0`, así que el activo y cada módulo se republican con el rango movido, sin un cambio de código.
+**El rango de `0.x` cobra una republicación.** Un cambio menor del contrato conserva la compatibilidad, y en `0.x` un intervalo sobre `0.2.0` no acepta `0.3.0`, así que la plantilla y cada módulo se republican con el rango movido, sin un cambio de código.
 
-## 9. El puerto técnico del módulo de persistencia
-
-Entra al contract package como submódulo nuevo, con el puerto y su token.
-
-*Archivo: `packages/contracts/src/persistence/database.port.ts`*
+*Archivo: `packages/contracts/src/persistence/database.port.ts` - el puerto, sin su TSDoc*
 
 ```ts
 export type DatabaseValue = string | number | bigint | boolean | null | Uint8Array;
@@ -235,41 +240,31 @@ export interface DatabasePort {
 export const DATABASE_PORT = Symbol('DatabasePort');
 ```
 
-El archivo real lleva el TSDoc completo de cada miembro, que es lo que ve quien instala el paquete.
-
 | Decisión del puerto | Por qué |
 | :-- | :-- |
-| Tres operaciones, no más | Lectura, escritura y la unidad de trabajo. Un cuarto método sería infraestructura disfrazada de contrato |
-| Los valores van aparte de la sentencia | Construir una sentencia concatenando valores es como ocurre una inyección. El puerto no admite otra forma, así que ningún adaptador puede aceptarla |
-| La fecha no tiene tipo propio | Se guarda como texto en ISO 8601. Un tipo de fecha en el contrato obligaría a cada motor a traducir su representación, que es exactamente lo que el adaptador debe resolver |
-| La escritura no devuelve el número de filas afectadas | Ningún caso de uso de la línea lo necesita hoy, y agregarlo después es un cambio menor. Quitarlo sería mayor |
+| Tres operaciones | Lectura, escritura y la unidad de trabajo, porque una cuarta sería infraestructura disfrazada de contrato |
+| Los valores van aparte de la sentencia | Concatenar valores en una sentencia es como ocurre una inyección, y el puerto admite una sola forma |
+| La fecha viaja como texto en ISO 8601 | Un tipo de fecha obligaría a cada motor a traducir su representación, que es trabajo del adaptador |
+| La escritura devuelve nada | Ningún caso de uso de la línea cuenta filas afectadas hoy, y agregarlo después es un cambio menor |
 
-**El reparto que esto respeta.** El repositorio del agregado es un puerto de dominio y es del producto; la conexión y la transacción son puertos técnicos y son del contrato; el adaptador del repositorio lo escribe el equipo apoyándose en la capacidad técnica que el módulo provee. El dominio del producto no conoce el motor, y cambiarlo no altera ninguna declaración de la capa de dominio.
+**El reparto que esto respeta** pone el repositorio del agregado como puerto de dominio del producto, la conexión y la transacción como puertos técnicos del contrato, y el adaptador que los une del lado del equipo. Con eso el dominio del producto desconoce el motor.
 
-## 10. Por qué el motor embebido de la plataforma
+## 9. El módulo de persistencia construido
 
-El adaptador usa el motor relacional que la plataforma de ejecución trae consigo. Se comparó con tres alternativas.
+El adaptador usa el motor relacional que la plataforma de ejecución trae consigo, elegido entre cuatro opciones.
 
 | Opción | Qué costaba | Veredicto |
 | :-- | :-- | :-- |
-| Motor embebido de la plataforma | Es una interfaz de la plataforma, no una dependencia del paquete | **Elegida**: cero dependencias de ejecución, nada que compilar al instalar, y la capacidad se verifica en la máquina de quien desarrolla y en una tubería de integración |
-| Driver nativo de un motor embebido | Compilación al instalar o binarios precompilados por plataforma, y superficie de suministro nueva en un entorno regulado | Descartada: agrega riesgo de suministro para una capacidad que la plataforma ya ofrece |
-| Mapeo objeto-relacional | Impone un modelo de mapeo a todo producto de la línea y una clase base que el producto extendería | Descartada por el marco: el módulo aporta la capacidad técnica, no una base de adaptador |
-| Servidor relacional real | Infraestructura que levantar para verificar, y un proveedor concreto que el expediente no documenta | Descartada: la integración con infraestructura está fuera del alcance, y el puerto permite llegar a ella sin cambiar el dominio |
+| Motor embebido de la plataforma | Es una interfaz de la plataforma | **Elegida**, con cero dependencias de ejecución y verificable en la máquina de quien desarrolla |
+| Driver nativo de un motor embebido | Compilación al instalar o binarios por plataforma, y superficie de suministro nueva | Descartada por el riesgo de suministro en un entorno regulado |
+| Mapeo objeto-relacional | Impone un modelo de mapeo y una clase base que el producto extendería | Descartada por el marco, porque el módulo aporta capacidad técnica |
+| Servidor relacional real | Infraestructura que levantar y un proveedor concreto | Descartada, porque la integración con infraestructura está fuera del alcance |
 
-**Límite asumido.** El motor embebido es una interfaz de la plataforma de ejecución y su estabilidad la fija Node, no este proyecto. La condición de revisión es la misma que se aplicó a la bandera experimental del ejecutor de pruebas: si la interfaz cambia de forma, el cambio queda contenido en un archivo —el adaptador— y no alcanza al puerto, al módulo ni a ningún producto.
+**Límite asumido.** La estabilidad del motor embebido la fija la plataforma, y si su interfaz cambia de forma el cambio queda contenido en el adaptador, sin alcanzar al puerto, al módulo ni a ningún producto.
 
-## 11. El adaptador y el módulo del framework
+**Tres piezas del adaptador tienen su razón.** El enlace de valores convierte los booleanos que el motor rechaza, y vive en el único lugar que conoce el motor; el almacén se abre la primera vez que se usa, de modo que un producto que no toca la base no crea el archivo, y el cierre lo llama el framework por el nombre del método; y una unidad de trabajo abierta dentro de otra se une a la que ya está abierta, porque ningún caso de uso de la línea necesita todavía puntos de guardado.
 
-Tres piezas del adaptador merecen su justificación.
-
-**El enlace de valores.** El motor no acepta booleanos, así que la conversión vive en el adaptador, que es el único lugar que conoce el motor. El puerto admite booleanos porque el dominio los usa.
-
-**Apertura perezosa y cierre.** El almacén se abre la primera vez que se usa, no al construir el adaptador: un producto que no toca la base no crea el archivo. El cierre lo llama el framework por el nombre del método, así que el adaptador no importa nada del framework.
-
-**Unidad de trabajo.** Una unidad abierta dentro de otra se une a la que ya está abierta en lugar de anidar. La alternativa —puntos de guardado— agrega una noción que ningún caso de uso de la línea necesita todavía, y que se puede agregar después sin romper el puerto.
-
-*Archivo: `packages/modules/persistence/src/persistence.module.ts`, método de registro*
+*Archivo: `packages/modules/persistence/src/persistence.module.ts` - el método de registro*
 
 ```ts
   static register(): DynamicModule {
@@ -278,6 +273,7 @@ Tres piezas del adaptador merecen su justificación.
       providers: [
         {
           provide: DATABASE_PORT,
+          // La configuración se lee por el puerto del producto, no del entorno
           useFactory: (config: ConfigPort<PersistenceConfig>, logger: LoggerPort) =>
             new SqliteDatabaseAdapter(config.get('DATABASE_FILE'), logger),
           inject: [CONFIG_PORT, LOGGER_PORT]
@@ -288,51 +284,45 @@ Tres piezas del adaptador merecen su justificación.
   }
 ```
 
-El módulo lee su configuración **por el puerto de configuración del producto**, en lugar de leer el entorno por su cuenta. Así la variable del módulo se valida junto con las del producto, una sola vez al arrancar, y el producto sigue siendo el dueño de su configuración. Para que eso sea posible el producto tiene que exponer sus puertos técnicos más allá de su módulo raíz, que es lo que hace el módulo global de la plantilla.
+**El módulo lee su configuración por el puerto del producto**, de modo que su variable se valida junto con las del producto una sola vez al arrancar y el producto sigue siendo el dueño de su configuración. Para eso el producto expone sus puertos técnicos más allá de su módulo raíz, que es lo que hace el módulo global de la plantilla. El valor por defecto de la variable deja arrancar a un producto compuesto sin que nadie defina nada.
 
-**El valor por defecto de la variable** hace que un producto compuesto arranque sin que nadie defina nada, que es la condición de llegada de la fase. Quien necesite otro archivo lo define en su entorno.
+**El adaptador del repositorio llega como plantilla**, y lo que produce es código del producto desde que se escribe.
 
-## 12. La plantilla del adaptador de repositorio
-
-El módulo entrega el adaptador como plantilla, y lo que produce es código del producto desde el momento en que se escribe.
-
-| Decisión | Por qué | Límite que deja |
+| Decisión de la plantilla | Por qué | Límite que deja |
 | :-- | :-- | :-- |
-| El esquema se crea en el primer uso | Un producto de la línea arranca con una tabla, y una herramienta de migraciones para una tabla es infraestructura sin trabajo que hacer | Un producto con datos que preservar entre formas reemplaza esto por la herramienta de migración que elija. Está dicho en la documentación del archivo generado |
-| La tabla toma el nombre del agregado, en singular | La derivación ya declaró su límite de pluralización, y un nombre singular no depende de ella | Un equipo que prefiera plural renombra la tabla y la sentencia, que están en su código |
-| La rehidratación usa la fábrica de inicio del agregado | La semilla no distingue crear de reconstruir, y agregar esa distinción al agregado sería imponer modelado de dominio desde el catálogo | Cuando el agregado gane invariantes de ciclo de vida, el equipo agrega su propia fábrica. El archivo es suyo |
-| La plantilla implementa los dos métodos posibles del puerto | Un manifiesto sin condicionales no puede elegir cuáles escribir, y una clase puede implementar más métodos de los que su interfaz declara | Ninguno observable: el producto que solo declara uno compila igual |
+| El esquema se crea en el primer uso | Un producto de la línea arranca con una tabla, y migrar una tabla es infraestructura sin trabajo | Un producto con datos que preservar adopta la herramienta de migración que elija |
+| La tabla toma el nombre del agregado en singular | Un nombre singular no depende del límite de pluralización | Un equipo que prefiera plural renombra la tabla y la sentencia, que son suyas |
+| La rehidratación usa la fábrica de inicio | La semilla no distingue crear de reconstruir, y agregar esa distinción sería modelar dominio desde el catálogo | Cuando el agregado gane invariantes, el equipo escribe su fábrica |
+| Implementa los dos métodos del puerto | Un manifiesto sin condicionales no elige cuáles escribir, y una clase puede implementar más de los que declara | El producto que declara uno compila igual |
 
-**Dos ligaduras, no una.** El manifiesto reemplaza dos regiones del punto de composición: la que declara de dónde viene el adaptador del repositorio y la que lo liga al puerto de dominio. La razón apareció al construir la operación: reemplazar solo la ligadura deja sin uso el import anterior y el producto compuesto no pasa su propio análisis estático.
+**El módulo reemplaza dos regiones de código y no una**, que son la que declara de dónde viene el adaptador y la que lo liga al puerto de dominio, porque reemplazar solo la ligadura deja sin uso el import anterior.
 
-## 13. Pruebas del módulo
+**Doce pruebas, sin producto alrededor.** El almacén de las pruebas es el mismo adaptador sobre un archivo que vive lo que vive el proceso.
 
-Doce pruebas, sin producto alrededor. El almacén de las pruebas es el mismo adaptador sobre un archivo que vive lo que vive el proceso.
-
-| Archivo | Qué fija |
+| Prueba | Qué fija |
 | :-- | :-- |
-| Prueba del adaptador | Que una fila guardada se lee de vuelta; que un booleano se enlaza como el entero que el motor acepta; que una consulta sin coincidencias devuelve vacío; que un valor **nunca se interpola en la sentencia**, probado con un valor que intenta cerrarla y borrar la tabla; que lo confirmado en una unidad de trabajo queda; que lo escrito en una unidad que falla se deshace; que una unidad dentro de otra se une a la abierta; y que la apertura del almacén se informa por el puerto de registro |
-| Prueba del manifiesto | Que valida contra su esquema; que declara el mismo paquete en el que viaja; que su versión de contrato es la mayor que el paquete declara como peer; y que cada plantilla que declara existe en el paquete |
+| Del adaptador | Que una fila guardada se lee de vuelta, que un booleano se enlaza como el entero que el motor acepta, que una consulta sin coincidencias devuelve vacío, que un valor nunca se interpola en la sentencia —probado con uno que intenta cerrarla y borrar la tabla—, que lo confirmado en una unidad de trabajo queda, que lo escrito en una que falla se deshace, que una unidad dentro de otra se une a la abierta, y que la apertura del almacén se informa por el puerto de registro |
+| Del manifiesto | Que valida contra su esquema, que declara el paquete en el que viaja, que su versión de contrato es la mayor que el paquete declara como peer, y que cada plantilla que declara existe en el paquete |
 
-**Por qué la prueba de la inyección de valores está acá y no en la verificación del circuito.** Es una propiedad del adaptador, no del sistema compuesto: si el adaptador deja de preparar la sentencia, esta prueba falla sola, sin levantar un producto.
+**La prueba de la inyección de valores vive acá y no en el circuito**, porque es una propiedad del adaptador, que falla sola si deja de preparar la sentencia, sin levantar un producto.
 
-## 14. El segundo módulo del catálogo
+## 10. El segundo módulo del catálogo
 
-El módulo de la fase es el de persistencia. El catálogo tiene dos, y el segundo —`@bsl/observability`— no sale de esta fase: construye la primera capacidad del orden de crecimiento del doc 1 §9. Queda registrado acá porque es lo que prueba que la forma de este documento sirve para un módulo de otra naturaleza.
+El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segundo, `@bsl/observability`, construye la primera capacidad del orden de crecimiento y queda registrado acá porque es lo que prueba que esta forma sirve para un módulo de otra naturaleza.
 
 | | `@bsl/persistence` | `@bsl/observability` |
 | :-- | :-- | :-- |
-| Capacidad | C-06, persistencia relacional | C-02, exportación de la telemetría |
-| Puerto que provee | Un puerto que nada de la plantilla ligaba | Un puerto que nada de la plantilla liga **y al que el producto ya reporta** |
-| Reparto | Módulo más adaptador del producto | Todo el módulo: el producto no escribe nada |
-| Qué genera en el producto | Un archivo, desde plantilla | Ninguno |
-| Cableado | Cuatro inserciones, dos regiones de código y una del README | Dos inserciones, la configuración y una región del README |
-| Configuración | Una variable | Seis, todas con el nombre que el estándar les da |
+| Capacidad | Persistencia relacional | Exportación de la telemetría |
+| Puerto que provee | Uno que nada de la plantilla ligaba | Uno que nada liga **y al que el producto ya reporta** |
+| Reparto | Módulo más adaptador del producto | Todo el módulo |
+| Qué escribe en el producto | Un archivo, desde plantilla | Ninguno |
+| Cableado | Dos regiones de código y una del README | Una región del README |
+| Configuración | Una variable | Seis, con el nombre que el estándar les da |
 
-**Lo que esto comprueba del mecanismo.** Un módulo de otra naturaleza entró **sin cambiar el núcleo, ni el esquema del manifiesto, ni la operación**: los scaffolds y los cableados ya eran opcionales y la herramienta sigue sin conocer un módulo por su nombre. La única pieza que creció fue el catálogo, con una entrada.
+**Un módulo de otra naturaleza entró sin cambiar el núcleo, ni el esquema del manifiesto, ni la operación.** Los scaffolds y los cableados ya eran opcionales, y la herramienta sigue sin conocer un módulo por su nombre, de modo que lo único que creció fue el catálogo, con una entrada.
 
-**Qué exporta el segundo.** Entrega a un colector las entradas del log, el span de cada request y la duración de cada una, en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. **No expone un endpoint para raspar métricas**, y la razón es del marco: un módulo no aporta adaptadores de entrada.
+**Lo que el segundo exporta** son las entradas del log, el span de cada request y su duración, entregadas a un colector en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. Raspar métricas desde fuera exigiría un adaptador de entrada, que es del producto.
 
-**El hallazgo que dejó al construirlo, y es una regla nueva.** Un módulo **no puede recibir por constructor un puerto al que el producto le reporta lo que ese módulo exporta**. El adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**: el producto arrancó, atendió y no exportó nada. Está en los límites de §15 y tiene su prueba de regresión en la plantilla.
+**Construirlo dejó una regla nueva.** Un módulo recibe por constructor los puertos que consume, y el puerto al que el producto le reporta lo que ese módulo exporta queda fuera: el adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**, con el producto arrancando, atendiendo y sin exportar nada. Queda entre los límites del doc 4 §7, con su prueba de regresión en la plantilla.
 
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
