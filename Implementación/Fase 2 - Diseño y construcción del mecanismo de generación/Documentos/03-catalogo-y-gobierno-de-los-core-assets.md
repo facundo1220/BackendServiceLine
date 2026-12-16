@@ -98,6 +98,10 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 }
 ```
 
+![][cap1]
+
+El listado del almacén muestra lo que el catálogo decide. La primera línea nombra la versión del catálogo y de qué fuente salió, y cada fila trae el estado de su entrada, que es lo que decide si una plantilla se puede derivar o solo mirar.
+
 ## 4. Quién gobierna el catálogo
 
 El catálogo vive en un repositorio bajo control de versiones y se publica desde ahí como paquete, de modo que todo el ciclo ocurre sobre el repositorio y no sobre una consola de administración.
