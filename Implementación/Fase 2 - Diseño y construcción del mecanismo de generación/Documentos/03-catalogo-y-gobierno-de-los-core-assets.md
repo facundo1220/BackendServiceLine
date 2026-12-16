@@ -23,23 +23,22 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Versionado | Todo activo se distribuye con una versión que sigue la política de §3 |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-## 2. Hasta dónde puede cambiar un equipo lo que recibe
+## 2. Escala de adaptación de un activo instalado
 
 Un producto derivado recibe los core assets de dos maneras distintas, y de eso depende qué puede cambiar el equipo y qué le sigue llegando de la línea.
 
-**Lo que queda copiado dentro del producto** son los archivos que la plantilla escribe. El paquete de la plantilla no queda como dependencia, así que esos archivos son código del equipo desde el primer commit y se editan sin pedir permiso. A cambio, nada de lo que la plantilla publique después le llega a ese producto.
+**Lo que queda copiado dentro del producto** son los archivos que la plantilla escribe. El paquete de la plantilla no queda como dependencia, así que esos archivos son código del equipo desde el primer commit y se editan sin pedir permiso.
 
 **Lo que queda instalado como dependencia** son el contrato y los módulos que el producto incorpore. Ese código vive en `node_modules`, el equipo no lo edita, y una versión nueva del activo le llega al producto actualizando la dependencia.
 
-La escala de adaptación es para lo segundo, y dice de qué formas un equipo puede cambiar el comportamiento de un activo instalado, con lo que cada una cuesta.
+Sobre un activo instalado, la adaptación admite tres niveles, y cada uno determina si el producto conserva la propagación de versiones.
 
-| Forma | Qué hace el equipo | Qué pasa con las versiones nuevas del activo |
+| Nivel | En qué consiste | Propagación de versiones |
 | :---- | :---- | :---- |
-| Configurar | Cambia el comportamiento con las variables de entorno que el activo declara | Siguen llegando |
-| Sustituir el adaptador | Escribe su propia implementación del puerto y la registra en lugar de la que trae el activo | Siguen llegando, porque el activo no se tocó. El adaptador propio lo mantiene el equipo |
-| Bifurcar | Copia los fuentes del activo al producto y retira la dependencia | Dejan de llegar. El registro del producto lo marca como bifurcado |
+| Configurar | Fijar los valores que el activo declara como configurables | Se conserva |
+| Sustituir el adaptador | Realizar el puerto con una implementación propia y registrarla en lugar de la que el activo provee | Se conserva. El mantenimiento de esa implementación es del equipo |
+| Bifurcar | Copiar los fuentes del activo al producto y retirar la dependencia | Se interrumpe. El registro del producto declara el activo como bifurcado |
 
-**Bifurcar está permitido a propósito.** Prohibirlo no impediría que ocurra, solo lo dejaría sin registro, y una bifurcación declarada es además una señal de que al activo le falta un punto de configuración o de sustitución, que es lo que alimenta el requerimiento siguiente. La marca se retira si el producto vuelve a consumir el activo del catálogo.
 
 ## 3. Versionado y cambio incompatible
 
