@@ -1,69 +1,77 @@
 # Verificación de la composición
 
-## 1. Tres niveles
+## 1. Los tres niveles de prueba
+
+Tres niveles, y cada uno alcanza hasta donde el anterior deja de ver.
 
 | Nivel | Qué prueba |
 | :-- | :-- |
-| Unidad | Que cada pieza decide lo que su documento dice: el manifiesto que se lee, el plan que se arma, las reglas que rechazan |
-| Artefacto | Que lo declarativo es válido y que el activo de la plantilla sigue siendo la salida de sus plantillas |
+| Unidad | Que cada pieza decide lo que su documento dice, con el manifiesto que se lee, el plan que se arma y las reglas que rechazan |
+| Artefacto | Que lo declarativo es válido y que el producto de referencia sigue siendo la salida de sus plantillas |
 | Circuito | Que un producto real recibe el módulo, arranca, persiste, sobrevive a un reinicio, se actualiza sin perder lo del equipo y vuelve a ser conforme sin ningún módulo |
 
-**Por qué hace falta el tercer nivel.** Las operaciones se pueden probar enteras con dobles, y eso prueba que el plan es el correcto. No prueba que el producto resultante compile, que el framework resuelva el adaptador que el módulo registró, ni que el dato llegue al disco. Esas tres cosas solo las dice un producto en ejecución.
+**El tercer nivel dice lo que un doble no puede.** Con dobles se prueba que el plan es el correcto, y que el producto resultante compile, que el framework resuelva el adaptador que el módulo registró y que el dato llegue al disco lo dice un producto en ejecución.
 
-**Las pruebas de la actualización trabajan sobre un producto compuesto de verdad.** El doble no escribe a mano cómo quedó el producto: lo compone llamando a la operación de composición, así que no pueden pasar contra una forma que la composición ya no produce.
+**Las pruebas de la actualización trabajan sobre un producto compuesto de verdad**, construido llamando a la operación de composición, de modo que nunca pasan contra una forma que la composición ya no produce.
 
 ## 2. El circuito
 
-Veintitrés pasos, en este orden.
+Veintitrés comprobaciones agrupadas en trece fases, en este orden.
 
-| Fase del circuito | Qué comprueba |
+| Fase | Qué comprueba |
 | :-- | :-- |
-| Preparación | Compila la herramienta, el contrato y los módulos, y empaqueta lo que el producto va a recibir, que es lo que se publica y no lo que hay en el repositorio. Copia el catálogo con las entradas activas, escribe una versión posterior de un módulo con una variable de configuración más, y levanta un colector propio |
-| Derivación | Deriva un producto con el activo de este repositorio, **nombrando la plantilla** |
-| Rechazos antes de incorporar | Los cinco que no necesitan el módulo adentro: §3 |
-| Incorporación | El registro del producto declara el módulo, su versión y el archivo que generó |
-| Rechazos con el módulo adentro | Los tres restantes |
-| Conformidad del producto compuesto | Lo instala desde los paquetes empaquetados y corre su verificación: análisis estático, pruebas y compilación |
-| Ejecución | Arranca el producto, guarda un registro por su API y lo lee. El framework resuelve el adaptador que el módulo registró |
-| Reinicio | Apaga, vuelve a arrancar y lee el mismo registro: **el dato sobrevive al reinicio** |
-| Edición del equipo | Agrega una línea al archivo generado, como haría el equipo, y pide el estado: informa el módulo por detrás y el archivo cambiado |
-| Actualización | Mueve la versión, conserva el archivo del equipo, agrega la configuración de la versión nueva, y el producto vuelve a superar su verificación |
-| Segundo módulo | Incorpora el segundo módulo al mismo producto y comprueba contra el colector que las señales salen y que la traza del llamador se continúa |
-| Segundo producto | Incorpora **el mismo módulo a otro producto, con otro agregado**, y comprueba que el cableado se nombra por el agregado de cada uno. Lo instala y lo compila, con lo que la capacidad que el estándar **registra** queda cubierta además del agregado. Como el segundo se compone después de actualizar el primero, los dos quedan con **versiones distintas del mismo módulo a la vez**, que es el criterio literal de RNF-06 |
-| Remoción | Quita los dos módulos del primer producto y comprueba que **vuelve a ser conforme sin ninguno** |
+| Preparación | Compila la herramienta, el contrato y los módulos, empaqueta lo que el producto va a recibir, copia el catálogo con sus entradas activas, escribe una versión posterior de un módulo con una variable más y levanta un colector propio |
+| Derivación | Deriva un producto con la plantilla de este repositorio, nombrándola |
+| Rechazos antes de incorporar | Los cuatro que no necesitan el módulo adentro |
+| Incorporación | El registro del producto declara el módulo, su versión y el archivo que generó, y el README dice qué almacena |
+| Los dos caminos | Derivar con la capacidad en un comando deja el producto que dejan los dos comandos |
+| Rechazos con el módulo adentro | Los dos que necesitan un producto ya compuesto |
+| Conformidad del producto compuesto | Lo instala desde los paquetes empaquetados y corre su verificación, con análisis estático, pruebas y compilación |
+| Ejecución y reinicio | Arranca el producto, guarda un registro por su API, lo lee, apaga, vuelve a arrancar y lo lee otra vez |
+| Edición del equipo | Agrega una línea al archivo generado y pide el estado, que informa el módulo por detrás y el archivo cambiado |
+| Actualización | Mueve la versión, conserva el archivo del equipo, agrega la configuración nueva y el producto vuelve a superar su verificación |
+| Segundo módulo | Incorpora el segundo al mismo producto y comprueba contra el colector que las señales salen y que la traza del llamador se continúa |
+| Segundo producto | Incorpora el mismo módulo a otro producto con otro agregado, lo instala y lo compila |
+| Remoción | Quita los dos módulos del primer producto y comprueba que vuelve a ser conforme sin ninguno |
 
-**Por qué el segundo producto se compila.** El primero realiza una capacidad que el estándar **inicia**, así que componer sobre él acepta cualquier palabra de creación que el módulo traiga escrita; el segundo realiza una que el estándar **registra**, y ahí la palabra tiene que ser la que su entidad declara. Leer el archivo generado dice de qué se llama; solo el compilador dice que lo que llama existe, y el defecto que lo abrió era exactamente ese. De la verificación completa del producto compuesto responde el primero, cuatro veces.
+**El segundo producto se compila, y el primero no alcanza.** El primero realiza una capacidad que el estándar inicia, así que componer sobre él acepta cualquier palabra de creación que el módulo traiga escrita; el segundo realiza una que el estándar registra, y ahí la palabra tiene que ser la que su entidad declara. Leer el archivo generado dice de qué se llama, y solo el compilador dice que lo que llama existe.
 
-**Por qué el colector es del script y no un contenedor.** La misma razón por la que el motor de la persistencia es el embebido en la plataforma y por la que el circuito no depende del feed: una verificación que necesita infraestructura para correr no se puede exigir en una puerta del repositorio. Treinta líneas alcanzan para comprobar lo único que importa acá, que es que las señales salen y con qué forma.
+**Los dos productos quedan con versiones distintas del mismo módulo a la vez**, porque el segundo se compone después de actualizar el primero, que es el criterio literal de RNF-06.
 
-**Por qué no depende del feed.** Igual que la verificación de la Fase 2 empaqueta el contrato en lugar de instalarlo del registro, ésta empaqueta los módulos y usa una copia del catálogo. Una verificación que dependiera de que alguien publicó algo no sería reproducible, y fallaría por una razón que no es la que se está comprobando.
+**El colector es del script y no un contenedor**, por la misma razón que el motor de la persistencia es el embebido y que el circuito trabaja sin feed: una verificación que necesita infraestructura no se puede exigir en una puerta del repositorio. Treinta líneas alcanzan para comprobar que las señales salen y con qué forma.
 
-**Un hallazgo de la remoción, que no era un defecto.** La primera corrida falló porque el archivo que el módulo generó seguía ahí. Era correcto: un paso anterior lo edita para probar que la actualización lo preserva, así que por el criterio de la huella ese archivo es del equipo y la remoción lo conserva. Lo que el hallazgo mostró es la consecuencia que nadie había dicho, y que ahora el doc 3 §10 declara.
+**El circuito trabaja sin feed.** Empaqueta los módulos y usa una copia del catálogo, igual que la verificación de la Fase 2 empaqueta el contrato, de modo que la corrida es reproducible y falla por lo que está comprobando.
 
-## 3. Lo que se comprueba rompiéndolo
+**Un hallazgo de la remoción, que resultó correcto.** La primera corrida falló porque el archivo que el módulo generó seguía ahí, y era lo correcto, porque un paso anterior lo edita para probar que la actualización lo preserva y por el criterio de la huella ese archivo es del equipo. Lo que mostró es la consecuencia que el doc 3 §8 ahora declara.
 
-Ocho rechazos, cada uno con una exigencia doble: que el mensaje diga lo que corresponde, y que el producto quede **idéntico** después del rechazo.
+## 3. Los ocho rechazos, comprobados rompiéndolos
+
+Cada rechazo exige dos cosas, que el mensaje diga lo que corresponde y que el producto quede idéntico después.
 
 | Regla rota | Lo que se exige del mensaje |
 | :-- | :-- |
-| El módulo no sirve a la forma del producto | Que nombre las dos formas. La copia del módulo difiere **solo** en su manifiesto, lo que hace el rechazo atribuible a la declaración y a nada más |
+| El módulo no sirve a la forma del producto | Que nombre las dos formas |
 | Se incorpora un activo que no es módulo | Que diga de qué tipo es el activo pedido |
-| Se incorpora un módulo que no está en el catálogo | Que liste lo que el catálogo **sí** tiene |
+| Se incorpora un módulo que el catálogo no tiene | Que liste lo que el catálogo ofrece |
 | El README del producto no delimita la región que el módulo reemplaza | Que nombre la región que falta |
 | Se invoca sobre un directorio que no es un producto | Que nombre el archivo que buscó |
 | Se incorpora un módulo que el producto ya tiene | Que diga qué versión tiene y qué comando lo mueve |
 | Se incorpora un segundo módulo que provee el mismo puerto | Que nombre el puerto y quién lo provee hoy |
-| Se quita un módulo cuyo registro no guardó qué reemplazó | Que diga que quitarlo dejaría un puerto del producto sin adaptador |
+| Se quita un módulo cuyo registro no guardó qué reemplazó | Que diga que quitarlo dejaría un puerto sin adaptador |
 
 ![][cap1]
 
-El primero de los ocho, ejecutado sobre un producto derivado de la plantilla de funciones. Lo que hay que leer es el mensaje: nombra **las dos formas**, la que el módulo sirve y la que el producto tiene, y dice por qué la incompatibilidad no es cuestión de esfuerzo sino de que el módulo escribe en puntos de inserción que esa forma no tiene. El código de salida es 1 y el producto queda sin tocar.
+El primero de los ocho, ejecutado sobre un producto derivado de la plantilla de funciones. El mensaje nombra las dos formas, la que el módulo sirve y la que el producto tiene, y dice que la incompatibilidad está en los puntos de inserción que esa forma no tiene. El código de salida es 1 y el producto queda sin tocar.
 
-**Por qué se comprueba que nada quedó escrito.** Un rechazo que deja medio cableado puesto es peor que no rechazar: el producto queda en un estado que nadie pidió y que la herramienta no sabe deshacer. La verificación lee el archivo antes y después del rechazo y exige que sean el mismo.
+**Se comprueba además que nada quedó escrito.** Un rechazo que deja medio cableado puesto deja el producto en un estado que nadie pidió y que la herramienta no sabe deshacer, así que la verificación lee el archivo antes y después del rechazo y exige que sean el mismo.
 
-**El rechazo del puerto ocupado necesita un segundo módulo.** Se construye en la propia verificación, copiando el módulo real y cambiándole el identificador y el paquete. No se agrega al catálogo de la línea: existe el tiempo que dura la comprobación, porque lo que se prueba es la regla, no el módulo.
+**El rechazo del puerto ocupado necesita un segundo módulo**, que la propia verificación construye copiando el real y cambiándole el identificador y el paquete. Vive el tiempo que dura la comprobación, porque lo que se prueba es la regla.
+
+**La copia del módulo que prueba la forma difiere solo en su manifiesto**, lo que hace el rechazo atribuible a la declaración y a nada más.
 
 ## 4. Qué significa que el producto compuesto es conforme
+
+Diez comprobaciones, cada una con el requerimiento que sostiene.
 
 | Comprobación | Cómo se hace | Requerimiento |
 | :-- | :-- | :-- |
@@ -71,60 +79,78 @@ El primero de los ocho, ejecutado sobre un producto derivado de la plantilla de 
 | Supera sus pruebas y su compilación | El resto de su verificación | RF-03 |
 | Arranca sin que nadie edite un archivo | Se arranca con su script y solo se fija el puerto | RF-01, RF-08 |
 | El adaptador del módulo queda resuelto en ejecución | Una petición real guarda y otra lee | RF-08, RF-09 |
-| El producto declara qué tiene incorporado | Se lee su registro y se comprueban módulo, versión y cableado | RF-12 |
+| El producto declara qué tiene incorporado | Se lee su registro, con módulo, versión y cableado | RF-12 |
 | El dato sobrevive al reinicio | Se apaga, se arranca y se vuelve a leer | RF-11 |
 | La actualización preserva el código del equipo | Se compara el archivo antes y después | RF-15 |
 | Lo desactualizado se informa | Se lee la salida de la consulta | RF-10, RF-14 |
-| Dos productos conviven con versiones distintas del mismo módulo | Se leen los rangos que **cada registro declara**, que es lo que una resolución posterior lee | RNF-06 |
-| El producto vuelve a ser conforme sin ningún módulo | Se corre su verificación otra vez después de la remoción | RF-08 |
+| Dos productos conviven con versiones distintas del mismo módulo | Se leen los rangos que cada registro declara | RNF-06 |
+| El producto vuelve a ser conforme sin ningún módulo | Se corre su verificación después de la remoción | RF-08 |
 
-**Lo que el producto no hizo falta tocar.** Ninguna excepción de análisis estático, ninguna configuración extra, ningún archivo editado a mano. Si hubiera hecho falta, la condición de llegada no estaría cumplida, por más que el comando terminara bien.
+**El producto llega conforme tal como la línea lo deja**, sin una excepción de análisis estático, sin configuración extra y sin un archivo editado a mano. Si hiciera falta cualquiera de las tres, la condición de llegada quedaría sin cumplir por más que el comando terminara bien.
 
-**Un hallazgo de la comprobación de convivencia.** La comparación de los rangos de los dos manifiestos pasaba **por la razón equivocada**: el del primer producto ya no es el que la incorporación escribió, porque el paso que lo instala lo apunta a un tarball local. Se compara lo que cada **registro** declara.
+**Un hallazgo de la comprobación de convivencia.** La comparación de los rangos de los dos manifiestos pasaba por la razón equivocada, porque el del primer producto ya no es el que la incorporación escribió, dado que el paso que lo instala lo apunta a un tarball local. Se compara lo que cada registro declara.
 
 ## 5. Las puertas del repositorio
 
 | Puerta | Qué corre | Cuánto tarda |
 | :-- | :-- | :-- |
-| `check:commit` | Formato, lint, typecheck, las pruebas de cada paquete y la validación de los artefactos declarativos | Segundos |
-| `check:push` | La verificación de cada paquete, la de generación, **la de composición**, la auditoría del activo y la de producción | Minutos |
+| `check:commit` | Formato, lint, tipos, las pruebas de cada paquete y la validación de los artefactos | Segundos |
+| `check:push` | La verificación de cada paquete, la de generación, la de composición y las dos auditorías | Minutos |
 
-**Por qué la composición va en la puerta de envío y no en la de commit.** Instala productos reales y arranca uno dos veces. Una puerta de confirmación que tarda minutos se termina salteando, y una puerta que se saltea no verifica nada.
+**La composición vive en la puerta de envío.** Instala productos reales y arranca uno dos veces, y una puerta de confirmación que tarda minutos se termina salteando.
 
-## 6. Evidencia fechada
+## 6. Evidencia obtenida
 
-**Al cerrar la fase, el 2026-10-31**, la puerta de envío en verde de punta a punta, con el circuito en sus pasos de entonces y sus cinco rechazos, 184 pruebas —2 en el contrato, 12 en el módulo, 19 en el activo y 151 en la herramienta—, los dos productos de la generación derivados, verificados y arrancados con su documento OpenAPI servido, y cero vulnerabilidades en el activo y en las dependencias de producción.
+Cada fila es una corrida concreta con su fecha. Los conteos corresponden a esa fecha, y las versiones vigentes están en el `package.json` de cada paquete.
 
-**Con los dos módulos del catálogo**, la salida del circuito:
+| Comprobación | Comando | Resultado | Fecha |
+| :-- | :-- | :-- | :-- |
+| El circuito completo | `npm run verify:composition -w @bsl/cli` | Termina en 0, con sus veintitrés comprobaciones y sus ocho rechazos | 2026-12-15 |
+| Pruebas de la herramienta | `npm test -w @bsl/cli` | 33 suites, 363 pruebas | 2026-12-15 |
+| Pruebas del contrato | `npm test -w @bsl/contracts` | 1 suite, 2 pruebas | 2026-12-15 |
+| Pruebas de los dos módulos | El `test` de cada paquete | 12 en persistencia y 36 en observabilidad | 2026-12-15 |
+| Pruebas del producto de referencia | El `test` del producto de la plantilla hexagonal | 17 suites, 107 pruebas | 2026-12-15 |
+| Puerta completa de envío | `npm run check:push` | Termina en 0 | 2026-12-15 |
+| Auditoría de producción | `npm run audit:prod` | Cero vulnerabilidades | 2026-12-15 |
+
+Las líneas con que el circuito afirma cada paso, de la corrida de esa fecha.
 
 ```
+refused: an asset of the catalog that is not a module
 refused: a module the catalog does not have, listing what it offers
-deposit-api declares @bsl/persistence@0.3.0 and its wiring.
+refused: a directory that is not a product of the line
+refused: a module that does not serve the shape of the product
+deposit-api declares @bsl/persistence@0.8.0 and its wiring.
+deposit-api rewrote what its readme says it stores.
+deposit-api derived with its capability in one command is the product the two commands leave.
+refused: a module the product already has
+refused: a second adapter for a port that already has one
+deposit-api passed its own verification with the module incorporated.
 deposit-api stored a record through its API and read it back.
 deposit-api restarted and the record was still there.
-update moved the module to 0.4.0, kept the file of the team and added its configuration.
+update moved the module to 0.9.0, kept the file of the team and added its configuration.
+deposit-api passed its own verification again after the update.
 refused: a product whose readme has no region for what the module replaces
-deposit-api declares @bsl/observability@0.1.0 beside the first module.
+deposit-api declares @bsl/observability@0.5.0 beside the first module.
 deposit-api passed its own verification with both modules incorporated.
 deposit-api exported 3 spans, its entries and the duration of its requests, continuing the trace of its caller.
+party-directory-api compiles with the adapter the module generated for its aggregate.
+refused: a module whose record does not remember what it replaced
+deposit-api dropped @bsl/observability, its configuration and what its readme claimed.
+deposit-api is back to what the derivation wrote, with both modules taken out.
+deposit-api passed its own verification again with no module incorporated.
 ```
 
-| Comprobación | Resultado |
+**El tarball de cada módulo se revisa antes de publicarlo**, como exige el estándar de código, y lleva el compilado, el manifiesto, su esquema, el manifiesto de paquete y el README.
+
+## 7. Los límites de esta verificación
+
+| Límite | Dónde se cubre |
 | :-- | :-- |
-| Pruebas | 342: 2 en el contrato, 12 en persistencia, 36 en observabilidad, 98 en el activo, 194 en la herramienta |
-| Generación | Tres productos derivados, verificados y arrancados |
-| Composición | El circuito completo, con un producto que lleva **dos módulos** del catálogo |
-| Auditorías | Cero vulnerabilidades en el activo y en las dependencias de producción del monorepo |
-
-El tarball del segundo módulo se revisó antes de considerarlo publicable, como exige el estándar de código: dieciséis archivos, solo el compilado, el manifiesto, su esquema, el manifiesto de paquete y el README.
-
-## 7. Qué quedó sin cubrir
-
-| Qué | Por qué no se cubre acá | Dónde se cubre |
-| :-- | :-- | :-- |
-| Que la resolución desde el feed funcione para un módulo | El circuito prueba la resolución desde una ruta local, que es el mismo camino con otro origen. Depender del feed haría la verificación no reproducible | La comprobación del feed, que se repite al publicar |
-| Que un módulo de otra forma de producto se incorpore | Ningún módulo del catálogo sirve a la segunda forma: los dos exportan un módulo de un framework que un host de funciones no sabe registrar. Lo que sí se comprueba es el rechazo | Crecimiento del catálogo |
-| Pruebas de integración HTTP dentro del producto | El circuito ejerce la API real del producto en ejecución, así que no hicieron falta | Registrado como candidato no construido |
-| El camino interactivo de las operaciones | El circuito corre con banderas. Lo cubren pruebas unitarias contra el doble del prompter | El render lo confirma el autor en una terminal real |
+| La resolución de un módulo desde el feed | El circuito resuelve desde una ruta local, que es el mismo camino con otro origen, y el feed se comprueba al publicar |
+| Un módulo que sirva a la segunda forma de producto | Los dos del catálogo exportan un módulo de un framework que un host de funciones no registra, así que lo comprobado es el rechazo. Llega con el crecimiento del catálogo |
+| Pruebas de integración HTTP dentro del producto | El circuito ejerce la API real del producto en ejecución, y queda registrado como candidato no construido |
+| El camino interactivo de las operaciones | El circuito corre con banderas, y lo cubren pruebas unitarias contra el doble del prompter. El render lo confirma el autor en una terminal real |
+| Un módulo que reciba el puerto al que el producto le reporta | Cierra un ciclo que el contenedor resuelve en silencio, y lo sostiene la prueba de regresión de la plantilla |
 
 [cap1]: <../Insumos/Evidencias/GM-04_cap1_rechazo_de_la_composicion.png>
