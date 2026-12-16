@@ -109,22 +109,27 @@ Desarrollar una herramienta CLI para entornos Node.js (v22–v24) que automatice
 
 \end{enumerate}
 
-\subsection{Divergencias declaradas respecto de los objetivos}
+\subsection{Divergencia declarada respecto de los objetivos}
 \label{sec:divergencias}
 
-Dos cláusulas de los objetivos transcritos arriba no se cumplieron tal como
-están formuladas, y se declaran aquí porque el lector debe saberlo antes de
-leer lo que sigue. La primera es el rango de versiones de la plataforma de
-ejecución, porque la herramienta exige la versión 24 y rechaza de forma
-explícita las dos anteriores, en lugar de soportar el rango completo que el
-objetivo enuncia. La segunda es la alineación con ISO 20022, que se revisó
-como fundamento del marco de referencia y se excluyó de forma deliberada, con
-la razón que la sección~\ref{sec:fundamentos-adoptados} desarrolla.
+Una cláusula de los objetivos transcritos arriba no se cumplió tal como está
+formulada, y se declara aquí porque el lector debe saberlo antes de leer lo
+que sigue. Es la alineación con ISO 20022, que se revisó como fundamento del
+marco de referencia y se excluyó de forma deliberada, con la razón que la
+sección~\ref{sec:fundamentos-adoptados} desarrolla.
 
-Ninguna de las dos es un descuido, y las dos tienen una decisión razonada
-detrás. El Capítulo~\ref{cap:evaluacion} las recoge, junto con el resto de
-las divergencias del proyecto, y da el veredicto de cada objetivo cláusula
-por cláusula.
+El rango de versiones de la plataforma de ejecución estuvo entre las
+divergencias hasta la última ronda de construcción, porque la herramienta
+exigía la versión 24 y rechazaba las dos anteriores. El piso quedó medido y
+corregido a la versión 22, con la misma invocación derivando el mismo producto
+en las dos puntas del rango, de modo que la cláusula se cumple. Lo que pide la
+versión 24.9 es un solo \emph{script} de uno de los productos generados, el de
+sus pruebas, que es una propiedad de ese producto y no de la herramienta.
+
+La divergencia que queda tiene una decisión razonada detrás. El
+Capítulo~\ref{cap:evaluacion} la recoge, junto con el resto de las
+divergencias del proyecto, y da el veredicto de cada objetivo cláusula por
+cláusula.
 
 \section{Delimitaciones y alcances}
 \label{sec:delimitaciones-alcances}
@@ -334,13 +339,12 @@ genere proyectos estandarizados y permita componerles capacidades
 reutilizables, construida bajo Design Science Research en cuatro fases.
 
 Dos cosas quedaron declaradas aquí, y las dos deben retenerse al leer lo que
-sigue. La primera son las dos divergencias respecto de los objetivos
-comprometidos, el piso de la plataforma de ejecución y la exclusión de uno de
-los dos estándares financieros, que se nombran antes de desarrollarlas en
-lugar de dejarlas para el cierre. La segunda son las delimitaciones bajo las
-que el trabajo operó, en particular que el problema se levantó sobre un único
-caso de estudio y que la alineación con el estándar de negocio se sostiene
-sobre el documento oficial de una sola capacidad.
+sigue. La primera es la divergencia respecto de los objetivos comprometidos,
+que es la exclusión de uno de los dos estándares financieros y que se nombra
+antes de desarrollarla en lugar de dejarla para el cierre. La segunda son las
+delimitaciones bajo las que el trabajo operó, en particular que el problema se
+levantó sobre un único caso de estudio y que la alineación con el estándar de
+negocio se sostiene sobre el documento oficial de una sola capacidad.
 
 Los cuatro capítulos siguientes desarrollan una fase cada uno, en el orden en
 que se ejecutaron, y el séptimo cierra el trabajo contra los objetivos que
