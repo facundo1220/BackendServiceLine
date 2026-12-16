@@ -1,8 +1,8 @@
 # Figuras de la presentación
 
 Cuatro figuras dibujadas con la identidad de `Estandares/ESTANDAR-DE-DIAGRAMACION.md` y medidas
-para el recuadro de su diapositiva. Cada una viaja en dos formatos, con el SVG como original y el
-PNG al doble de densidad para insertarlo donde el SVG no se admita.
+para el recuadro de su diapositiva. Viajan en SVG, que es vectorial y se inserta en la diapositiva
+a cualquier tamaño sin perder definición.
 
 | Archivo | Diapositiva | Recuadro | Qué muestra |
 | :---- | :---- | :---- | :---- |
@@ -11,8 +11,7 @@ PNG al doble de densidad para insertarlo donde el SVG no se admita.
 | `ppt-03-alcance-de-la-familia` | 17 | 780 × 560 | Qué es un producto de la línea y qué resuelve en sus bordes |
 | `ppt-04-mecanismo-de-derivacion` | 23 | 1620 × 326 | Las seis etapas del ensamblaje, de resolver los activos a reportar los pasos |
 
-**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los cuatro SVG, y el
-PNG sale de abrir cada uno en un navegador headless al tamaño de su recuadro y con densidad doble.
+**Cómo se regeneran.** `node generar-figuras.mjs` desde esta carpeta escribe los cuatro SVG.
 
 **Por qué el dibujo mide menos que el recuadro.** El `viewBox` lleva el dibujo en su tamaño de
 diseño y el `width` y el `height` lo escalan al recuadro de la diapositiva, de modo que el texto se
