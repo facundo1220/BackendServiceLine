@@ -47,7 +47,7 @@ packages/modules/<capacidad>/
 
 Es la pieza que hace genérica a la operación. El módulo declara qué provee y qué cableado necesita, y la herramienta traduce esa declaración a cambios sobre el producto sin saber qué es la persistencia.
 
-*Archivo: `bsl-module.json` - el manifiesto del módulo de persistencia*
+*Archivo: `packages/modules/persistence/bsl-module.json`*
 
 ```json
 {
@@ -73,7 +73,7 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
       "name": "DATABASE_FILE",
       "schema": "z.string().min(1).default('./data/store.db')",
       "example": "./data/store.db",
-      "comment": "File the relational store writes to."
+      "comment": "File the relational store writes to. A relative path resolves from the working directory of the service."
     }
   ],
   // Los archivos que el módulo escribe en el producto, desde sus plantillas
@@ -84,7 +84,7 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
       "describe": "Repository adapter of the aggregate, written on the database port"
     }
   ],
-  // Las regiones del producto que el módulo reemplaza
+  // Las regiones del producto que el módulo reemplaza, con el resto recortado
   "bindings": [
     {
       "region": "bsl:repository-binding",
@@ -174,7 +174,7 @@ Se comprueban antes de producir un solo cambio, de modo que un rechazo deja el p
 
 El registro del producto reserva su arreglo de módulos desde la Fase 2, y una entrada tiene esta forma.
 
-*Archivo: `project.json` de un producto que incorporó el módulo - la entrada de un módulo, con el resto recortado*
+*Archivo: `project.json` de un producto que incorporó el módulo, fragmento*
 
 ```json
 {
