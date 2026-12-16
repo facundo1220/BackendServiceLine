@@ -2,13 +2,11 @@
 
 ## 1. El núcleo y las operaciones
 
-La herramienta CLI se reparte en dos piezas, y de esa división sale todo lo demás que este documento describe.
+La herramienta CLI se reparte en dos piezas, que son el núcleo y las operaciones que corren sobre él.
 
 **El núcleo** resuelve lo que cualquier operación necesita, sin saber qué hace ninguna. Sabe aplicar un cambio sobre un directorio sin saber qué dice ese cambio, y sabe traer un activo del catálogo sin saber qué se hará con él.
 
-**Una operación** resuelve un acto sobre un producto derivado —crearlo, incorporarle una capacidad reutilizable, decir qué lleva— y declara como dato lo que necesita para ejecutarlo.
-
-**El criterio del reparto** es que el núcleo decide cómo se hace algo que toda operación necesita, y la operación decide qué se hace.
+**Una operación** resuelve un acto sobre un producto derivado, como crearlo o incorporarle una capacidad reutilizable, y declara como dato lo que necesita para ejecutarlo.
 
 | Pieza | Núcleo | Operación |
 | :---- | :---- | :---- |
@@ -40,13 +38,11 @@ Los grupos, los puertos por los que el núcleo alcanza el exterior y los adaptad
 
 ![][image2]
 
-**El centro es puro.** El núcleo alcanza el sistema de archivos, el proceso, la ejecución de comandos y las preguntas únicamente por sus puertos, de modo que cada pieza se prueba con dobles escritos a mano, sin directorio temporal, sin red y sin terminal. La composición de rutas se admite, porque opera sobre cadenas. El analizador estático hace cumplir la regla acotada por ruta, y un adaptador sí alcanza esos módulos porque realizarlos es su función.
-
-**El registro de operaciones vive en `operations/`.** Enumerarlas obliga a importarlas, y el núcleo conserva su independencia de ellas aportando el contrato de una operación en lugar de la lista de las que existen. El despacho vive en `cli`, que depende del núcleo, y recibe las operaciones en sus servicios, de modo que una prueba despacha contra un registro propio.
+**El núcleo no importa ninguna operación.** Enumerarlas obliga a importarlas, así que el registro vive en `operations/` y el despacho en `cli`, que depende del núcleo y recibe las operaciones al invocarlo. El analizador estático hace cumplir esa dirección de dependencia, acotada por ruta.
 
 ## 3. Qué declara una operación, y la ayuda que genera
 
-Una operación es un objeto declarativo. Declara como dato su nombre, su resumen y sus parámetros, y expone una función de ejecución; con esa declaración el núcleo construye el análisis de argumentos, la validación y la ayuda.
+Una operación declara como dato su nombre, su resumen y sus parámetros, y expone una función de ejecución. Con esa declaración el núcleo construye el análisis de argumentos, la validación y la ayuda.
 
 *Archivo: `src/core/operation.ts` - la declaración de un parámetro y la de una operación*
 
@@ -74,8 +70,6 @@ export interface Operation {
   execute(input: OperationInput, context: OperationContext): Promise<void>;
 }
 ```
-
-**La declaración es dato y no código.** Agregar una operación cuesta escribir qué recibe y qué hace, porque el análisis de argumentos, la validación y la ayuda ya existen y tratan igual a todas.
 
 **`required` y `asked` son dos campos.** El primero dice que la operación no corre sin el valor y el segundo que en una terminal se pregunta por él, de modo que la derivación puede exigir nueve valores y seguir siendo invocable sin una sola bandera.
 
@@ -136,7 +130,7 @@ Examples:
   bsl new --help                See everything a command accepts
 ```
 
-La salida es la de la versión `0.40.0`, con el banner recortado. Cada pieza sale de un dato que la operación declara, y así es como cada una llega a la pantalla.
+La salida es la de la versión `0.40.0`, con el banner recortado. Cada pieza de ella sale de un dato que la operación declara.
 
 | Lo que la operación declara | Lo que produce en la ayuda |
 | :---- | :---- |
@@ -145,7 +139,7 @@ La salida es la de la versión `0.40.0`, con el banner recortado. Cada pieza sal
 | `group` | El título bajo el cual se lista un parámetro, y lo que no declara grupo va al final |
 | `examples` | El bloque con que cierra la ayuda |
 
-La derivación llega así a una ayuda de **cuatro bloques**, con sus **nueve parámetros obligatorios** marcados y sus quince banderas repartidas por etapa del modelo, que es lo que vuelve legible una lista de ese tamaño.
+La ayuda de la derivación queda así en cuatro bloques, con sus nueve parámetros obligatorios marcados y sus quince banderas repartidas por etapa del modelo.
 
 ## 4. Los puertos del núcleo
 
@@ -154,13 +148,11 @@ El núcleo alcanza el exterior por seis puertos, uno por clase de efecto, y cada
 | Puerto | Qué hace su adaptador |
 | :---- | :---- |
 | Sistema de archivos | Lee y escribe sobre el sistema de archivos del entorno |
-| Registro de paquetes | Consulta y descarga un paquete con el gestor de paquetes |
+| Registro de paquetes | Consulta y descarga un paquete con el gestor de paquetes, que resuelve la autenticación con la configuración de quien ejecuta |
 | Preguntas | Conduce el recorrido interactivo en la terminal |
 | Reporte | Escribe en la salida estándar y en la de error, con color ANSI |
 | Reloj | Entrega la fecha del sistema |
 | Ejecutor de comandos | Inicia un proceso hijo y espera su resultado |
-
-**El registro de paquetes se consulta con el gestor de paquetes.** Resuelve la autenticación contra el feed con la configuración de quien ejecuta, descarga el paquete y lo extrae, de modo que ninguna credencial se lee dentro de la herramienta.
 
 **El ejecutor de comandos recibe el ejecutable y sus argumentos por separado**, en lugar de una línea de shell, de modo que cada argumento viaje tal como se escribió y un directorio con un espacio en el nombre llegue entero. Como puerto, una prueba comprueba con qué argumentos se habría invocado al gestor o a git sin ejecutar ninguno.
 
@@ -168,11 +160,11 @@ El núcleo alcanza el exterior por seis puertos, uno por clase de efecto, y cada
 
 **El reloj es un puerto** porque el registro del producto declara el momento de la derivación, y con el reloj detrás de un puerto dos corridas de la misma prueba escriben el mismo archivo, que es lo que vuelve verificable el determinismo que RF-05 exige.
 
-**La forma de la salida vive en el adaptador.** Una operación declara qué escribe, y el adaptador de consola decide el color, el ancho de las columnas y la alineación; aplica color cuando la salida va a una terminal, de modo que una canalización reciba texto limpio, y muestra el banner al abrir una operación en terminal interactiva.
+**La forma de la salida vive en el adaptador.** Una operación declara qué escribe, y el adaptador de consola decide el color, el ancho de las columnas y la alineación. Aplica color cuando la salida va a una terminal, de modo que una canalización reciba texto limpio, y muestra el banner al abrir una operación en terminal interactiva.
 
-**La forma de una pregunta también**, y el adaptador decide tres cosas.
+**El adaptador de preguntas decide tres cosas.**
 
-- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Es lo que vuelve legibles las dos preguntas más densas del recorrido, que son la revisión final, con una opción por respuesta dada y otras tres por cada capacidad que el producto realice, y la elección de las capacidades del estándar, que ofrece las doce del espacio más la declarada fuera del catálogo.
+- **Ninguna lista se enrolla**, y se muestra entera cuando la terminal tiene lugar. Las dos preguntas más densas del recorrido son la elección de las capacidades del estándar, que ofrece trece opciones, y la revisión final, que ofrece una por respuesta dada.
 - **El rechazo ocurre en su sitio.** Una pregunta de texto viaja con la condición que su respuesta satisface y una selección múltiple con el mínimo que acepta, de modo que el adaptador refresca la pregunta en su lugar y conserva las respuestas anteriores, que es lo que RNF-01 pide. La condición la declara el modelo de variabilidad.
 - **Las dos teclas con que se abandona una pregunta son de la terminal.** La tecla de escape retrocede una pregunta y la interrupción sale, y las dos llegan al núcleo como señales. La decodificación queda en la plataforma, que distingue un escape solo del escape que abre la secuencia de una flecha.
 
@@ -186,15 +178,15 @@ Una operación con variabilidad recibe sus valores por tres vías, y las tres al
 | Archivo | `--input product.json`, con el documento del modelo de variabilidad | Automatización y repetición de una derivación |
 | Preguntas | Sin nada declarado, o para completar lo que falta | Uso asistido en terminal |
 
-**La precedencia va de mayor a menor en cuatro escalones**, que son la bandera, el archivo, el valor por defecto del modelo y la pregunta. De ahí salen sus dos consecuencias de uso, porque `--input product.json --project-name otro-nombre` deriva con todo lo del archivo salvo el nombre, y `--project-name x` en una terminal pregunta solo lo que falta.
+**La precedencia va de mayor a menor en cuatro escalones**, que son la bandera, el archivo, el valor por defecto del modelo y la pregunta. Con eso `--input product.json --project-name otro-nombre` deriva con todo lo del archivo salvo el nombre, y `--project-name x` en una terminal pregunta solo lo que falta.
 
-**La vía interactiva es el último paso de la tubería** y corre solo para los puntos que siguen sin valor, con lo que la validación y las reglas se mantienen una sola vez y el recorrido asistido admite exactamente lo mismo que el automático.
+**La pregunta es el último paso de esa tubería** y corre solo para los puntos que siguen sin valor, de modo que el recorrido asistido admite lo mismo que el automático. Cada punto se pregunta cuando su expresión de oferta se cumple, y la forma de la pregunta sale de su tipo, que es texto, confirmación, selección simple o selección múltiple.
 
 **La plantilla se decide antes de la primera pregunta del modelo**, de modo que un rechazo por plantilla inexistente o por catálogo ilegible llegue antes de que nadie escriba nada. Cuando el catálogo ofrece más de una y la invocación no la nombra, se pregunta, con una opción por plantilla ofrecida y lo que cada una deriva como pista.
 
 ![][cap1]
 
-La captura es esa primera pantalla, con la herramienta instalada del feed. Es el camino que ninguna prueba automática recorre, porque los dos circuitos corren con banderas, y lo que muestra son las dos opciones, la descripción de la que está bajo el cursor y la línea de teclas.
+La captura es esa primera pantalla, con la herramienta instalada del feed, y muestra las dos opciones, la descripción de la que está bajo el cursor y la línea de teclas. Es el camino que ninguna prueba automática recorre, porque los dos circuitos corren con banderas.
 
 **Cada punto se resuelve por separado**, y el núcleo aporta además una función que vuelve a preguntar uno. Es lo que permite que la derivación cierre con una revisión enmendable, en la que corregir una respuesta conserva todas las demás.
 
@@ -204,15 +196,11 @@ La captura es esa primera pantalla, con la herramienta instalada del feed. Es el
 aggregateName must use PascalCase. Example: TermDeposit. Received: 'bolsillo'.
 ```
 
-**Un punto se ofrece según su expresión de oferta**, y una invocación que trae un valor contra esa condición se rechaza. Los valores por defecto resuelven un literal o la lectura de un campo de una opción ya elegida, y la pregunta se elige según el tipo del punto, que es texto, confirmación, selección simple o selección múltiple.
+**Una selección devuelve el valor elegido y el registro completo de la opción**, porque las reglas y las plantillas leen campos de ese registro y no solo su identificador. De dónde salen las opciones lo aporta la operación, con una función que la derivación implementa contra el espacio de selección de dominio y la incorporación de una capacidad reutilizable contra el catálogo.
 
-**La resolución devuelve respuestas y registros.** Una selección deja el valor elegido y el registro completo de la opción, porque las reglas y las plantillas leen campos de ese registro y no solo su identificador.
+**Resueltos los nueve puntos, la creación ofrece las capacidades reutilizables** del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto derivado está escrito. Con una plantilla a la que ningún módulo sirve, la pregunta no se hace.
 
-**La operación aporta de dónde salen las opciones.** El núcleo recibe una función que las resuelve, que la derivación implementa contra el espacio de selección de dominio y la incorporación de una capacidad reutilizable contra el catálogo.
-
-**La selección cierra con las capacidades reutilizables.** Resueltos los nueve puntos, la creación ofrece las del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto derivado está escrito. La oferta se filtra con las formas que el catálogo declara de cada módulo, de modo que una plantilla a la que ningún módulo sirve resuelve esa regla del modelo de características por ausencia de oferta. El tiempo de ligado se conserva, porque una capacidad liga al componer sobre un producto que ya existe.
-
-**Y cierra comprobando el árbol.** Antes de construir el plan, la selección entera se comprueba contra el modelo de características, con toda característica obligatoria presente, cada cardinalidad respetada y las dos reglas entre ramas cumplidas, y la comprobación nombra la regla que rechaza. Las restricciones del modelo de variabilidad deciden qué se ofrece y rechazan en la pregunta que produjo la respuesta, y esta comprobación decide si la selección completa es una configuración que la línea admite, de modo que un producto se escribe cuando su configuración es válida.
+**La selección completa se comprueba contra el modelo de características antes de construir el plan**, con toda característica obligatoria presente, cada cardinalidad respetada y las dos reglas entre ramas cumplidas, y la comprobación nombra la regla que rechaza. Un producto se escribe cuando su configuración es válida.
 
 ## 6. El evaluador de las reglas
 
@@ -231,7 +219,7 @@ El modelo de variabilidad declara sus reglas como texto, y el núcleo las lee co
 | `<id> == <id>` | Dos respuestas son iguales, y `!=` lo inverso | `aggregateName == capabilityName` |
 | `<id>.includes('<valor>')` | La selección contiene ese valor | `serviceDomains.includes('Term Deposit')` |
 
-**La expresión se lee y no se ejecuta.** Un archivo de datos sigue siendo datos, de modo que nada de lo que llegue al modelo corre con los permisos de quien deriva, y el precio es que una regla de una forma nueva se admite ampliando la gramática.
+**La expresión se lee y no se ejecuta**, de modo que nada de lo que llegue al modelo corra con los permisos de quien deriva, y una regla de una forma nueva se admite ampliando la gramática.
 
 **Una regla mal escrita falla al verificar la herramienta.** Una prueba recorre todas las reglas del modelo real y comprueba que el evaluador las admita, así que una expresión fuera de la gramática rompe la verificación. El esquema valida la forma del archivo y la prueba valida la gramática de sus expresiones, porque un esquema no alcanza a expresar una gramática.
 
@@ -239,11 +227,9 @@ El modelo de variabilidad declara sus reglas como texto, y el núcleo las lee co
 
 El resolutor recibe el identificador de una entrada del catálogo y devuelve un directorio en disco con la versión que resolvió, igual para una plantilla, para el contrato y para un módulo.
 
-**Un activo se obtiene en ejecución.** Así llega también un módulo publicado después de la herramienta, que es lo que la Fase 3 necesita incorporar y actualizar, con un solo mecanismo de obtención para los tres tipos. El determinismo lo sostiene el pin de versiones, y el acceso al registro ya lo necesita el producto derivado para instalar su contrato.
+**Un activo se obtiene en ejecución**, con lo que un módulo publicado después de la herramienta llega por el mismo mecanismo que una plantilla. El determinismo lo sostiene el pin de versiones.
 
 **La dirección del registro sale del entorno de quien ejecuta**, leída de la configuración del espacio de nombres de la línea y sobreescribible por bandera. Cuando no está configurada, la herramienta falla nombrando el dato que falta en lugar de escribir un producto que no se puede instalar. La consulta se pide sin espacios de trabajo, porque dentro de un paquete de un monorepo el gestor se niega a responderla y esa negativa se leería como un registro sin configurar.
-
-**Pedirla al entorno es pedir lo que el entorno ya sabe**, porque quien deriva un producto resuelve su contrato desde el registro de todos modos, y con eso la dirección queda fuera del código de la herramienta, que es la agnosticidad de registro que el marco exige.
 
 **El catálogo se resuelve con tres fuentes en orden.**
 
@@ -267,7 +253,7 @@ Toda operación posterior a la derivación trabaja sobre un producto derivado qu
 
 **Dos campos del registro son opcionales**, el agregado y la entrada con que el producto se derivó, porque un producto escrito antes de que esos campos existieran se sigue leyendo.
 
-**La versión del esquema se compara por su versión mayor**, en los tres lectores que la hacen, de modo que un campo agregado en una versión menor deja legible todo producto derivado hasta entonces. La comparación era por igualdad exacta mientras la prosa del propio archivo declaraba la regla por mayor, y quedaba latente porque nadie había subido el número.
+**La versión del esquema se compara por su versión mayor**, en los tres lectores que la hacen, de modo que un campo agregado en una versión menor deja legible todo producto derivado hasta entonces.
 
 **La escritura ocurre sobre un plan.** Una operación produce el plan y el núcleo lo aplica, que es lo que hace posibles la escritura transaccional, la vista previa y la prueba sin disco. El juego de clases de cambio es cerrado.
 
@@ -293,7 +279,7 @@ Toda operación posterior a la derivación trabaja sobre un producto derivado qu
 
 ## 9. El motor de plantillas
 
-Una plantilla es un archivo de texto con marcadores, y lo que puede decidir está enumerado en tres construcciones del motor y dos tablas cerradas. Esa enumeración es lo que mantiene a una plantilla como dato, en lugar de un lenguaje de programación escrito en JSON que terminaría corriendo código del activo dentro de la herramienta.
+Una plantilla es un archivo de texto con marcadores, y lo que puede decidir está enumerado en tres construcciones del motor y dos tablas cerradas. Esa enumeración es lo que mantiene a una plantilla como dato, en lugar de código del activo que la herramienta ejecutaría.
 
 ```
 {{nombre}}  {{nombre|transform}}
@@ -312,7 +298,7 @@ Una plantilla es un archivo de texto con marcadores, y lo que puede decidir est�
 
 **La vista previa muestra el plan entero**, porque la evaluación de un marcador, de una condición y de una repetición ocurre al construirlo.
 
-**Lo que vive en la herramienta es el mecanismo**, y queda nombrado pieza por pieza. La morfología del idioma se expone como el vocabulario de transforms, la cirugía sobre un JSON como la clase de cambio `json`, y las huellas, el reloj, la inicialización del repositorio, la instalación de dependencias, el respaldo, las preguntas, el registro, el catálogo y los códigos de salida quedan como parte de la herramienta porque producen el producto en lugar de formar parte de él.
+**El mecanismo vive en la herramienta.** La morfología del idioma llega a la plantilla como el vocabulario de transforms y la cirugía sobre un JSON como la clase de cambio `json`, mientras que las huellas, el reloj, el repositorio, la instalación, el respaldo, las preguntas, el registro y el catálogo son de la herramienta porque producen el producto en lugar de formar parte de él.
 
 **Dos piezas siguen en la herramienta como punto de extensión**, que son los nombres que el estándar impone sobre una operación y el modelo de variabilidad. Llevarlas a dato exige transforms encadenados en el motor.
 
@@ -344,7 +330,7 @@ export function render(template: string, context: RenderContext): string {
 
 El activo de una plantilla contiene un agregado real con sus operaciones, y un producto derivado puede pedir otro agregado con operaciones que el activo no trae. Derivar es entonces interpretar la plantilla con los valores de la entrada resuelta, de modo que el producto salga de la misma fuente que el activo.
 
-**La derivación es un intérprete.** Lee el catálogo de archivos del manifiesto de la plantilla, arma el scope con las cuatro primitivas del vocabulario —`lists`, `groups`, `derived` y `picks`— y por cada entrada produce un cambio del plan según su clase, con una firma que no nombra framework, estándar ni carpeta de un producto. El catálogo de archivos de un producto es dato de la plantilla y no código de la herramienta, y el intérprete que lo recorre ocupa 242 líneas.
+**La derivación es un intérprete.** Lee el catálogo de archivos del manifiesto de la plantilla, arma el scope con las cuatro primitivas del vocabulario, que son `lists`, `groups`, `derived` y `picks`, y por cada entrada produce un cambio del plan según su clase, con una firma que no nombra framework, estándar ni carpeta de un producto. El catálogo de archivos de un producto es dato de la plantilla y no código de la herramienta, y el intérprete que lo recorre ocupa 242 líneas.
 
 **Los nombres que el estándar impone son el último trozo de lógica de dominio en la herramienta**, y quedan declarados como punto de extensión.
 
@@ -370,7 +356,7 @@ El calificador es lo que queda del identificador de la operación después de qu
 
 **El momento de la derivación es el único valor que difiere entre dos corridas**, y el registro del producto lo guarda para que se pueda auditar cuándo se derivó, así que la comparación de determinismo corre sobre el árbol completo con ese campo apartado.
 
-**El producto de referencia es el oráculo del motor.** Rendir las plantillas con la entrada del agregado de referencia y comparar el resultado con los archivos del activo, byte a byte, es lo que mantiene unidos al activo y a sus plantillas, y es la prueba con la que se comprobó cada paso de la reescritura del motor.
+**El producto de referencia es el oráculo del motor.** Rendir las plantillas con la entrada del agregado de referencia y comparar el resultado con los archivos del activo, byte a byte, es lo que mantiene unidos al activo y a sus plantillas.
 
 **El reporte cierra la derivación con los pasos siguientes.** El comando deja las dependencias sin instalar, porque instalarlas tarda y exige acceso al registro, mientras que derivar corre sin red cuando el activo ya está en caché.
 
@@ -389,7 +375,7 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 
 **Un paso que corre un script muestra el comando que corre**, leído de los scripts del producto, de modo que la herramienta externa que una forma necesita se nombre antes de que el paso la pida.
 
-**El producto escrito es la fuente de esos pasos.** Un manifiesto de plantilla puede declarar algo que su producto no cumple, mientras que el plan es el producto, y leerlo funciona además para la plantilla de un tercero que no declare nada. Lo que una forma necesita más allá de esos comandos lo escribe la plantilla en el README del producto, y el reporte cierra apuntando ahí.
+**El plan aplicado es la fuente y no el manifiesto de la plantilla**, que puede declarar algo que su producto no cumple, y leer el plan funciona también para la plantilla de un tercero que no declare nada. Lo que una forma necesita más allá de esos comandos lo escribe la plantilla en el README del producto, y el reporte cierra apuntando ahí.
 
 **El comando inicializa el repositorio del producto** y deja un commit inicial con todo lo generado, salvo que se le pida omitirlo, porque ese commit es la línea de base contra la que se ve qué modificó el equipo, que es lo que RNF-02 protege y lo que la actualización de una capacidad reutilizable distingue. Cuando git falta, la herramienta avisa y termina con el producto escrito.
 
