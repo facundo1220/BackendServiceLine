@@ -20,8 +20,20 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Condición | Contenido |
 | :---- | :---- |
 | Responsable declarado | Todo activo tiene un equipo responsable nombrado en el catálogo |
-| Versionado | Todo activo se distribuye con una versión que sigue la política de §3 |
+| Versionado | Todo activo se distribuye con una versión que sigue el versionado semántico |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
+
+**Los cinco activos publicados hoy**, leídos del catálogo.
+
+| Entrada | Tipo | Paquete |
+| :---- | :---- | :---- |
+| `contracts` | Contract package | `@bsl/contracts` |
+| `nestjs-hexagonal-api` | Plantilla | `@bsl/nestjs-hexagonal-api` |
+| `azure-functions-api` | Plantilla | `@bsl/azure-functions-api` |
+| `persistence` | Módulo | `@bsl/persistence` |
+| `observability` | Módulo | `@bsl/observability` |
+
+La herramienta CLI no es un core asset, porque es el mecanismo que los usa y no algo que un producto derivado reutilice.
 
 ## 2. Dónde viven
 
@@ -90,6 +102,8 @@ El esquema que lo valida vive al lado y es lo que hace exigibles esos campos: `a
 El listado del almacén muestra las dos cosas que esta sección decide. La primera línea nombra la versión del catálogo y de qué fuente salió, y las dos filas traen el estado de cada entrada, que es lo que decide si una plantilla se puede derivar o solo mirar.
 
 **No se admite retirar un activo.** Un activo del que dependen productos existentes no puede eliminarse del catálogo sin romperlos. `deprecated` es el estado terminal: el activo deja de ofrecerse y permanece en el catálogo indefinidamente. El retiro acompañado de un procedimiento de migración queda como trabajo futuro.
+
+**Un activo nuevo cuesta una sola publicación.** Basta publicar el catálogo, porque la herramienta CLI lo resuelve en ejecución y la copia que trae instalada es solo el respaldo.
 
 **Un archivo único y no un directorio por activo.** Con el número de activos previsto, la división en archivos añadiría navegación sin aportar aislamiento: la política de revisión opera igual sobre una ruta que sobre muchas. La división queda como punto de extensión si el catálogo crece.
 
