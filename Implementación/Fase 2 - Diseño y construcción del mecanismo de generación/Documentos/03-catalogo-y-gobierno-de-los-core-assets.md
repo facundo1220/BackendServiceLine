@@ -100,9 +100,11 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 
 ## 4. Quién gobierna el catálogo
 
-El catálogo vive en un repositorio bajo control de versiones y se publica desde ahí como paquete. El repositorio es lo que lo vuelve gobernable, porque agregar o modificar una entrada pasa a ser una propuesta de cambio sujeta a revisión.
+El catálogo vive en un repositorio bajo control de versiones y se publica desde ahí como paquete, de modo que todo el ciclo ocurre sobre el repositorio y no sobre una consola de administración.
 
-**Quién aprueba.** El rol responsable del gobierno de la línea, declarado en un `CODEOWNERS` sobre la ruta del manifiesto. El marco fija que ese rol existe y que su revisión es obligatoria, y cada organización decide a quién se lo asigna.
+Cambiar el catálogo es editar su manifiesto, y eso se hace con una propuesta de cambio sobre el repositorio, que alguien revisa y aprueba antes de que entre. El historial queda en el repositorio, con quién propuso cada entrada, quién la aprobó y cuándo.
+
+**Quién aprueba.** El rol responsable del gobierno de la línea, declarado en un `CODEOWNERS` sobre la ruta del manifiesto, lo que hace que ninguna propuesta sobre esa ruta pueda integrarse sin su revisión. El marco fija que ese rol existe y que su revisión es obligatoria, y cada organización decide a quién se lo asigna.
 
 Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni operar una aplicación, que es lo que RF-16 exige.
 
@@ -111,8 +113,8 @@ Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni op
 | # | Paso |
 | :---- | :---- |
 | 1 | El activo cumple las condiciones de validez de su tipo y está publicado en el registro |
-| 2 | Se propone su entrada en el manifiesto, con estado `proposed` |
-| 3 | El responsable del gobierno la revisa y la aprueba |
+| 2 | Se abre una propuesta de cambio sobre el repositorio del catálogo, agregando su entrada con estado `proposed` |
+| 3 | El responsable del gobierno la revisa y la aprueba, y la propuesta se integra |
 | 4 | La entrada pasa a `active` |
 | 5 | Se publica una versión nueva del catálogo |
 
@@ -126,11 +128,13 @@ Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni op
 | 4 | La entrada pasó a `active`, con lo que `bsl new --template azure-functions-api` dejó de rechazarse |
 | 5 | Se publicó la versión nueva del catálogo, y desde ahí la plantilla quedó ofrecida a quien instale la herramienta CLI |
 
-**El cuarto paso es explícito porque su ausencia costó un rechazo.** Ese mismo paquete estuvo servido por el feed con su entrada todavía en `proposed`, de modo que existía y no se podía usar, y el mensaje de la herramienta CLI decía que no estaba en el catálogo. Publicar un activo y ofrecerlo son dos actos.
-
 ## 5. Cómo se publica un activo
 
-La publicación se realiza de forma local, con credencial del usuario. La condición de validez que el marco exige no se delega en la memoria de quien publica: se aplica automáticamente.
+Publicar un activo es subir su paquete al registro, que es el acto que lo pone a disposición de los productos.
+
+**Hoy se publica de forma local**, con la credencial de quien publica, porque la línea tiene un solo responsable y eso alcanza para construirla y verificarla.
+
+**La forma esperada en la organización es un flujo gobernado**, donde la publicación la dispara la integración del cambio y la credencial vive en ese flujo y no en una máquina. Lo que la línea deja listo para eso es que la condición de validez no dependa de quién publique, porque se aplica sola.
 
 *Archivo: `package.json` de cada activo publicable, extracto*
 
@@ -143,7 +147,9 @@ La publicación se realiza de forma local, con credencial del usuario. La condic
 }
 ```
 
-`prepublishOnly` se ejecuta antes de publicar, así que un activo que no supera el análisis estático, que falla una prueba o que no compila no llega al registro ni, por tanto, al catálogo. Es la condición de validez del marco hecha exigible por construcción. El segundo script hace exigible la regla de orden que ya estaba escrita: **el contrato se publica primero, y nada que lo declare se publica antes que él**; rechaza publicar lo que declara un rango que el feed no sirve, comprobado rompiéndolo.
+`prepublishOnly` se ejecuta antes de publicar, así que un activo que no supera el análisis estático, que falla una prueba o que no compila no llega al registro, y por lo tanto tampoco al catálogo. Es la condición de validez del marco hecha exigible por construcción, y vale igual si quien publica es una persona o un flujo automatizado.
+
+El segundo script hace exigible la regla de orden que ya estaba escrita, que es que **el contrato se publica primero y nada que lo declare se publica antes que él**. Rechaza publicar lo que declara un rango que el feed no sirve, comprobado rompiéndolo.
 
 **Verificación previa del empaquetado.** Antes de publicar por primera vez, cada activo se empaqueta y se instala desde el archivo resultante en un proyecto de prueba. Es la única comprobación que detecta los problemas de empaquetado —archivos que quedaron fuera y nombres neutralizados que no se restituyen—, porque un paquete que funciona por enlace local puede fallar al publicarse por no incluir un archivo.
 
