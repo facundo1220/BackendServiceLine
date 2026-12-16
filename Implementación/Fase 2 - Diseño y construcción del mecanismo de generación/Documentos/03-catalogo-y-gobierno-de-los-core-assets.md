@@ -4,7 +4,7 @@
 
 Un core asset es un artefacto que la línea publica para que los productos lo reutilicen, en lugar de que cada equipo lo escriba de nuevo.
 
-Todos viven como paquetes publicados en el registro de la organización, bajo el espacio de nombres `@bsl`, y el catálogo es el manifiesto que declara cuáles existen, quién responde por cada uno y en qué versión se sirven.
+Todos viven como paquetes publicados en el registro de la organización, bajo el espacio de nombres `@bsl`, y el catálogo es el manifiesto que declara cuáles existen, en qué paquete reside cada uno y quién responde por él.
 
 **Los cuatro tipos que el catálogo reconoce.**
 
@@ -13,7 +13,7 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Plantilla | Los archivos de un producto entero y su forma | Al derivarse |
 | Módulo | Una o más capacidades técnicas transversales | Al incorporarlo |
 | Contract package | Los puertos técnicos de la línea | Siempre |
-| Activo base | El tipo que tuvo la plantilla antes de que hubiera más de una | Lo conservan las entradas que ya lo usaron |
+| Activo base | El tipo que tuvo la plantilla antes de que hubiera más de una | La herramienta CLI lee una entrada suya como plantilla |
 
 **Tres condiciones son comunes a todo activo**, con independencia de su tipo.
 
@@ -181,7 +181,7 @@ Un equipo puede adaptar un activo instalado de tres formas, y cada una determina
 | :---- | :---- | :---- |
 | Configurar | Fijar los valores que el activo declara como configurables | El equipo puede actualizar la dependencia cuando quiera |
 | Sustituir el adaptador | Realizar el puerto con una implementación propia y registrarla en lugar de la que el activo provee | El equipo puede actualizarla igual, porque el activo no se modificó. El mantenimiento de esa implementación es suyo |
-| Bifurcar | Copiar los fuentes del activo al producto derivado y retirar la dependencia | Ya no hay dependencia que actualizar, y el registro del producto declara el activo como bifurcado |
+| Bifurcar | Copiar los fuentes del activo al producto derivado y retirar la dependencia | Ya no hay dependencia que actualizar, y el mantenimiento de esos fuentes queda en el equipo |
 
 [cap1]: <../Insumos/Evidencias/MG-03_cap1_almacen_de_plantillas.png>
 [image2]: <../Insumos/Diagramas/MG-03_fig3_contenedores_de_la_linea.svg>
