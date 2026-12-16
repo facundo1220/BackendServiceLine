@@ -190,3 +190,52 @@ const cerrar = (c, archivo) => {
 
   cerrar(c, 'ppt-04-mecanismo-de-derivacion.svg');
 }
+
+// ---------------------------------------------------------------- 5. Modelo de variabilidad
+{
+  const c = lienzo(1620, 390, 1080);
+  const M = 32;
+  const GAP = 28;
+  const W1 = 280;
+  const W2 = c.w - M * 2 - GAP * 2 - W1 * 2;
+
+  const momentos = [
+    {
+      t: 'Antes de derivar',
+      w: W1,
+      l: ['Una pieza', 'La plantilla de la que', 'deriva el producto']
+    },
+    {
+      t: 'Al derivar',
+      w: W2,
+      l: [
+        'Nueve piezas',
+        'Del producto: su capacidad, las que realiza,',
+        'nombre, descripción, responsable y correo',
+        'De cada capacidad: grupo, nombre y agregado'
+      ]
+    },
+    {
+      t: 'Al componer',
+      w: W1,
+      l: ['Una pieza', 'Las capacidades reutilizables', 'que el producto incorpora']
+    }
+  ];
+
+  const alturas = momentos.map((m) => altoNodo(m.t, m.l));
+  const eje = Math.round(c.h / 2);
+  let x = M;
+  momentos.forEach((m, i) => {
+    const y = eje - alturas[i] / 2;
+    nodo(c, x, y, m.w, m.t, m.l, i === 1 ? SOLIDO : SUB, i === 1 ? 2.6 : 1.4);
+    if (i > 0) {
+      flecha(c, [
+        [x - GAP, eje],
+        [x, eje]
+      ]);
+    }
+    x += m.w + GAP;
+  });
+
+  cerrar(c, 'ppt-07-modelo-de-variabilidad.svg');
+}
