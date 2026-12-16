@@ -28,7 +28,7 @@ Carpeta: `Documentos/`
 | :-- | :-- | :-- | :-- | :-- |
 | 1 | Variabilidad y forma del producto generado | Dónde vive cada elemento del producto, qué dependencias admite y cómo se nombra; y toda la variabilidad de la línea con su tiempo de ligado —lo que se decide al derivar, lo que se decide antes y lo que se decide al componer—, en los tres archivos declarativos que la herramienta lee | `01-variabilidad-y-forma-del-producto.md` | hecho |
 | 2 | Plantillas y contratos de la línea | Qué es una plantilla, qué declara en su manifiesto y qué la hace válida; el contrato de puertos con sus dos clases; y lo que la plantilla escribe en el producto, que son sus puntos de inserción y sus puertos reemplazables, su configuración centralizada, sus adaptadores iniciales, su registro, su API documentada y su entorno de trabajo | `02-plantillas-y-contratos-de-la-linea.md` | hecho |
-| 3 | Catálogo y gobierno de los activos | Qué hace válido a un activo, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-activos.md` | hecho |
+| 3 | Catálogo y gobierno de los core assets | Qué es un core asset y sus cuatro tipos, qué lo hace válido, la escala de adaptación, el versionado, el catálogo con su gobernanza y su distribución, y el procedimiento de publicación | `03-catalogo-y-gobierno-de-los-core-assets.md` | hecho |
 
 ## Bloque B. La herramienta de línea de comandos
 

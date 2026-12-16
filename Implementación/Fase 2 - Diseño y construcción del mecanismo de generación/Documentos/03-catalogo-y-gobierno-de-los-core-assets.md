@@ -1,17 +1,21 @@
-# Catálogo y gobierno de los activos
+# Catálogo y gobierno de los core assets
 
-## 1. Tipos de activo y condiciones de validez
+## 1. Qué es un core asset
 
-El catálogo reconoce cuatro tipos de core asset.
+Un core asset es un artefacto que la línea publica para que los productos lo reutilicen, en lugar de que cada equipo lo escriba de nuevo. Es lo que hace que la familia tenga algo en común y que ese algo pueda evolucionar en un solo lugar.
 
-| Tipo | Qué aporta |
-| :---- | :---- |
-| Plantilla | La estructura de partida de un producto de la familia, y la declaración de qué forma de producto deriva |
-| Módulo | La realización de una o más capacidades técnicas |
-| Contract package | Las declaraciones de los puertos técnicos de la línea |
-| Activo base | El tipo que tuvo la plantilla antes de que la línea admitiera más de una. Se conserva porque hay entradas publicadas que lo usaron |
+Todos viven como paquetes publicados en el registro de la organización, bajo el espacio de nombres `@bsl`, y el catálogo es el manifiesto que declara cuáles existen, quién responde por cada uno y en qué versión se sirven. El catálogo describe los activos y no los contiene, de modo que un activo de otro equipo vive en el repositorio de ese equipo.
 
-Tres condiciones son comunes a todo activo, con independencia de su tipo.
+**Los cuatro tipos que el catálogo reconoce.**
+
+| Tipo | Qué aporta | Cuándo lo usa un producto |
+| :---- | :---- | :---- |
+| Plantilla | Los archivos de los que se hace un producto entero, y la forma que ese producto tendrá | Al derivarse |
+| Módulo | La realización de una o más capacidades técnicas transversales | Al incorporarlo sobre el producto ya escrito |
+| Contract package | Las declaraciones de los puertos técnicos de la línea | Siempre, porque todo producto depende de él |
+| Activo base | El tipo que tuvo la plantilla antes de que la línea admitiera más de una. Se conserva porque hay entradas publicadas que lo usaron | — |
+
+**Tres condiciones son comunes a todo activo**, con independencia de su tipo.
 
 | Condición | Contenido |
 | :---- | :---- |
@@ -19,17 +23,17 @@ Tres condiciones son comunes a todo activo, con independencia de su tipo.
 | Versionado | Todo activo se distribuye con una versión que sigue la política de §3 |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-La tercera es la que hace gobernable al conjunto: permite responder qué se ve afectado por un cambio consultando el catálogo, sin abrir los repositorios de los productos.
+La tercera es la que hace gobernable al conjunto, porque permite responder qué se ve afectado por un cambio consultando el catálogo, sin abrir los repositorios de los productos.
 
-**El responsable es un equipo, no una persona.** Un activo cuyo responsable fuera una persona quedaría huérfano al salir esa persona de la organización. Un equipo es una entidad que sobrevive a la rotación de sus integrantes.
+**El responsable es un equipo y no una persona.** Un activo cuyo responsable fuera una persona quedaría huérfano al salir esa persona de la organización, y un equipo sobrevive a la rotación de sus integrantes.
 
-A esas tres se suman las condiciones específicas por tipo.
+**Y cada tipo suma las suyas.**
 
 | Tipo | Condiciones específicas |
 | :---- | :---- |
-| Plantilla | Las siete del doc 2 §1, cada una con quién la comprueba |
-| Módulo | Provee al menos un adaptador de un puerto técnico declarado; declara la versión de contrato que implementa; no declara ni se apropia de puertos de dominio |
-| Contract package | Contiene únicamente declaraciones de tipo, sin implementación ni código ejecutable |
+| Plantilla | Las ocho del doc 2 §3, cada una con quién la comprueba |
+| Módulo | Provee al menos un adaptador de un puerto técnico declarado, declara la versión de contrato que implementa, y no declara ni se apropia de puertos de dominio |
+| Contract package | Contiene únicamente declaraciones de tipo y el símbolo de cada puerto, sin implementación |
 
 ## 2. Escala de adaptación
 
