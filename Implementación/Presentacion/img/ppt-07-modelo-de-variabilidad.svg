@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="390" viewBox="0 0 1080 260" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="1080" height="260" fill="#ffffff"/>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="32" y="76" width="280" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="172" y="102" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Antes de derivar</text>
+<text x="172" y="124" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Una pieza</text>
+<text x="172" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">La plantilla de la que</text>
+<text x="172" y="160" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">deriva el producto</text>
+<rect x="340" y="67" width="400" height="126" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
+<text x="540" y="93" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Al derivar</text>
+<text x="540" y="115" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Nueve piezas</text>
+<text x="540" y="133" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Del producto: su capacidad, las que realiza,</text>
+<text x="540" y="151" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">nombre, descripción, responsable y correo</text>
+<text x="540" y="169" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">De cada capacidad: grupo, nombre y agregado</text>
+<polyline points="312,130 340,130" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="768" y="76" width="280" height="108" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="908" y="102" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Al componer</text>
+<text x="908" y="124" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Una pieza</text>
+<text x="908" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Las capacidades reutilizables</text>
+<text x="908" y="160" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">que el producto incorpora</text>
+<polyline points="740,130 768,130" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+</svg>
