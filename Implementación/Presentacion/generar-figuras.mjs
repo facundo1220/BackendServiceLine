@@ -546,3 +546,85 @@ const cerrar = (c, archivo) => {
 
   cerrar(c, 'ppt-12-anatomia-de-una-plantilla.svg');
 }
+
+// ------------------------------------------- 13. Los activos reutilizables y el catálogo
+{
+  const ANCHO = 660;
+  const M = 24;
+  const CONT_W = ANCHO - M * 2;
+  const ASSETS_W = 380;
+  const GAP = 24;
+  const CAT_W = CONT_W - ASSETS_W - GAP;
+  const PAD = 16;
+  const COL = (ASSETS_W - PAD * 2 - 14) / 2;
+
+  const Y_GOB = M;
+  const H_GOB = 54;
+  const Y_CONT = Y_GOB + H_GOB + 46;
+  const H_CONT = 40 + 90 + 14 + 90 + 16;
+  const Y_REG = Y_CONT + H_CONT + 48;
+  const H_REG = 72;
+  const Y_PROD = Y_REG + H_REG + 44;
+  const H_PROD = 72;
+  const ALTO = Y_PROD + H_PROD + M;
+
+  const c = lienzo(930, Math.round((930 * ALTO) / ANCHO), ANCHO);
+  const xAssets = M;
+  const xCat = M + ASSETS_W + GAP;
+  const cxAssets = xAssets + ASSETS_W / 2;
+  const cxCat = xCat + CAT_W / 2;
+
+  nodo(c, xCat, Y_GOB, CAT_W, 'Gobierno de la línea', []);
+
+  contenedor(c, xAssets, Y_CONT, ASSETS_W, H_CONT, 'bsl-assets');
+  const activos = [
+    { t: 'Contrato', l: ['@bsl/contracts', 'Los puertos comunes'] },
+    { t: 'Plantillas', l: ['packages/templates/', 'Cada una, una forma'] },
+    { t: 'Módulos', l: ['packages/modules/', 'Capacidad transversal'] },
+    { t: 'Herramienta', l: ['@bsl/cli', 'Deriva y compone'] }
+  ];
+  activos.forEach((a, i) =>
+    nodo(
+      c,
+      xAssets + PAD + (i % 2) * (COL + 14),
+      Y_CONT + 40 + Math.floor(i / 2) * 104,
+      COL,
+      a.t,
+      a.l
+    )
+  );
+
+  contenedor(c, xCat, Y_CONT, CAT_W, H_CONT, 'bsl-catalog');
+  nodo(c, xCat + PAD, Y_CONT + (H_CONT - 90) / 2 + 12, CAT_W - PAD * 2, 'Manifiesto', [
+    '@bsl/catalog',
+    'Qué existe y su estado'
+  ]);
+
+  nodo(c, M, Y_REG, CONT_W, 'Registro de paquetes privado', ['Sirve cada activo publicado'], SOLIDO);
+  nodo(c, M, Y_PROD, CONT_W, 'Producto derivado', ['Copia la plantilla e instala lo que incorpora'], SOLIDO);
+
+  flecha(c, [
+    [cxCat, Y_GOB + H_GOB],
+    [cxCat, Y_CONT]
+  ]);
+  etiqueta(c, cxCat, (Y_GOB + H_GOB + Y_CONT) / 2 + 5, 'aprueba la entrada');
+
+  flecha(c, [
+    [cxAssets, Y_CONT + H_CONT],
+    [cxAssets, Y_REG]
+  ]);
+  etiqueta(c, cxAssets, (Y_CONT + H_CONT + Y_REG) / 2 + 5, 'publica, si supera su verificación');
+  flecha(c, [
+    [cxCat, Y_CONT + H_CONT],
+    [cxCat, Y_REG]
+  ]);
+  etiqueta(c, cxCat, (Y_CONT + H_CONT + Y_REG) / 2 + 5, 'publica');
+
+  flecha(c, [
+    [ANCHO / 2, Y_REG + H_REG],
+    [ANCHO / 2, Y_PROD]
+  ]);
+  etiqueta(c, ANCHO / 2, (Y_REG + H_REG + Y_PROD) / 2 + 5, 'entrega los activos');
+
+  cerrar(c, 'ppt-13-activos-y-catalogo.svg');
+}
