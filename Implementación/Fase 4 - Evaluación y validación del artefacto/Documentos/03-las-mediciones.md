@@ -8,9 +8,15 @@ Se miden los tres criterios del objetivo específico 4 contra su referencia, que
 
 | Llamada | Estado | Qué aporta |
 | :---- | :---- | :---- |
-| Desarrollador interno, `PE-03` | **Ocurrida el 2026-12-10**, de 1 h 11 min en tres grabaciones | Los tres criterios del objetivo 4 |
-| Desarrollador externo, `PE-04` | Por ocurrir | La rúbrica de nueve criterios |
+| Desarrollador interno, `PE-03` | **Ocurrida el 2026-12-10**, de 1 h 49 min | Los tres criterios del objetivo 4 |
+| Desarrollador externo, `PE-04` | **Ocurrida el 2026-12-17**, de 1 h 13 min | El juicio de un par técnico de otro entorno sobre la superficie y la forma del producto. La rúbrica de nueve criterios se responde en escrito |
 | Líder técnico, `PE-02` | Por ocurrir | El noveno criterio y el juicio sobre el gobierno del catálogo |
+
+**Lo que la segunda llamada ejerció y lo que dejó para escrito.** El desarrollador externo instaló del
+feed, recorrió la superficie de comandos, derivó un producto respondiendo él el recorrido, lo levantó,
+lo leyó archivo por archivo e incorporó y retiró los dos módulos. La hora y cuarto se ocupó en eso, de
+modo que **los nueve criterios de su rúbrica se responden aparte**, contra el producto que él mismo
+derivó, y la §5 lo declara así.
 
 **La participación del desarrollador interno está cerrada, y esa sesión es todo su insumo.** Lo que no se ejerció ahí queda como **límite declarado de la medición** y no como celda a la espera, de modo que los tres criterios se juzgan con eso, cada uno diciendo sobre qué se pronuncia y hasta dónde llega. El diseño de la evaluación no se reescribe por ese hecho, porque se decidió antes de medir; lo que se ajusta es lo que la medición puede afirmar.
 
@@ -29,8 +35,7 @@ Se miden los tres criterios del objetivo específico 4 contra su referencia, que
 
 | Condición de la medición | Valor |
 | :---- | :---- |
-| Versión de la herramienta en el feed | **`0.39.0`**, publicada durante la sesión para que corriera en Windows, con el primer tramo sobre **`0.38.0`** |
-| Versión de los demás activos | Plantilla `0.26.0`, contrato `0.3.0`, persistencia `0.7.0`, observabilidad `0.5.0` y catálogo `0.8.0` |
+| Versión de la herramienta | **`0.40.0`**, instalada del feed de la organización |
 | Instalada desde | El **feed de la organización**, con la versión fijada en el comando |
 | Quién ejecutó | `PE-03`, con el autor conduciendo y cronometrando |
 | Entorno | El equipo del participante, **dentro de la organización y sobre Windows** |
@@ -44,13 +49,13 @@ La sesión derivó **dos veces**, y las dos se reportan porque miden cosas disti
 
 | # | Paso | Minutos | Observación |
 | :-- | :---- | :--: | :---- |
-| 1 | Instalar la herramienta desde el feed | **8** | La instalación previa quedó sin cronometrar, y los ocho minutos son la corrección que hizo falta, porque la instalación por defecto trajo la `0.22` estando publicada la `0.38`, así que fijó la versión y subió Node de la 22 a la 24 |
+| 1 | Instalar la herramienta desde el feed | **8** | La instalación previa quedó sin cronometrar, y los ocho minutos son la corrección que hizo falta, porque la instalación por defecto trajo una versión muy anterior a la publicada, así que fijó la versión y subió Node de la 22 a la 24 |
 | 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera · **2,5** la segunda | La primera lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él. En la segunda corrigió una respuesta dentro de la misma pregunta |
 | 3 | Levantar el proyecto y verlo responder | **5,5** hasta responder · **8,5** hasta comprobado | A los 5,5 min arrancó con cero errores, y a los 8,5 había abierto la sonda de salud y el documento OpenAPI, y ejecutado la creación y la consulta del agregado |
 | 4 | Correr la verificación propia del producto | **Sin medir** | El tramo con las manos cerró con el producto arrancado y respondiendo, y el script del producto queda sin cronometrar |
 | | **Total de lo cubierto por la herramienta** | **≈ 15** | Los 8 de la instalación corregida más los 8,5 de derivar, levantar y comprobar, que coincide con los **15 minutos** que él declaró en el instrumento |
 
-**Veintinueve minutos quedan fuera del cronómetro.** Entre la segunda y la tercera grabación, `bsl new` se detuvo dos veces en Windows, se publicó la `0.39.0` con la corrección y el participante la instaló. Ese tiempo es el costo de un defecto y se reporta como hallazgo, mientras que el cronómetro mide el camino con la versión corregida.
+**Veintinueve minutos quedan fuera del cronómetro.** En ese tramo de la llamada, `bsl new` se detuvo dos veces en Windows, se publicó la corrección y el participante la instaló. Ese tiempo es el costo de un defecto y se reporta como hallazgo, mientras que el cronómetro mide el camino con la versión corregida.
 
 ### 2.3 Las tres cubetas, y la comparación
 
@@ -92,7 +97,7 @@ Lo que la sesión sí estableció es la condición previa del criterio, porque e
 | Mide las 23 tareas cubiertas en condiciones de sesión | Sin las interrupciones, las esperas ni las decisiones de negocio de un arranque real |
 | Mide el primer uso, con el autor disponible | La curva de aprendizaje la aproxima el tiempo de la segunda derivación, y el costo de aprenderla lo estima el propio participante |
 | Hereda la referencia de dos informantes | La debilidad de la línea base viaja con la comparación |
-| Mide una sesión de 1 h 11 min | Que alguien arranque rápido una vez no dice que el equipo lo adopte |
+| Mide una sesión de 1 h 49 min | Que alguien arranque rápido una vez no dice que el equipo lo adopte |
 
 ## 3. Criterio 2 · La incorporación y la actualización de un módulo
 
@@ -180,8 +185,8 @@ Es mejor evidencia que cualquier comprobación automática, porque un procedimie
 | Cómo llega la capacidad | Copia de carpeta y ajuste manual | Un comando | **Comprobado**, con dos capacidades llegando con un comando cada una |
 | Vínculo con el origen | Ninguno | El registro declara módulo y versión | **Comprobado**, con el estado mostrándolo |
 | Propagar un cambio | Manual, proyecto por proyecto | Un comando que preserva lo propio | **Sin ejercer con `PE-03`.** Queda su declaración y el estado anunciando la versión nueva |
-| Costo percibido de propagar, 1 a 5 | 4 y 5 | **2** de `PE-03` | **Baja de 5 a 2** en el mismo informante y con la misma escala |
-| Frecuencia de copiar, 1 a 5 | 3 y 4 | **Sin tomar** a `PE-03` | Queda la columna de `PE-02`, cuya llamada está por ocurrir |
+| Costo percibido de propagar, 1 a 5 | 4 y 5 | **2** de `PE-03` y **1** de `PE-04` | **Baja de 5 a 2** en el informante del contexto, y **de 3 a 1** en el evaluador externo contra su propio antes de agosto. El 1 es el valor más bajo de todo el instrumento |
+| Frecuencia de copiar, 1 a 5 | 3 y 4 | **Sin tomar** a `PE-03` ni a `PE-04` | Queda la columna de `PE-02`, cuya llamada está por ocurrir |
 
 **El mismo informante confirmó la referencia en esta sesión**, antes de tocar la herramienta: la estrategia sigue siendo copiar lo que se pueda copiar, con sus palabras *«que no es una estrategia para nada profesional»*, y nada se ha implementado para reemplazarla. Lo único que cambió desde agosto es el apoyo parcial de la IA para romper el arranque, con su propia salvedad de que *«la IA a veces hace lo que se le antoja»*.
 
@@ -265,7 +270,10 @@ Es el dato que el resultado esperado 4 del anteproyecto pide con el nombre de ha
 
 ## 5. La segunda aplicación de la rúbrica externa
 
-Los nueve criterios del informe externo del 2026-10-28, respondidos de nuevo sobre la versión publicada **por quien los escribió**, de modo que su primera aplicación es un antes comparable y no la opinión de otro momento. **La produce la llamada del desarrollador externo**, que queda por ocurrir.
+Los nueve criterios del informe externo del 2026-10-28, respondidos de nuevo sobre la versión publicada
+**por quien los escribió**, de modo que su primera aplicación es un antes comparable y no la opinión de
+otro momento. **La llamada del desarrollador externo ocurrió el 2026-12-17 y puso el artefacto delante
+de él**; los nueve criterios se responden en escrito, contra el producto que derivó en esa sesión.
 
 ### 5.1 Las dos aplicaciones no se hicieron sobre lo mismo
 
@@ -273,11 +281,12 @@ Declararlo es lo que hace legítima la comparación, porque el evaluador de octu
 
 | Qué | Primera aplicación | Segunda aplicación |
 | :---- | :---- | :---- |
-| Fecha | 2026-10-28 | *(pendiente)* |
-| Versión de la herramienta | `0.2.1`, del 2026-10-21 | *(pendiente)* |
-| Versión de la plantilla | `0.1.0` | *(pendiente)* |
+| Fecha | 2026-10-28 | **2026-12-17**, con la sesión de 1 h 13 min que la precede |
+| Versión de la herramienta | `0.2.1`, del 2026-10-21 | **`0.40.0`** |
+| Versión de la plantilla | `0.1.0` | La que la `0.40.0` fija |
 | Plantillas en el catálogo | Una | **Dos**, la hexagonal renombrada y la de funciones |
 | Módulos en el catálogo | Ninguno | Dos, persistencia y observabilidad |
+| Sobre qué se ejerció | Una prueba de concepto propia del evaluador, dos productos | **Un producto que él derivó en la sesión**, con dos capacidades del catálogo bajo un contexto acotado propio, levantado y recorrido archivo por archivo, con los dos módulos incorporados y retirados |
 | Qué había entre medio | — | Ocho rondas de mejoras, diecisiete grupos, y las fases 3 y 4 |
 
 **Hay una plantilla más que él no vio.** La de funciones no existía en octubre y deriva un producto sobre otro modelo de ejecución, así que para la rúbrica es superficie nueva, y tres de sus nueve criterios podrían aplicarse sobre un producto suyo. La decisión está tomada en el diseño de la evaluación, que mide la hexagonal y muestra la otra.
@@ -301,6 +310,22 @@ La columna del autor es el estado que el seguimiento de mejoras registra por ins
 | 9 | Negocio | Un líder no técnico puede explicar propósito, alcance y pendientes sin leer el código | Falla | Medible, sin verificar | *(pendiente, lo responde `PE-02`)* |
 
 **Antes, nueve de nueve fallando; hoy el autor declara ocho cumplidos y el noveno sin declarar.** Lo que esta fase establece es la última columna.
+
+**Qué puso la sesión delante de cada criterio.** Es lo que hace que la respuesta en escrito se dé sobre
+algo visto y no recordado.
+
+- **Persistencia:** lo leyó y lo dijo con sus palabras, *«esto yo vi que dice que es persistencia en
+  memoria de forma inicial»*, y después incorporó el módulo y vio el adaptador escrito.
+- **Testing:** recorrió la carpeta de pruebas, que espeja a la del código fuente.
+- **Eventos:** leyó la sección del README que los declara, dentro del recorrido del documento.
+- **API y Health:** levantó el servicio, abrió la sonda de salud y la página del documento OpenAPI.
+- **Bootstrap:** leyó el resumen de lo que la derivación produce y el reporte de pasos que la cierra.
+- **Observabilidad:** vio el log de arranque de la plataforma, con el endpoint de salud y la página
+  nombrados en él.
+
+Los dos que la respuesta en escrito resuelve por su cuenta, sobre el producto que quedó en su máquina,
+son el mensaje de error del comando ante un nombre de agregado mal formado y las dos sondas
+distinguiendo proceso vivo de dependencias disponibles.
 
 ### 5.3 Discrepancias
 
@@ -329,12 +354,12 @@ La respuesta se transcribe textual. Si dice que es «un generador de proyectos»
 
 | Qué | Resultado |
 | :---- | :---- |
-| Criterios que cumplen, de nueve | *(pendiente)* |
-| Criterios que fallan | *(pendiente)* |
-| Discrepancias con lo declarado por el autor | *(pendiente)* |
-| Hallazgos nuevos, fuera de la rúbrica de octubre | *(pendiente)* |
+| Criterios que cumplen, de nueve | *(pendiente de la respuesta en escrito)* |
+| Criterios que fallan | *(pendiente, por lo mismo)* |
+| Discrepancias con lo declarado por el autor | *(pendiente, por lo mismo)* |
+| Hallazgos nuevos, fuera de la rúbrica de octubre | **Once**, los de la §6, todos de superficie y de forma del producto |
 
-Lo que el evaluador encuentre y no esté en los nueve criterios entra al informe como hallazgo y no como falla de un criterio que nadie había escrito.
+Lo que el evaluador encuentre y no esté en los nueve criterios entra al informe como hallazgo y no como falla de un criterio que nadie había escrito. **La sesión del 2026-12-17 produjo once de esos**, y es lo que esa llamada deja medido: ninguno toca una capacidad que la rúbrica evaluara, y todos están en el camino que un usuario nuevo recorre.
 
 | Hasta dónde llega | Qué significa |
 | :---- | :---- |
@@ -350,8 +375,8 @@ Del registro de cada llamada, y vale tanto como los tiempos, porque es el materi
 
 | Dónde | Qué pasó | Cómo se resolvió |
 | :---- | :---- | :---- |
-| La instalación | El comando dejó la `0.22` estando publicada la `0.38`, y el entorno pedía Node 24 | Fijó la versión y subió Node, en ocho minutos y con el autor indicando el camino |
-| El primer `bsl new` | Se detuvo al leer la versión publicada de la plantilla, dos veces seguidas, sobre Windows | Se publicó la `0.39.0` durante la sesión y la instaló, con veintinueve minutos entre grabaciones |
+| La instalación | El comando dejó una versión muy anterior a la publicada, y el entorno pedía Node 24 | Fijó la versión y subió Node, en ocho minutos y con el autor indicando el camino |
+| El primer `bsl new` | Se detuvo al leer la versión publicada de la plantilla, dos veces seguidas, sobre Windows | Se publicó la corrección durante la sesión y la instaló, en veintinueve minutos |
 | La primera pregunta | Leyó la capacidad de negocio como una descripción del producto | El autor la explicó con un proyecto real de su propio equipo |
 | El nombre de la capacidad | Lo escribió en español y con tilde | La herramienta lo rechazó dentro de la pregunta, nombrando la forma esperada |
 | El dominio de la capacidad declarada | Recorrió las descripciones de los nueve dominios y probó dos | Lo decidió con el autor, que propuso el de préstamos y depósitos |
@@ -362,6 +387,30 @@ Del registro de cada llamada, y vale tanto como los tiempos, porque es el materi
 **Lo que no se trabó.** La segunda derivación la hizo entera sin preguntar nada, en dos minutos y medio; la lectura del producto la hizo sola, nombrando las capas, el repositorio y el punto de inyección antes de que el autor los explicara; y las dos incorporaciones de módulo las ejecutó sin ayuda.
 
 **Observación de método.** El autor condujo, resolvió las dudas del vocabulario y señaló el camino de la instalación, así que el tiempo de la primera pasada es el de un usuario acompañado. La segunda pasada es la que se reporta como tiempo de la tarea, y de ahí sale también la estimación que él mismo dio para quedar solo, de *«unos dos o tres días de práctica»*.
+
+**Desarrollador externo, el 2026-12-17**, en el orden en que ocurrió. Su llamada no se cronometra, así
+que lo que se anota es dónde se detuvo y qué lo resolvió.
+
+| Dónde | Qué pasó | Cómo se resolvió |
+| :---- | :---- | :---- |
+| La instalación | El `.npmrc` y el token del feed privado los resolvió por experiencia previa con artefactos de Azure DevOps | Sin ayuda, y él señaló que ahí se traba quien no ha trabajado así: *«a veces les costaba entender cómo crear su token de acceso»* |
+| La ayuda principal | Leyó los comandos y no la distinción entre plantilla y módulo | Se la explicó el autor, y él la pidió por escrito: *«para uno externo, de pronto saber qué es un template y qué es un módulo»* |
+| La primera pregunta del recorrido | *«Me queda la duda de qué es una capability»*, con el riesgo que él mismo nombró de nombrar lo que no es | Lo resolvió **la segunda pregunta**, que muestra la lista del estándar: *«ya digo: ah bueno, una capability es como un dominio de negocio»* |
+| La corrección de una respuesta | Pensó que corregir costaba salirse y empezar de cero | El autor le dijo que la tecla de escape retrocede, y él pidió que estuviera escrita en pantalla |
+| La descripción de cada capacidad | La leyó tarde, porque se imprime debajo de la lista | La leyó al rato y declaró el costo: *«si no lo leo, quizá pase por alto cosas que me hubieran servido»* |
+| El orden de las preguntas | Dio por cerrado el bloque de qué va a hacer al llegar a los datos de contacto, y después le preguntaron por las capacidades reutilizables | Siguió el recorrido y lo reportó como un tema de orden |
+| El reporte de pasos | La indentación le hizo leer el paso que abre el README como un comando más | Lo nombró y propuso quitar la indentación o distinguirlo por color |
+| El README del producto | Lo recorrió entero y lo encontró extenso para una persona y para un modelo | Propuso repartirlo en un README base y una carpeta de documentación enlazada |
+| La carpeta `infrastructure/` de la raíz | Preguntó por qué es distinta de `platform/` | El autor explicó que hoy aloja solo el documento OpenAPI, y de ahí salió su propuesta de englobarla en `platform/` |
+
+**Lo que no se trabó.** Derivó el producto entero respondiendo él las preguntas, lo levantó con los
+pasos del reporte, abrió la sonda y el documento OpenAPI, leyó la estructura nombrando por su cuenta
+qué es el contexto, qué la plataforma y qué la infraestructura, e incorporó y retiró los dos módulos
+sin ayuda. Su veredicto de ese tramo: *«funciona re bien agregar y quitar módulos»*.
+
+**Observación de método.** El autor condujo también esta llamada y explicó el fundamento cada vez que
+se lo preguntaron, de modo que lo que la sesión mide es el juicio de un par técnico sobre lo que ve, y
+no el camino de alguien que la recorre solo.
 
 ## 7. Los veredictos
 
@@ -374,6 +423,12 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 | Criterio 3, inicio de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él y es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta pide que la operación la escriba él, y queda sin evidencia |
 | RNF-03 | **Sin evidencia en esta evaluación.** Consta que el producto se instaló, arrancó y respondió en un equipo de la organización sin adaptar un archivo |
 | RF-18 | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
-| La rúbrica externa | *(pendiente de la llamada del desarrollador externo)* |
+| La rúbrica externa | **La llamada ocurrió y los nueve criterios se responden en escrito.** Lo que la sesión deja medido son once hallazgos nuevos, fuera de la rúbrica, y la segunda aplicación queda con su fecha, su producto y lo que se le puso delante de cada criterio |
 
-**Y un veredicto que esta llamada agrega.** La viabilidad de adopción tiene su primera respuesta, con un **5 sobre 5** en su ítem, el argumento de que la arquitectura hexagonal es el lineamiento al que el equipo ya apunta, y las tres condiciones que el participante puso para que ocurra, que son aprenderla, promoverla con el equipo y mostrar la comparación de tiempos.
+**Y dos veredictos que estas llamadas agregan.** La **viabilidad de adopción** tiene su primera
+respuesta, con un **5 sobre 5** del desarrollador interno, el argumento de que la arquitectura
+hexagonal es el lineamiento al que el equipo ya apunta, y sus tres condiciones, que son aprenderla,
+promoverla con el equipo y mostrar la comparación de tiempos. Y la **transferibilidad** tiene la suya:
+el evaluador externo instaló, derivó y compuso desde otro entorno, con los supuestos que la línea hace
+del suyo —el registro de paquetes privado— existiendo igual allá, y con el camino de gobierno que su
+organización ya usa ofrecido como el que le falta a la línea.
