@@ -1,61 +1,53 @@
 # Guion de validación con el evaluador externo
 
-Sesión de una hora, a solas con el autor. Usa la herramienta durante la llamada y vuelve a aplicar la rúbrica de nueve criterios que él mismo escribió el 2026-10-28, sobre la versión que el feed sirve hoy. Es la segunda aplicación por la misma persona, y eso es lo que convierte la primera en un antes comparable. Su lectura es la de un par técnico de otro entorno regulado, así que lo que sostiene es la transferibilidad: si el artefacto se sostiene con otro stack y otras convenciones.
+Sesión a solas con el autor, con la herramienta en sus manos. Es la segunda vez que el mismo evaluador mira la línea —escribió la revisión de octubre sobre la versión `0.2.1`, cuando había una sola plantilla y el gestor de módulos todavía no existía—, y eso es lo que convierte aquella revisión en un antes comparable. Su lectura es la de un par técnico de otro entorno regulado, así que lo que sostiene es la transferibilidad: si el artefacto se sostiene con otro stack y otras convenciones. **Esta hoja refleja la conducción de la sesión del 2026-12-17**, de 1 h 13 min.
 
 **Introduccion**
 
-Escribiste la revisión de octubre sobre la versión `0.2.1`, cuando la línea tenía una sola plantilla y el gestor de módulos todavía no existía. Esos nueve criterios gobernaron el trabajo de dos meses y hoy te pido que los vuelvas a responder sobre lo que el feed sirve, usándola vos. Antes de empezar, dos cosas que cambiaron de nombre: el paquete de la plantilla se llama ahora `@bsl/nestjs-hexagonal-api`, y lo que deriva es lo mismo; y los comandos se agruparon en `bsl new`, `bsl templates list|show` y `bsl modules list|add|update|remove`, con los nombres anteriores vivos como alias. Registro la sesión, y en el documento final apareces por tu rol y nunca por tu nombre. Si algún criterio que el seguimiento declara cumplido lo marcás como falla, el dato que vale es el tuyo.
+Lo que te pido es que la instales, la uses vos y me digas qué sirve y qué no, con la mirada de alguien que viene de afuera. Lo que se evalúa es la herramienta: si algo no se entiende o te traba, eso es justo lo que necesito anotar. Es un habilitador técnico, genera la estructura de un servicio y no la lógica de negocio. Registro la sesión, y en el documento final apareces por tu rol y nunca por tu nombre. Si algo que el seguimiento declara resuelto a vos no te lo parece, el dato que vale es el tuyo.
 
-**Parte A - Preguntas abiertas, antes de volver a la herramienta**
+**Parte A - La metodología de la sesión**
 
-- ¿Qué recordás de lo que te frenó en octubre, antes de que te muestre qué cambió?
-- De los nueve criterios que escribiste, ¿cuál te importaba más y por qué?
-- En tu entorno, ¿cómo se arranca hoy un servicio nuevo y cuánto toma?
-- ¿Qué de esta línea no se podría trasladar a tu stack?
+Uso intuitivo y acompañado, sin cronómetro: el participante ejecuta cada paso en su propia máquina y va diciendo en voz alta qué observa, qué le gusta y qué cambiaría; el autor conduce, explica el fundamento cada vez que se lo preguntan y anota el juicio y dónde se detiene. Lo que la sesión busca es el juicio de un par sobre lo que ve, de modo que las observaciones se recogen a medida que aparecen y no al final.
 
-**Parte B - La herramienta en sus manos**
+El recorrido que la sesión sigue:
 
-La ejecuta él. No se cronometra: lo que se anota es su juicio y dónde se traba.
+- Instalar la herramienta desde el feed de la organización, con el acceso al registro privado resuelto por él.
+- Leer la ayuda y el almacén de plantillas, y decidir con qué plantilla derivar.
+- Derivar un proyecto con la plantilla hexagonal, respondiendo él cada pregunta del recorrido.
+- Correr los pasos que el reporte imprime y levantar el proyecto.
+- Recorrer la superficie del producto: sondas, documento OpenAPI y página de documentación.
+- Leer lo que quedó escrito: el README, la estructura por subdominio y por capa, y la configuración.
+- Incorporar y retirar las capacidades reutilizables del catálogo, revisando el cambio archivo por archivo.
+- Leer el estado del producto, con sus módulos, su forma y sus versiones.
 
-- Instalar la herramienta desde el feed y ver qué plantillas hay.
-- Derivar un proyecto con la plantilla hexagonal, respondiendo él las preguntas.
-- Levantar el proyecto y recorrer su superficie: sondas, documento OpenAPI y página de documentación.
-- Enviar un request válido a una ruta y leer la respuesta.
-- Incorporar el módulo de persistencia del catálogo, reiniciar y comprobar que el dato sigue ahí.
-- Quitar el módulo y ver qué queda en el producto.
+**Parte B - Preguntas abiertas**
 
-- ¿Esto responde a lo que pediste en octubre, o responde a otra cosa?
-- ¿Qué tuviste que buscar, y dónde lo buscaste?
-- ¿Qué harías distinto si esto fuera tu línea?
-- ¿Qué de lo que ves te parece exceso de la línea sobre un equipo?
+Las que la sesión recorrió. La primera abre la llamada y las demás se preguntan sobre lo que acaba de hacer, a medida que avanza.
 
-**Parte C - Transferibilidad**
+- ¿Cómo fue el proceso de instalación? ¿Qué generó fricción y qué no?
+- De lo que estás viendo, ¿qué te sirve y qué cambiarías?
+- ¿Qué mejorarías de la superficie de comandos y del recorrido de preguntas?
+- Lo que quedó escrito en el producto, ¿se entiende sin que yo lo explique?
+- ¿Qué harías distinto si esto fuera tu línea, y qué adoptarías tal cual?
+- Lo que la línea da por supuesto del entorno —el registro de paquetes privado—, ¿existe igual en tu contexto?
 
-- ¿Un producto derivado pasaría las puertas de tu organización sin adaptarlo antes?
-- ¿Qué pieza de esta línea adoptarías tal cual, y cuál reescribirías?
-- Lo que la línea da por supuesto del entorno —el registro de paquetes privado, el analizador estático, el colector de telemetría—, ¿existe igual en tu contexto?
-- ¿A qué tipo de equipo le serviría esto, y a cuál le estorbaría?
+**Parte C - Preguntas cerradas**
 
-**Parte D - Preguntas cerradas**
-
-Las seis primeras son las de agosto, con la misma escala. Las dos últimas de ese grupo no tienen antes suyo, así que se reportan sin comparación.
+Se envían por chat al cerrar la sesión y se responden aparte.
 
 - Dificultad de arrancar un proyecto con la herramienta. 1 fácil - 5 muy difícil
 - Tiempo hasta que el proyecto corre, con la herramienta. horas / días
-- Frecuencia con que habría que reutilizar por copia, teniendo el catálogo. 1 nunca - 5 siempre
 - Costo de propagar un cambio de una capacidad compartida, con un módulo incorporado. 1 bajo - 5 muy alto
-- Divergencia esperable entre proyectos generados por la herramienta. 1 ninguna - 5 mucha
 - Utilidad comprobada de la herramienta, después de usarla. 1 nula - 5 muy alta
 - Claridad de qué produce la herramienta y qué no. 1 confuso - 5 muy claro
 - Facilidad de la instalación y del primer uso. 1 difícil - 5 muy fácil
 - Confianza en el proyecto generado frente a uno hecho a mano. 1 ninguna - 5 mucha
-- Suficiencia del andamio para empezar a escribir la lógica de negocio. 1 insuficiente - 5 suficiente
 - Claridad del mantenimiento: cómo se actualiza y quién lo sostiene. 1 confuso - 5 muy claro
-- Viabilidad de adoptarlo en el equipo. 1 inviable - 5 muy viable
 
-**Parte E - La rúbrica de los nueve criterios, respondida de nuevo**
+**Parte D - La rúbrica de los nueve criterios**
 
-Con la escala con que los escribió: cumple o falla, cada uno con una línea de por qué. El octavo lo responde contra el producto que acaba de derivar, y el noveno lo responde el líder técnico en su propia sesión, porque pide un rol no técnico.
+Los criterios que él mismo escribió el 2026-10-28, respondidos de nuevo con su propia escala —cumple o falla, con una línea de por qué— **en escrito y sobre el producto que derivó en la sesión**, que quedó en su máquina. El noveno lo responde el líder técnico en su propia sesión, porque pide un rol no técnico.
 
 | # | Área | Criterio verificable |
 | :-- | :---- | :---- |
@@ -69,13 +61,4 @@ Con la escala con que los escribió: cumple o falla, cada uno con una línea de 
 | 8 | Testing | Cada endpoint generado tiene al menos un smoke test HTTP |
 | 9 | Negocio | Un líder no técnico puede explicar propósito, alcance y pendientes sin leer el código |
 
-Y el décimo enunciado de su informe, que no es un criterio de área: que el usuario entiende en menos de cinco minutos qué generó la herramienta. Se responde con el tiempo que él tardó en decirlo.
-
-**Parte F - Lo que responde en escrito después de la sesión**
-
-Se entrega al cerrar la llamada y se completa aparte.
-
-- ¿Qué te sirvió y qué no?
-- ¿Qué le falta para que lo adoptes?
-- Si solo pudieras pedir un cambio, ¿cuál sería?
-- ¿Cómo percibís la herramienta hoy, comparada con la que revisaste en octubre?
+Y el décimo enunciado de su informe, que no es un criterio de área: que el usuario entiende en menos de cinco minutos qué generó la herramienta.
