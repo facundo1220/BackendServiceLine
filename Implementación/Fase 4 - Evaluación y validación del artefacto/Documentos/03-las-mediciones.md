@@ -287,7 +287,7 @@ Declararlo es lo que hace legítima la comparación, porque el evaluador de octu
 | Plantillas en el catálogo | Una | **Dos**, la hexagonal renombrada y la de funciones |
 | Módulos en el catálogo | Ninguno | Dos, persistencia y observabilidad |
 | Sobre qué se ejerció | Una prueba de concepto propia del evaluador, dos productos | **Un producto que él derivó en la sesión**, con dos capacidades del catálogo bajo un contexto acotado propio, levantado y recorrido archivo por archivo, con los dos módulos incorporados y retirados |
-| Qué había entre medio | — | Ocho rondas de mejoras, diecisiete grupos, y las fases 3 y 4 |
+| Qué había entre medio | — | Dieciocho rondas de mejoras, y las fases 3 y 4 |
 
 **Hay una plantilla más que él no vio.** La de funciones no existía en octubre y deriva un producto sobre otro modelo de ejecución, así que para la rúbrica es superficie nueva, y tres de sus nueve criterios podrían aplicarse sobre un producto suyo. La decisión está tomada en el diseño de la evaluación, que mide la hexagonal y muestra la otra.
 

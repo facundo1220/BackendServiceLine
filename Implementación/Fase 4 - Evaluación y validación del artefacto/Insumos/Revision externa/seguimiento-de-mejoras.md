@@ -1,10 +1,10 @@
 # Seguimiento de las mejoras de la revisión externa
 
 El registro antes/después de la revisión externa del 2026-10-28: para cada hallazgo de ese informe,
-en qué estado estaba el artefacto cuando el revisor lo usó, en qué estado está hoy, qué grupo de
-mejora lo cierra y con qué evidencia se puede afirmar.
+en qué estado estaba el artefacto cuando el revisor lo usó, en qué estado está hoy, qué cambio lo
+cierra y con qué evidencia se puede afirmar.
 
-**No es un backlog.** Un grupo de mejora entra porque el artefacto dice de sí mismo algo falso o
+**No es un backlog.** Un cambio entra porque el artefacto dice de sí mismo algo falso o
 incompleto, porque un criterio verificable del informe falla por poco, o porque una propuesta del
 informe tiene mérito y nadie la había juzgado por mérito. Lo que no entra queda con su argumento
 escrito en la última sección.
@@ -105,13 +105,17 @@ instrumento de medición de la Fase 4.
 | Testing | Cada endpoint generado tiene al menos un smoke test HTTP | Falla | **Cumple** (G3), y el circuito comprueba que ninguna ruta declarada quede sin caso | Cumple |
 | Negocio | Un líder no técnico puede explicar propósito, alcance y pendientes sin leer el código | Falla | Medible, no verificado | Se mide en la Fase 4, no se declara acá. **Nota del 2026-11-07:** ya tiene quien lo responda —la mirada de negocio del líder técnico, que observa sin usar la herramienta— y se mide en el doc 6 de esa fase |
 
-Al 2026-11-02, cerrada la primera iteración: **ocho de los nueve cumplen**, y el noveno —«Negocio»—
+Al 2026-11-02, cerrada la ronda: **ocho de los nueve cumplen**, y el noveno —«Negocio»—
 no se declara sino que se mide, y es trabajo de la Fase 4. **Ninguno falla.** Antes de G1 cumplían
 cinco.
 
-## Grupos de mejora
+## Primera ronda — la validación externa y las mejoras recomendadas
 
-| Grupo | Qué cierra | Condición de cierre comprobable | Estado |
+**Es una sola ronda**, la que abrió el informe del 2026-10-28, y se cerró en dos días, el 2026-11-02 y
+el 2026-11-03. Sus **diez cambios** son el detalle de esa ronda, y cada uno dice qué cierra y con qué
+se comprueba.
+
+| Cambio | Qué cierra | Condición de cierre comprobable | Estado |
 | :-- | :-- | :-- | :-- |
 | **G1** | Lo que el producto declara de sí mismo: H-1, H-2, H-4, H-5 y la mitad pendiente del hallazgo 12 | `verify:composition` comprueba que el README del producto compuesto no sigue declarando persistencia en memoria y que la línea de arranque cambió; `verify:generation` comprueba la línea del adaptador, la tabla de eventos y el estado por operación en el registro | **cerrado el 2026-11-02** |
 | **G2** | Observabilidad mínima del request: H-3 y la mitad pendiente del hallazgo 9 | Cada entrada de request lleva un identificador, propio o tomado de la cabecera; el nombre vuelve al llamador; y toda entrada escrita durante la request lo lleva, lo que el circuito comprueba | **cerrado el 2026-11-02** |
@@ -158,8 +162,8 @@ que quedó fuera porque no entraba en la Fase 3 **no está descartada**: vuelve 
 | Descartado con ADR o documento de fase propio | 8 |
 | Diferido al módulo de observabilidad | 3 |
 | **Entra: G5** | **4** |
-| **Entra: G6**, construido en la segunda ronda | **2** |
-| **Entra: G9**, construido en la segunda ronda | **1** |
+| **Entra: G6**, construido el segundo día | **2** |
+| **Entra: G9**, construido el segundo día | **1** |
 | Se decide con lo que muestre la medición | 1 |
 | No entra, con argumento nuevo escrito acá | 7 |
 
@@ -167,7 +171,7 @@ Suman cuarenta y tres porque la propuesta **9.3** pide dos cosas con destinos di
 integración con el logger corporativo va al módulo, y preguntar la verbosidad al derivar no entra.
 G6 lleva además un punto que **no sale del informe**: agrupar las capacidades al elegir.
 
-**Movimientos de la segunda ronda (2026-11-03).** Tres propuestas que la primera ronda había cerrado
+**Movimientos del segundo día (2026-11-03).** Tres propuestas que el primer día había cerrado
 sin construir quedaron construidas: **3.1** y **3.2** salen de «se decide midiendo» a G6, y **3.3**
 sale de «excluido con argumento» a G9. Las tres están revisadas más abajo, con la fecha y el motivo
 por el que el argumento anterior no se sostiene. Lo único que queda en «se decide midiendo» es
@@ -270,7 +274,7 @@ segunda revisión vuelve a tropezar con ello.
 
 ### G7 a G10, cambio por cambio
 
-La segunda ronda la abren dos cosas: el autor decide construir las tres propuestas que la primera
+El segundo día lo abren dos cosas: el autor decide construir las tres propuestas que el primero
 ronda había cerrado sin construir, y aparece un dato que no se tenía. El **documento OpenAPI oficial
 de `Term Deposit` v14.0** es la publicación del Service Domain, no una vista del landscape, y es
 justo lo que la hoja de trabajo de la transcripción declaraba inalcanzable. Contra ese documento, la entrada del espacio
@@ -327,19 +331,19 @@ nada en un producto derivado decía que su capacidad no estuviera en el catálog
 qué capacidades propias se repiten, y tres productos declarando la misma es la evidencia que
 justifica una entrada nueva. El atajo es lo menos valioso de G9.
 
-## Cierre de la primera iteración
+## Cierre de la ronda
 
-La primera iteración tuvo **dos rondas**. La primera cerró el 2026-11-02 con seis grupos; la segunda
-la abrió el autor el 2026-11-03, para construir las tres propuestas que la primera había cerrado sin
-construir, y con un dato nuevo: el documento OpenAPI oficial de `Term Deposit` v14.0.
+La ronda se cerró en **dos días**. El primero cerró el 2026-11-02 con seis cambios; el segundo lo abrió
+el autor el 2026-11-03, para construir las tres propuestas que el primero había cerrado sin construir,
+y con un dato nuevo: el documento OpenAPI oficial de `Term Deposit` v14.0.
 
-**Primera ronda, 2026-11-02.** De las cuarenta y dos propuestas del informe: diecisiete ya estaban
+**Primer día, 2026-11-02.** De las cuarenta y dos propuestas del informe: diecisiete ya estaban
 hechas, **once se construyeron** (G1 a G5), ocho estaban descartadas con ADR propio, siete quedaron
 fuera con argumento escrito acá, tres diferidas al módulo de observabilidad y dos se decidían
 midiendo. De los cinco huecos que la verificación del artefacto encontró por su cuenta, los cinco
 cerrados, con nueve decisiones.
 
-**Segunda ronda, 2026-11-03.** Cuatro grupos nuevos y **G6 reabierto y cerrado construido**. Las tres
+**Segundo día, 2026-11-03.** Cuatro cambios nuevos y **G6 reabierto y cerrado construido**. Las tres
 propuestas que habían quedado sin construir —3.1, 3.2 y 3.3— están hechas, así que de «se decide
 midiendo» queda solo **5.2**, los perfiles de agregado. Ocho decisiones. Y tres cosas
 que nadie había pedido salieron a la luz al construir:
@@ -352,7 +356,7 @@ que nadie había pedido salieron a la luz al construir:
 
 **La rúbrica del revisor: ocho de nueve criterios cumplidos, ninguno falla.** El noveno —que un líder
 no técnico pueda explicar propósito, alcance y pendientes sin leer código— no se declara: se mide, y
-es trabajo de la Fase 4. La segunda ronda trabaja a favor de ese noveno sin declararlo: las preguntas
+es trabajo de la Fase 4. El segundo día trabaja a favor de ese noveno sin declararlo: las preguntas
 y el README del producto se leen ahora en lenguaje de negocio.
 
 **Diecisiete decisiones en total**, cada una en el log de la fase cuyo artefacto toca.
@@ -417,7 +421,7 @@ Una fila por cambio aplicado. Sin fila, el tablero no mueve un estado.
 | 2026-11-03 | G9 | Cierre del grupo | — | `check:push` en verde, código 0: **250 pruebas** (190 herramienta), cero vulnerabilidades. Cuatro productos derivados y cada uno pasando su propia verificación |
 | 2026-11-03 | G6, G10 | El espacio de selección se presenta en lenguaje de negocio con el nombre del estándar alineado al lado, y la pregunta de operaciones muestra **la ruta que va a salir**, que es la real porque el estilo y el agregado ya están contestados. Las catorce preguntas se agrupan en cuatro etapas | `@bsl/cli` 0.18.0 | `npm run verify:artifacts -w @bsl/cli` con los campos de glosa y `stage` obligatorios · tres roturas a propósito |
 | 2026-11-03 | G10 | La derivación cierra con una revisión que muestra cada respuesta y deja corregir una sin perder las demás. Corregir la capacidad vuelve a preguntar solo lo que depende de ella. El README del producto gana la definición oficial de su capacidad | `@bsl/cli` 0.18.0 | `npm test -w @bsl/cli`: corregir el agregado conserva el resto, y corregir la capacidad no vuelve a preguntar la descripción ni el responsable |
-| 2026-11-03 | G6, G10 | Cierre de los grupos y de la segunda ronda | — | `check:push` en verde, código 0: **253 pruebas** (2 contracts, 12 persistence, 193 herramienta, 46 activo base), cero vulnerabilidades. Conteos: 57, 34, 38 y 37 |
+| 2026-11-03 | G6, G10 | Cierre de los cambios y de la ronda | — | `check:push` en verde, código 0: **253 pruebas** (2 contracts, 12 persistence, 193 herramienta, 46 activo base), cero vulnerabilidades. Conteos: 57, 34, 38 y 37 |
 | 2026-11-05 | G11-b | `TelemetryPort` entra al contrato con `record`, `span` y `measure`, y ningún adaptador del activo base lo satisface. El producto reporta a un puerto que puede no tener implementación y lo inyecta opcional, así que incorporar el módulo no cambia una línea del producto | `@bsl/contracts` 0.3.0 | `npm run verify -w @bsl/contracts` · `npm --prefix packages/base-template/template test` |
 | 2026-11-05 | G11-c | El producto reporta en los tres lugares donde produce telemetría: cada entrada que el logger escribió, y el span y la duración de la request desde el interceptor y desde el filtro de errores, que son los dos lugares donde una request termina | `@bsl/base-template` 0.19.0, `@bsl/cli` 0.23.0 | `npm --prefix packages/base-template/template test`: **98 pruebas**, con la entrada reportada, la descartada por nivel y el span de un `4xx` que no dice que el servicio falló |
 | 2026-11-05 | G11-a | `@bsl/observability` 0.1.0: exportador del protocolo OpenTelemetry en JSON sobre HTTP, sin dependencias de ejecución; muestreo del estándar —una traza que llegó conserva la decisión del llamador—, cola de 2048 señales y series acumulativas. Seis variables, todas con el nombre que el estándar les da | `@bsl/observability` 0.1.0, `@bsl/catalog` con cuatro entradas | `npm run verify -w @bsl/observability`: **36 pruebas** · `npm pack` revisado: dieciséis archivos, solo `dist/`, manifiesto, esquema y README |
@@ -472,7 +476,7 @@ Dos cosas se descubrieron sin provocarlas, y las dos cambiaron una decisión:
   y fuera otro. La columna pasó a nueve, muestra entero lo que entra y marca con elipsis lo que
   cortó.
 
-### Las roturas de la segunda ronda
+### Las roturas del segundo día
 
 | Regla | Cómo se rompió | Qué dijo, y quién lo dijo |
 | :-- | :-- | :-- |
@@ -493,7 +497,7 @@ Todas se restauraron y los circuitos volvieron a verde. **La séptima es la que 
 existía desde G3, se leía correcta y no lo era. Una prueba que pidiera otra ruta pasaba, porque el
 título de la prueba nombra la ruta. Romper una regla no sirve si la rotura no la toca.
 
-## Tercera ronda — el segundo módulo del catálogo (G11), 2026-11-05
+## Segunda ronda — el segundo módulo del catálogo (G11), 2026-11-05
 
 El segundo módulo del catálogo, `@bsl/observability`, que construye la primera capacidad del orden de crecimiento. Prueba que un módulo de otra naturaleza entra sin cambiar el núcleo, el esquema del manifiesto ni la operación.
 ### G11, cambio por cambio
@@ -506,7 +510,7 @@ El segundo módulo del catálogo, `@bsl/observability`, que construye la primera
 | G11-d | El módulo declara la región `bsl:telemetry` del README del producto, que es el octavo punto de inserción, con el mecanismo que abrió y **sin tocar la herramienta** | — |
 | G11-e | El circuito gana cinco pasos y un rechazo: incorpora el segundo módulo al producto que ya tiene el primero y comprueba, contra un colector de verdad, que las señales salen y que la traza del llamador se continúa | `@bsl/cli` 0.23.0 |
 
-## Cuarta ronda — la API documentada como página (G12), 2026-11-06
+## Tercera ronda — la API documentada como página (G12), 2026-11-06
 
 La API documentada como página: el producto sirve `GET /docs` con el visor de OpenAPI cargado de la copia instalada y nunca de internet.
 ### G12, cambio por cambio
@@ -518,7 +522,7 @@ La API documentada como página: el producto sirve `GET /docs` con el visor de O
 | G12-c | El asiento de arranque nombra la dirección de la página al lado de la de las sondas, y solo cuando la página responde | — |
 | G12-d | El circuito de generación comprueba sobre un producto derivado que la página responde como HTML, que el visor responde desde el producto, que renderiza `/openapi.json` y que **no carga nada de internet** | `@bsl/cli` 0.26.0 |
 
-## Quinta ronda — el recorrido de creación (G13), 2026-11-07
+## Cuarta ronda — el recorrido de creación (G13), 2026-11-07
 
 El recorrido de creación de `bsl new`, abierto por dos reportes de uso del autor: «si se me daña algo se me sale todo», y que no se ve qué campo es obligatorio.
 ### G13, cambio por cambio
@@ -534,7 +538,7 @@ El recorrido de creación de `bsl new`, abierto por dos reportes de uso del auto
 | G13-g | Los argumentos sin bandera se declaran como dato, y con eso cada ayuda abre con su línea de invocación. `bsl add persistence` estaba documentado solo en el texto del error que se queja de su ausencia | — |
 | G13-h | Los diecisiete parámetros de `bsl new` se agrupan por la etapa que el modelo declara, más un bloque de los propios del comando, y las dos ayudas cierran con invocaciones de ejemplo | — |
 
-## Sexta ronda — el almacén de plantillas (G14), 2026-11-09
+## Quinta ronda — el almacén de plantillas (G14), 2026-11-09
 
 El almacén de plantillas. No la abrió el informe externo ni un reporte de uso, sino una auditoría del anteproyecto: su alcance compromete un sistema de almacenamiento de plantillas, el objetivo específico 2 habla de plantillas en plural, y la línea tenía una y no tenía dónde poner una segunda.
 ### G14, cambio por cambio
@@ -555,7 +559,7 @@ El almacén de plantillas. No la abrió el informe externo ni un reporte de uso,
 | G14-l | La actualización comprueba lo que comprueba la incorporación. No repetía ninguna de las ocho reglas, y eso era un hueco: un `update` podía meter un módulo de otro mayor del contrato, o de otra forma, sin que nadie lo mirara | — |
 | G14-m | **`bsl modules remove`**: quitar un módulo restaura lo que la derivación escribió. Es la tercera queja del autor y la única del grupo que **ningún requerimiento pide**, así que ampliar el alcance de la línea fue decisión suya, declarada como tal | — |
 
-## Séptima ronda — las divergencias del anteproyecto (G15), 2026-11-09
+## Sexta ronda — las divergencias del anteproyecto (G15), 2026-11-09
 
 Las divergencias respecto del anteproyecto. El expediente declaraba una y había diez; ninguna era un descuido, y en todas faltaba el acto de decir que lo prometido no se cumple así y por qué.
 ### G15, divergencia por divergencia
@@ -572,7 +576,7 @@ Las divergencias respecto del anteproyecto. El expediente declaraba una y había
 | G15-h | «en el contexto del **Laboratorio Digital del Banco W**» | Ya estaba declarada |
 | G15-i | La lista de objetivos del índice de la fase | Corregida a los cuatro objetivos **textuales**, citados y no parafraseados, más dos secciones nuevas: el objetivo general cláusula por cláusula y el alcance capacidad por capacidad |
 
-## Octava ronda — la segunda plantilla del almacén (G16), 2026-11-09
+## Séptima ronda — la segunda plantilla del almacén (G16), 2026-11-09
 
 La segunda plantilla del almacén, sobre Azure Functions. Lo primero fue verificar si se podía: el proyecto excluía serverless dos veces, y el anteproyecto no lo excluye.
 ### G16, cambio por cambio
@@ -584,7 +588,7 @@ La segunda plantilla del almacén, sobre Azure Functions. Lo primero fue verific
 | G16-c | El producto **registra la plantilla que lo derivó** y no un literal. El scope gana `templatePackage` y `templateVersion`, y el `role` pasa de `base` a `template` | `@bsl/cli` 0.30.0 |
 | G16-d | Entra **`@bsl/azure-functions-api`**, que deriva un API HTTP de un Service Domain sobre Azure Functions, forma `azure-functions@1`, con sus tres límites declarados | `@bsl/azure-functions-api` 0.1.0, `@bsl/catalog` 0.5.0 |
 
-## Novena ronda (G17) — El recorrido abre eligiendo la plantilla
+## Octava ronda (G17) — El recorrido abre eligiendo la plantilla
 
 El recorrido abre eligiendo la plantilla. Lo abrió un reporte de uso, y lo que apareció es más grande que la pregunta que falta: el cuestionario corría antes de leer el catálogo.
 | Fecha | Grupo | Qué cambió | Versión | Comando que lo prueba |
@@ -609,7 +613,7 @@ El recorrido abre eligiendo la plantilla. Lo abrió un reporte de uso, y lo que 
 
 | 2026-11-10 | G17-m | **La regla de se rompió dos veces el mismo día que se escribió**, y lo encontró comprobar el feed después de publicar. `@bsl/cli`: el commit del bump a `0.32.0` fue seguido por seis más, uno de ellos la anotación `# func start`, así que el **tarball publicado imprime `npm start` pelado**. `@bsl/azure-functions-api`: la corrección que retiró `AzureWebJobsStorage` entró **sin subir la versión**, así que la plantilla publicada sigue derivando el ajuste que exige Azurite | `@bsl/cli` **0.33.0**, `@bsl/azure-functions-api` **0.2.0** | Extrayendo el `.tgz` publicado y derivando un producto **del feed**, no desde la caché de `npx`. **Una regla sin mecanismo no se cumple:** el mecanismo candidato —que el `prepublishOnly` compare el contenido contra el último publicado de esa versión— queda escrito en y sin construir, porque construirlo sin pedido amplía el alcance |
 
-## Décima ronda (G18) — La forma del producto se agrupa por capacidad
+## Novena ronda (G18) — La forma del producto se agrupa por capacidad
 
 La abrió el autor mirando un producto real de la línea: `bnpl-api` realiza dos capacidades y repartía sus archivos entre `src/domain/`, `src/application/` y `src/infrastructure/`, así que lo de cada una quedaba en tres árboles y el agregado sobrevivía solo como prefijo del nombre de archivo. Pidió además que la carpeta de pruebas espeje a `src/`, que es el hallazgo 13 de esta misma revisión.
 
@@ -624,7 +628,7 @@ La abrió el autor mirando un producto real de la línea: `bnpl-api` realiza dos
 | 2026-12-06 | G18-g | **Un defecto latente de la plantilla de Azure, y eran dos en la misma línea.** Su `package.json` declaraba `"main": "dist/src/functions/index.js"`: **ningún archivo del plan genera ese `index.ts`**, y además la ruta no existe, porque `rootDir: "src"` hace que el compilador emita en `dist/functions/`. Ninguna puerta lo veía, porque el `verify` del producto corre lint, pruebas y build y nunca `func start`, que es el único que lee `main` | plantilla `0.4.0` | Pasa al glob `dist/functions/*.js`, que es la forma del modelo v4 y la que nombra los archivos que el plan sí escribe. **El segundo defecto lo encontró mirar el `dist` de un producto derivado**, no razonar sobre el ajuste: la primera corrección conservaba el prefijo equivocado |
 | 2026-12-06 | G18-h | **Y un agujero del oráculo byte a byte**, cerrado antes de mover nada: comparaba el archivo renderizado contra el del activo y **pasaba por alto** una ruta que el activo no tuviera, porque leía la ausencia como nada que comparar. Una entrada del catálogo podía mover su destino sin mover el archivo y la comparación quedaba verde sobre el archivo que ya no alcanzaba | — | Ahora una ruta que el activo no tiene es una diferencia con su nombre. **Comprobado rompiéndolo** antes de empezar: moviendo un `to` sin mover el archivo, la prueba falla nombrando la ruta |
 
-## Undécima ronda (G19) — El subdominio, y la superficie que el equipo elige
+## Décima ronda (G19) — El subdominio, y la superficie que el equipo elige
 
 La abrió el autor leyendo un producto derivado: la carpeta `capabilities/` le resultaba rara, `shared/infrastructure/http` y `.../logging` guardaban piezas de naturalezas distintas, no se entendía qué eran los `requests`, y traer una capacidad del estándar obligaba a cargar con endpoints que no iba a usar. Preguntó además por qué un caso de uso solo tiene `execute` y dónde pone un orquestador que cruza agregados.
 
@@ -641,7 +645,7 @@ La abrió el autor leyendo un producto derivado: la carpeta `capabilities/` le r
 | 2026-12-10 | G19-j | **Las versiones que la ronda mueve**, porque el feed ya servía las anteriores y este pase cambió su contenido: `@bsl/cli` `0.36.0`, `@bsl/nestjs-hexagonal-api` `0.24.0`, `@bsl/azure-functions-api` `0.5.0`, `@bsl/persistence` `0.7.0`, `@bsl/observability` `0.5.0` y `@bsl/catalog` `0.8.0`. `@bsl/contracts` no se mueve: no cambió un archivo | — | `npm run release -- --dry-run`, que lee lo que el feed sirve y lo compara con el checkout; el pin de la plantilla y el piso del catálogo se movieron con ellas |
 | 2026-12-10 | G19-i | **Seis plantillas inalcanzables, retiradas.** `use-case.initiate.plain` y `use-case.update.plain` eran irrenderizables desde que los eventos se volvieron obligatorios, porque `Initiate` y `Update` son siempre `mutates: true` en todo el espacio de selección; las tres `with-event` de los andamios y la `spec.plain` quedaron inalcanzables con G19-g | — | Medido sobre el landscape: ningún `Initiate` ni `Update` declara `mutates: false`. **El validador de manifiesto no lo veía**: comprueba que cada `.tpl` esté *nombrado* por el catálogo, no que alguna combinación pueda *renderizarlo*. Queda declarado como hueco sin mecanismo |
 
-## Duodécima ronda (G20) — Un subdominio alcanza lo suyo
+## Undécima ronda (G20) — Un subdominio alcanza lo suyo
 
 La abrió el autor pidiendo que la línea aborde los casos de uso reales: servicios de un solo subdominio, y servicios que cruzan dos. Señaló dos productos del contexto como medida de lo que un dev espera encontrar.
 
@@ -654,7 +658,7 @@ La abrió el autor pidiendo que la línea aborde los casos de uso reales: servic
 | 2026-12-10 | G20-e | **Las dos formas comprueban con el mismo mecanismo.** La de funciones adopta el analizador de fronteras en lugar de su restricción por patrón de import, que no puede expresar «otro subdominio» sin saber en cuál está el archivo. Cuesta una dependencia de desarrollo | plantilla `0.5.0` | `npm run verify -w @bsl/azure-functions-api` en verde, con la forma `azure-functions@4` |
 | 2026-12-10 | G20-f | **La forma sube a `@4`** y declara el hecho nuevo en `requires`: `context-isolation-enforced`. Un módulo escrito contra `@3` se rechaza nombrando las dos | catálogo `0.8.0` | El rechazo del circuito de composición, con sus 8 rechazos intactos |
 
-## Decimotercera ronda (G21) — Lo que una revisión del producto derivado encontró
+## Duodécima ronda (G21) — Lo que una revisión del producto derivado encontró
 
 La abrió una revisión de un producto derivado de cuatro subdominios, hecha leyendo su código. De lo que reportó, cuatro cosas resultaron defectos de la línea al comprobarlas, y las demás eran o decisiones declaradas o datos que el autor del producto eligió.
 
@@ -667,7 +671,7 @@ La abrió una revisión de un producto derivado de cuatro subdominios, hecha ley
 | 2026-12-10 | G21-e | **El README afirmaba lo que el producto no tenía.** «Toda operación que cambia estado publica un evento» se escribía aunque el producto no tuviera ninguna; `services/` se listaba como si existiera; y `API_DOCS` faltaba en la tabla de variables aunque está en el ejemplo de entorno | plantilla `0.24.0` | El README que la plantilla escribe, con la afirmación condicionada a que haya algo que publicar |
 | 2026-12-10 | G21-f | **Lo que la revisión reportó y no era de la línea:** que los cuatro agregados sean iguales es el alcance declarado —son semillas y los atributos del negocio los escribe el equipo—; la metadata sin rellenar y la clasificación del subdominio propio las eligió quien derivó; y la ausencia de despliegue y de integración continua está excluida del alcance desde el anteproyecto | — | Contrastado contra el doc 1 §5 y el alcance de la Fase 1 |
 
-## Decimocuarta ronda (G22) — El estándar nombra, y el producto decide su superficie
+## Decimotercera ronda (G22) — El estándar nombra, y el producto decide su superficie
 
 La abrió el autor leyendo un producto derivado: eligió `Savings Account` con la operación `retrieve` y le quedó el controlador que esa elección produce, pero su modelo de BIAN era otro. El estándar le servía para la identidad de la capacidad, y el espacio de selección le estaba transcribiendo además la superficie de servicio de cada Service Domain.
 
@@ -681,7 +685,7 @@ La abrió el autor leyendo un producto derivado: eligió `Savings Account` con l
 | 2026-12-10 | G22-g | **Las versiones que la ronda mueve, y por qué se midió antes de decidirlo.** El plan del release leyó el feed y mostró que ya servía **todas** las versiones del checkout, incluidas `@bsl/cli` `0.36.0` y `@bsl/nestjs-hexagonal-api` `0.24.0`: esta ronda cambió el contenido de dos versiones publicadas, que es lo que obliga a moverlas. Quedan en **`0.37.0`** y **`0.25.0`**, con el pin de la plantilla siguiéndola. El catálogo no se mueve, porque no declara versiones y su entrada no cambió | `@bsl/cli` `0.37.0`, `@bsl/nestjs-hexagonal-api` `0.25.0` | `npm run release -- --dry-run`, que planea publicar las dos en orden de dependencia, más `check:push` en verde después de moverlas |
 | 2026-12-10 | G22-f | **Dos instrucciones que fallaban al ejecutarlas**, anteriores a este pase: el ejemplo de la ayuda de `bsl new` y tres comandos del tutorial usaban `--service-domain`, que no existe desde que el punto pasó a plural. La bandera responde `Unknown option` | `@bsl/cli` sin mover | Ejecutada la bandera singular, que falla, y la plural, que deriva |
 
-## Decimoquinta ronda (G23) — La base con que arranca cada capacidad
+## Decimocuarta ronda (G23) — La base con que arranca cada capacidad
 
 La abrió el autor leyendo el controlador de un producto derivado: un controlador con funciones no es lo que BIAN aporta, y preguntar las operaciones al crear el proyecto pide lo que todavía no se sabe. Lo que un desarrollador necesita es una base clara y organizada para empezar.
 
@@ -696,7 +700,7 @@ La abrió el autor leyendo el controlador de un producto derivado: un controlado
 | 2026-12-10 | G23-h | **Las versiones que la ronda mueve.** El feed ya servía `@bsl/cli` `0.37.0`, `@bsl/nestjs-hexagonal-api` `0.25.0` y `@bsl/azure-functions-api` `0.5.0`, y este pase cambió el contenido de las tres | `0.38.0`, `0.26.0` y `0.6.0` | `npm run release -- --dry-run`, que lee el feed y planea publicar las tres en orden de dependencia |
 | 2026-12-10 | G23-g | **Un defecto propio al barrer, y lo encontró ejecutar.** La plantilla del `update` llamaba a `.initiate(...)` a mano, así que el producto respondía `500` al crear. El ida y vuelta de la prueba de humo lo atrapó | plantillas `0.25.0` | La prueba de humo del producto de referencia, que pasó de `500` a `201` |
 
-## Decimosexta ronda (G24) — La herramienta en Windows
+## Decimoquinta ronda (G24) — La herramienta en Windows
 
 La abrió un reporte de uso de otra máquina: un desarrollador instaló la herramienta del feed en Windows y `bsl new` se detuvo al leer la versión publicada de la plantilla, con `spawn npm ENOENT`. Es el primer reporte de la línea desde un sistema operativo distinto del de quien la construye.
 
@@ -709,7 +713,7 @@ La abrió un reporte de uso de otra máquina: un desarrollador instaló la herra
 | 2026-12-10 | G24-e | **Por qué ninguna puerta lo veía, y qué sostiene ahora la propiedad.** Las pruebas y los dos circuitos corren en un solo sistema operativo. La resolución del inicio de un comando es **un solo módulo**, igual en los tres, de modo que lo que una prueba ejercita en uno es lo que los otros ejecutan. El doc 5 §12 gana ese límite declarado | — | `check:push` en verde, con **354 pruebas** de la herramienta |
 | 2026-12-10 | G24-f | **Comprobado rompiéndolo, con un oráculo que reproduce el mecanismo en cualquier sistema:** con el PATH vaciado, pedir el gestor por su nombre responde `ENOENT` —la misma respuesta que da Windows— y la invocación resuelta corre e imprime su versión | — | La cuarta aserción de la prueba del inicio del comando |
 
-## Decimoséptima ronda (G25) — El módulo sobre una capacidad que el estándar no inicia
+## Decimosexta ronda (G25) — El módulo sobre una capacidad que el estándar no inicia
 
 La abrió un reporte de uso del autor: derivó un producto de `Underwriting`, le incorporó la
 persistencia y el compilador respondió que `initiatedAt` y `initiate` no existen en
@@ -730,7 +734,7 @@ persistencia y el compilador respondió que `initiatedAt` y `initiate` no existe
 | 2026-12-11 | G25-k | **Las doce capacidades validadas también sobre la plantilla de funciones:** cada una derivada, instalada y pasando su propia verificación, con el caso de uso y la prueba de ejemplo nombrados por el término que su base declara. Esa forma no recibe módulo, porque ninguno sirve su forma | — | Doce productos de funciones derivados y verificados, de 28 a 31 archivos |
 | 2026-12-11 | G25-l | **Y esa validación encontró el `operationId` sin calificar.** El documento OpenAPI de la plantilla de funciones escribía el término de acción pelado: con una capacidad por producto es único por casualidad, y con dos que elijan el mismo término el documento lo declara dos veces, que es lo que la especificación de OpenAPI no admite. Pasa a calificarse por el agregado, igual que en la forma hexagonal, donde se había corregido sin alcanzar a esta | plantilla `0.7.0` | La verificación de la plantilla, que ahora deriva **dos capacidades** y comprueba la unicidad, **rota a propósito**: sus pruebas pasan de 5 a **10** |
 
-## Decimoctava ronda (G26) — La banda de Node que el anteproyecto compromete
+## Decimoséptima ronda (G26) — La banda de Node que el anteproyecto compromete
 
 La abrió el autor pidiendo validar y corregir que la herramienta sirviera Node 22 y 24, como el
 objetivo general y el alcance comprometen, cuando el punto de entrada aceptaba solo 24. Cierra la
@@ -751,7 +755,7 @@ primera divergencia de G15.
 | 2026-12-11 | G26-k | **Cinco READMEs afirmaban una versión de forma que no existe:** `nestjs-hexagonal@1` y `@2` y `azure-functions@2`, cuando las dos formas van en **@4** desde que el aislamiento entre subdominios las subió. Es el mismo hueco que el índice del almacén tuvo, en los archivos que ese barrido no alcanzó. Y la ficha de la plantilla de funciones declaraba **15 archivos renderizados** cuando su plan escribe **21**, con 7 copiados tal cual | — | Las dos formas leídas de su manifiesto, y el plan de la derivación descrito con `--dry-run` |
 | 2026-12-11 | G26-l | **Las versiones no se mueven, y medirlo lo decidió.** El feed sirve herramienta `0.39.0` y plantillas `0.26.0` y `0.6.0`, la copia instalada globalmente es `0.39.0`, y el checkout está en `0.40.0`, `0.27.0` y `0.7.0`: ningún build de esas tres salió del checkout, así que esta ronda viaja dentro de ellas | — | `npm view <paquete> version` contra el feed, y `bsl --version` de la copia global |
 
-## Decimonovena ronda (G27) — Declarar una capacidad cuesta dos valores
+## Decimoctava ronda (G27) — Declarar una capacidad cuesta dos valores
 
 La abrió un reporte de uso del autor sobre la sección donde se declara una capacidad que el catálogo
 no ofrece: pregunta cuatro cosas que al probarla se responden siempre con lo mismo.
