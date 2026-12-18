@@ -11,7 +11,7 @@ quién mide y cómo, después se mide, y al final se interpreta.
 | **Capítulo de tesis** | `src/6-evaluacion-validacion.tex`, que se narra al cerrar la fase |
 | **Log de decisiones** | Ninguno. La fase no lleva log propio: lo que decide sobre el método de la evaluación vive en este índice y en el doc 2, y la corrección de un artefacto va al log de la fase que lo construyó |
 | **Código** | Ninguno nuevo. La fase ejerce lo publicado en el feed, no el repositorio de trabajo |
-| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con **dos de las tres llamadas dentro**: la del desarrollador interno del 2026-12-10, que carga los tres criterios del objetivo 4 y **cuya participación quedó cerrada con esa sesión**, y la del desarrollador externo del 2026-12-17, que dejó once hallazgos nuevos y **cuya lectura del estado de las cuarenta y dos propuestas se responde en escrito**. Espera insumo la llamada del líder técnico |
+| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con **dos de las tres llamadas dentro**: la del desarrollador interno del 2026-12-10, que carga los tres criterios del objetivo 4 y **cuya participación quedó cerrada con esa sesión**, y la del desarrollador externo del 2026-12-17, que dejó once hallazgos nuevos y **cuyas preguntas de transferibilidad se responden en escrito**. Espera insumo la llamada del líder técnico |
 
 Estado posible por documento: `hecho` · `en curso` · `falta`
 
@@ -28,12 +28,12 @@ Comprobable, parte por parte. La fase está completa cuando:
    límite declarado.
 3. Las **cuarenta y dos propuestas** de la revisión del 2026-10-28, escrita por un desarrollador del equipo,
    tienen su estado en el producto final: cada una hecha, sin hacer o declarada fuera del alcance con su razón.
-6. El informe declara **oportunidades de mejora y recomendaciones de adopción**, y no solo qué funcionó. Un
-   resultado adverso está reportado con el mismo peso que uno favorable.
 4. Cada **participante** de la evaluación está caracterizado con su rol, lo que su participación sostiene y lo
    que la sesga, y cada sesión que ejecutó está registrada.
 5. Toda **desviación respecto del anteproyecto** está declarada por escrito, y ninguna se presenta como si no
    hubiera ocurrido.
+6. El informe declara **oportunidades de mejora y recomendaciones de adopción**, y no solo qué funcionó. Un
+   resultado adverso está reportado con el mismo peso que uno favorable.
 
 ## Lo que esta fase hereda, y por eso no construye
 
