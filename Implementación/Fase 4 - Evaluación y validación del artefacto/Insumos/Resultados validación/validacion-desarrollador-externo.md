@@ -291,9 +291,6 @@ arquitectura hexagonal»*.
 
 Lo que el guion asignaba a esta llamada y queda para resolverse aparte:
 
-- **La rúbrica de los nueve criterios, respondida de nuevo.** Es lo que convierte su informe del
-  2026-10-28 en un «antes» comparable, y la sesión se ocupó del recorrido de la herramienta. Los
-  criterios se responden en escrito, contra el producto que él mismo derivó.
 - **Las cuatro preguntas de transferibilidad**, que la conversación tocó de costado: habló de cómo su
   organización lleva una solución de un equipo al catálogo común, y de los artefactos privados de Azure
   DevOps como un supuesto del entorno que en su contexto existe igual.

@@ -1,6 +1,6 @@
-# Guion de validación con el evaluador externo
+# Guion de validación con el desarrollador externo
 
-Sesión a solas con el autor, con la herramienta en sus manos. Es la segunda vez que el mismo evaluador mira la línea —escribió la revisión de octubre sobre la versión `0.2.1`, cuando había una sola plantilla y el gestor de módulos todavía no existía—, y eso es lo que convierte aquella revisión en un antes comparable. Su lectura es la de un par técnico de otro entorno regulado, así que lo que sostiene es la transferibilidad: si el artefacto se sostiene con otro stack y otras convenciones. **Esta hoja refleja la conducción de la sesión del 2026-12-17**, de 1 h 13 min.
+Sesión a solas con el autor, con la herramienta en sus manos. Es la primera vez que la usa, y su lectura es la de un par técnico de otro entorno regulado, así que lo que sostiene es la transferibilidad: si el artefacto se sostiene con otro stack y otras convenciones. **Esta hoja refleja la conducción de la sesión del 2026-12-17**, de 1 h 13 min.
 
 **Introduccion**
 
@@ -45,20 +45,11 @@ Se envían por chat al cerrar la sesión y se responden aparte.
 - Confianza en el proyecto generado frente a uno hecho a mano. 1 ninguna - 5 mucha
 - Claridad del mantenimiento: cómo se actualiza y quién lo sostiene. 1 confuso - 5 muy claro
 
-**Parte D - La rúbrica de los nueve criterios**
+**Parte D - Lo que responde en escrito después de la sesión**
 
-Los criterios que él mismo escribió el 2026-10-28, respondidos de nuevo con su propia escala —cumple o falla, con una línea de por qué— **en escrito y sobre el producto que derivó en la sesión**, que quedó en su máquina. El noveno lo responde el líder técnico en su propia sesión, porque pide un rol no técnico.
+Se entrega al cerrar la llamada y se completa aparte.
 
-| # | Área | Criterio verificable |
-| :-- | :---- | :---- |
-| 1 | CLI | Dado `aggregateName=bolsillo`, el error indica PascalCase, muestra un ejemplo válido y muestra el valor recibido |
-| 2 | Bootstrap | El resultado informa que es técnico y lista operaciones implementadas y placeholder |
-| 3 | Eventos | Cada evento documenta productor, payload, consumidores y si la publicación es solo in-process |
-| 4 | Persistencia | El README y el startup log indican el adapter y si los datos sobreviven al reinicio |
-| 5 | API | Se puede iniciar el servicio, entender una ruta, enviar un request válido y observar una respuesta |
-| 6 | Observabilidad | Cada request registra método, ruta, status, duración y request ID |
-| 7 | Health | `/health` y `/ready` distinguen proceso vivo de dependencias disponibles |
-| 8 | Testing | Cada endpoint generado tiene al menos un smoke test HTTP |
-| 9 | Negocio | Un líder no técnico puede explicar propósito, alcance y pendientes sin leer el código |
-
-Y el décimo enunciado de su informe, que no es un criterio de área: que el usuario entiende en menos de cinco minutos qué generó la herramienta.
+- ¿Qué te sirvió y qué no?
+- ¿Qué le falta para que lo adoptes?
+- Si solo pudieras pedir un cambio, ¿cuál sería?
+- ¿Un producto derivado pasaría las puertas de tu organización sin adaptarlo antes?

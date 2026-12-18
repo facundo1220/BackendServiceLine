@@ -66,6 +66,6 @@ Se entrega al cerrar la llamada y se completa aparte, para que la conversación 
 - ¿Qué le falta para que lo adoptes?
 - Si solo pudieras pedir un cambio, ¿cuál sería?
 
-Y la pregunta cuya respuesta **es** la medición del noveno criterio de la rúbrica externa. Se transcribe textual y no se parafrasea, y se evalúa contra las tres cosas que nombra, declarando cuáles aparecen.
+Y la pregunta cuya respuesta **es** la medición de la mirada de negocio, que es lo que el informe externo señaló como el problema principal del artefacto. Se transcribe textual y no se parafrasea, y se evalúa contra las tres cosas que nombra, declarando cuáles aparecen.
 
 > Con tus palabras, y sin leer código: ¿qué es esto, hasta dónde llega y qué le falta?
