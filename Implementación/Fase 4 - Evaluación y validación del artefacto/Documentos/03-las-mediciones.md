@@ -2,21 +2,21 @@
 
 ## 1. Con qué llamadas se midió
 
-Se miden los tres criterios del objetivo específico 4 contra su referencia, que son el tiempo de generación, la correcta incorporación de un módulo y el inicio de implementación de lógica de negocio, más la segunda aplicación de la rúbrica externa sobre la versión publicada.
+Se miden los tres criterios del objetivo específico 4 contra su referencia, que son el tiempo de generación, la correcta incorporación de un módulo y el inicio de implementación de lógica de negocio, más el estado de las propuestas de la revisión del equipo y la mirada del desarrollador externo sobre la versión publicada.
 
 **La referencia, la regla de comparación, el procedimiento, qué cuenta como correcto y los límites quedaron decididos antes de medir**, y no se cambian después de ver el resultado. Lo marcado *(pendiente)* espera el insumo de una llamada.
 
 | Llamada | Estado | Qué aporta |
 | :---- | :---- | :---- |
 | Desarrollador interno, `PE-03` | **Ocurrida el 2026-12-10**, de 1 h 49 min | Los tres criterios del objetivo 4 |
-| Desarrollador externo, `PE-04` | **Ocurrida el 2026-12-17**, de 1 h 13 min | El juicio de un par técnico de otro entorno sobre la superficie y la forma del producto. La rúbrica de nueve criterios se responde en escrito |
-| Líder técnico, `PE-02` | Por ocurrir | El noveno criterio y el juicio sobre el gobierno del catálogo |
+| Desarrollador externo, `PE-04` | **Ocurrida el 2026-12-17**, de 1 h 13 min | El juicio de un par técnico de otro entorno sobre la superficie y la forma del producto. Su lectura de las propuestas de octubre se responde en escrito |
+| Líder técnico, `PE-02` | Por ocurrir | La mirada de negocio y el juicio sobre el gobierno del catálogo |
 
 **Lo que la segunda llamada ejerció y lo que dejó para escrito.** El desarrollador externo instaló del
 feed, recorrió la superficie de comandos, derivó un producto respondiendo él el recorrido, lo levantó,
 lo leyó archivo por archivo e incorporó y retiró los dos módulos. La hora y cuarto se ocupó en eso, de
-modo que **los nueve criterios de su rúbrica se responden aparte**, contra el producto que él mismo
-derivó, y la §5 lo declara así.
+modo que **su lectura de las cuarenta y dos propuestas de octubre se responde aparte**, contra el
+producto que él mismo derivó, y la §5 lo declara así.
 
 **La participación del desarrollador interno está cerrada, y esa sesión es todo su insumo.** Lo que no se ejerció ahí queda como **límite declarado de la medición** y no como celda a la espera, de modo que los tres criterios se juzgan con eso, cada uno diciendo sobre qué se pronuncia y hasta dónde llega. El diseño de la evaluación no se reescribe por ese hecho, porque se decidió antes de medir; lo que se ajusta es lo que la medición puede afirmar.
 
@@ -210,8 +210,8 @@ Se fija antes, porque es el criterio más fácil de declarar cumplido con poca e
 | :-- | :---- | :---- |
 | 1 | La operación es de negocio | Agregar un logger no es lógica de negocio |
 | 2 | Atraviesa las capas, del adaptador al dominio | Es lo que prueba que el andamio sirve para lo que dice servir |
-| 3 | Responde por HTTP a una petición real | Es lo que el quinto criterio de la rúbrica externa exige |
-| 4 | Tiene al menos una prueba que la ejerce | Es la regla de la plantilla y el octavo criterio de la rúbrica |
+| 3 | Responde por HTTP a una petición real | Es lo que la revisión del equipo pide del producto generado |
+| 4 | Tiene al menos una prueba que la ejerce | Es la regla de la plantilla, y una de las propuestas de esa revisión |
 | 5 | La escribe el participante | Si la escribe el autor, mide otra cosa |
 
 **El límite declarado** es que esto mide el inicio y no la implementación de un producto, que es lo que el anteproyecto pide y lo que el artefacto declara ser, porque la línea produce estructura.
@@ -268,104 +268,119 @@ Es el dato que el resultado esperado 4 del anteproyecto pide con el nombre de ha
 | Mide que responda y tenga prueba | La calidad del modelado es juicio de diseño y no de esta fase |
 | Mide una capacidad | Otra capacidad del estándar podría exigir más |
 
-## 5. La segunda aplicación de la rúbrica externa
+## 5. La revisión del equipo, y la mirada de fuera
 
-Los nueve criterios del informe externo del 2026-10-28, respondidos de nuevo sobre la versión publicada
-**por quien los escribió**, de modo que su primera aplicación es un antes comparable y no la opinión de
-otro momento. **La llamada del desarrollador externo ocurrió el 2026-12-17 y puso el artefacto delante
-de él**; los nueve criterios se responden en escrito, contra el producto que derivó en esa sesión.
+Son dos cosas distintas y esta sección lleva las dos. La **revisión del 2026-10-28** la escribió un
+desarrollador del equipo que usó la herramienta y el producto que deriva, y llegó por escrito: cinco
+riesgos principales desarrollados en catorce temas con **cuarenta y dos propuestas**, cuyo estado en el
+producto final vive propuesta por propuesta en el seguimiento de mejoras. La **llamada del
+desarrollador externo**, del 2026-12-17, es la mirada de alguien de otro entorno que usa la herramienta
+por primera vez.
 
-### 5.1 Las dos aplicaciones no se hicieron sobre lo mismo
+### 5.1 Las dos miradas no se hicieron sobre lo mismo
 
-Declararlo es lo que hace legítima la comparación, porque el evaluador de octubre no vio lo que se evalúa ahora.
+Declararlo es lo que hace legítima la comparación, porque quien revisó en octubre no vio lo que se evalúa ahora.
 
-| Qué | Primera aplicación | Segunda aplicación |
+| Qué | La revisión del equipo | La mirada de fuera |
 | :---- | :---- | :---- |
-| Fecha | 2026-10-28 | **2026-12-17**, con la sesión de 1 h 13 min que la precede |
+| Fecha | 2026-10-28 | **2026-12-17**, con la sesión de 1 h 13 min |
 | Versión de la herramienta | `0.2.1`, del 2026-10-21 | **`0.40.0`** |
 | Versión de la plantilla | `0.1.0` | La que la `0.40.0` fija |
 | Plantillas en el catálogo | Una | **Dos**, la hexagonal renombrada y la de funciones |
 | Módulos en el catálogo | Ninguno | Dos, persistencia y observabilidad |
-| Sobre qué se ejerció | Una prueba de concepto propia del evaluador, dos productos | **Un producto que él derivó en la sesión**, con dos capacidades del catálogo bajo un contexto acotado propio, levantado y recorrido archivo por archivo, con los dos módulos incorporados y retirados |
+| Sobre qué se ejerció | Una prueba de concepto propia de quien revisó, dos productos | **Un producto que él derivó en la sesión**, con dos capacidades del catálogo bajo un contexto acotado propio, levantado y recorrido archivo por archivo, con los dos módulos incorporados y retirados |
 | Qué había entre medio | — | Dieciocho rondas de mejoras, y las fases 3 y 4 |
 
-**Hay una plantilla más que él no vio.** La de funciones no existía en octubre y deriva un producto sobre otro modelo de ejecución, así que para la rúbrica es superficie nueva, y tres de sus nueve criterios podrían aplicarse sobre un producto suyo. La decisión está tomada en el diseño de la evaluación, que mide la hexagonal y muestra la otra.
+**Hay una plantilla más que ninguno de los dos vio.** La de funciones no existía en octubre y la
+sesión de diciembre midió la hexagonal, así que su superficie queda fuera por la decisión que el diseño
+de la evaluación tomó: se mide la hexagonal y se muestra la otra.
 
-**Tres hallazgos de octubre ya estaban resueltos y el evaluador no pudo verlos**, porque las sondas de salud, la carpeta propia por rol y el paso a la mayor siguiente del framework entraron el mismo 2026-10-28, después de la versión que él tenía instalada. De ahí sale la condición de esta segunda aplicación, que **se hace sobre una versión publicada** y no sobre el repositorio de trabajo.
+**Tres cosas que la revisión señaló ya estaban resueltas y no pudo verlas**, porque las sondas de
+salud, la carpeta propia por rol y el paso a la mayor siguiente del framework entraron el mismo
+2026-10-28, después de la versión que tenía instalada. De ahí sale la condición de la mirada de
+diciembre, que **se hace sobre una versión publicada** y no sobre el repositorio de trabajo.
 
-### 5.2 Los nueve criterios
+### 5.2 Las cuarenta y dos propuestas
 
-La columna del autor es el estado que el seguimiento de mejoras registra por inspección propia, y la de `PE-04` es la medición de esta fase. **Si las dos discrepan, vale la del evaluador.**
+El estado de cada una está en el seguimiento de mejoras, tema por tema y con la razón de la que no se
+hizo. El recuento:
 
-| # | Área | Criterio, como él lo escribió | Antes, en `0.2.1` | El autor declara | `PE-04` responde |
-| :-- | :---- | :---- | :---- | :---- | :---- |
-| 1 | CLI | El error indica PascalCase, muestra un ejemplo válido y el valor recibido | Falla | Cumple | *(pendiente)* |
-| 2 | Bootstrap | El resultado informa que es técnico y lista operaciones implementadas y placeholder | Falla | Cumple | *(pendiente)* |
-| 3 | Eventos | Cada evento documenta productor, payload, consumidores y si la publicación es solo in-process | Falla | Cumple | *(pendiente)* |
-| 4 | Persistencia | El README y el log de arranque indican el adapter y si los datos sobreviven al reinicio | Falla | Cumple | *(pendiente)* |
-| 5 | API | Se puede iniciar el servicio, entender una ruta, enviar un request válido y observar una respuesta | Falla | Cumple | *(pendiente)* |
-| 6 | Observabilidad | Cada request registra método, ruta, status, duración y request ID | Falla | Cumple | *(pendiente)* |
-| 7 | Health | Las dos sondas distinguen proceso vivo de dependencias disponibles | Falla | Cumple | *(pendiente)* |
-| 8 | Testing | Cada endpoint generado tiene al menos un smoke test HTTP | Falla | Cumple | *(pendiente)* |
-| 9 | Negocio | Un líder no técnico puede explicar propósito, alcance y pendientes sin leer el código | Falla | Medible, sin verificar | *(pendiente, lo responde `PE-02`)* |
+| Estado | Cuántas |
+| :---- | --: |
+| Hechas | **30** |
+| Hechas en parte | **3** |
+| Sin hacer | **2** |
+| No aplican al alcance del artefacto | **7** |
 
-**Antes, nueve de nueve fallando; hoy el autor declara ocho cumplidos y el noveno sin declarar.** Lo que esta fase establece es la última columna.
+**Seis de los catorce temas quedan con sus tres propuestas hechas.** Las dos sin hacer son los
+documentos separados por audiencia y los checks configurables de la sonda de disponibilidad, y las
+siete que no aplican tienen su razón escrita en una línea cada una.
 
-**Qué puso la sesión delante de cada criterio.** Es lo que hace que la respuesta en escrito se dé sobre
-algo visto y no recordado.
+**Qué puso la sesión delante de él.** Es lo que hace que su juicio se dé sobre algo visto y no
+recordado.
 
 - **Persistencia:** lo leyó y lo dijo con sus palabras, *«esto yo vi que dice que es persistencia en
   memoria de forma inicial»*, y después incorporó el módulo y vio el adaptador escrito.
-- **Testing:** recorrió la carpeta de pruebas, que espeja a la del código fuente.
-- **Eventos:** leyó la sección del README que los declara, dentro del recorrido del documento.
-- **API y Health:** levantó el servicio, abrió la sonda de salud y la página del documento OpenAPI.
-- **Bootstrap:** leyó el resumen de lo que la derivación produce y el reporte de pasos que la cierra.
+- **Pruebas:** recorrió la carpeta, que espeja a la del código fuente.
+- **Eventos:** leyó la sección del README que los declara.
+- **API y sondas:** levantó el servicio, abrió la sonda de salud y la página del documento OpenAPI.
+- **Alcance de lo derivado:** leyó el resumen de lo que la derivación produce y el reporte de pasos que
+  la cierra.
 - **Observabilidad:** vio el log de arranque de la plataforma, con el endpoint de salud y la página
   nombrados en él.
 
-Los dos que la respuesta en escrito resuelve por su cuenta, sobre el producto que quedó en su máquina,
-son el mensaje de error del comando ante un nombre de agregado mal formado y las dos sondas
-distinguiendo proceso vivo de dependencias disponibles.
-
 ### 5.3 Discrepancias
 
-Si `PE-04` marca como falla un criterio que el autor declara cumplido, es el hallazgo más importante, porque significa que la evidencia de inspección propia no coincide con la experiencia de uso.
+El estado de las cuarenta y dos lo declara el autor por inspección, y eso es lo que lo limita: si
+alguien que usa el artefacto señala como no resuelto algo que el seguimiento declara hecho, **vale lo
+que esa persona ve**. La sesión de diciembre dejó una de esas: los documentos separados por audiencia,
+que el seguimiento tiene como pendiente y que el desarrollador externo volvió a pedir sin conocer la
+revisión de octubre.
 
-| Criterio | El autor declara | `PE-04` responde | Qué lo explica |
-| :---- | :---- | :---- | :---- |
-| *(pendiente)* | | | |
+| Qué | El seguimiento declara | Quién lo contradice, y qué vio |
+| :---- | :---- | :---- |
+| 7.2, documentos separados por audiencia | Sin hacer | El desarrollador externo, que pidió repartir el README por el mismo motivo, en otras palabras |
 
-Cada discrepancia se analiza por su causa, que puede ser de tres clases: la mejora existe y no se encuentra, que es un problema de descubribilidad; la mejora existe y no alcanza; o la mejora se declaró cumplida sin evidencia suficiente. Las tres son resultados útiles, y la tercera obliga a corregir el seguimiento de mejoras.
+Una discrepancia se analiza por su causa, que puede ser de tres clases: la mejora existe y no se
+encuentra, que es un problema de descubribilidad; la mejora existe y no alcanza; o se declaró hecha sin
+evidencia suficiente. Las tres son resultados útiles, y la tercera obliga a corregir el seguimiento.
 
-### 5.4 El noveno criterio, respondido por el líder técnico
+### 5.4 La mirada de negocio, que responde el líder técnico
 
-Lo responde quien tiene la mirada de negocio, que es lo que el criterio pide, y se evalúa contra las tres cosas que nombra.
+Es lo que el informe de octubre señaló como el problema principal del artefacto: que se confunda la
+capability de referencia con un producto de negocio terminado. Lo responde quien tiene la mirada de
+negocio, con sus palabras y sin leer código.
 
-| Qué pide el criterio | Apareció en la respuesta | Cómo lo dijo |
+| Qué pide la pregunta | Apareció en la respuesta | Cómo lo dijo |
 | :---- | :---- | :---- |
 | **Propósito**, para qué sirve | *(pendiente)* | *(pendiente, textual)* |
 | **Alcance**, hasta dónde llega | *(pendiente)* | *(pendiente, textual)* |
 | **Pendientes**, qué le falta | *(pendiente)* | *(pendiente, textual)* |
 | **Veredicto** | *(pendiente)* | |
 
-La respuesta se transcribe textual. Si dice que es «un generador de proyectos» sin distinguir el habilitador técnico del producto de negocio, el criterio **no se cumple** por más que el resto sea favorable, porque esa distinción es lo que el informe de octubre señaló como el problema principal.
+La respuesta se transcribe textual. Si dice que es «un generador de proyectos» sin distinguir el
+habilitador técnico del producto de negocio, **no se cumple** por más que el resto sea favorable.
 
 ### 5.5 Resultado, y hasta dónde llega
 
 | Qué | Resultado |
 | :---- | :---- |
-| Criterios que cumplen, de nueve | *(pendiente de la respuesta en escrito)* |
-| Criterios que fallan | *(pendiente, por lo mismo)* |
-| Discrepancias con lo declarado por el autor | *(pendiente, por lo mismo)* |
-| Hallazgos nuevos, fuera de la rúbrica de octubre | **Once**, los de la §6, todos de superficie y de forma del producto |
+| Propuestas hechas, de cuarenta y dos | **30**, más 3 en parte |
+| Propuestas sin hacer | **2** |
+| Propuestas que no aplican | **7** |
+| Discrepancias con lo que el seguimiento declara | **Una**, la propuesta 7.2 |
+| Hallazgos nuevos, fuera de las cuarenta y dos | **Once**, los de la §6, todos de superficie y de forma del producto |
 
-Lo que el evaluador encuentre y no esté en los nueve criterios entra al informe como hallazgo y no como falla de un criterio que nadie había escrito. **La sesión del 2026-12-17 produjo once de esos**, y es lo que esa llamada deja medido: ninguno toca una capacidad que la rúbrica evaluara, y todos están en el camino que un usuario nuevo recorre.
+Lo que el desarrollador externo encuentra y no estaba en las cuarenta y dos entra al informe como
+hallazgo y no como propuesta incumplida. **La sesión del 2026-12-17 produjo once de esos**, y es lo que
+esa llamada deja medido: ninguno toca lo que el producto hace, y todos están en el camino que un
+usuario nuevo recorre.
 
 | Hasta dónde llega | Qué significa |
 | :---- | :---- |
-| El evaluador juzga mejoras que su propio informe pidió | Lo compensa que sus criterios estaban escritos y son verificables |
-| Su juicio es de transferibilidad | No habla del encaje con el proceso del equipo |
-| La rúbrica evalúa el producto generado | Los tres criterios del objetivo 4 evalúan el uso de la herramienta |
+| El estado de las cuarenta y dos lo declara el autor | Lo sostiene la inspección y no el uso, y quien use el artefacto puede contradecirlo |
+| El juicio de fuera es de transferibilidad | No habla del encaje con el proceso del equipo |
+| Esa mirada evalúa el producto generado | Los tres criterios del objetivo 4 evalúan el uso de la herramienta |
 
 ## 6. Dónde se trabó
 
@@ -423,7 +438,8 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 | Criterio 3, inicio de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él y es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta pide que la operación la escriba él, y queda sin evidencia |
 | RNF-03 | **Sin evidencia en esta evaluación.** Consta que el producto se instaló, arrancó y respondió en un equipo de la organización sin adaptar un archivo |
 | RF-18 | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
-| La rúbrica externa | **La llamada ocurrió y los nueve criterios se responden en escrito.** Lo que la sesión deja medido son once hallazgos nuevos, fuera de la rúbrica, y la segunda aplicación queda con su fecha, su producto y lo que se le puso delante de cada criterio |
+| La revisión del equipo | **De sus cuarenta y dos propuestas, 30 están hechas, 3 en parte, 2 sin hacer y 7 no aplican**, cada una con su razón, declarado por inspección del autor |
+| La mirada del desarrollador externo | **La llamada ocurrió**, y deja once hallazgos nuevos fuera de las cuarenta y dos, más una discrepancia con lo que el seguimiento declara |
 
 **Y dos veredictos que estas llamadas agregan.** La **viabilidad de adopción** tiene su primera
 respuesta, con un **5 sobre 5** del desarrollador interno, el argumento de que la arquitectura

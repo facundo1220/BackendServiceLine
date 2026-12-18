@@ -27,11 +27,11 @@ La clasificación es por **distancia respecto del artefacto**, que es el mismo c
 | `PE-01` | Autor del artefacto | Constructor | Conduce las tres llamadas, muestra, cronometra y registra |
 | `PE-02` | Líder técnico, con mirada de producto | Mirada de negocio | Observa la demostración, reacciona y responde el instrumento |
 | `PE-03` | Desarrollador interno | Usuario del contexto | Usa la herramienta con las manos y escribe la primera operación |
-| `PE-04` | Desarrollador externo | Par técnico externo | Usa la herramienta y vuelve a aplicar su propia rúbrica |
+| `PE-04` | Desarrollador externo | Par técnico externo | Usa la herramienta y vuelve a mirar lo que su informe pidió |
 
 **`PE-01`, el autor.** Construyó la línea completa, con el marco, el mecanismo, el gestor y los dos módulos. Lo que sostiene es la medición instrumentada, con tiempos, pasos, conteos y comandos con su salida, que es todo lo que un tercero podría repetir leyendo el registro. **Lo que lo sesga** es que conoce la respuesta antes de la pregunta, así que cualquier medición suya de usabilidad, de claridad o de tiempo de aprendizaje está contaminada de origen, y su presencia conduciendo condiciona lo que los demás dicen, que se anota como observación de método en cada entrada de la bitácora. Ninguno de los tres criterios del objetivo 4 se sostiene en él, porque los tres preguntan por el uso.
 
-**`PE-02`, el líder técnico.** Informante de la Fase 1 el 2026-08-05, es el único rol con visión horizontal sobre el conjunto de productos y la Fase 1 lo identificó como el **custodio natural del catálogo**, función que no tiene titular. Sostiene el noveno criterio de la rúbrica externa, que es el único que quedaba sin medir, porque su respuesta textual **es** esa medición; sostiene además la adoptabilidad y el antes y después de sus propios ítems cerrados de agosto. **Lo que lo sesga** es que declaró la banda de 15 días que forma parte de la línea base, de modo que es juez y parte de la referencia, y conoce el proyecto desde su inicio.
+**`PE-02`, el líder técnico.** Informante de la Fase 1 el 2026-08-05, es el único rol con visión horizontal sobre el conjunto de productos y la Fase 1 lo identificó como el **custodio natural del catálogo**, función que no tiene titular. Sostiene la mirada de negocio, que es lo que el informe externo señaló como el problema principal del artefacto, porque su respuesta textual **es** esa medición; sostiene además la adoptabilidad y el antes y después de sus propios ítems cerrados de agosto. **Lo que lo sesga** es que declaró la banda de 15 días que forma parte de la línea base, de modo que es juez y parte de la referencia, y conoce el proyecto desde su inicio.
 
 **`PE-03`, el desarrollador interno.** Informante de la Fase 1 el 2026-08-05, **es quien ejecuta hoy el proceso que la solución quiere reemplazar** y quien usaría la herramienta a diario. Es el único participante cuya ejecución mide los tres criterios del objetivo 4.
 
@@ -43,7 +43,7 @@ La clasificación es por **distancia respecto del artefacto**, que es el mismo c
 
 Aporta además el antes y después más directo del proyecto, con sus seis ítems de agosto, incluidos los **8 días hasta que el proyecto corre** y la **dificultad 5 de 5** del arranque de hoy. **Lo que lo sesga** es que conoce el proyecto y al autor, que su tiempo de agosto es parte de la línea base, y que sabe que mide el trabajo de alguien cercano, lo que presiona hacia la cortesía; el instrumento escrito e individual existe para bajar esa presión.
 
-**`PE-04`, el desarrollador externo.** Informante de la Fase 1 y **autor del informe de evaluación externa del 2026-10-28**, con sus nueve criterios de aceptación escritos sobre la versión `0.2.1`, que gobernó dos rondas de mejoras. Sostiene la rúbrica completa con su antes real, porque es la segunda aplicación por la misma persona, y sostiene la transferibilidad a otro entorno regulado con otro stack. **Lo que lo sesga** es que su informe produjo mejoras que él mismo va a evaluar, y lo compensa que sus criterios eran verificables y están escritos, de modo que se vuelven a responder contra el artefacto.
+**`PE-04`, el desarrollador externo.** Informante de la Fase 1, y **la única mirada de fuera del contexto de aplicación**: un par técnico de otro entorno regulado, con otro stack y otras convenciones. Es la primera vez que usa la herramienta, así que lo que ve lo descubre usándola, y lo que sostiene es la **transferibilidad**, que es si el artefacto se sostiene fuera del equipo que lo produjo. Aporta además su antes de agosto en tres de los ítems cerrados. **Lo que lo sesga** es que conoce al autor y que su juicio es de forma y no de encaje, porque no trabaja en el contexto donde la línea se adopta.
 
 ## 3. Qué sostiene cada participante, y qué queda sin fuente
 
@@ -54,8 +54,8 @@ Ninguna pregunta de la fase queda sin fuente, y ninguna participación existe si
 | Tiempo de generación frente a la línea base | `PE-03`, con el registro de `PE-01` |
 | Correcta incorporación de un módulo | `PE-03`, con el registro de `PE-01` |
 | Inicio de implementación de lógica de negocio | `PE-03` |
-| Los nueve criterios de la rúbrica externa | `PE-04`, salvo el noveno |
-| El noveno criterio, explicar el producto sin leer código | `PE-02` |
+| El estado de las cuarenta y dos propuestas de la revisión del equipo | `PE-01`, por inspección declarada como tal |
+| La mirada de negocio, explicar el producto sin leer código | `PE-02` |
 | Adoptabilidad en el equipo y gobierno del catálogo | `PE-02`, con la opinión de `PE-03` |
 | Transferibilidad fuera del contexto | `PE-04` |
 | Conformidad técnica y reproducibilidad | `PE-01` |
@@ -84,7 +84,7 @@ Rige lo mismo que en la Fase 1, que es la regla de confidencialidad del proyecto
 
 ## 5. Qué se mide, con qué forma y con qué definición
 
-Se miden los tres criterios del objetivo específico 4, la rúbrica externa y las recomendaciones.
+Se miden los tres criterios del objetivo específico 4, el estado de las propuestas de la revisión del equipo y las recomendaciones.
 
 **La forma se hereda del protocolo de la Fase 1**, que es conversación abierta más un conjunto reducido de ítems cerrados al final. Se usa por una razón que ninguna otra forma da: al repetir los ítems cerrados, el dato de agosto de 2026 es el antes y el de estas llamadas es el después, en la misma escala y con las mismas personas, de modo que la mitad de la medición ya está tomada. Lo abierto produce las recomendaciones y lo cerrado produce la comparación.
 
@@ -106,7 +106,7 @@ Es una decisión que la sesión no puede improvisar, porque la herramienta tiene
 
 | Qué | Lo que la sesión usa |
 | :---- | :---- |
-| Plantilla de la demostración y de la medición | **`nestjs-hexagonal-api`**, que es la que la línea base compara, la que el evaluador externo aplicó y la única con módulos que la sirvan |
+| Plantilla de la demostración y de la medición | **`nestjs-hexagonal-api`**, que es la que la línea base compara, la que la revisión del equipo miró y la única con módulos que la sirvan |
 | `azure-functions-api` | **Se muestra y no se mide**, para que el participante vea que el almacén es plural y que agregar una plantilla no cuesta una versión de la herramienta |
 | El nombre que el evaluador instaló en octubre | Se le dice antes de empezar que el paquete cambió de nombre y que lo que deriva es lo mismo |
 | Los comandos | La superficie agrupada, y se dice que los nombres anteriores siguen vivos, porque un guion escrito contra el nombre viejo sigue corriendo |
@@ -144,7 +144,7 @@ Es una decisión que la sesión no puede improvisar, porque la herramienta tiene
 
 **Si esa llamada no ocurre**, los reemplazos están decididos de antemano y hay que declarar cuál se usó. El primero es la misma tarea de forma asincrónica, entregándole la hoja de pasos para que reporte sus tiempos, y pierde la observación de dónde se trabó. El segundo es que la ejecute el autor y `PE-03` revise el resultado, y es el más débil, porque mide el artefacto en manos de quien lo construyó, de modo que la medición lo dirá en su primera línea.
 
-**La llamada del desarrollador externo dura una hora.** Usa la herramienta durante la llamada, con la misma apertura y la misma conversación abierta, y en el instrumento se le agrega la rúbrica de nueve criterios que él escribió, para que la responda de nuevo.
+**La llamada del desarrollador externo dura una hora.** Usa la herramienta durante la llamada, con la misma apertura y la misma conversación abierta, y lo que el instrumento le agrega son las preguntas de transferibilidad, que es lo que su mirada sostiene.
 
 **La llamada del líder técnico dura una hora** y es la única donde la herramienta la maneja el autor, porque lo que se mide es qué entiende quien mira.
 
@@ -188,13 +188,13 @@ Dos ítems propuestos quedaron fuera por solaparse con N2 y N6, porque un instru
 
 **Tres preguntas abiertas cierran el instrumento**, que son qué te sirvió y qué no, qué le falta para que lo adoptes, y cuál sería el único cambio que pedirías. La tercera está así a propósito, porque forzar la prioridad produce mejor dato que pedir una lista.
 
-**A `PE-02` se le agrega una pregunta de respuesta libre**, y su respuesta textual es la medición del noveno criterio de la rúbrica.
+**A `PE-02` se le agrega una pregunta de respuesta libre**, y su respuesta textual es la medición de la mirada de negocio.
 
 > Con tus palabras, y sin leer código: ¿qué es esto, hasta dónde llega y qué le falta?
 
 El criterio pide que un líder no técnico explique propósito, alcance y pendientes sin leer el código, así que se evalúa contra esas tres cosas y se declara cuáles aparecen en la respuesta.
 
-**A `PE-04` se le agregan sus nueve criterios**, respondidos con la misma escala con que los escribió. Ocho figuran hoy como cumplidos en el seguimiento de mejoras, y ese registro es del autor; acá los responde el evaluador, y si alguno que el seguimiento declara cumplido él lo marca como falla, **el dato que vale es el suyo**.
+**A `PE-04` se le agregan las preguntas de transferibilidad**, que es lo que su mirada sostiene: si un producto derivado pasaría las puertas de su organización, qué pieza adoptaría tal cual y si los supuestos que la línea hace del entorno existen igual en el suyo. Lo demás del instrumento es el mismo de los otros, y si algo que el seguimiento declara cumplido él lo marca como falla, **el dato que vale es el suyo**.
 
 ## 9. Qué cuenta como evidencia
 
@@ -206,7 +206,7 @@ Un criterio se declara cumplido con evidencia y no con una impresión favorable.
 | **Correcta incorporación de un módulo** | Tres hechos comprobados en ejecución, que el producto sigue arrancando, que su registro declara el módulo y su versión, y que el dato sobrevive al reinicio, más la declaración de `PE-03`. RF-18 se evalúa aparte, con el juicio de `PE-02` sobre el procedimiento de incorporación al catálogo |
 | **Inicio de lógica de negocio** | La operación escrita por `PE-03`, corriendo y con su prueba, y la lista de lo que tuvo que resolver él |
 | **RNF-03** | El producto generado pasa por el analizador de la organización **sin adaptación previa**, y si hubo que adaptarlo se declara qué y el criterio se reporta como no cumplido |
-| **Rúbrica externa** | Los nueve criterios respondidos por `PE-04`, salvo el noveno, que responde `PE-02` |
+| **Mirada externa** | El juicio de `PE-04` sobre la superficie y la forma del producto, más la mirada de negocio, que responde `PE-02` |
 | **Viabilidad y adopción** | Los ítems N5 y N6 y las tres preguntas abiertas de los tres participantes, más lo que haya quedado en la bitácora |
 
 ## 10. Amenazas a la validez, y los límites del diseño

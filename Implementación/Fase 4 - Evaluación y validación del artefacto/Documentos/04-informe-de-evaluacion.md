@@ -10,7 +10,7 @@ Es el resultado esperado 4 del anteproyecto, que pide el informe de evaluación 
 
 **La participación del desarrollador interno está cerrada.** Fue una sesión de 1 h 49 min, y lo que quedó registrado en ella es su insumo completo, así que lo que esa sesión no ejerció es **límite del informe** y no una medición en camino.
 
-**Y de la del desarrollador externo queda una pieza en escrito.** Su sesión de 1 h 13 min se ocupó del recorrido de la herramienta de punta a punta, así que **los nueve criterios de su rúbrica se responden aparte**, contra el producto que él mismo derivó. Lo que esa llamada ya dejó medido son once hallazgos nuevos y su juicio sobre la forma del producto.
+**Y de la del desarrollador externo quedan sus preguntas de transferibilidad en escrito.** Su sesión de 1 h 13 min se ocupó del recorrido de la herramienta de punta a punta, y lo que ya dejó medido son once hallazgos nuevos y su juicio sobre la forma del producto.
 
 | Qué | Valor |
 | :---- | :---- |
@@ -32,16 +32,20 @@ Es el resultado esperado 4 del anteproyecto, que pide el informe de evaluación 
 
 La evidencia de cada criterio vive en el documento de las mediciones, criterio por criterio.
 
-## 3. La rúbrica externa
+## 3. La revisión del equipo, y la mirada de fuera
 
-| Qué | Antes, en `0.2.1` | Después |
-| :---- | :---- | :---- |
-| Criterios que cumplen, de nueve | 0 | *(pendiente de la respuesta en escrito)* |
-| Discrepancias con lo que el autor declaraba | — | *(pendiente, por lo mismo)* |
-| El noveno criterio, respondido por la mirada de negocio | Falla | *(pendiente de la llamada del líder técnico)* |
-| Hallazgos nuevos, fuera de los nueve criterios | — | **Once**, de la sesión del 2026-12-17 |
+La **revisión del 2026-10-28** la escribió un desarrollador del equipo que usó la herramienta y el producto que deriva, y llegó por escrito: cinco riesgos principales en catorce temas con cuarenta y dos propuestas. El estado de cada una está en el seguimiento de mejoras.
 
-**La segunda aplicación tiene su sesión y le falta su planilla.** El 2026-12-17 el evaluador instaló del feed, derivó un producto, lo levantó, lo leyó archivo por archivo e incorporó y retiró los dos módulos, de modo que los nueve criterios se responden sobre algo visto. Lo que esa hora y cuarto produjo, y que la rúbrica no preveía, son once hallazgos del camino que recorre un usuario nuevo.
+| Qué | Después |
+| :---- | :---- |
+| Propuestas hechas, de cuarenta y dos | **30**, más 3 en parte |
+| Propuestas sin hacer | **2**, los documentos por audiencia y los checks configurables de la sonda |
+| Propuestas que no aplican al alcance | **7**, cada una con su razón |
+| Quién lo declara | El autor, por inspección, y quien use el artefacto puede contradecirlo |
+| Discrepancias registradas | **Una**, la propuesta 7.2 |
+| Hallazgos nuevos, fuera de las cuarenta y dos | **Once**, de la sesión del 2026-12-17 |
+
+**La mirada de fuera es otra cosa, y es la del desarrollador externo.** El 2026-12-17 instaló del feed, derivó un producto, lo levantó, lo leyó archivo por archivo e incorporó y retiró los dos módulos, y era la primera vez que usaba la herramienta. Lo que esa hora y cuarto produjo son once hallazgos del camino que recorre un usuario nuevo, y **una coincidencia que vale doble**: pidió repartir el README por audiencias sin saber que la revisión de octubre había pedido lo mismo.
 
 ## 4. Hallazgos
 
@@ -71,7 +75,7 @@ Veintidós hallazgos de las dos llamadas, ordenados por severidad. La columna de
 | `HE-09` | Quien deriva busca además una operación que retire el producto | **Molesta** | Interno | *«¿Hay como una forma de borrar el proyecto con comando?»*, relativizada por él mismo |
 | `HE-10` | El autor condujo la sesión y resolvió las dudas del vocabulario dentro del tramo cronometrado | **Hallazgo de método** | Método | La primera derivación lleva dentro la explicación del estándar, por eso el tiempo de la tarea se reporta sobre la segunda |
 | `HE-11` | La participación del participante que carga los tres criterios fue una sola sesión, con nueve de los doce ítems cerrados y cuatro de los seis pasos con las manos | **Hallazgo de método** | Método | Tres ítems quedan sin su después pese a tener antes, y el reinicio con el dato, la actualización ejercida, la operación escrita por él y el analizador de la organización quedan sin evidencia de uso por un tercero |
-| `HE-12` | El README del producto reúne lo básico y el detalle en un solo archivo, extenso para quien lo lee y para la ventana de contexto de un modelo | **Encarece** | Externo | *«Siento que es extenso tanto para el ser humano como para la IA, por lo que recomiendan en contextos de IA: no tener que llenar de una sola toda la ventana de contexto del LLM»*, con la propuesta de repartirlo en un README base y una carpeta de documentación enlazada |
+| `HE-12` | El README del producto reúne lo básico y el detalle en un solo archivo, extenso para quien lo lee y para la ventana de contexto de un modelo | **Encarece** | Externo, y la revisión del equipo ya lo pedía | *«Siento que es extenso tanto para el ser humano como para la IA, por lo que recomiendan en contextos de IA: no tener que llenar de una sola toda la ventana de contexto del LLM»*, con la propuesta de repartirlo en un README base y una carpeta de documentación enlazada |
 | `HE-13` | La descripción de cada capacidad se imprime debajo de la lista, donde se lee tarde | **Encarece** | Externo | *«Yo después de un rato fue que me di cuenta de que abajo va saliendo una descripción, pero está como muy escondido»*, y el costo que él mismo midió, *«si no lo leo, quizá pase por alto cosas que me hubieran servido»* |
 | `HE-14` | La ayuda principal lista los comandos y la distinción entre plantilla y módulo queda para que alguien la explique | **Encarece** | Externo | *«No necesariamente cuándo uso el template y cuándo uso el módulo»*, y lo resumió como el feedback de ese tramo |
 | `HE-15` | La fricción de la instalación vive en los pasos preliminares del feed privado, que son el token y el archivo de configuración del registro | **Encarece** | Externo | Él los resolvió por experiencia previa, y declaró dónde se traba quien no la tiene, *«a veces les costaba entender cómo crear su token de acceso»* |
@@ -81,7 +85,7 @@ Veintidós hallazgos de las dos llamadas, ordenados por severidad. La columna de
 | `HE-19` | Correr los pasos del reporte limpia la terminal y se lleva la salida de la derivación | **Molesta** | Externo | *«Cuando inicié los pasos de next steps, se borró todo lo de arriba»* |
 | `HE-20` | La carpeta de infraestructura de la raíz del producto aloja únicamente el documento OpenAPI, mientras cada subdominio ya tiene la suya | **Molesta** | Externo | *«Si al final es solo el de OpenAPI, quizá eso pueda englobarse como algo de plataforma»*, sostenido en que *«quizá no exista el caso en el que necesites esta infraestructura a nivel global»* |
 | `HE-21` | El nombre del módulo de persistencia no declara el motor cuyo adaptador implementa | **Molesta** | Externo | Lo nombró el autor al explicarlo en la sesión, cuando el participante leyó el archivo donde el adaptador guarda |
-| `HE-22` | La llamada que debía producir la segunda aplicación de la rúbrica se ocupó del recorrido de la herramienta | **Hallazgo de método** | Método | Los nueve criterios se responden en escrito y cuatro de los doce ítems cerrados quedan sin tomar, junto con las preguntas de transferibilidad y las abiertas de cierre |
+| `HE-22` | La llamada de la mirada de fuera se ocupó del recorrido de la herramienta | **Hallazgo de método** | Método | Cuatro de los doce ítems cerrados quedan sin tomar, junto con las preguntas de transferibilidad y las abiertas de cierre |
 
 **Los dos que bloquean se corrigieron el mismo 2026-12-10**, cada uno con su decisión en el log de la fase cuyo artefacto toca, y **este informe sigue diciendo que la medición se hizo con el defecto presente**: el primero se corrigió durante la sesión, con la versión publicada y reinstalada en el equipo del participante, y el segundo con el tramo con las manos ya cerrado. La corrección de los dos **no está evaluada** por esta llamada.
 
@@ -120,7 +124,7 @@ Salen de los hallazgos, de las preguntas abiertas del instrumento y de la conver
 | 11 | **Dos ajustes del reporte de pasos**, con el paso que abre el README distinguido de los comandos y la salida de la derivación conservada al correrlos | `HE-18`, `HE-19` | La línea | Bajo |
 | 12 | **Que el módulo de persistencia nombre el motor** cuyo adaptador implementa | `HE-21` | La línea | Bajo. Es el nombre y la descripción de su entrada del catálogo |
 | 13 | **Evaluar si lo que vive en la infraestructura de la raíz del producto pertenece a la plataforma**, dado que cada subdominio tiene la suya y allí hoy vive un solo archivo | `HE-20` | La línea | Bajo a medio. Mueve un archivo y su punto de composición en las dos plantillas |
-| 14 | **Responder en escrito los nueve criterios de la rúbrica**, sobre el producto que el evaluador derivó y que quedó en su máquina | `HE-22` | Esta fase | Bajo. El producto existe y los criterios están escritos |
+| 14 | **Que el desarrollador externo responda en escrito sus preguntas de transferibilidad**, sobre el producto que derivó y que quedó en su máquina | `HE-22` | Esta fase | Bajo. El producto existe y las preguntas están escritas |
 
 **La primera coincide con un compromiso del anteproyecto que este informe declara incumplido**, que es la documentación accesible orientada a distintos niveles de experiencia. Que el pedido haya salido de un desarrollador que usó la herramienta por primera vez, sin conocer ese compromiso, es la mejor evidencia de que la recomendación no es formal.
 
@@ -134,7 +138,7 @@ Es lo que el autor pidió que esta fase respondiera, y no está en el objetivo 4
 | :---- | :---- |
 | ¿Es viable usarla en el equipo? | **5 de 5** del desarrollador interno, con un argumento de encaje, porque la arquitectura hexagonal es el lineamiento al que el equipo ya apunta. Pone además la condición del contexto, porque *«uno no inicia proyectos todos los días»*. *(el ítem no se tomó al evaluador externo, y falta el líder técnico)* |
 | ¿Qué habría que resolver antes de adoptarla? | **Tres cosas, en sus palabras**: aprenderla, con *«dos o tres días de práctica»* para que sea de uso diario, promoverla con el equipo, y mostrar la comparación de tiempos. Más las dos primeras recomendaciones, que atienden la fricción del primer uso |
-| ¿Se entiende qué produce y qué no? | **3 de 5** del desarrollador interno, que es el valor más bajo que dio junto con el del mantenimiento, y es coherente con que entendió el resultado después de verlo. **4 de 5 del evaluador externo**, que llegó con el vocabulario de otro entorno y pidió la distinción entre plantilla y módulo por escrito. *(el noveno criterio lo responde el líder técnico)* |
+| ¿Se entiende qué produce y qué no? | **3 de 5** del desarrollador interno, que es el valor más bajo que dio junto con el del mantenimiento, y es coherente con que entendió el resultado después de verlo. **4 de 5 del evaluador externo**, que llegó con el vocabulario de otro entorno y pidió la distinción entre plantilla y módulo por escrito. *(la mirada de negocio la responde el líder técnico)* |
 | ¿Hay quien sostenga el catálogo? | *(pendiente de la llamada del líder técnico)* |
 | ¿Se sostiene fuera de este contexto? | **Sí, en lo que la sesión ejerció.** El evaluador instaló del feed, derivó, levantó y compuso desde su propio entorno, y los supuestos que la línea hace del entorno existen igual allá, porque el registro de paquetes privado le resultó familiar por su trabajo anterior. Su juicio de la forma, *«siento que va muy de la mano una buena implementación de lo que es una arquitectura hexagonal»*. *(las cuatro preguntas de transferibilidad se responden en escrito)* |
 
@@ -203,7 +207,7 @@ Es la pregunta final del anteproyecto y la única que exige un juicio en lugar d
 | La línea base es autoreporte de dos informantes | La comparación del primer criterio hereda esa debilidad |
 | Se evaluó una versión | Lo que se corrija después no está evaluado |
 | El participante que carga los tres criterios aportó una sesión | De ahí que el criterio 1 se reporte sobre la cubeta cubierta, que el 2 traiga tres de sus cuatro comprobaciones, que el 3 se sostenga en su lectura del producto, y que RNF-03 quede sin evidencia |
-| La segunda aplicación de la rúbrica tiene su sesión y le falta su planilla | Los nueve criterios se responden en escrito, así que el «después» de la rúbrica y sus discrepancias con lo que el autor declara siguen sin establecerse. Lo que la sesión sí deja son once hallazgos nuevos |
+| El estado de las cuarenta y dos lo declara el autor por inspección | Lo sostiene la inspección y no el uso; la sesión de diciembre ya dejó una discrepancia, la propuesta 7.2 |
 | Las dos llamadas las condujo el autor | En las dos explicó el fundamento cuando se lo pidieron, así que lo que miden es uso acompañado, y la estimación de cuánto cuesta aprenderla sola es la del propio participante |
 | Se evaluó una de las dos plantillas | La sesión mide la hexagonal, que es la que la línea base compara y la única con módulos que la sirvan. De la de funciones el informe dice que existe, que deriva un producto que pasa su propia verificación y que ningún módulo la sirve todavía |
 

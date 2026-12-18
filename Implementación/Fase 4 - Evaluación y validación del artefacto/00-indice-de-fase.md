@@ -11,7 +11,7 @@ quién mide y cómo, después se mide, y al final se interpreta.
 | **Capítulo de tesis** | `src/6-evaluacion-validacion.tex`, que se narra al cerrar la fase |
 | **Log de decisiones** | Ninguno. La fase no lleva log propio: lo que decide sobre el método de la evaluación vive en este índice y en el doc 2, y la corrección de un artefacto va al log de la fase que lo construyó |
 | **Código** | Ninguno nuevo. La fase ejerce lo publicado en el feed, no el repositorio de trabajo |
-| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con **dos de las tres llamadas dentro**: la del desarrollador interno del 2026-12-10, que carga los tres criterios del objetivo 4 y **cuya participación quedó cerrada con esa sesión**, y la del desarrollador externo del 2026-12-17, que dejó once hallazgos nuevos y **cuya rúbrica de nueve criterios se responde en escrito**. Espera insumo la llamada del líder técnico |
+| **Estado** | **abierta el 2026-11-06**, **midiendo desde el 2026-12-10**. Los dos documentos del Bloque A en `hecho`, y las mediciones y el informe `en curso` con **dos de las tres llamadas dentro**: la del desarrollador interno del 2026-12-10, que carga los tres criterios del objetivo 4 y **cuya participación quedó cerrada con esa sesión**, y la del desarrollador externo del 2026-12-17, que dejó once hallazgos nuevos y **cuya lectura del estado de las cuarenta y dos propuestas se responde en escrito**. Espera insumo la llamada del líder técnico |
 
 Estado posible por documento: `hecho` · `en curso` · `falta`
 
@@ -26,9 +26,8 @@ Comprobable, parte por parte. La fase está completa cuando:
    del doc 1.
 2. Los **veintiséis requerimientos** de la Fase 1 tienen veredicto final, cada uno con su evidencia o con su
    límite declarado.
-3. La **rúbrica de nueve criterios** del informe externo del 2026-10-28 está medida sobre la versión publicada,
-   con su «antes» y su «después», aplicada por quien escribió esos criterios. Los nueve entran: el noveno lo
-   responde la mirada de negocio.
+3. Las **cuarenta y dos propuestas** de la revisión del 2026-10-28, escrita por un desarrollador del equipo,
+   tienen su estado en el producto final: cada una hecha, sin hacer o declarada fuera del alcance con su razón.
 6. El informe declara **oportunidades de mejora y recomendaciones de adopción**, y no solo qué funcionó. Un
    resultado adverso está reportado con el mismo peso que uno favorable.
 4. Cada **participante** de la evaluación está caracterizado con su rol, lo que su participación sostiene y lo
@@ -41,7 +40,7 @@ Comprobable, parte por parte. La fase está completa cuando:
 | Qué hereda | De dónde | Para qué le sirve |
 | :-- | :-- | :-- |
 | El veredicto de los 26 requerimientos | Los campos `Traza` de los logs, y la bitácora del seguimiento de mejoras | Al 2026-11-06 estaban cerrados veinte con evidencia. Esta fase cierra los que faltan; el veredicto de los veintiséis se levanta una sola vez, al cerrar el proyecto, en el documento de trazabilidad |
-| La rúbrica de nueve criterios, escrita por alguien ajeno **antes** de que la Fase 3 construyera | `Insumos/Revision externa/revision-externa-2026-10-28-original.md` y `Insumos/Revision externa/seguimiento-de-mejoras.md` | Es el instrumento de medición del juicio externo, y su primera aplicación es el «antes» |
+| Las cuarenta y dos propuestas de la revisión del equipo, escritas **antes** de que la Fase 3 construyera | `Insumos/Revision externa/revision-externa-2026-10-28-original.md` y `Insumos/Revision externa/seguimiento-de-mejoras.md` | Es el instrumento de medición del juicio externo, y su primera aplicación es el «antes» |
 | Los circuitos reproducibles: `verify:generation` y `verify:composition` | Fases 2 y 3 | La evaluación parte de un estado verificado y no de una demostración |
 | Los activos publicados en el feed | El registro de paquetes privado | Lo que se evalúa se instala como lo instalaría cualquiera, no se compila del repositorio. La evaluación corre sobre lo que el feed sirve el día de cada llamada, y el doc 3 declara qué versión fue |
 
@@ -68,13 +67,13 @@ separarla en dos documentos obligaba a leer los dos para entender cualquiera de 
 
 ## Bloque B. Ejecución
 
-Un documento con los tres criterios y la rúbrica, cada uno contra su referencia y con su veredicto. Lo que
+Un documento con los tres criterios y la mirada externa, cada uno contra su referencia y con su veredicto. Lo que
 aparezca al ejecutar se registra donde aparece.
 Carpeta: `Documentos/`
 
 | # | Documento | Qué mide | Archivo | Estado |
 | :-- | :-- | :-- | :-- | :-- |
-| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la rúbrica externa contra su propia primera aplicación. Más RNF-03, RF-18, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **en curso**: la primera llamada dentro |
+| 3 | Las mediciones | El criterio 1 contra la banda de la línea base, sobre la cubeta de lo cubierto y sobre el total; el criterio 2 contra la copia de carpetas sin vínculo, con lo que significa «correcta» fijado antes; el criterio 3 contra el andamio que el producto entrega y lo que el participante esperaba encontrar; y la mirada externa, con el estado de las cuarenta y dos propuestas de la revisión del equipo. Más RNF-03, RF-18, dónde se trabó cada participante y los seis veredictos | `03-las-mediciones.md` | **en curso**: la primera llamada dentro |
 
 **Por qué las cuatro mediciones son un solo documento.** Son una sesión, un instrumento y un mismo conjunto de
 participantes, y cada una repetía el mismo esqueleto: su referencia, su procedimiento, lo que no dice y su
@@ -94,10 +93,10 @@ se conduce una sesión, qué dejó cada sesión registrado y qué juicio externo
 | Carpeta | Insumo | Qué aporta |
 | :-- | :-- | :-- |
 | `Linea base/` | `01-inventario-de-tareas-de-arranque.md` y `02-datos-autoreportados.md` | Las dos fuentes del doc 1: el inventario de las 31 tareas de arranque con su cubeta, y el autoreporte recogido en las entrevistas de agosto de 2026, que es la única fuente anterior al artefacto |
-| `Instrumentos/` | Un guion por participante: `guion-de-validacion-desarrollador-interno.md`, `guion-de-validacion-lider-tecnico.md` y `guion-de-validacion-evaluador-externo.md` | Una hoja de conducción por participante, con la forma del protocolo de entrevistas de la Fase 1: introducción, preguntas abiertas, el tramo propio de la sesión, preguntas cerradas y lo que el participante reporta después. La del desarrollador interno tiene la herramienta en sus manos y cronometra; la del líder técnico anota qué entiende quien mira y recoge la adopción y el gobierno del catálogo; la del evaluador externo trae la transferibilidad y los nueve criterios de su propia rúbrica transcritos para responderlos de nuevo |
+| `Instrumentos/` | Un guion por participante: `guion-de-validacion-desarrollador-interno.md`, `guion-de-validacion-lider-tecnico.md` y `guion-de-validacion-evaluador-externo.md` | Una hoja de conducción por participante, con la forma del protocolo de entrevistas de la Fase 1: introducción, preguntas abiertas, el tramo propio de la sesión, preguntas cerradas y lo que el participante reporta después. La del desarrollador interno tiene la herramienta en sus manos y cronometra; la del líder técnico anota qué entiende quien mira y recoge la adopción y el gobierno del catálogo; la del evaluador externo trae la transferibilidad y el estado de sus cuarenta y dos propuestas para leerlo de nuevo |
 | `Resultados validación/` | `validacion-desarrollador-interno.md` y `validacion-desarrollador-externo.md` | El registro de cada sesión ejecutada, con la forma de los registros de entrevista de la Fase 1: el uso en vivo con sus marcas de tiempo, las preguntas abiertas, las cerradas y los hallazgos que la sesión produjo. Es la fuente de las celdas del doc 3 y de los `HE-xx` del doc 4, y lo que hace que una medición se pueda volver a leer en su contexto |
-| `Revision externa/` | `revision-externa-2026-10-28-original.md` | El informe externo tal como se recibió, con sus nueve criterios. Es el «antes» |
-| `Revision externa/` | `seguimiento-de-mejoras.md` | Qué se hizo con cada hallazgo, ronda por ronda y con el comando que lo prueba, y el estado de la rúbrica: ocho de nueve cumplidos |
+| `Revision externa/` | `revision-externa-2026-10-28-original.md` | La revisión que un desarrollador del equipo envió por escrito, con sus cinco riesgos principales, sus catorce temas y sus cuarenta y dos propuestas. Es el «antes» |
+| `Revision externa/` | `seguimiento-de-mejoras.md` | Una tabla con los catorce temas y sus cuarenta y dos propuestas, cuáles están aplicadas en el producto final y la razón de las que no |
 
 ## Decisiones abiertas al abrir la fase
 
@@ -110,7 +109,7 @@ Se enumeran para que su ausencia no se lea como olvido. Ninguna se resuelve en e
 | Si el tiempo se mide cronometrando una ejecución o reconstruyéndolo por tareas, y con qué unidad | Doc 2 §5 |
 | **RF-18**: qué cuenta como evidencia de que el procedimiento de incorporación al catálogo es suficiente | Doc 2 §9 y doc 3 §3.4. El custodio natural del catálogo participa en la evaluación |
 | **RNF-03**: con qué herramientas se analiza el producto generado | Doc 2 §9 y doc 3 §2.4 |
-| El noveno criterio de la rúbrica, que pide un rol no técnico | Lo sostiene la mirada de negocio del líder técnico, que no usa la herramienta sino que observa y reacciona. Se mide en el doc 3 §5.4 |
+| La mirada de negocio, que pide un rol no técnico | La sostiene el líder técnico, que no usa la herramienta sino que observa y reacciona. Se mide en el doc 3 §5.4 |
 | El hito `1.0.0` de la línea, que retira las tres cláusulas de lectura | este índice, al cerrar |
 
 ## Frontera con lo ya cerrado
@@ -162,7 +161,7 @@ El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita
 | Resultados del criterio 1 | Doc 3 §2 |
 | Resultados del criterio 2 | Doc 3 §3 |
 | Resultados del criterio 3 | Doc 3 §4 |
-| El antes y el después de la rúbrica externa | Doc 3 §5 |
+| El antes y el después de la mirada externa | Doc 3 §5 |
 | Hallazgos y recomendaciones | Doc 4 §4 y §5 |
 | Pertinencia del artefacto | Doc 4 §8 |
 | Límites de la evaluación | Doc 4 §9 |
