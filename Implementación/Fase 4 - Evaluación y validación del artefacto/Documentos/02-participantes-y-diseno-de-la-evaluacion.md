@@ -22,6 +22,10 @@ La clasificación es por **distancia respecto del artefacto**, que es el mismo c
 
 ## 2. Los cuatro participantes
 
+**Y una quinta persona que no participa de la evaluación**: el desarrollador del equipo que escribió la
+revisión del 2026-10-28, cuyas cuarenta y dos propuestas gobernaron la primera iteración de mejoras.
+Su aporte es anterior a esta fase y vive en el seguimiento de mejoras.
+
 | | Rol | Distancia | Qué hace en la evaluación |
 | :---- | :---- | :---- | :---- |
 | `PE-01` | Autor del artefacto | Constructor | Conduce las tres llamadas, muestra, cronometra y registra |

@@ -445,6 +445,6 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 respuesta, con un **5 sobre 5** del desarrollador interno, el argumento de que la arquitectura
 hexagonal es el lineamiento al que el equipo ya apunta, y sus tres condiciones, que son aprenderla,
 promoverla con el equipo y mostrar la comparación de tiempos. Y la **transferibilidad** tiene la suya:
-el evaluador externo instaló, derivó y compuso desde otro entorno, con los supuestos que la línea hace
+el desarrollador externo instaló, derivó y compuso desde otro entorno, con los supuestos que la línea hace
 del suyo —el registro de paquetes privado— existiendo igual allá, y con el camino de gobierno que su
 organización ya usa ofrecido como el que le falta a la línea.
