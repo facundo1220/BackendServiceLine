@@ -2,28 +2,24 @@
 
 Línea de producto de software para servicios backend en una entidad financiera
 regulada, con la herramienta de línea de comandos que deriva sus productos y les
-incorpora capacidades compartidas. Este repositorio guarda el **trabajo de grado**
-que la sustenta: el expediente completo de su construcción y los dos documentos
-académicos que la narran.
+incorpora capacidades compartidas. Este repositorio guarda el **expediente de
+implementación** del trabajo de grado que la sustenta: el registro paso a paso de
+su construcción, una carpeta por fase.
 
-> **El código no vive acá.** Los activos de la línea —los contratos, las
-> plantillas, los módulos y la herramienta— y el manifiesto del catálogo se
-> publican en los repositorios `bsl-assets` y `bsl-catalog`, en el registro de
-> paquetes de la organización. Lo que este repositorio ofrece es el registro de
-> por qué cada cosa es como es.
+## Dónde vive cada capa
 
-## Qué hay acá
+El trabajo se reparte en tres clases de artefacto, y cada una tiene su
+repositorio. La distinción explica el tamaño de cada uno.
 
-| Carpeta | Qué contiene |
+| Repositorio | Qué guarda |
 | :-- | :-- |
-| `Documentos/JorgeFacundo_AnteProyecto/` | El anteproyecto aprobado, en LaTeX. Es el compromiso original: los objetivos, el alcance y las cuatro fases de la metodología |
-| `Documentos/JorgeFacundo_ProyectoGrado/` | El trabajo de grado, en LaTeX. Es la narración destilada de lo que cada fase dejó construido |
-| `Implementación/` | El expediente paso a paso, una carpeta por fase. Es la fuente de verdad del proyecto, y es a lo que el trabajo de grado remite cuando dice que el detalle se conserva en los documentos de una fase |
+| **`BackendServiceLine`** (este) | El expediente, que **registra**: cada decisión con su razón, sus alternativas y su verificación |
+| **`JorgeFacundo_ProyectoGrado`** | El trabajo de grado en LaTeX, que **narra**: el argumento y la evidencia que lo sostiene, sin el paso a paso. Es el repositorio que Overleaf sincroniza |
+| **`bsl-assets`** y **`bsl-catalog`** | El código, que **ejecuta**: los contratos, las plantillas, los módulos, la herramienta y el manifiesto del catálogo, publicados en el registro de paquetes de la organización |
 
-Las dos capas no se confunden y la distinción explica el tamaño de cada una. El
-expediente **registra**: cada decisión con su razón, sus alternativas y su
-verificación. El trabajo de grado **narra**: el argumento y la evidencia que lo
-sostiene, sin el paso a paso.
+Lo que este repositorio ofrece es el registro de por qué cada cosa es como es, y
+es a lo que el trabajo de grado remite cuando dice que el detalle se conserva en
+los documentos de una fase.
 
 ## Cómo leer el expediente
 
@@ -55,12 +51,11 @@ Las cuatro fases son la metodología Design Science Research aplicada al proyect
 
 El expediente teje todo con identificadores estables, y leerlos permite seguir
 cualquier afirmación hasta su origen. La cadena es
-`T → B → RF/RNF → ADR → MR/MG/GM → código`.
+`T → RF/RNF → ADR → MR/MG/GM → código`.
 
 | Código | Qué es |
 | :-- | :-- |
 | `T-xx` | Tema del análisis cualitativo de las entrevistas. Es el origen de todo requerimiento |
-| `B-xx` | Brecha que ninguna herramienta existente cierra |
 | `RF-xx` / `RNF-xx` | Requerimiento funcional o no funcional, con su prioridad y su criterio de aceptación |
 | `ADR-xxx` | Decisión de arquitectura, en el log de la fase cuyo artefacto toca |
 | `MR-xx` · `MG-xx` · `GM-xx` | Documento o diagrama del marco de referencia, del mecanismo de generación y del gestor de módulos |

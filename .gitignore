@@ -1,16 +1,14 @@
-# Este repositorio publica solo el expediente de implementación y los dos
-# documentos LaTeX. Todo lo demás de la carpeta de trabajo queda fuera.
+# Este repositorio publica el expediente de implementación. Lo que entra se
+# nombra una por una, de modo que lo que no está nombrado queda fuera.
 /*
 !/.gitignore
 !/README.md
-!/Documentos/
 !/Implementación/
 
-# De Documentos entran el anteproyecto y la tesis; las guías son trabajos de
-# grado de terceros y no se redistribuyen.
-/Documentos/*
-!/Documentos/JorgeFacundo_AnteProyecto/
-!/Documentos/JorgeFacundo_ProyectoGrado/
+# El trabajo de grado vive en su propio repositorio, que es el que Overleaf
+# sincroniza, y su carpeta de trabajo cuelga acá como repositorio aparte. El
+# anteproyecto se conserva en disco como referencia del compromiso original.
+/Documentos/
 
 # Artefactos de compilación de LaTeX
 *.aux
