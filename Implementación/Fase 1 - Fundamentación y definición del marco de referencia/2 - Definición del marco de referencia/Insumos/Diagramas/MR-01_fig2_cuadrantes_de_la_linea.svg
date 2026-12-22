@@ -1,23 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="858" height="806" viewBox="0 0 858 806" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="858" height="806" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="858" height="770" viewBox="0 0 858 770" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="858" height="770" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
-<line x1="436.0" y1="34" x2="436.0" y2="750" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<line x1="40" y1="346.0" x2="832" y2="346.0" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<line x1="436.0" y1="34" x2="436.0" y2="714" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<line x1="40" y1="328.0" x2="832" y2="328.0" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="231" y="28" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio del problema</text>
 <text x="641" y="28" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Espacio de la solución</text>
-<text x="26" y="181" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 26 181)">Ingeniería de dominio</text>
-<text x="26" y="556" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 26 556)">Ingeniería de aplicación</text>
-<rect x="56" y="48" width="350" height="266" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="26" y="172" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 26 172)">Ingeniería de dominio</text>
+<text x="26" y="529" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle" transform="rotate(-90 26 529)">Ingeniería de aplicación</text>
+<rect x="56" y="48" width="350" height="248" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
 <text x="231" y="74" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis del dominio</text>
-<rect x="78" y="94" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<rect x="78" y="94" width="306" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="231" y="120" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Delimitación del alcance</text>
-<text x="231" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Servicio backend sobre Node y TypeScript</text>
-<text x="231" y="160" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">con una API HTTP documentada</text>
-<rect x="78" y="202" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="231" y="228" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Modelado de la variabilidad</text>
-<text x="231" y="250" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Igual en todos, capas y nomenclatura</text>
-<text x="231" y="268" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">cambia la capacidad que realiza cada producto</text>
-<rect x="466" y="48" width="350" height="266" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="231" y="142" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Servicio backend con API HTTP documentada</text>
+<rect x="78" y="184" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="231" y="210" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Modelado de la variabilidad</text>
+<text x="231" y="232" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Igual, capas y nomenclatura</text>
+<text x="231" y="250" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">cambia la capacidad de cada producto</text>
+<rect x="466" y="48" width="350" height="248" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
 <text x="641" y="74" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Implementación del dominio</text>
 <rect x="488" y="94" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="641" y="120" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Arquitectura común</text>
@@ -26,36 +25,37 @@
 <rect x="488" y="202" width="306" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="641" y="228" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos reutilizables</text>
 <text x="641" y="250" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Plantillas, módulos y contrato de puertos</text>
-<rect x="56" y="378" width="350" height="356" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
-<text x="231" y="404" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis de requerimientos</text>
-<rect x="78" y="424" width="306" height="288" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="231" y="540" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección de características</text>
-<text x="231" y="562" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El nombre del contexto y sus capacidades</text>
-<text x="231" y="580" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el agregado de cada capacidad realizada</text>
-<text x="231" y="598" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la plantilla y los módulos del catálogo</text>
-<rect x="466" y="378" width="350" height="356" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
-<text x="641" y="404" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Derivación del producto</text>
-<rect x="488" y="424" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="641" y="450" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Validación de la configuración</text>
-<text x="641" y="472" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Juzga la selección contra el modelo</text>
-<text x="641" y="490" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">antes de escribir un solo archivo</text>
-<rect x="488" y="532" width="306" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="641" y="558" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Ensamblaje</text>
-<text x="641" y="580" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Combina los activos y escribe el proyecto</text>
-<rect x="488" y="622" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="641" y="648" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Verificación del producto</text>
-<text x="641" y="670" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comprueba que arranca sin editar nada</text>
-<text x="641" y="688" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y que cumple la arquitectura común</text>
-<line x1="406" y1="181" x2="466" y2="181" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="436" y="171" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Mapeo</text>
-<line x1="406" y1="556" x2="466" y2="556" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="436" y="546" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Selección</text>
-<line x1="166" y1="314" x2="166" y2="378" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="158" y="336" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="end">Características</text>
-<line x1="296" y1="378" x2="296" y2="314" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="304" y="368" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">Nuevos requerimientos</text>
-<line x1="641" y1="314" x2="641" y2="378" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="649" y="336" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">Activos comunes</text>
-<line x1="641" y1="734" x2="641" y2="768" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="641" y="790" font-size="13" font-weight="700" fill="#1a1a1a" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Producto derivado</text>
+<rect x="56" y="360" width="350" height="338" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="231" y="386" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Análisis de requerimientos</text>
+<rect x="78" y="406" width="306" height="270" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="231" y="495" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Selección de características</text>
+<text x="231" y="517" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">El nombre del contexto del producto</text>
+<text x="231" y="535" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">las capacidades del estándar que realiza</text>
+<text x="231" y="553" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">el agregado de cada una de ellas</text>
+<text x="231" y="571" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">la plantilla que fija su forma</text>
+<text x="231" y="589" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y los módulos del catálogo que incorpora</text>
+<rect x="466" y="360" width="350" height="338" rx="8" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="641" y="386" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Derivación del producto</text>
+<rect x="488" y="406" width="306" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="641" y="432" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Validación de la configuración</text>
+<text x="641" y="454" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Juzga la selección contra el modelo</text>
+<text x="641" y="472" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">antes de escribir un solo archivo</text>
+<rect x="488" y="514" width="306" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="641" y="540" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Ensamblaje</text>
+<text x="641" y="562" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Combina los activos y escribe el proyecto</text>
+<rect x="488" y="604" width="306" height="72" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="641" y="630" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Verificación del producto</text>
+<text x="641" y="652" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comprueba que arranca y cumple la arquitectura</text>
+<line x1="406" y1="172" x2="466" y2="172" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="436" y="162" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Mapeo</text>
+<line x1="406" y1="529" x2="466" y2="529" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="436" y="519" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Selección</text>
+<line x1="166" y1="296" x2="166" y2="360" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="158" y="318" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="end">Características</text>
+<line x1="296" y1="360" x2="296" y2="296" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="304" y="350" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">Nuevos requerimientos</text>
+<line x1="641" y1="296" x2="641" y2="360" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="649" y="318" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">Activos comunes</text>
+<line x1="641" y1="698" x2="641" y2="732" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="641" y="754" font-size="13" font-weight="700" fill="#1a1a1a" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">Producto derivado</text>
 </svg>
