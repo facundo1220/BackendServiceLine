@@ -16,6 +16,9 @@ Entrevista semiestructurada con diseño mixto. Cada entrevista tiene dos partes:
 - **Líderes de Producto:** 1
 - **Arquitectura:** 1
 
+Las entrevistas se realizaron sobre los seis roles previstos. El corpus transcrito conserva
+**cinco registros**, uno por rol, y el análisis cualitativo se construye sobre ellos.
+
 ## 3. Cobertura
 
 Cada guion se relaciona con la información que busca validar, de modo que toda información tiene fuente y toda pregunta tiene propósito.
