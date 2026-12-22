@@ -20,9 +20,9 @@
 <text x="197" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Initiate · Retrieve</text>
 <rect x="480" y="40" width="350" height="352" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="655" y="64" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
-<rect x="496" y="116" width="318" height="54" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="655" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del dominio</text>
-<text x="655" y="162" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">área, grupo y capacidad</text>
+<rect x="496" y="84" width="318" height="80" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="655" y="118" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del dominio</text>
+<text x="655" y="140" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">área, grupo y capacidad</text>
 <rect x="496" y="180" width="318" height="196" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
 <text x="655" y="200" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidad de producto</text>
 <text x="655" y="220" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Depósitos a término</text>
@@ -32,9 +32,9 @@
 <rect x="512" y="304" width="286" height="56" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
 <text x="655" y="324" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">operación</text>
 <text x="655" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">caso de uso, evento y ruta</text>
-<path d="M346,116 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M330,168 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="458" y="132" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
+<path d="M346,116 H421 V124 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M330,168 H421 V124 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="458" y="114" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
 <line x1="314" y1="220" x2="496" y2="220" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <text x="405" y="210" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
 <line x1="298" y1="272" x2="512" y2="272" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
