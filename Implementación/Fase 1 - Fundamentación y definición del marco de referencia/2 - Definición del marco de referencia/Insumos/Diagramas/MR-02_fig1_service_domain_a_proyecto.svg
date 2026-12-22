@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="458" viewBox="0 0 840 458" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="840" height="458" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="456" viewBox="0 0 840 456" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="840" height="456" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
 <rect x="32" y="40" width="330" height="384" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="197" y="64" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Service Landscape v14.0</text>
@@ -18,27 +18,27 @@
 <rect x="96" y="304" width="202" height="56" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
 <text x="197" y="324" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">términos de acción</text>
 <text x="197" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Initiate · Retrieve</text>
-<rect x="480" y="40" width="350" height="386" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="480" y="40" width="350" height="352" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="655" y="64" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
 <rect x="496" y="116" width="318" height="54" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
 <text x="655" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del dominio</text>
 <text x="655" y="162" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">área, grupo y capacidad</text>
-<rect x="496" y="196" width="318" height="214" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="655" y="216" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidad de producto</text>
-<text x="655" y="236" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Depósitos a término</text>
-<rect x="512" y="248" width="286" height="146" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="655" y="268" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">agregado</text>
-<text x="655" y="288" font-size="14" font-weight="700" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">TermDeposit</text>
-<rect x="528" y="320" width="270" height="58" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="655" y="340" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">operación</text>
-<text x="655" y="360" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">caso de uso, evento y ruta</text>
-<path d="M346,116 H421 V138 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M330,168 H421 V146 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="421" y="134" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
-<path d="M314,220 H421 V236 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="421" y="224" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
-<path d="M298,272 H421 V288 H512" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="421" y="276" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
-<path d="M298,344 H421 V360 H528" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="421" y="348" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<rect x="496" y="180" width="318" height="196" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="655" y="200" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidad de producto</text>
+<text x="655" y="220" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Depósitos a término</text>
+<rect x="512" y="232" width="286" height="56" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="655" y="252" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">agregado</text>
+<text x="655" y="272" font-size="14" font-weight="700" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">TermDeposit</text>
+<rect x="512" y="304" width="286" height="56" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="655" y="324" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">operación</text>
+<text x="655" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">caso de uso, evento y ruta</text>
+<path d="M346,116 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M330,168 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="421" y="130" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
+<line x1="314" y1="220" x2="496" y2="220" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="405" y="210" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<line x1="298" y1="272" x2="512" y2="272" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="405" y="262" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<line x1="298" y1="344" x2="512" y2="344" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="405" y="334" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
 </svg>
