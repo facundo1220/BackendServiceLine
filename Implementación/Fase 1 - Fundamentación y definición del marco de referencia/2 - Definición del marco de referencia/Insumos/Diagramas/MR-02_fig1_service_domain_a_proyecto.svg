@@ -1,39 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="840" height="470" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="488" viewBox="0 0 840 488" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="840" height="488" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
-<rect x="32" y="40" width="330" height="350" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="197" y="66" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Service Landscape v14.0</text>
-<rect x="56" y="76" width="282" height="290" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="197" y="100" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Business Area</text>
-<text x="197" y="122" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operations and Execution</text>
-<rect x="80" y="140" width="234" height="202" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="197" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Business Domain</text>
-<text x="197" y="186" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Loans and Deposits</text>
-<rect x="104" y="204" width="186" height="114" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="197" y="230" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Term Deposit</text>
-<text x="197" y="262" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Term Deposit Facility</text>
-<text x="197" y="294" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Initiate · Retrieve</text>
-<rect x="478" y="40" width="330" height="398" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="643" y="66" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
-<rect x="502" y="76" width="282" height="64" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="643" y="102" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Depósitos a término</text>
-<text x="643" y="124" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidad de producto</text>
-<rect x="502" y="164" width="282" height="74" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="643" y="190" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Agregado</text>
-<text x="643" y="212" font-size="13" font-weight="400" fill="#323232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">TermDeposit</text>
-<text x="643" y="230" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">identidad y estado</text>
-<rect x="502" y="262" width="282" height="74" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="643" y="288" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operación</text>
-<text x="643" y="310" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">caso de uso, evento y ruta</text>
-<rect x="502" y="360" width="282" height="54" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="643" y="386" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del dominio</text>
-<text x="643" y="406" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">área, grupo y capacidad</text>
-<path d="M290,230 H408 V108 H502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="368" y="220" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">Service Domain</text>
-<path d="M290,262 H424 V201 H502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="368" y="252" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">control record</text>
-<path d="M290,294 H440 V299 H502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="368" y="284" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">término de acción</text>
-<path d="M314,330 H456 V387 H502" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="368" y="320" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">ubica</text>
+<rect x="32" y="40" width="306" height="416" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="185" y="66" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Service Landscape v14.0</text>
+<rect x="56" y="76" width="258" height="60" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="185" y="98" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Business Area</text>
+<text x="185" y="120" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operations and Execution</text>
+<rect x="56" y="150" width="258" height="60" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="185" y="172" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Business Domain</text>
+<text x="185" y="194" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Loans and Deposits</text>
+<rect x="56" y="224" width="258" height="60" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="185" y="246" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Service Domain</text>
+<text x="185" y="268" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Term Deposit</text>
+<rect x="56" y="298" width="258" height="60" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="185" y="320" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">control record</text>
+<text x="185" y="342" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Term Deposit Facility</text>
+<rect x="56" y="372" width="258" height="60" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="185" y="394" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">términos de acción</text>
+<text x="185" y="416" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Initiate · Retrieve</text>
+<line x1="185" y1="136" x2="185" y2="150" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<line x1="185" y1="210" x2="185" y2="224" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<line x1="185" y1="284" x2="185" y2="298" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<line x1="185" y1="358" x2="185" y2="372" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="496" y="40" width="330" height="416" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="661" y="66" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
+<rect x="520" y="116" width="282" height="54" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="661" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del dominio</text>
+<text x="661" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">área, grupo y capacidad</text>
+<rect x="520" y="222" width="282" height="64" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="661" y="248" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Depósitos a término</text>
+<text x="661" y="270" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">capacidad de producto</text>
+<rect x="520" y="291" width="282" height="74" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="661" y="317" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Agregado</text>
+<text x="661" y="339" font-size="13" font-weight="400" fill="#323232" font-family="ui-monospace, Menlo, monospace" text-anchor="middle">TermDeposit</text>
+<text x="661" y="357" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">identidad y estado</text>
+<rect x="520" y="375" width="282" height="54" rx="8" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="661" y="401" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operación</text>
+<text x="661" y="423" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">caso de uso, evento y ruta</text>
+<path d="M314,106 H440 V143 H520" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M314,180 H440 V143 H520" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<line x1="314" y1="254" x2="520" y2="254" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="417" y="244" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<line x1="314" y1="328" x2="520" y2="328" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="417" y="318" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<line x1="314" y1="402" x2="520" y2="402" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="417" y="392" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
+<text x="468" y="132" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
 </svg>
