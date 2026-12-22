@@ -34,7 +34,7 @@
 <text x="655" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">caso de uso, evento y ruta</text>
 <path d="M346,116 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <path d="M330,168 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="421" y="130" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
+<text x="458" y="132" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
 <line x1="314" y1="220" x2="496" y2="220" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <text x="405" y="210" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
 <line x1="298" y1="272" x2="512" y2="272" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
