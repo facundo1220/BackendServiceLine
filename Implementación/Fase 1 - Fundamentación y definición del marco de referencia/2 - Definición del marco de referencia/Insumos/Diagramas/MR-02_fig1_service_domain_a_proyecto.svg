@@ -33,7 +33,7 @@
 <text x="655" y="324" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">operación</text>
 <text x="655" y="344" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">caso de uso, evento y ruta</text>
 <line x1="346" y1="116" x2="496" y2="116" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M330,168 H421 V142 H496" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M330,168 H421 V116" fill="none" stroke="#323232" stroke-width="1.6"/>
 <text x="421" y="106" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">ubica</text>
 <line x1="314" y1="220" x2="496" y2="220" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <text x="405" y="210" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">nombra</text>
