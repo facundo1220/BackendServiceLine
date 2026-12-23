@@ -57,7 +57,6 @@ Esa exposición es la condición mínima de pertenencia, y es la que garantiza q
 
 Dos productos de la familia realizan capacidades distintas del estándar y reciben el mismo activo del catálogo por el mismo puerto, que es lo que esa condición hace posible.
 
-![][image3]
 
 **Hasta dónde llega el gobierno de la línea.** Un producto derivado pertenece al equipo que lo recibe, que conserva autonomía para modificarlo (RNF-02).
 
@@ -82,4 +81,3 @@ El esquema ubica, y sobre esa ubicación este trabajo aborda dos aspectos propio
 
 [image1]: <../Insumos/Diagramas/MR-01_fig1_modelo_de_referencia.svg>
 [image2]: <../Insumos/Diagramas/MR-01_fig2_cuadrantes_de_la_linea.svg>
-[image3]: <../Insumos/Diagramas/MR-01_fig3_alcance_de_la_familia.svg>
