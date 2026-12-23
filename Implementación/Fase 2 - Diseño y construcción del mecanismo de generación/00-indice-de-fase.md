@@ -100,22 +100,29 @@ Lo diferido se registra como punto de extensión y no como limitación de la sol
 La fase se destila en `src/4-generacion-proyectos.tex`. Lo fundamental, no el expediente: el capítulo
 narra qué se construyó y por qué, y remite a los documentos de implementación para el paso a paso.
 
+El capítulo lleva **una sección por parte de la fase**, precedidas por la sección de enfoque y
+cerradas por el resumen, de modo que su índice dice en qué se dividió el trabajo antes de decir qué se
+hizo en cada parte. Cada tema agrupa por lo que la fase produjo, y lo que un tema no desarrolla se
+remite al documento que lo contiene. **El 22 de diciembre de 2026 el índice pasó a reproducir la forma
+de la fase**, porque dieciséis secciones planas eran una por pieza construida y el orden de las seis
+actividades del enfoque no se veía en ninguna parte.
+
 | Sección del capítulo | De dónde se destila |
-| :-- | :-- |
-| Alcance del mecanismo y frontera entre fases | este índice |
-| La forma de un producto de la familia: estructura, dependencias verificables y frontera del contrato externo | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie |
-| Variabilidad de la línea: qué difiere entre un producto y otro | Doc 1 §5 a §9, con lo que no varía, las dos clases en que se reparte lo que varía, el espacio de selección de dominio, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
-| Qué hace válida a una configuración | Doc 1 §10, con las cuatro condiciones que una selección cumple, un ejemplo válido y dos inválidos con la regla que los rechaza, y la comprobación contra el árbol antes de derivar, que reparte lo que decide qué se ofrece y lo que decide qué vale |
-| Puertos y contratos de integración | Doc 2 §5, con las dos clases de puerto y el contract package |
-| La plantilla como validación del marco | Doc 2 §6 a §11, con el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas |
-| El almacén de plantillas: manifiesto, condiciones de validez y forma del producto | Doc 2 §1 a §4, con las dos plantillas publicadas y la condición con que entra una tercera |
-| Los core assets, su catálogo y su gobierno | Doc 3, con la vista de contenedores de la línea |
-| Arquitectura de la herramienta: núcleo, puertos y punto de extensión | Doc 4 §1 a §8 y §11, con la vista de componentes de la herramienta |
-| La operación de derivación y el motor | Doc 4 §9 y §10, con la figura de la derivación de una operación y la gramática del motor. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
-| La documentación de API del producto | Doc 2 §10, resumido |
-| Verificación y conformidad | Doc 5, citando la evidencia y no reproduciéndola |
-| Instalación y uso | `packages/cli/TUTORIAL.md`, resumido: el capítulo no es un manual |
-| Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
+| :---- | :---- |
+| 4.1 Enfoque metodológico de la fase | **El único lugar del capítulo donde se cuenta el método.** Seis actividades en lista con rótulo, una frase cada una, destiladas de este índice y del orden de dependencia entre los cinco documentos. Las cuatro primeras producen los activos, la quinta la herramienta y la sexta la evidencia de conformidad. Lo que cada actividad produjo se narra en el tema que lo desarrolla, de modo que la condición de llegada y los nombres de los activos publicados viven allá y no acá |
+| 4.2 Activos de los que se deriva un producto | Bloque A. Es la sección que agrupa los cuatro temas siguientes, y su orden es el de las cuatro primeras actividades |
+| 4.2.1 Estructura canónica del producto generado | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie. La frontera del contrato externo con la documentación de API, del doc 2 §10, y las dos clases de puerto con el contract package, del doc 2 §5, son apartados sin numerar dentro del tema |
+| 4.2.2 Variabilidad de la línea | Doc 1 §5 a §10, con lo que no varía, las dos clases en que se reparte lo que varía, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario. El espacio de selección del dominio y las cuatro condiciones que hacen válida a una configuración, comprobadas contra el árbol antes de derivar, son apartados sin numerar |
+| 4.2.3 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con las dos plantillas publicadas, la condición con que entra una tercera y el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas. El contrato de forma del producto es un apartado sin numerar dentro del tema |
+| 4.2.4 Core assets, catálogo y gobierno de la línea | Doc 3, con la vista de contenedores de la línea |
+| 4.3 Herramienta de línea de comandos | Bloque B. Es la sección que agrupa los tres temas siguientes, y su orden va del núcleo a la operación que se monta sobre él |
+| 4.3.1 Arquitectura y puertos del núcleo | Doc 4 §1 a §8 y §11, con la vista de componentes de la herramienta |
+| 4.3.2 Motor de plantillas y límites de expresividad | Doc 4 §10, con la gramática del motor y la frontera de lo expresable como dato |
+| 4.3.3 Operación de derivación | Doc 4 §9, con la figura de la derivación de una operación. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
+| 4.4 Verificación y conformidad del producto derivado | Bloque C, doc 5, citando la evidencia y no reproduciéndola |
+| 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
+| Instalación y uso | **No tiene tema propio.** El capítulo no es un manual, y el camino de uso vive en `packages/cli/TUTORIAL.md`, que viaja con la herramienta publicada |
+| Cobertura de requerimientos y decisiones | **No tiene tema propio.** Se consolida al cerrar el proyecto, en el documento de trazabilidad |
 
 **Qué no narra el capítulo.** El inventario de archivos de la plantilla y el catálogo de su manifiesto,
 que son especificación; las transcripciones de salida de terminal, que son evidencia fechada; las tablas
@@ -125,8 +132,8 @@ de exenciones de cobertura; y los números de decisión y de documento.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en dieciséis secciones planas, con
-siete tablas, siete figuras y dos fragmentos de código. Sus cinco figuras conceptuales salen de los SVG
+**El capítulo está escrito y alineado contra estos cinco documentos**, en cinco secciones, siete
+subsecciones y cinco apartados sin numerar, con seis tablas, siete figuras y dos fragmentos de código. Sus cinco figuras conceptuales salen de los SVG
 de esta fase —las piezas con su momento de ligado, los contenedores de la línea, los componentes de la
 herramienta, las etapas del ensamblaje y la derivación de una operación— y sus dos capturas de evidencia
 del almacén de plantillas y del recorrido interactivo. La tesis se narra al cerrar una fase, nunca en
