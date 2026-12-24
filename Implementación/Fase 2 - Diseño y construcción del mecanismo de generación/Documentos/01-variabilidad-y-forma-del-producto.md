@@ -10,29 +10,9 @@ El código del negocio vive bajo `src/contexts/`, en tres niveles.
 
 **El rol.** Dentro de esas tres, cada rol que se repite tiene su propia carpeta, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
 
-**Lo que excede a un subdominio.** Vive fuera de `contexts/`, repartido por a quién sirve: `shared/` lo que todos usan, `platform/` lo que la línea aporta, `config/` la configuración externalizada, y `application/` junto con `infrastructure/` lo que cruza dos subdominios.
+**Lo que excede a un subdominio.** Reside fuera de `contexts/`, separado según su alcance: `shared/domain/` los elementos de dominio compartidos, `platform/` las capacidades transversales de la línea —`http/endpoints/`, `http/pipeline/`, `http/openapi.port.ts`, `logging/`, `observability/`, `configuration/` y `events/`—, `config/` la configuración externalizada y validada, y `application/` junto con `infrastructure/http/openapi.ts` la orquestación entre subdominios con sus adaptadores. En la raíz quedan `main.ts`, `app.module.ts` y `platform.module.ts`, y `test/` replica la jerarquía de `src/`.
 
-```
-src/
-  contexts/
-    <subdominio>/
-      domain/
-        model/ · ports/ · events/ · services/
-      application/
-      infrastructure/
-        http/ · http/dtos/ · persistence/
-  application/
-  infrastructure/
-    http/openapi.ts
-  shared/
-    domain/
-  platform/
-    http/endpoints/ · http/pipeline/ · http/openapi.port.ts
-    logging/ · observability/ · configuration/ · events/
-  config/
-  main.ts · app.module.ts · platform.module.ts
-test/
-```
+![][image2]
 
 ## 2. Reglas de dependencia
 
@@ -409,3 +389,5 @@ Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacio
 | Al componer | `modules` | `["persistence"]` |
 
 [image1]: <../Insumos/Diagramas/MG-01_fig1_piezas_y_momento_de_ligado.svg>
+
+[image2]: <../Insumos/Diagramas/MG-01_fig2_estructura_canonica.svg>
