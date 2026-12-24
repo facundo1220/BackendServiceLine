@@ -344,7 +344,7 @@ El ensamblaje recorre seis etapas, de resolver los activos del catálogo a repor
 
 | Elemento | Regla | Ejemplo |
 | :---- | :---- | :---- |
-| Directorio del subdominio | `src/contexts/<agregado en kebab>/` | `src/contexts/term-deposit/` |
+| Directorio del módulo | `src/contexts/<agregado en kebab>/` | `src/contexts/term-deposit/` |
 | Clase del caso de uso | `{ActionTerm}{Agregado}{Calificador}UseCase` | `ExecuteTermDepositInterestUseCase` |
 | Archivo del caso de uso | kebab de la clase, sin el sufijo de rol | `execute-term-deposit-interest.use-case.ts` |
 | Clase del evento | `{Agregado}{Calificador}{TérminoEnParticipio}` | `TermDepositInterestExecuted` |

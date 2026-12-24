@@ -85,6 +85,7 @@ Las tres reglas concretas que el marco declaraba en abstracto —la organizació
 | ADR-225 | El contrato es una dependencia de ejecución, y lo que lo vuelve inocuo es lo que contiene | MR-04 | Aceptada | — |
 | ADR-217 | El estándar nombra una capacidad y el producto decide su superficie | MR-02 | Aceptada | — |
 | ADR-226 | El modelo de cuatro cuadrantes se adopta como marco conceptual y no como criterio de conformidad | MR-01 | Revisada | — |
+| ADR-230 | El nivel táctico adopta el patrón Módulo, que es lo que la carpeta de un subdominio es | MR-02 | Aceptada | — |
 
 La numeración del proyecto es global continua y cada decisión va al log de la fase cuyo artefacto toca. ADR-165
 se escribe aquí, fuera del rango ADR-001..041 de esta fase, porque el artefacto que decide es el documento 7
@@ -1031,6 +1032,36 @@ El punto 6 deja de declarar desviaciones y pasa a declarar hasta dónde llega el
 **Verificación (2026-12-11).** Las cinco herramientas del expediente en verde con código 0, con las referencias de sección resueltas y la numeración de MR-01 intacta.
 
 **Traza.** ADR-003, ADR-027, RNF-02, RF-08, MR-01 §3, §4 y §5, MR-00 Teoría LPS §5 y §11.
+
+---
+
+## ADR-230 · El nivel táctico adopta el patrón Módulo, que es lo que la carpeta de un subdominio es
+
+**Estado:** Aceptada · 2026-12-24 · MR-02 · revisa el vocabulario de ADR-213
+
+**Contexto.** ADR-213 puso el primer nivel del producto en `src/contexts/<subdominio>/` y declaró que el producto aloja un bounded context y que cada carpeta es un subdominio suyo. Narrar esa forma al capítulo 4 obligó a contrastarla con la teoría, y el contraste separó tres términos que el expediente usaba como dos.
+
+| Término | Espacio | Qué delimita |
+| :---- | :---- | :---- |
+| Subdominio | Problema | Una partición del negocio, que existe aunque nadie escriba código |
+| Bounded context | Solución | El límite dentro del cual valen un modelo y un lenguaje ubicuo |
+| Módulo | Solución | La partición del código dentro de un bounded context |
+
+**Lo que decidió el caso.** El criterio que define un bounded context es el lenguaje ubicuo, y las capacidades que un producto realiza comparten lenguaje y dueño, que es lo que ADR-205 estableció al admitir varias en un producto. El aislamiento entre carpetas deja ese criterio donde está: que una no alcance el interior de otra es la regla de agregados de Vernon —un agregado referencia a otro solo por su identidad—, y rige dentro de un contexto igual que entre dos.
+
+**Decisión.** El producto conserva **un** bounded context, y la carpeta de `src/contexts/` se nombra por lo que es: un **módulo** de ese contexto, que materializa un subdominio del negocio y se organiza alrededor de su agregado. El nivel táctico pasa de seis patrones a **siete**, con el módulo declarado en el nivel del producto derivado.
+
+**Por qué.** Llamar subdominio a una carpeta mezcla el espacio del problema con el de la solución, y deja sin nombre el patrón que Evans define para ese nivel. Con el módulo declarado, cada nivel del producto tiene su patrón: el contexto nombra el producto, el módulo la carpeta y el agregado la frontera de consistencia que hay dentro de ella.
+
+**Alternativas.** (a) Declarar un bounded context por carpeta. El lenguaje ubicuo compartido lo contradice, y obligaría a revisar ADR-205 y la unidad de derivación entera. (b) Renombrar el directorio a `modules/`. Alcanza a las dos plantillas, al producto de referencia, al analizador de fronteras y al oráculo byte a byte, y `contexts` es la palabra que usa la guía de diseño del contexto de aplicación, que es la que el equipo lee.
+
+**Consecuencia.** MR-02 §4 gana la fila del módulo, y la regla del contexto deja de identificarse por el Service Domain, que dejó de ser uno con ADR-205. Los READMEs de las dos plantillas y el del producto de referencia pasan a nombrar el nivel por el patrón, y con ellos se mueven las versiones que el feed ya servía: la plantilla hexagonal a `0.28.0` con el pin de la herramienta detrás, la de funciones a `0.8.0` y la herramienta a `0.41.0`.
+
+**Límite asumido.** El directorio sigue llamándose `contexts/`, de modo que su nombre y el patrón que aloja no coinciden. Lo declara el documento que describe la estructura.
+
+**Verificación (2026-12-24).** Las cinco herramientas del expediente en verde con código 0 · `check:push` en verde con código 0 y cero vulnerabilidades · **520 pruebas** de la línea —363 de la herramienta, 2 de contratos, 36 de observabilidad, 12 de persistencia y 107 del producto de referencia— más las 10 del producto de Azure · los dos circuitos, con los cuatro productos en 57, 60, 57 y 80 archivos · el oráculo byte a byte en verde, que es el que comprueba que la plantilla y el producto de referencia siguen diciendo lo mismo.
+
+**Traza.** ADR-004, ADR-205, ADR-213, ADR-216, MR-02 §4, Fase 2 doc 1 §1.
 
 ---
 
