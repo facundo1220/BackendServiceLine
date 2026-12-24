@@ -73,13 +73,13 @@ El nivel estratégico de Domain-Driven Design decide dónde termina un modelo y 
 
 | Regla | Qué exige |
 | :---- | :---- |
-| Un contexto por producto | Un solo bounded context por proyecto, identificado por su Service Domain |
+| Un contexto por producto | Un solo bounded context por proyecto, nombrado por la capacidad de producto que realiza |
 | Lenguaje ubicuo | Los nombres del dominio salen del vocabulario de ese Service Domain |
 | No solapamiento | Cada proyecto modela la información que gobierna, y solo esa |
 
 **Nivel táctico**
 
-El nivel táctico da el vocabulario con que se modela el interior de un contexto. Se adoptan seis patrones, cuatro que son el núcleo mínimo del modelado y dos que entran por decisiones ya tomadas en el marco.
+El nivel táctico da el vocabulario con que se modela el interior de un contexto. Se adoptan siete patrones, cuatro que son el núcleo mínimo del modelado, dos que entran por decisiones ya tomadas en el marco y uno que nombra la división del código dentro del contexto.
 
 | Patrón | Qué aporta |
 | :---- | :---- |
@@ -89,6 +89,7 @@ El nivel táctico da el vocabulario con que se modela el interior de un contexto
 | Repositorio | La única salida del dominio hacia la persistencia, en lenguaje del dominio |
 | Servicio de dominio | La lógica de negocio que abarca más de una entidad |
 | Evento de dominio | El hecho relevante del dominio que otros pueden observar |
+| Módulo | La división del código dentro del contexto: una carpeta por cada subdominio del negocio que el producto atiende, organizada alrededor de su agregado |
 
 ## 5. Arquitectura hexagonal
 

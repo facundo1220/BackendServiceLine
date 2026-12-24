@@ -2,15 +2,15 @@
 
 ## 1. Estructura canónica
 
-El código del negocio vive bajo `src/contexts/`, en tres niveles.
+El producto aloja un bounded context, y el código del negocio vive dentro de él bajo `src/contexts/`, en tres niveles.
 
-**El subdominio.** Un subdominio es una pieza del negocio que el producto posee, y tiene una carpeta nombrada como su agregado. Hay una por cada capacidad del estándar que el producto realiza, y las propias del equipo tienen la misma forma.
+**El módulo.** Cada carpeta de `src/contexts/` es un módulo del contexto, en el sentido táctico de Domain-Driven Design: materializa un subdominio del negocio y se nombra como el agregado que ese subdominio gobierna. La derivación escribe uno por cada capacidad del estándar que el producto realiza, y los del equipo tienen la misma forma. El directorio conserva el nombre `contexts` por la convención que el contexto de aplicación usa para esta división.
 
-**El dominio, la aplicación y la infraestructura.** Dentro del subdominio, `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal.
+**El dominio, la aplicación y la infraestructura.** Dentro del módulo, `domain/` tiene lo que el negocio es, `application/` lo que el producto hace con él, e `infrastructure/` por dónde entra una petición y dónde queda guardado el agregado. Son las tres capas de la arquitectura hexagonal.
 
 **El rol.** Dentro de esas tres, cada rol que se repite tiene su propia carpeta, de modo que el agregado, su contrato de persistencia, sus eventos y los tipos de su superficie HTTP se encuentran por la ruta.
 
-**Lo que excede a un subdominio.** Reside fuera de `contexts/`, separado según su alcance: `shared/domain/` los elementos de dominio compartidos, `platform/` las capacidades transversales de la línea —`http/endpoints/`, `http/pipeline/`, `http/openapi.port.ts`, `logging/`, `observability/`, `configuration/` y `events/`—, `config/` la configuración externalizada y validada, y `application/` junto con `infrastructure/http/openapi.ts` la orquestación entre subdominios con sus adaptadores. En la raíz quedan `main.ts`, `app.module.ts` y `platform.module.ts`, y `test/` replica la jerarquía de `src/`.
+**Lo que excede a un módulo.** Reside fuera de `contexts/`, separado según su alcance: `shared/domain/` los elementos de dominio compartidos, `platform/` las capacidades transversales de la línea —`http/endpoints/`, `http/pipeline/`, `http/openapi.port.ts`, `logging/`, `observability/`, `configuration/` y `events/`—, `config/` la configuración externalizada y validada, y `application/` junto con `infrastructure/http/openapi.ts` la orquestación entre módulos con sus adaptadores. En la raíz quedan `main.ts`, `app.module.ts` y `platform.module.ts`, y `test/` replica la jerarquía de `src/`.
 
 ![][image2]
 
@@ -25,7 +25,7 @@ Cada capa declara qué puede importar, y lo que no está declarado queda rechaza
 | `infrastructure` | `infrastructure`, `application`, `domain` y `config` |
 | `config` | Únicamente `config` |
 
-**Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con el rol y el subdominio leídos de la ruta de cada archivo. Que todo archivo bajo `src/` tenga un rol declarado es condición de la comprobación, así que uno que no lo tenga se rechaza por su nombre.
+**Cómo se comprueba.** Las reglas se comprueban por análisis estático sobre las rutas de importación, con el rol y el módulo leídos de la ruta de cada archivo. Que todo archivo bajo `src/` tenga un rol declarado es condición de la comprobación, así que uno que no lo tenga se rechaza por su nombre.
 
 **Severidad.** El incumplimiento se reporta como error, de modo que un proyecto que lo tenga queda sin superar su verificación. Esa severidad es la que da contenido a RNF-03, porque una regla que solo advierte deja de restringir.
 
@@ -48,7 +48,7 @@ Un nombre dice el rol de lo que nombra, de modo que se reconozca sin abrir el ar
 
 Los tipos que un adaptador de entrada expone al exterior son distintos de los objetos de dominio, y el adaptador traduce entre unos y otros.
 
-**Dónde viven.** En `infrastructure/http/dtos/` del subdominio, con un tipo de entrada por cada operación que recibe datos y uno de salida por agregado. Cada uno se declara como esquema, y el controlador es el único que conoce las dos formas.
+**Dónde viven.** En `infrastructure/http/dtos/` del módulo, con un tipo de entrada por cada operación que recibe datos y uno de salida por agregado. Cada uno se declara como esquema, y el controlador es el único que conoce las dos formas.
 
 **Por qué son dos contratos.** Cada uno responde a algo distinto y cambia cuando eso cambia. El objeto de dominio responde a las reglas del negocio, y el tipo expuesto al acuerdo con quienes consumen el servicio.
 
@@ -60,8 +60,8 @@ El modelo de variabilidad declara también lo que no varía, que es lo que todo 
 
 | Invariante | Qué conserva en todo producto |
 | :---- | :---- |
-| Estructura canónica | Un subdominio por capacidad bajo `src/contexts/`, con `domain/`, `application/` e `infrastructure/` adentro y una carpeta por rol en cada una |
-| Reglas de dependencia | `domain` alcanza únicamente `domain`, cada subdominio alcanza lo suyo, y el incumplimiento se reporta como error |
+| Estructura canónica | Un módulo por capacidad bajo `src/contexts/`, con `domain/`, `application/` e `infrastructure/` adentro y una carpeta por rol en cada una |
+| Reglas de dependencia | `domain` alcanza únicamente `domain`, cada módulo alcanza lo suyo, y el incumplimiento se reporta como error |
 | Convenciones de nomenclatura | Inglés, kebab-case con el rol como sufijo en carpetas y archivos, y PascalCase en clases y tipos |
 | Frontera del contrato externo | Un tipo de entrada por operación que recibe datos y uno de salida por agregado, declarados en `infrastructure/http/dtos/` |
 | Un bounded context por producto | Un contexto por producto, que realiza una o más capacidades del estándar, cada una con su propio agregado |
@@ -85,13 +85,13 @@ La variabilidad que el proyecto modela son **once piezas**, y cada una es una de
 | `authorEmail` | El contacto que declaran el registro y el paquete |
 | `businessDomain` | El grupo de la capacidad, y el área que se deriva de él |
 | `capabilityName` | El nombre de la capacidad que el producto realiza |
-| `aggregateName` | El nombre del agregado, de su subdominio y de sus archivos |
+| `aggregateName` | El nombre del agregado, de su módulo y de sus archivos |
 
 **Selección.** Incorpora piezas al producto, cada una con los archivos que produce, de modo que responderla distinto cambia **cuántos archivos** tiene.
 
 | Pieza | Qué cambia en el producto |
 | :---- | :---- |
-| `serviceDomains` | Cuántos subdominios tiene el producto, cada uno con su agregado y su base de operaciones |
+| `serviceDomains` | Cuántos módulos tiene el producto, cada uno con su agregado y su base de operaciones |
 | `template` | La forma del producto, que es un servidor propio o una función en un host |
 | `modules` | Los adaptadores que el producto incorpora detrás de un puerto |
 
@@ -372,7 +372,7 @@ Una selección de características es válida cuando cumple cuatro condiciones a
 
 **Cada característica que admite opciones respeta cuántas admite.** Cada una declara si se elige exactamente una, una o más, o cualquier número, y responder dentro de ese número es lo que deja algo que la línea puede escribir.
 
-**Dos capacidades del mismo contexto nombran su agregado de manera propia.** La carpeta del subdominio y los nombres de archivo salen del nombre del agregado, así que dos capacidades que lo llamen igual escriben en el mismo lugar y la segunda pisa a la primera.
+**Dos capacidades del mismo contexto nombran su agregado de manera propia.** La carpeta del módulo y los nombres de archivo salen del nombre del agregado, así que dos capacidades que lo llamen igual escriben en el mismo lugar y la segunda pisa a la primera.
 
 **La forma que la plantilla deriva es una que el módulo declara servir.** Un módulo se acopla al producto por un punto concreto que depende de la plantilla, de modo que se incorpora a un producto cuya forma lo ofrece.
 

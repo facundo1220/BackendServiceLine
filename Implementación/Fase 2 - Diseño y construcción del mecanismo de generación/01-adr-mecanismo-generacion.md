@@ -134,7 +134,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-209 | Las tres listas del modelo se nombran por lo que agrupan: producto, capacidad y activos | Doc 1 | Revisada | — |
 | ADR-210 | Los eventos de dominio y las pruebas de ejemplo viajan con la plantilla | Doc 1 | Revisada | — |
 | ADR-211 | La forma del producto se agrupa por capacidad, y la carpeta de pruebas la espeja | Doc 1 | Revisada | **ADR-213** |
-| ADR-213 | El subdominio es la unidad de agrupación, y no la capacidad del estándar | Doc 1 | Revisada | — |
+| ADR-213 | El subdominio es la unidad de agrupación, y no la capacidad del estándar | Doc 1 | Revisada | **ADR-230** |
 | ADR-214 | Realizar una capacidad no obliga a exponer sus operaciones | Doc 1 | Revisada | — |
 | ADR-215 | Una operación de andamio no guarda ni anuncia | Doc 1 | Revisada | — |
 | ADR-216 | Un subdominio alcanza lo suyo, y cruzar es trabajo del producto | Doc 1 | Revisada | — |
@@ -3166,9 +3166,10 @@ son la misma cosa y estaban guardados de dos formas; y **un caso de uso que cruz
 dónde vivir**, en `src/application/`, que antes no existía y dejaba a ese caso sin dueño.
 
 **Por qué `contexts` y no otra palabra.** Es la que la guía de diseño del contexto usa para estas
-carpetas. El producto sigue alojando **un** bounded context y cada carpeta es un subdominio suyo:
-el plural es el de la guía y no una afirmación de que el producto aloje varios, y el documento lo
-dice con esas palabras para que nadie lo lea al revés.
+carpetas. El producto aloja **un** bounded context, y el plural del directorio es el de la guía.
+*(Revisada el 2026-12-24 por ADR-230: lo que cada carpeta es, en el vocabulario de Domain-Driven
+Design, es un módulo de ese contexto, y el subdominio es la partición del negocio que ese módulo
+materializa.)*
 
 **Consecuencia.** La forma sube a `nestjs-hexagonal@3` y `azure-functions@3`, con la ranura de
 disposición y el `serves` de los dos módulos detrás.
