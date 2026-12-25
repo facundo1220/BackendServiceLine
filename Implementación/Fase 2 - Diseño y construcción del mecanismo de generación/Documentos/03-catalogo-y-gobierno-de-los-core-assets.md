@@ -42,7 +42,7 @@ La herramienta CLI no es un core asset, porque es el mecanismo que los usa y no 
 | `bsl-catalog` | El manifiesto del catálogo y sus políticas de revisión |
 | `bsl-assets` | El contrato, las plantillas bajo `packages/templates/`, los módulos bajo `packages/modules/` y la herramienta, como paquetes independientes |
 
-La vista muestra las piezas que se publican y por dónde llega cada una al equipo, con los dos repositorios, los paquetes que cada uno publica y el registro desde el que la herramienta CLI los resuelve.
+La vista muestra los dos repositorios, los paquetes que cada uno publica y el registro privado desde el que la herramienta CLI los resuelve.
 
 ![][image2]
 
