@@ -132,8 +132,8 @@ de exenciones de cobertura; y los números de decisión y de documento.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, siete
-subsecciones y doce apartados sin numerar, con seis tablas, siete figuras y un fragmento de código.
+**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, nueve
+subsecciones y diez apartados sin numerar, con seis tablas, siete figuras y un fragmento de código.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
