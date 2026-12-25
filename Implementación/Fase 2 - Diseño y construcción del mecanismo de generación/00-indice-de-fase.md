@@ -113,7 +113,7 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.2 Activos de la línea de producto | Bloque A. Es la sección que agrupa los cuatro temas siguientes, y su orden es el de las cuatro primeras actividades |
 | 4.2.1 Estructura canónica del producto generado | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie. La frontera del contrato externo con la documentación de API, del doc 2 §10, y las dos clases de puerto con el contract package, del doc 2 §5, son apartados sin numerar dentro del tema |
 | 4.2.2 Variabilidad de la línea | Doc 1 §5 a §10, con lo que no varía, las dos clases en que se reparte lo que varía, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario. El espacio de selección del dominio y las cuatro condiciones que hacen válida a una configuración, comprobadas contra el árbol antes de derivar, son apartados sin numerar |
-| 4.2.3 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con las dos plantillas publicadas, la condición con que entra una tercera y el argumento de que un activo ejecutable prueba el marco antes de que exista la herramienta. El producto de referencia lo trae solo la plantilla hexagonal, de las dos publicadas. El contrato de forma del producto es un apartado sin numerar dentro del tema |
+| 4.2.3 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con qué es una plantilla, las dos publicadas y la condición con que entra una tercera, la anatomía de su paquete con las tres clases de archivo, el manifiesto mostrado y sus condiciones de validez, y el producto de referencia comprobado byte a byte. El contrato de forma del producto es un apartado sin numerar dentro del tema |
 | 4.2.4 Catálogo y organización de los activos | Doc 3 §1 a §3, con los tres tipos de activo, el manifiesto que los describe y la vista de contenedores de la línea |
 | 4.3 Herramienta de derivación | Bloque B. Es la sección que agrupa los tres temas siguientes, y su orden va del núcleo a la operación que se monta sobre él |
 | 4.3.1 Arquitectura y puertos del núcleo | Doc 4 §1 a §8 y §11, con la vista de componentes de la herramienta |
@@ -123,6 +123,16 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
 | Instalación y uso | **No tiene tema propio.** El capítulo no es un manual, y el camino de uso vive en `packages/cli/TUTORIAL.md`, que viaja con la herramienta publicada |
 | Cobertura de requerimientos y decisiones | **No tiene tema propio.** Se consolida al cerrar el proyecto, en el documento de trazabilidad |
+
+**Qué narra el capítulo con el artefacto a la vista, desde el 25 de diciembre de 2026.** El autor
+midió que la Fase 1 se entiende leyendo la tesis y la Fase 2 no, teniendo las dos su expediente igual
+de completo, y la causa era el estándar de redacción, que admitía un fragmento de código de doce
+líneas y dos por capítulo para una fase cuyo artefacto son **seis archivos declarativos**. El capítulo
+muestra ahora el manifiesto de la plantilla, la forma del producto y la declaración de un puerto, y
+gana **dos anexos**: el de la especificación de la variabilidad, con los once elementos campo por
+campo y las doce capacidades del espacio de selección, y el de los contratos de la línea, con los
+puntos de inserción de las dos formas, el registro del producto y las operaciones de los cinco
+puertos.
 
 **Qué no narra el capítulo.** El inventario de archivos de la plantilla y el catálogo de su manifiesto,
 que son especificación; las transcripciones de salida de terminal, que son evidencia fechada; las tablas
@@ -136,7 +146,8 @@ declara a qué forma de producto sirve, y que quitar un módulo restaura lo que 
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
 **El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, ocho
-subsecciones y diez apartados sin numerar, con cinco tablas, siete figuras y un fragmento de código.
+subsecciones y once apartados sin numerar, con siete tablas, siete figuras y tres fragmentos de
+código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
