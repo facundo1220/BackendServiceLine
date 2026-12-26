@@ -145,17 +145,20 @@ resuelve en ejecución viven en el doc 3 y el capítulo remite allá.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, ocho
-subsecciones y doce apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
+**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, doce
+subsecciones y dieciséis apartados sin numerar, con siete tablas, siete figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
-no dentro de una oración. Sus siete figuras conceptuales salen de los SVG
+no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
-de la línea, la estructura del paquete de una plantilla, los componentes de la herramienta, las
-etapas del ensamblaje, la derivación de una operación y la estructura del paquete del contrato— y
-sus tres capturas de evidencia
-del almacén de plantillas, de la página de API que un producto derivado sirve y del recorrido
-interactivo. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
+de la línea, la estructura del paquete de una plantilla, los componentes de la herramienta y la
+estructura del paquete del contrato— y
+sus dos capturas de evidencia
+del almacén de plantillas y de la página de API que un producto derivado sirve. La sección de la
+herramienta de derivación se reorganizó en siete partes, que van de la estructura de su paquete al
+ensamblaje de un producto, y queda a la espera de las figuras nuevas que el autor pidió: las etapas
+del ensamblaje, la derivación de una operación y el recorrido interactivo salieron del capítulo
+conservando su SVG en el expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
 manifiesto, que es el archivo donde esa declaración vive. La figura de las piezas con su momento de ligado
 se conserva en el expediente y el capítulo dejó de usarla, porque la tabla de los elementos de
 variación ya lleva ese dato en una columna. La tesis se narra al cerrar una fase, nunca en
