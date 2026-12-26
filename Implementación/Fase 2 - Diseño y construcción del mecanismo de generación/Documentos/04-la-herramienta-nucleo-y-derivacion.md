@@ -25,6 +25,10 @@ La herramienta CLI se reparte en dos piezas, que son el núcleo y las operacione
 
 La herramienta CLI se organiza por responsabilidad, en seis grupos. La estructura canónica rige a los productos de la familia, y de ella la herramienta adopta la disciplina de fondo, que es un centro puro y los efectos confinados en adaptadores detrás de puertos.
 
+![][image4]
+
+El árbol es el del paquete publicado, con `bin/bsl.mjs` como el comando que el gestor instala y `scripts/` con los circuitos de verificación, que viven en el repositorio y quedan fuera del paquete.
+
 | Grupo | Qué contiene |
 | :---- | :---- |
 | `core/` | El contrato, los puertos, la resolución de la entrada, el evaluador, los nombres del estándar, el motor de plantillas, los activos y el plan de cambios |
@@ -410,6 +414,7 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [image1]: <../Insumos/Diagramas/MG-04_fig1_derivacion_de_una_operacion.svg>
 [image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>
 [image3]: <../Insumos/Diagramas/MG-04_fig3_etapas_del_ensamblaje.svg>
+[image4]: <../Insumos/Diagramas/MG-04_fig4_estructura_de_la_herramienta.svg>
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
 [cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>
