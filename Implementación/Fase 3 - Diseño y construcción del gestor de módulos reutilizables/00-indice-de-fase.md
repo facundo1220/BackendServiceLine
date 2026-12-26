@@ -148,7 +148,7 @@ módulo a un segundo producto.
 | A qué forma de producto sirve un módulo | Doc 2 §6, con la regla que rechaza antes de tocar nada. La forma declara además **dónde** escribe un módulo, y el manifiesto nombra esa ranura en vez de una carpeta del producto |
 | El gestor: composición, consulta, actualización y remoción | Doc 3, con la figura del camino de la composición y la de las tres clases de archivo. La composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
 | El segundo módulo del catálogo, y lo que prueba del mecanismo | Doc 2 §10 |
-| Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla, con la captura del rechazo por forma de producto |
+| Verificación y conformidad | Doc 4, citando la evidencia sin reproducirla, con la captura del rechazo por forma de producto. Cierra reuniendo la conformidad del producto en sus dos estados, con las trece comprobaciones de un producto derivado remitidas al capítulo 4 y las diez condiciones que agrega estar compuesto |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
