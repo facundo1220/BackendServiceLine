@@ -13,14 +13,19 @@ Como se produjo, en orden:
   cp .env.example .env
   PORT=3123 API_DOCS=on npm start
 
-  Navegador headless, viewport 1180x990 a doble densidad, sobre
+  Navegador headless, viewport 860x1010 a doble densidad, sobre
   http://localhost:3123/docs
 
 Herramienta: @bsl/cli 0.40.0
-Plantilla: @bsl/nestjs-hexagonal-api 0.26.0
-Producto: 79 archivos, tres subdominios
-Lienzo: 2360x1980 px
-Fecha: 2026-12-15
+Plantilla: @bsl/nestjs-hexagonal-api 0.27.0
+Producto: tres subdominios, diez rutas
+Lienzo: 1720x2020 px
+Texto mas pequeno: 32 px de lienzo, que son 16 CSS a doble densidad
+Fecha: 2026-12-26
+
+El viewport es angosto a proposito: el ancho del lienzo decide el tamano al que
+el texto se imprime en la tesis, y con 1180 CSS la pagina quedaba por debajo del
+piso de 6,8pt del estandar de diagramacion.
 
 Recorte: la pagina sigue debajo con la seccion Schemas, que lista los esquemas de
 cada agregado y de cada tipo expuesto. Lo capturado llega hasta el final del grupo

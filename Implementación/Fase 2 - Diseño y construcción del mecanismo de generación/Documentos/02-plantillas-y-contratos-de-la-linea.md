@@ -264,16 +264,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 
 **La estructura del paquete.** Un archivo por puerto, agrupado por la capacidad a la que sirve.
 
-```
-@bsl/contracts/
-  src/logging/logger.port.ts             LoggerPort
-  src/configuration/config.port.ts       ConfigPort
-  src/events/event-publisher.port.ts     EventPublisherPort
-  src/persistence/database.port.ts       DatabasePort
-  src/telemetry/telemetry.port.ts        TelemetryPort
-  src/index.ts                           lo que el paquete exporta
-  package.json · README.md               identidad y documentación del paquete
-```
+![][image2]
 
 Un puerto son dos cosas, una interfaz y un símbolo. La interfaz dice qué se puede pedir, y el símbolo es el nombre con el que se pide. El símbolo existe porque la interfaz desaparece al compilar y el contenedor de dependencias necesita un identificador que sobreviva.
 
@@ -487,3 +478,4 @@ Un producto derivado no son archivos sueltos con una forma acordada. Llega con e
 [cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>
 
 [image1]: <../Insumos/Diagramas/MG-02_fig1_estructura_de_una_plantilla.svg>
+[image2]: <../Insumos/Diagramas/MG-02_fig2_estructura_del_contrato.svg>
