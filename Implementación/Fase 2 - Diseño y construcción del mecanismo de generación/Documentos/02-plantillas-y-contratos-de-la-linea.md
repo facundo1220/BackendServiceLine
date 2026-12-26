@@ -25,17 +25,9 @@ Una plantilla nueva entra al almacén cuando su producto cumple la condición de
 | La forma del producto que produce | Su identificador y su versión, con puntos de inserción, puertos y ranuras |
 | El catálogo de sus archivos | Cada archivo del producto, con su clase |
 
-**Cómo está estructurado su paquete.** Toda plantilla vive bajo `packages/templates/`, una carpeta cada una.
+**Cómo está estructurado su paquete.** Toda plantilla vive bajo `packages/templates/`, una carpeta cada una, y dentro lleva su manifiesto con el esquema que lo hace exigible, las dos carpetas de archivos, la verificación del propio paquete y su identidad.
 
-```
-packages/templates/<plantilla>/
-  bsl-template.json            el manifiesto de la plantilla
-  bsl-template.schema.json     el esquema que lo hace exigible
-  template/                    los archivos que se copian sin modificación
-  templates/                   los archivos con marcadores, que se completan al derivar
-  scripts/                     la verificación del paquete
-  package.json · README.md     identidad y documentación del paquete
-```
+![][image1]
 
 En la plantilla hay tres clases de archivo, según lo que cada uno hace al escribirse en el producto.
 
@@ -493,3 +485,5 @@ Un producto derivado no son archivos sueltos con una forma acordada. Llega con e
 **El rango de Node del producto es `>=24.9.0`**, y lo pide un solo script suyo, que es el de las pruebas, porque el ejecutor alcanza los paquetes del framework por el `require(esm)` nativo. La herramienta que deriva el producto corre desde Node 22, y el producto de la plantilla de funciones declara 22 porque sus dependencias se resuelven como CommonJS.
 
 [cap1]: <../Insumos/Evidencias/MG-02_cap1_api_documentada.png>
+
+[image1]: <../Insumos/Diagramas/MG-02_fig1_estructura_de_una_plantilla.svg>

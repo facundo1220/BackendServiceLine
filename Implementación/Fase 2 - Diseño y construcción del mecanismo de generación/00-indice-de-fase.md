@@ -146,13 +146,13 @@ declara a qué forma de producto sirve, y que quitar un módulo restaura lo que 
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
 **El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, ocho
-subsecciones y once apartados sin numerar, con siete tablas, siete figuras y tres fragmentos de
+subsecciones y once apartados sin numerar, con siete tablas, ocho figuras y tres fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
-no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
+no dentro de una oración. Sus seis figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
-de la línea, los componentes de la herramienta, las etapas del ensamblaje y la derivación de una
-operación— y sus dos capturas de evidencia
+de la línea, la estructura del paquete de una plantilla, los componentes de la herramienta, las
+etapas del ensamblaje y la derivación de una operación— y sus dos capturas de evidencia
 del almacén de plantillas y del recorrido interactivo. La figura de las piezas con su momento de ligado
 se conserva en el expediente y el capítulo dejó de usarla, porque la tabla de los elementos de
 variación ya lleva ese dato en una columna. La tesis se narra al cerrar una fase, nunca en
