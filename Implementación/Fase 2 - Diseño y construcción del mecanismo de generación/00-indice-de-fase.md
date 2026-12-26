@@ -146,7 +146,7 @@ declara a qué forma de producto sirve, y que quitar un módulo restaura lo que 
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
 **El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, ocho
-subsecciones y doce apartados sin numerar, con siete tablas, diez figuras y cuatro fragmentos de
+subsecciones y doce apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus siete figuras conceptuales salen de los SVG
