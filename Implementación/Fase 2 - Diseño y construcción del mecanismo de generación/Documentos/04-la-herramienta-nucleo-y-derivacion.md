@@ -10,7 +10,7 @@ La herramienta CLI se reparte en dos piezas, que son el núcleo y las operacione
 
 **Hoy son ocho comandos**, y cubren cuatro frentes: crear un producto, consultar el almacén de plantillas, operar sobre las capacidades reutilizables de un producto que ya existe y preguntar en qué estado está.
 
-![][image5]
+![][cap5]
 
 | Pieza | Núcleo | Operación |
 | :---- | :---- | :---- |
@@ -42,7 +42,7 @@ El árbol es el del paquete publicado, con `bin/bsl.mjs` como el comando que el 
 | `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección y el pin de versiones |
 | `main.ts` | El punto de entrada, que comprueba la versión del entorno |
 
-Los grupos, los puertos por los que el núcleo alcanza el exterior y los adaptadores que los satisfacen son lo que la vista de componentes muestra.
+La vista de la arquitectura muestra la cadena entera: la capa de línea de comandos que despacha, las operaciones que arman su plan, el núcleo con sus ocho elementos y sus seis puertos, y los adaptadores que satisfacen esos puertos.
 
 ![][image2]
 
@@ -381,8 +381,8 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>
 [image3]: <../Insumos/Diagramas/MG-04_fig3_etapas_del_ensamblaje.svg>
 [image4]: <../Insumos/Diagramas/MG-04_fig4_estructura_de_la_herramienta.svg>
-[image5]: <../Insumos/Diagramas/MG-04_fig5_comandos_de_la_herramienta.svg>
 [cap4]: <../Insumos/Evidencias/MG-04_cap4_ayuda_de_la_herramienta.png>
+[cap5]: <../Insumos/Evidencias/MG-04_cap5_comandos_de_la_herramienta.png>
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
 [cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>

@@ -16,7 +16,7 @@ Salida capturada, sin editar:
 
   >   Catalog 0.8.0 from the cache
   >   Resolving @bsl/nestjs-hexagonal-api@0.27.0
-  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  0ms
+  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  1ms
 
   […] previsualizacion del plan, que el bloque siguiente repite ya aplicado
 Product created at ~/proyectos/term-deposit-api

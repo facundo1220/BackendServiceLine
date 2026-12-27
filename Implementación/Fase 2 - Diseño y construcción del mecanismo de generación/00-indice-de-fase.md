@@ -119,8 +119,8 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.3.3 Contract package y puertos técnicos | Doc 2 §5, con la estructura del paquete, los cinco puertos técnicos y la declaración de uno de ellos mostrada |
 | 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los cinco temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
 | 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador. Lo que cada puerto compra en pruebas y el defecto de portabilidad que resolvió el ejecutor de comandos se quedan en el doc 4, por decisión del autor |
-| 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con el cuadro que nombra los ocho comandos, la captura de la ayuda que la herramienta imprime, el plan de cambios que cada operación arma y el punto de extensión del registro |
-| 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y una frase por cada uno. La nomenclatura se agota en su item, por decisión del autor: la tabla de nombres que la línea deriva de una capacidad se quedó en el doc 4 |
+| 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la captura de los ocho comandos tal como la ayuda los enumera, el plan de cambios que cada operación arma y el punto de extensión del registro |
+| 4.4.3 Elementos del núcleo | Doc 4 §2 a §8, con los ocho elementos, una frase por cada uno y la vista de la arquitectura que los sitúa entre las operaciones y los adaptadores. La nomenclatura se agota en su item, por decisión del autor: la tabla de nombres que la línea deriva de una capacidad se quedó en el doc 4 |
 | Motor de plantillas | **Sin tema propio desde el 27 de diciembre de 2026, por decisión del autor**, que midió que la subsección no agregaba nada sobre el item de la lista de elementos. La gramática del motor y la frontera de lo expresable como dato se quedan en el doc 4 §9 |
 | 4.4.4 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
 | 4.4.5 Ensamblaje de un producto | Doc 4 §10 y §11, con la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
@@ -157,19 +157,18 @@ Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va e
 no dentro de una oración. Sus seis figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
 de la línea, la estructura del paquete de una plantilla, la del paquete del contrato, la del paquete
-de la herramienta y el cuadro de los ocho comandos— y sus cinco capturas de evidencia
-del almacén de plantillas, de la página de API que un producto derivado sirve, de la ayuda de la
-herramienta, de la primera pregunta del recorrido asistido y de una derivación completa. La
+de la herramienta y la vista de su arquitectura— y sus cinco capturas de evidencia
+del almacén de plantillas, de la página de API que un producto derivado sirve, de los ocho comandos
+que la ayuda enumera, de la primera pregunta del recorrido asistido y de una derivación completa. La
 sección de la herramienta de derivación se reorganizó en cinco partes, que van de la estructura de su
 paquete al ensamblaje de un producto, con los seis puertos del núcleo nombrados donde vive su
 adaptador y la tabla de nombres que la línea deriva de una capacidad. Las capturas de la
 herramienta entran por pedido del autor, que midió que la sección afirmaba sin mostrar. Los ocho
-comandos se muestran de las dos formas que el autor eligió, el cuadro que los nombra en el lenguaje
-del documento y la ayuda que la herramienta imprime, que entra con las seis banderas globales
-recortadas porque la salida entera pasa de cuarenta líneas. Queda a la
-espera de las figuras nuevas que el autor pidió: los componentes de la herramienta, las etapas del
-ensamblaje y la derivación de una operación salieron del capítulo conservando su SVG en el
-expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
+comandos se muestran con la ayuda que la herramienta imprime, recortada bajo el listado por decisión
+del autor, que midió que un cuadro dibujado hace perder de vista la herramienta. La vista de la arquitectura volvió al capítulo el 27 de diciembre de 2026,
+redibujada alrededor de las cuatro partes que la sección explica, y queda a la espera de las dos
+figuras que el autor pidió rehacer: las etapas del ensamblaje y la derivación de una operación
+salieron del capítulo conservando su SVG en el expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
 manifiesto, que es el archivo donde esa declaración vive. La figura de las piezas con su momento de ligado
 se conserva en el expediente y el capítulo dejó de usarla, porque la tabla de los elementos de
 variación ya lleva ese dato en una columna. La tesis se narra al cerrar una fase, nunca en
