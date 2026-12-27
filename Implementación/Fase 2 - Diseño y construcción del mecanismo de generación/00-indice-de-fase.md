@@ -109,17 +109,22 @@ actividades del enfoque no se veía en ninguna parte.
 
 | Sección del capítulo | De dónde se destila |
 | :---- | :---- |
-| 4.1 Enfoque metodológico de la fase | **El único lugar del capítulo donde se cuenta el método.** Seis actividades en lista con rótulo, una frase cada una, destiladas de este índice y del orden de dependencia entre los cinco documentos. Las cuatro primeras producen los activos, la quinta la herramienta y la sexta la evidencia de conformidad. Lo que cada actividad produjo se narra en el tema que lo desarrolla, de modo que la condición de llegada y los nombres de los activos publicados viven allá y no acá |
-| 4.2 Activos de la línea de producto | Bloque A. Es la sección que agrupa los cuatro temas siguientes, y su orden es el de las cuatro primeras actividades |
-| 4.2.1 Estructura canónica del producto generado | Doc 1 §1 a §4. La forma se agrupa **por subdominio**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie. La frontera del contrato externo con la documentación de API, del doc 2 §10, y las dos clases de puerto con el contract package, del doc 2 §5, son apartados sin numerar dentro del tema |
-| 4.2.2 Variabilidad de la línea | Doc 1 §5 a §10, con lo que no varía, las dos clases en que se reparte lo que varía, los puntos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario. El espacio de selección del dominio y las cuatro condiciones que hacen válida a una configuración, comprobadas contra el árbol antes de derivar, son apartados sin numerar |
-| 4.2.3 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con qué es una plantilla, las dos publicadas y la condición con que entra una tercera, la anatomía de su paquete con las tres clases de archivo, el manifiesto mostrado y sus condiciones de validez, y el producto de referencia comprobado byte a byte. El contrato de forma del producto es un apartado sin numerar dentro del tema |
-| 4.2.4 Catálogo y organización de los activos | Doc 3 §1 a §3, con los tres tipos de activo, el manifiesto que los describe y la vista de contenedores de la línea |
-| 4.3 Herramienta de derivación | Bloque B. Es la sección que agrupa los tres temas siguientes, y su orden va del núcleo a la operación que se monta sobre él |
-| 4.3.1 Arquitectura y puertos del núcleo | Doc 4 §1 a §8 y §11, con la vista de componentes de la herramienta |
-| 4.3.2 Motor de plantillas y límites de expresividad | Doc 4 §10, con la gramática del motor y la frontera de lo expresable como dato |
-| 4.3.3 Operación de derivación | Doc 4 §9, con la figura de la derivación de una operación. La selección cierra con las capacidades reutilizables que sirven a la forma del producto, de modo que la elección ocurre en el cuadrante que el modelo de referencia le asigna y el ligado sigue ocurriendo en la composición |
-| 4.4 Verificación y conformidad del producto derivado | Bloque C, doc 5, citando la evidencia y no reproduciéndola |
+| 4.1 Enfoque metodológico de la fase | **El único lugar del capítulo donde se cuenta el método.** Cinco actividades en lista con rótulo, una frase cada una, destiladas de este índice y del orden de dependencia entre los cinco documentos. Las cuatro primeras producen los activos y la quinta la herramienta que los consume. Lo que cada actividad produjo se narra en el tema que lo desarrolla, de modo que la condición de llegada y los nombres de los activos publicados viven allá y no acá |
+| 4.2 Forma y variabilidad del producto generado | Bloque A. Es la sección que agrupa los dos temas siguientes, y su orden va de lo que todo producto comparte a lo que difiere de uno a otro |
+| 4.2.1 Estructura canónica del producto generado | Doc 1 §1 a §4. La forma se agrupa **por módulo del contexto**, con `src/contexts/<agregado>/` y sus tres capas adentro, `src/shared/` y `src/platform/` para lo transversal, `test/` espejando a `src/` e imports por el alias `@/`, y la capa es un rol que el producto tiene en más de un lugar sin que la regla de dependencia cambie |
+| 4.2.2 Variabilidad de la línea | Doc 1 §5 a §10, con lo que no varía, las dos clases en que se reparte lo que varía, los elementos de variación con sus tres listas y la entrada resuelta. Las dos piezas de activos —la plantilla y los módulos, cuyas opciones el catálogo sirve— y el tiempo de ligado de cada una son lo que hace que el modelo declare la línea entera y no solo su cuestionario |
+| 4.3 Activos de la línea de producto | Bloque A. Es la sección que agrupa los tres temas siguientes, y su orden va del catálogo que describe los activos a cada clase de activo |
+| 4.3.1 Catálogo y organización de los activos | Doc 3 §1 a §3, con los tres tipos de activo, el manifiesto que los describe y la vista de contenedores de la línea |
+| 4.3.2 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con qué es una plantilla, las dos publicadas y la condición con que entra una tercera, la anatomía de su paquete con las tres clases de archivo, el manifiesto mostrado y sus condiciones de validez, y el producto de referencia comprobado byte a byte. El contrato de forma del producto y la documentación de API son apartados sin numerar dentro del tema |
+| 4.3.3 Contract package y puertos técnicos | Doc 2 §5, con la estructura del paquete, los cinco puertos técnicos y la declaración de uno de ellos mostrada |
+| 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los seis temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
+| 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador |
+| 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la captura de la ayuda que enumera las ocho, el camino que todas comparten y el punto de extensión del registro |
+| 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y la tabla de nombres que la línea deriva de una capacidad. Cierra declarando cuáles tres desarrollan los temas siguientes y por qué |
+| 4.4.4 Motor de plantillas | Doc 4 §9, con la gramática del motor y la frontera de lo expresable como dato |
+| 4.4.5 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
+| 4.4.6 Ensamblaje de un producto | Doc 4 §10 y §11, con la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
+| Verificación y conformidad del producto derivado | **Retirada del capítulo el 27 de diciembre de 2026, por decisión del autor, que la va a colocar o a ajustar después.** El doc 5 conserva los tres niveles de prueba, las trece comprobaciones de conformidad y las dos puertas del repositorio. Mientras la sección falte, el capítulo tampoco la anuncia: su apertura declara dos partes y su enfoque metodológico cinco actividades. El capítulo 5 dejó de remitir a ella y declara sus tres niveles por su cuenta |
 | 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
 | Instalación y uso | **No tiene tema propio.** El capítulo no es un manual, y el camino de uso vive en `packages/cli/TUTORIAL.md`, que viaja con la herramienta publicada |
 | Cobertura de requerimientos y decisiones | **No tiene tema propio.** Se consolida al cerrar el proyecto, en el documento de trazabilidad |
@@ -145,8 +150,8 @@ resuelve en ejecución viven en el doc 3 y el capítulo remite allá.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, once
-subsecciones y dieciséis apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
+**El capítulo está escrito y alineado contra estos cinco documentos**, en cinco secciones, once
+subsecciones y catorce apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
