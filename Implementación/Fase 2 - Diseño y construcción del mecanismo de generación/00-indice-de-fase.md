@@ -117,13 +117,13 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.3.1 Catálogo y organización de los activos | Doc 3 §1 a §3, con los tres tipos de activo, el manifiesto que los describe y la vista de contenedores de la línea |
 | 4.3.2 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con qué es una plantilla, las dos publicadas y la condición con que entra una tercera, la anatomía de su paquete con las tres clases de archivo, el manifiesto mostrado y sus condiciones de validez, y el producto de referencia comprobado byte a byte. El contrato de forma del producto y la documentación de API son apartados sin numerar dentro del tema |
 | 4.3.3 Contract package y puertos técnicos | Doc 2 §5, con la estructura del paquete, los cinco puertos técnicos y la declaración de uno de ellos mostrada |
-| 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los seis temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
+| 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los cinco temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
 | 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador. Lo que cada puerto compra en pruebas y el defecto de portabilidad que resolvió el ejecutor de comandos se quedan en el doc 4, por decisión del autor |
 | 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la figura que agrupa los ocho comandos por el frente al que sirven, el camino que todas comparten y el punto de extensión del registro |
 | 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y una frase por cada uno. La nomenclatura se agota en su item, por decisión del autor: la tabla de nombres que la línea deriva de una capacidad se quedó en el doc 4 |
-| 4.4.4 Motor de plantillas | Doc 4 §9, con la gramática del motor y la frontera de lo expresable como dato |
-| 4.4.5 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
-| 4.4.6 Ensamblaje de un producto | Doc 4 §10 y §11, con la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
+| Motor de plantillas | **Sin tema propio desde el 27 de diciembre de 2026, por decisión del autor**, que midió que la subsección no agregaba nada sobre el item de la lista de elementos. La gramática del motor y la frontera de lo expresable como dato se quedan en el doc 4 §9 |
+| 4.4.4 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
+| 4.4.5 Ensamblaje de un producto | Doc 4 §10 y §11, con la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
 | Verificación y conformidad del producto derivado | **Retirada del capítulo el 27 de diciembre de 2026, por decisión del autor, que la va a colocar o a ajustar después.** El doc 5 conserva los tres niveles de prueba, las trece comprobaciones de conformidad y las dos puertas del repositorio. Mientras la sección falte, el capítulo tampoco la anuncia: su apertura declara dos partes y su enfoque metodológico cinco actividades. El capítulo 5 dejó de remitir a ella y declara sus tres niveles por su cuenta |
 | 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
 | Instalación y uso | **No tiene tema propio.** El capítulo no es un manual, y el camino de uso vive en `packages/cli/TUTORIAL.md`, que viaja con la herramienta publicada |
@@ -150,7 +150,7 @@ resuelve en ejecución viven en el doc 3 y el capítulo remite allá.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en cinco secciones, once
+**El capítulo está escrito y alineado contra estos cinco documentos**, en cinco secciones, diez
 subsecciones y catorce apartados sin numerar, con cinco tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
@@ -160,7 +160,7 @@ de la línea, la estructura del paquete de una plantilla, la del paquete del con
 de la herramienta y los comandos agrupados por frente— y sus cuatro capturas de evidencia
 del almacén de plantillas, de la página de API que un producto derivado sirve, de la primera pregunta
 del recorrido asistido y de una derivación completa. La
-sección de la herramienta de derivación se reorganizó en seis partes, que van de la estructura de su
+sección de la herramienta de derivación se reorganizó en cinco partes, que van de la estructura de su
 paquete al ensamblaje de un producto, con los seis puertos del núcleo nombrados donde vive su
 adaptador y la tabla de nombres que la línea deriva de una capacidad. Las dos capturas de la
 herramienta entran por pedido del autor, que midió que la sección afirmaba sin mostrar. Los ocho
