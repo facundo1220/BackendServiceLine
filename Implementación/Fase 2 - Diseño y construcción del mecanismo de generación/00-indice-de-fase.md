@@ -118,8 +118,8 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.3.2 Almacén de plantillas de la línea | Doc 2 §1 a §4 y §6 a §11, con qué es una plantilla, las dos publicadas y la condición con que entra una tercera, la anatomía de su paquete con las tres clases de archivo, el manifiesto mostrado y sus condiciones de validez, y el producto de referencia comprobado byte a byte. El contrato de forma del producto y la documentación de API son apartados sin numerar dentro del tema |
 | 4.3.3 Contract package y puertos técnicos | Doc 2 §5, con la estructura del paquete, los cinco puertos técnicos y la declaración de uno de ellos mostrada |
 | 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los seis temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
-| 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador |
-| 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la captura de la ayuda que enumera las ocho, el camino que todas comparten y el punto de extensión del registro |
+| 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador. Lo que cada puerto compra en pruebas y el defecto de portabilidad que resolvió el ejecutor de comandos se quedan en el doc 4, por decisión del autor |
+| 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la figura que agrupa los ocho comandos por el frente al que sirven, el camino que todas comparten y el punto de extensión del registro |
 | 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y la tabla de nombres que la línea deriva de una capacidad. Cierra declarando cuáles tres desarrollan los temas siguientes y por qué |
 | 4.4.4 Motor de plantillas | Doc 4 §9, con la gramática del motor y la frontera de lo expresable como dato |
 | 4.4.5 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
@@ -154,17 +154,18 @@ narra en el capítulo 5, y lo dice el índice de la Fase 3.
 subsecciones y catorce apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
-no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
+no dentro de una oración. Sus seis figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
 de la línea, la estructura del paquete de una plantilla, la del paquete del contrato y la del paquete
-de la herramienta— y sus cinco capturas de evidencia
-del almacén de plantillas, de la página de API que un producto derivado sirve, de las operaciones que
-la ayuda enumera, de la primera pregunta del recorrido asistido y de una derivación completa. La
+de la herramienta y los comandos agrupados por frente— y sus cuatro capturas de evidencia
+del almacén de plantillas, de la página de API que un producto derivado sirve, de la primera pregunta
+del recorrido asistido y de una derivación completa. La
 sección de la herramienta de derivación se reorganizó en seis partes, que van de la estructura de su
 paquete al ensamblaje de un producto, con los seis puertos del núcleo nombrados donde vive su
-adaptador y la tabla de nombres que la línea deriva de una capacidad. Las tres capturas de la
-herramienta entran por pedido del autor, que midió que la sección afirmaba sin mostrar; la de las
-operaciones es nueva y **reemplaza en el doc 4 §3 el bloque que transcribía la ayuda**. Queda a la
+adaptador y la tabla de nombres que la línea deriva de una capacidad. Las dos capturas de la
+herramienta entran por pedido del autor, que midió que la sección afirmaba sin mostrar. Los ocho
+comandos se muestran en cambio como figura, que es la forma que el autor eligió sobre la captura de
+la ayuda, porque esa salida pasa de cuarenta líneas y entraba recortada. Queda a la
 espera de las figuras nuevas que el autor pidió: los componentes de la herramienta, las etapas del
 ensamblaje y la derivación de una operación salieron del capítulo conservando su SVG en el
 expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
