@@ -8,7 +8,7 @@ La herramienta CLI se reparte en dos piezas, que son el núcleo y las operacione
 
 **Una operación** resuelve un acto sobre un producto derivado, como crearlo o incorporarle una capacidad reutilizable, y declara como dato lo que necesita para ejecutarlo.
 
-**Hoy son ocho comandos**, repartidos en cuatro frentes.
+**Hoy son ocho comandos**, y cubren cuatro frentes: crear un producto, consultar el almacén de plantillas, operar sobre las capacidades reutilizables de un producto que ya existe y preguntar en qué estado está.
 
 ![][image5]
 
@@ -98,49 +98,9 @@ El análisis de argumentos se apoya en la biblioteca estándar del entorno y val
 
 **La ayuda se construye con esas declaraciones**, de modo que una operación nueva aparece documentada sin escribir un texto de ayuda.
 
-```
-$ bsl --help
- BACKEND SERVICE LINE · 0.40.0
+![][cap4]
 
- BACKEND SERVICE LINE · 0.40.0
-
-Command-line tool of the backend service line.
-
-Usage: bsl <command> [options]
-
-Commands:
-  new             Generates a product of the line from the base asset
-  templates list  Lists the templates the organization offers
-  templates show  Tells what a template offers and what a product of it is made of
-  modules list    Lists the modules the line offers and what this product does with each one
-  modules add     Incorporates a module of the catalog into a product
-  modules update  Moves an incorporated module to another version
-  modules remove  Takes an incorporated module out of a product
-  status          Tells what a product carries and which of its modules are behind the catalog
-
-Still working, use these instead:
-  add             bsl modules add
-  update          bsl modules update
-  assets          bsl modules list
-
-Global options:
-  -h, --help                    Show this help, or the help of a command
-  -v, --version                 Show the version of the tool
-      --dry-run                 Show the change plan without writing anything
-      --non-interactive         Never ask; fail naming what is missing
-      --registry <url>          Override the registry address
-      --asset-source <id=path>  Resolve an asset from a local path
-
-Examples:
-  bsl templates list            See what the organization offers to start from
-  bsl new                       Create a project, answering what it asks
-  bsl new term-deposit-api      The same, with the project already named
-  bsl modules add persistence   Incorporate a module into the project here
-  bsl status                    See what this project carries and what is behind
-  bsl new --help                See everything a command accepts
-```
-
-La salida es la de la versión `0.40.0`, con el banner recortado. Cada pieza de ella sale de un dato que la operación declara.
+La salida es la de la versión `0.40.0`, con las seis banderas globales recortadas porque la tabla anterior las declara. Cada pieza de ella sale de un dato que la operación declara.
 
 | Lo que la operación declara | Lo que produce en la ayuda |
 | :---- | :---- |
@@ -422,6 +382,7 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [image3]: <../Insumos/Diagramas/MG-04_fig3_etapas_del_ensamblaje.svg>
 [image4]: <../Insumos/Diagramas/MG-04_fig4_estructura_de_la_herramienta.svg>
 [image5]: <../Insumos/Diagramas/MG-04_fig5_comandos_de_la_herramienta.svg>
+[cap4]: <../Insumos/Evidencias/MG-04_cap4_ayuda_de_la_herramienta.png>
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
 [cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>
