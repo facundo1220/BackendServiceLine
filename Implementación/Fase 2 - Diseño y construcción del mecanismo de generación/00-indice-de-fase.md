@@ -145,21 +145,24 @@ resuelve en ejecución viven en el doc 3 y el capítulo remite allá.
 declara a qué forma de producto sirve, y que quitar un módulo restaura lo que la derivación escribió— se
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
-**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, doce
-subsecciones y dieciséis apartados sin numerar, con seis tablas, siete figuras y cuatro fragmentos de
+**El capítulo está escrito y alineado contra estos cinco documentos**, en seis secciones, once
+subsecciones y dieciséis apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus cinco figuras conceptuales salen de los SVG
 de esta fase —la estructura canónica del producto, los contenedores
 de la línea, la estructura del paquete de una plantilla, la del paquete del contrato y la del paquete
-de la herramienta— y
-sus dos capturas de evidencia
-del almacén de plantillas y de la página de API que un producto derivado sirve. La sección de la
-herramienta de derivación se reorganizó en siete partes, que van de la estructura de su paquete al
-ensamblaje de un producto, y abre con el árbol del paquete, que es la figura `MG-04_fig4` y entra
-también al doc 4 §2. Queda a la espera de las figuras nuevas que el autor pidió: los componentes de la
-herramienta, las etapas del ensamblaje, la derivación de una operación y el recorrido interactivo
-salieron del capítulo conservando su SVG en el expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
+de la herramienta— y sus cinco capturas de evidencia
+del almacén de plantillas, de la página de API que un producto derivado sirve, de las operaciones que
+la ayuda enumera, de la primera pregunta del recorrido asistido y de una derivación completa. La
+sección de la herramienta de derivación se reorganizó en seis partes, que van de la estructura de su
+paquete al ensamblaje de un producto, con los seis puertos del núcleo nombrados donde vive su
+adaptador y la tabla de nombres que la línea deriva de una capacidad. Las tres capturas de la
+herramienta entran por pedido del autor, que midió que la sección afirmaba sin mostrar; la de las
+operaciones es nueva y **reemplaza en el doc 4 §3 el bloque que transcribía la ayuda**. Queda a la
+espera de las figuras nuevas que el autor pidió: los componentes de la herramienta, las etapas del
+ensamblaje y la derivación de una operación salieron del capítulo conservando su SVG en el
+expediente. El contrato de forma del producto dejó de ser un apartado propio y se narra dentro del
 manifiesto, que es el archivo donde esa declaración vive. La figura de las piezas con su momento de ligado
 se conserva en el expediente y el capítulo dejó de usarla, porque la tabla de los elementos de
 variación ya lleva ese dato en una columna. La tesis se narra al cerrar una fase, nunca en
