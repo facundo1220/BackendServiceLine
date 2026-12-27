@@ -120,7 +120,7 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.4 Herramienta de derivación | Bloque B. Es la sección que agrupa los seis temas siguientes, y su orden va del paquete publicado al ensamblaje de un producto |
 | 4.4.1 Estructura del paquete de la herramienta | Doc 4 §2 y §4, con el árbol del paquete y los seis puertos del núcleo nombrados junto a la carpeta donde vive su adaptador. Lo que cada puerto compra en pruebas y el defecto de portabilidad que resolvió el ejecutor de comandos se quedan en el doc 4, por decisión del autor |
 | 4.4.2 Operaciones que ofrece la herramienta | Doc 4 §1 y §3, con la figura que agrupa los ocho comandos por el frente al que sirven, el camino que todas comparten y el punto de extensión del registro |
-| 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y la tabla de nombres que la línea deriva de una capacidad. Cierra declarando cuáles tres desarrollan los temas siguientes y por qué |
+| 4.4.3 Elementos del núcleo | Doc 4 §3 y §5 a §8, con los ocho elementos y una frase por cada uno. La nomenclatura se agota en su item, por decisión del autor: la tabla de nombres que la línea deriva de una capacidad se quedó en el doc 4 |
 | 4.4.4 Motor de plantillas | Doc 4 §9, con la gramática del motor y la frontera de lo expresable como dato |
 | 4.4.5 Entrada de una derivación | Doc 4 §5, con las tres vías y su precedencia, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
 | 4.4.6 Ensamblaje de un producto | Doc 4 §10 y §11, con la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
@@ -151,7 +151,7 @@ declara a qué forma de producto sirve, y que quitar un módulo restaura lo que 
 narra en el capítulo 5, y lo dice el índice de la Fase 3.
 
 **El capítulo está escrito y alineado contra estos cinco documentos**, en cinco secciones, once
-subsecciones y catorce apartados sin numerar, con seis tablas, diez figuras y cuatro fragmentos de
+subsecciones y catorce apartados sin numerar, con cinco tablas, diez figuras y cuatro fragmentos de
 código, más los dos anexos que recogen la declaración completa de lo que el cuerpo muestra recortado.
 Su prosa se escribe con la forma del capítulo 3, de modo que lo enumerable va en lista con rótulo y
 no dentro de una oración. Sus seis figuras conceptuales salen de los SVG
