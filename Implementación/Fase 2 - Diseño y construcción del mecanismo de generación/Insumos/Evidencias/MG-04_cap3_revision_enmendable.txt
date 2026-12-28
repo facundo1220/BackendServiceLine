@@ -1,9 +1,9 @@
 Comando: bsl new --template nestjs-hexagonal-api --product-capability Term Deposit --service-domains Term Deposit --aggregate-name TermDeposit --project-name term-deposit-api --description Term deposit service domain API --owner Deposits team --author-email team@example.org --modules persistence --skip-git
-Herramienta: @bsl/cli 0.39.0
+Herramienta: @bsl/cli 0.40.0
 Columnas: 90   Lineas: 38   Lienzo: 896x853 px
 Impreso: 8.13pt con fraccion 1.00
 Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
-Fecha: 2026-12-16
+Fecha: 2026-12-28
 
 Salida capturada, sin editar:
 
@@ -12,11 +12,11 @@ Salida capturada, sin editar:
  |  _ \ \___ \| |
  | |_) | ___) | |___
  |____/ |____/|_____|
- BACKEND SERVICE LINE · 0.39.0
+ BACKEND SERVICE LINE · 0.40.0
 
   >   Catalog 0.8.0 from the cache
-  >   Resolving @bsl/nestjs-hexagonal-api@0.26.0
-  ok  @bsl/nestjs-hexagonal-api@0.26.0 resolved  1ms
+  >   Resolving @bsl/nestjs-hexagonal-api@0.27.0
+  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  0ms
 
 What this derivation produces
 ─────────────────────────────

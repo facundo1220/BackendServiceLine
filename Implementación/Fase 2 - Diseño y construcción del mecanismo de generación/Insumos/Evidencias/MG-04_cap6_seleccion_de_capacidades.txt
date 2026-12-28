@@ -1,0 +1,35 @@
+Comando: bsl new --template nestjs-hexagonal-api --product-capability Term Deposit
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 26   Lienzo: 992x594 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
+Fecha: 2026-12-28
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+? Capabilities of the standard the product realises (at least 1)
+❯◯ Consumer loan          Consumer Loan
+ ◯ Current account        Current Account
+ ◯ General loan           Loan
+ ◯ Savings account        Savings Account
+ ◯ Standing order         Standing Order
+ ◯ Fixed-term deposit     Term Deposit
+ ◯ Account posting        Transaction Engine
+ ◯ Customer billing       Customer Billing
+ ◯ Customer directory     Party Reference Data Directory
+ ◯ Customer relationship  Party Lifecycle Management
+ ◯ Risk assessment        Underwriting
+ ◯ Payment request        Payment Order Initiation
+ ◯ A capability that is not in the catalog
+
+Loans and Deposits · A loan the bank gives a person, which is then paid back in instalments over an 
+agreed term.
+↑↓ navigate • space select • a all • i invert • ⏎ [

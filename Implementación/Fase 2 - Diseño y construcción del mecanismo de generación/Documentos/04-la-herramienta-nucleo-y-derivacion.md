@@ -172,6 +172,10 @@ aggregateName must use PascalCase. Example: TermDeposit. Received: 'bolsillo'.
 
 **Una selección devuelve el valor elegido y el registro completo de la opción**, porque las reglas y las plantillas leen campos de ese registro y no solo su identificador. De dónde salen las opciones lo aporta la operación, con una función que la derivación implementa contra el espacio de selección de dominio y la incorporación de una capacidad reutilizable contra el catálogo.
 
+![][cap6]
+
+La pregunta que ofrece las doce capacidades del espacio de selección, con el nombre de negocio al lado del nombre del estándar, el grupo y la definición de la que está bajo el cursor, el mínimo de una que la restricción del modelo impone, y la última opción, que abre el camino de declarar una capacidad fuera del catálogo.
+
 **Resueltos los nueve puntos, la creación ofrece las capacidades reutilizables** del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto derivado está escrito. Con una plantilla a la que ningún módulo sirve, la pregunta no se hace.
 
 **La selección completa se comprueba contra el modelo de características antes de construir el plan**, con toda característica obligatoria presente, cada cardinalidad respetada y las dos reglas entre ramas cumplidas, y la comprobación nombra la regla que rechaza. Un producto se escribe cuando su configuración es válida.
@@ -306,6 +310,15 @@ El activo de una plantilla contiene un agregado real con sus operaciones, y un p
 
 El ensamblaje recorre seis etapas, de resolver los activos del catálogo a reportar los pasos que siguen.
 
+| Etapa | Qué hace |
+| :---- | :---- |
+| Resolver la plantilla | Traduce el identificador de la entrada del catálogo a un directorio en disco con la versión resuelta, y lee de ahí su manifiesto |
+| Comprobar la selección | Contrasta lo elegido con las reglas de la línea, y un rechazo las nombra antes de que exista un archivo |
+| Armar el ámbito | Convierte las respuestas en los valores que las plantillas leen, con un ámbito del producto, uno por capacidad y uno por operación, y los nombres del estándar ya derivados |
+| Resolver el vocabulario | Aplica las cuatro primitivas en el orden que se necesitan, porque una lista se declara primero, un grupo lee una lista, un plegado lee cualquiera de las dos y un elemento se elige al final |
+| Construir el plan | Recorre el catálogo de archivos entrada por entrada, evalúa su condición, la expande sobre lo que repite y produce un cambio según su clase, con la ruta y el contenido renderizados |
+| Aplicar y reportar | El escritor materializa el plan completo en un solo paso, y el reporte nombra lo que el producto quedó declarando y los pasos que siguen |
+
 **La derivación es un intérprete.** Lee el catálogo de archivos del manifiesto de la plantilla, arma el scope con las cuatro primitivas del vocabulario, que son `lists`, `groups`, `derived` y `picks`, y por cada entrada produce un cambio del plan según su clase, con una firma que no nombra framework, estándar ni carpeta de un producto. El catálogo de archivos de un producto es dato de la plantilla y no código de la herramienta, y el intérprete que lo recorre ocupa 242 líneas.
 
 **Los nombres que el estándar impone son el último trozo de lógica de dominio en la herramienta**, y quedan declarados como punto de extensión.
@@ -380,3 +393,4 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [cap1]: <../Insumos/Evidencias/MG-04_cap1_recorrido_interactivo.png>
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
 [cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>
+[cap6]: <../Insumos/Evidencias/MG-04_cap6_seleccion_de_capacidades.png>
