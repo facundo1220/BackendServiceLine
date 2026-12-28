@@ -384,6 +384,12 @@ La captura es la derivación completa de un producto de tres operaciones, con la
 
 **El comando inicializa el repositorio del producto** y deja un commit inicial con todo lo generado, salvo que se le pida omitirlo, porque ese commit es la línea de base contra la que se ve qué modificó el equipo, que es lo que RNF-02 protege y lo que la actualización de una capacidad reutilizable distingue. Cuando git falta, la herramienta avisa y termina con el producto escrito.
 
+**Los pasos que el reporte indica dejan el producto corriendo.**
+
+![][cap11]
+
+El producto recién derivado arrancado con su script de desarrollo, sin que nadie haya escrito una línea: compila sin errores, mapea las dos rutas de su capacidad junto a las de salud, documento de API y página, y atiende en su puerto. Los dos archivos del visor y el apagado que provoca el cierre de la captura quedaron recortados con su marca.
+
 **El resumen nombra lo que la derivación dejó**, con la capacidad y el agregado, las operaciones cuyo efecto de negocio queda al equipo, dónde persiste el producto, qué hace con sus eventos de dominio y qué capacidades reutilizables se incorporan a continuación. La línea de persistencia dice lo que la derivación escribió, que es memoria, y cuando hay capacidades elegidas dice que es así antes de ellas, porque el producto compuesto persiste en una base de datos. La línea de los eventos sale de las características que el manifiesto de la plantilla declara realizar.
 
 ## 11. Errores y códigos de salida
@@ -416,3 +422,4 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [cap8]: <../Insumos/Evidencias/MG-04_cap8_capacidad_declarada.png>
 [cap9]: <../Insumos/Evidencias/MG-04_cap9_decisiones_del_proyecto.png>
 [cap10]: <../Insumos/Evidencias/MG-04_cap10_capacidades_reutilizables.png>
+[cap11]: <../Insumos/Evidencias/MG-04_cap11_producto_en_ejecucion.png>

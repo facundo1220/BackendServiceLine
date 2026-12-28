@@ -1,0 +1,50 @@
+Comando: npm run start:dev
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 39   Lienzo: 992x874 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: 0  (interrumpido a proposito al llegar a la pantalla que se captura)
+Fecha: 2026-12-28
+
+Recorte al final: el apagado, que lo provoca la captura al cerrar el proceso
+
+Salida capturada, sin editar:
+
+[8:25:02 PM] Starting compilation in watch mode...
+
+[8:25:02 PM] Found 0 errors. Watching for file changes.
+
+20:25:03.162  WARN              [persistence]       Persistence is in memory: records are lost when
+the process stops.  adapter=in-memory  durable=false
+20:25:03.163  INFO              [NestFactory]       Starting Nest application...
+  +1ms
+20:25:03.163  INFO              [InstanceLoader]    PlatformModule dependencies initialized
+  +0ms
+20:25:03.163  INFO              [InstanceLoader]    AppModule dependencies initialized
+  +0ms
+20:25:03.163  INFO              [RoutesResolver]    HealthController {/health}:
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/health/live, GET} route
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/health/ready, GET} route
+  +0ms
+20:25:03.163  INFO              [RoutesResolver]    OpenApiController {/openapi.json}:
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/openapi.json, GET} route
+  +0ms
+20:25:03.163  INFO              [RoutesResolver]    ApiDocsController {/docs}:
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/docs, GET} route
+  +0ms
+  […] los dos archivos del visor, servidos desde el propio producto
+20:25:03.163  INFO              [RoutesResolver]    TermDepositController {/term-deposits}:
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/term-deposits, POST} route
+  +0ms
+20:25:03.163  INFO              [RouterExplorer]    Mapped {/term-deposits/:id, GET} route
+  +0ms
+20:25:03.163  INFO              [NestApplication]   Nest application successfully started
+  +0ms
+20:25:03.164  INFO              [app]               Listening on http://localhost:3000
+  +1ms
+    health=http://localhost:3000/health/live  docs=http://localhost:3000/docs  runtime=v24.22.0  log
+Format=auto  logLevel=info
