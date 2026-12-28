@@ -42,7 +42,7 @@ El árbol es el del paquete publicado, con `bin/bsl.mjs` como el comando que el 
 | `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección y el pin de versiones |
 | `main.ts` | El punto de entrada, que comprueba la versión del entorno |
 
-La vista de componentes muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Agrupa las piezas en cuatro capas dentro del límite de la herramienta, que son la línea de comandos, las operaciones, el núcleo y los adaptadores, y deja a la vista qué recibe de quien la invoca, qué pieza interna resuelve cada parte del plan y por qué borde salen las dos relaciones con el exterior, que son el registro de paquetes del que trae los activos y el disco donde escribe el producto.
+La vista de arquitectura muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Ordena la herramienta en tres capas, el núcleo con sus piezas y sus puertos, las operaciones que usan esas piezas y los adaptadores que realizan cada puerto, y dibuja la dirección de la dependencia, que apunta siempre hacia el núcleo.
 
 ![][image2]
 
