@@ -182,10 +182,6 @@ Un punto de variación es una pieza que se resuelve preguntando o leyendo su val
 | **Capacidad** | 3 | Lo que se decide una vez por cada capacidad que el producto realiza |
 | **Activos** | 2 | Las piezas cuyas opciones son activos que el catálogo publica |
 
-Las once sobre el eje del momento en que se ligan, con lo que cuesta cambiar cada una después.
-
-![][image1]
-
 **La lista del producto.** Sus puntos se resuelven una vez para el producto entero.
 
 | Identificador | Obligatorio | Valores |
@@ -388,6 +384,5 @@ Las dos primeras las decide la jerarquía del árbol, y las dos últimas relacio
 | Al derivar | `aggregateName` | `TermDeposit` |
 | Al componer | `modules` | `["persistence"]` |
 
-[image1]: <../Insumos/Diagramas/MG-01_fig1_piezas_y_momento_de_ligado.svg>
 
 [image2]: <../Insumos/Diagramas/MG-01_fig2_estructura_canonica.svg>

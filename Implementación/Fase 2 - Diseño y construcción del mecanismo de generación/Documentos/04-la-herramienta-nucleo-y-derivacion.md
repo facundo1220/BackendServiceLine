@@ -306,8 +306,6 @@ El activo de una plantilla contiene un agregado real con sus operaciones, y un p
 
 El ensamblaje recorre seis etapas, de resolver los activos del catálogo a reportar los pasos que siguen.
 
-![][image3]
-
 **La derivación es un intérprete.** Lee el catálogo de archivos del manifiesto de la plantilla, arma el scope con las cuatro primitivas del vocabulario, que son `lists`, `groups`, `derived` y `picks`, y por cada entrada produce un cambio del plan según su clase, con una firma que no nombra framework, estándar ni carpeta de un producto. El catálogo de archivos de un producto es dato de la plantilla y no código de la herramienta, y el intérprete que lo recorre ocupa 242 líneas.
 
 **Los nombres que el estándar impone son el último trozo de lógica de dominio en la herramienta**, y quedan declarados como punto de extensión.
@@ -321,8 +319,6 @@ El ensamblaje recorre seis etapas, de resolver los activos del catálogo a repor
 | Base de la ruta | agregado en kebab, en plural | `/term-deposits` |
 
 El calificador es lo que queda del identificador de la operación después de quitar el término de acción, y la base de la ruta lo ignora, porque lo gana una operación que el equipo agrega con un nombre propio. **Límite asumido**, la pluralización cubre las terminaciones regulares del inglés, y un plural irregular se corrige editando el segmento de la ruta en el producto, que es del equipo que lo recibe y que RNF-02 admite editar.
-
-![][image1]
 
 **Tres reglas sostienen el determinismo que RF-05 exige.**
 
@@ -377,9 +373,7 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 
 **El núcleo devuelve el código de salida** y la composición lo traduce a la terminación del proceso, con lo que una prueba invoca al despachador y lee su resultado sin morir con él.
 
-[image1]: <../Insumos/Diagramas/MG-04_fig1_derivacion_de_una_operacion.svg>
 [image2]: <../Insumos/Diagramas/MG-04_fig2_componentes_de_la_herramienta.svg>
-[image3]: <../Insumos/Diagramas/MG-04_fig3_etapas_del_ensamblaje.svg>
 [image4]: <../Insumos/Diagramas/MG-04_fig4_estructura_de_la_herramienta.svg>
 [cap4]: <../Insumos/Evidencias/MG-04_cap4_ayuda_de_la_herramienta.png>
 [cap5]: <../Insumos/Evidencias/MG-04_cap5_comandos_de_la_herramienta.png>
