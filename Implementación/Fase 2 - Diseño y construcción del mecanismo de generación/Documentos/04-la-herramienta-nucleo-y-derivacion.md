@@ -42,7 +42,7 @@ El árbol es el del paquete publicado, con `bin/bsl.mjs` como el comando que el 
 | `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección y el pin de versiones |
 | `main.ts` | El punto de entrada, que comprueba la versión del entorno |
 
-La vista de arquitectura muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Sigue a una operación cualquiera: recibe la invocación, consume las piezas del núcleo, esas piezas alcanzan el exterior por los seis puertos y cada puerto lo realiza el adaptador que queda debajo. La contención dice de quién es cada parte y la dirección de las flechas dice que la dependencia apunta siempre hacia adentro.
+La vista de arquitectura muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Sigue a una operación cualquiera: resuelve la entrada, arma el plan y lo aplica, y en esos tres pasos consume las piezas del núcleo; esas piezas alcanzan el exterior por los seis puertos y cada puerto lo realiza el adaptador que queda debajo. La contención dice de quién es cada parte y la dirección de las flechas dice que la dependencia apunta siempre hacia adentro.
 
 ![][image2]
 
