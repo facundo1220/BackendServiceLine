@@ -1,78 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="872" viewBox="0 0 840 872" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
-<rect width="840" height="872" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="776" viewBox="0 0 840 776" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<rect width="840" height="776" fill="#ffffff"/>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
 
-<rect x="24" y="24" width="792" height="824" rx="10" fill="none" stroke="#323232" stroke-width="1.6"/>
+<rect x="24" y="24" width="792" height="728" rx="10" fill="none" stroke="#323232" stroke-width="1.6"/>
 <text x="420" y="52" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">BSL, la herramienta de derivación</text>
 
-<rect x="48" y="70" width="744" height="160" rx="10" fill="none" stroke="#323232" stroke-width="1.6"/>
-<text x="420" y="98" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Adaptadores</text>
+<rect x="270" y="70" width="300" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="420" y="96" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operación</text>
+<text x="420" y="118" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">recibe la invocación</text>
+<text x="420" y="136" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y arma un plan de cambios</text>
 
-<rect x="72" y="116" width="220" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="182" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Terminal</text>
-<text x="182" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">recibe el comando</text>
-<text x="182" y="182" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y escribe la salida</text>
+<rect x="48" y="206" width="744" height="362" rx="10" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
+<text x="420" y="234" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Núcleo</text>
 
-<rect x="310" y="116" width="220" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="420" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Disco</text>
-<text x="420" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">lee y escribe</text>
-<text x="420" y="182" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">los archivos</text>
+<rect x="72" y="252" width="696" height="162" rx="10" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="420" y="278" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Piezas</text>
+<rect x="88" y="296" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="196" y="326" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Entrada</text>
+<rect x="312" y="296" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="420" y="326" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Nomenclatura</text>
+<rect x="536" y="296" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="644" y="326" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantillas</text>
+<rect x="88" y="352" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="196" y="382" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos</text>
+<rect x="312" y="352" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="420" y="382" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del producto</text>
+<rect x="536" y="352" width="216" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="644" y="382" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plan de cambios</text>
 
-<rect x="548" y="116" width="220" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="658" y="142" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro npm</text>
-<text x="658" y="164" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">trae la plantilla</text>
-<text x="658" y="182" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y los módulos</text>
+<rect x="72" y="438" width="696" height="106" rx="10" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
+<text x="420" y="464" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Puertos</text>
+<rect x="88" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="140" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Archivos</text>
+<rect x="200" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="252" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Paquetes</text>
+<rect x="312" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="364" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Preguntas</text>
+<rect x="424" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="476" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reporte</text>
+<rect x="536" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="588" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Comandos</text>
+<rect x="648" y="482" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="700" y="512" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reloj</text>
 
-<rect x="72" y="266" width="300" height="90" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
-<text x="222" y="292" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Operación</text>
-<text x="222" y="314" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">recibe lo que la invocación trajo</text>
-<text x="222" y="332" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y arma un plan de cambios</text>
+<rect x="72" y="620" width="696" height="108" rx="10" fill="none" stroke="#323232" stroke-width="1.6"/>
+<text x="420" y="648" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Adaptadores</text>
+<rect x="88" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="140" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Disco</text>
+<rect x="200" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="252" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">npm</text>
+<rect x="312" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="364" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Terminal</text>
+<rect x="424" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="476" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Consola</text>
+<rect x="536" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="588" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Procesos</text>
+<rect x="648" y="666" width="104" height="48" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="700" y="696" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Sistema</text>
 
-<rect x="48" y="392" width="744" height="432" rx="10" fill="#f0f0f0" stroke="#323232" stroke-width="1.6"/>
-<text x="420" y="420" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Núcleo</text>
+<polyline points="420,160 420,206" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="430" y="187" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="start">consume</text>
 
-<rect x="72" y="438" width="320" height="362" rx="10" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
-<text x="232" y="464" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Piezas</text>
-<rect x="88" y="482" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="508" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Entrada</text>
-<rect x="88" y="534" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="560" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Nomenclatura</text>
-<rect x="88" y="586" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="612" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantillas</text>
-<rect x="88" y="638" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="664" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Activos</text>
-<rect x="88" y="690" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="716" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Registro del producto</text>
-<rect x="88" y="742" width="288" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="232" y="768" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plan de cambios</text>
-
-<rect x="460" y="438" width="308" height="362" rx="10" fill="#ffffff" stroke="#323232" stroke-width="1.6"/>
-<text x="614" y="464" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Puertos</text>
-<rect x="476" y="482" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="508" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Archivos</text>
-<rect x="476" y="534" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="560" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Paquetes</text>
-<rect x="476" y="586" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="612" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Preguntas</text>
-<rect x="476" y="638" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="664" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reporte</text>
-<rect x="476" y="690" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="716" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reloj</text>
-<rect x="476" y="742" width="276" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="614" y="768" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Procesos</text>
-
-<polyline points="182,206 182,266" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="182" y="242" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">invoca</text>
-
-<polyline points="222,356 222,438" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="222" y="380" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">consume</text>
-
-<polyline points="520,206 520,438" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="520" y="242" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">implementa</text>
-
-<polyline points="700,206 700,438" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="700" y="242" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">implementa</text>
-
-<polyline points="392,619 460,619" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<text x="426" y="609" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">usan</text>
+<polyline points="140,620 140,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="140" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
+<polyline points="252,620 252,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="252" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
+<polyline points="364,620 364,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="364" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
+<polyline points="476,620 476,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="476" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
+<polyline points="588,620 588,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="588" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
+<polyline points="700,620 700,530" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="700" y="600" font-size="13" fill="#323232" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" text-anchor="middle">realiza</text>
 </svg>

@@ -42,7 +42,7 @@ El árbol es el del paquete publicado, con `bin/bsl.mjs` como el comando que el 
 | `model/`, `domain-space/`, `assets/` | El modelo de variabilidad, el espacio de selección y el pin de versiones |
 | `main.ts` | El punto de entrada, que comprueba la versión del entorno |
 
-La vista de arquitectura muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Sigue a una operación cualquiera: la invoca el adaptador de terminal que recibió el comando, ella consume las piezas del núcleo, esas piezas alcanzan el exterior por los puertos y cada puerto lo realiza un adaptador. La contención dice de quién es cada parte y la dirección de las flechas dice que la dependencia apunta siempre hacia adentro.
+La vista de arquitectura muestra lo mismo un nivel más arriba, sin nombrar una carpeta. Sigue a una operación cualquiera: recibe la invocación, consume las piezas del núcleo, esas piezas alcanzan el exterior por los seis puertos y cada puerto lo realiza el adaptador que queda debajo. La contención dice de quién es cada parte y la dirección de las flechas dice que la dependencia apunta siempre hacia adentro.
 
 ![][image2]
 
@@ -174,9 +174,27 @@ aggregateName must use PascalCase. Example: TermDeposit. Received: 'bolsillo'.
 
 ![][cap6]
 
-La pregunta que ofrece las doce capacidades del espacio de selección, con el nombre de negocio al lado del nombre del estándar, el grupo y la definición de la que está bajo el cursor, el mínimo de una que la restricción del modelo impone, y la última opción, que abre el camino de declarar una capacidad fuera del catálogo.
+La pregunta que ofrece las doce capacidades del espacio de selección, con la capacidad de negocio ya contestada arriba, el nombre de negocio al lado del nombre del estándar, el grupo y la definición de la que está bajo el cursor, el mínimo de una que la restricción del modelo impone, y la última opción, que abre el camino de declarar una capacidad fuera del catálogo.
+
+**Elegidas las capacidades, el recorrido abre un bloque de preguntas por cada una**, de modo que un producto que realiza dos lo recorre dos veces.
+
+![][cap7]
+
+El bloque de una capacidad del catálogo, donde la única decisión es el nombre del agregado, precargado con la contracción que sugiere su entrada.
+
+![][cap8]
+
+El bloque de una capacidad declarada fuera del catálogo, que crece con lo que el estándar ya no aporta, que es el dominio de negocio entre los nueve y el nombre de la capacidad. El área de negocio se deriva del dominio elegido.
+
+![][cap9]
+
+Las decisiones del proyecto, que se preguntan después de las de cada capacidad y de las que salen el directorio que se escribe y los metadatos con que el producto se publica.
 
 **Resueltos los nueve puntos, la creación ofrece las capacidades reutilizables** del catálogo que sirven a la forma que la plantilla elegida deriva, y lo elegido se incorpora en cuanto el producto derivado está escrito. Con una plantilla a la que ningún módulo sirve, la pregunta no se hace.
+
+![][cap10]
+
+La última pregunta del recorrido, con las dos capacidades que hoy sirven a la forma hexagonal y la definición de la que está bajo el cursor.
 
 **La selección completa se comprueba contra el modelo de características antes de construir el plan**, con toda característica obligatoria presente, cada cardinalidad respetada y las dos reglas entre ramas cumplidas, y la comprobación nombra la regla que rechaza. Un producto se escribe cuando su configuración es válida.
 
@@ -394,3 +412,7 @@ Un comando que se usa en una canalización necesita que su código de salida dis
 [cap2]: <../Insumos/Evidencias/MG-04_cap2_derivacion_de_un_producto.png>
 [cap3]: <../Insumos/Evidencias/MG-04_cap3_revision_enmendable.png>
 [cap6]: <../Insumos/Evidencias/MG-04_cap6_seleccion_de_capacidades.png>
+[cap7]: <../Insumos/Evidencias/MG-04_cap7_decisiones_de_la_capacidad.png>
+[cap8]: <../Insumos/Evidencias/MG-04_cap8_capacidad_declarada.png>
+[cap9]: <../Insumos/Evidencias/MG-04_cap9_decisiones_del_proyecto.png>
+[cap10]: <../Insumos/Evidencias/MG-04_cap10_capacidades_reutilizables.png>
