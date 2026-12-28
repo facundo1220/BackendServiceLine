@@ -1,0 +1,27 @@
+Comando: bsl new --template nestjs-hexagonal-api --product-capability Term Deposit --service-domains Term Deposit --aggregate-name TermDeposit --project-name term-deposit-api --description Term deposit service domain API --owner Deposits team --author-email team@example.org --skip-git
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 18   Lienzo: 992x421 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
+Fecha: 2026-12-28
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+  >   Resolving @bsl/nestjs-hexagonal-api@0.27.0
+  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  1ms
+? Reusable capabilities to incorporate
+❯◯ observability
+ ◯ persistence
+
+Observability capability: export of the log entries, the span of every request and the measurements 
+of a product to a collector of the OpenTelemetry protocol. The product reports them whether or not t
+his module is incorporated.
+↑↓ navigate • space select • a all • i invert • ⏎ submit

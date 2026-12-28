@@ -3,7 +3,7 @@ Herramienta: @bsl/cli 0.40.0
 Columnas: 94   Lineas: 20   Lienzo: 934x464 px
 Impreso: 7.79pt con fraccion 1.00
 Codigo de salida: 0
-Fecha: 2026-12-27
+Fecha: 2026-12-28
 
 Recorte al final: los tres alias, las seis opciones globales y los seis ejemplos
 

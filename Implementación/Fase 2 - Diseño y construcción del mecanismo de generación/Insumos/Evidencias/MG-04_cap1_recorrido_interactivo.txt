@@ -3,7 +3,7 @@ Herramienta: @bsl/cli 0.40.0
 Columnas: 100   Lineas: 15   Lienzo: 992x356 px
 Impreso: 7.34pt con fraccion 1.00
 Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
-Fecha: 2026-12-27
+Fecha: 2026-12-28
 
 Salida capturada, sin editar:
 

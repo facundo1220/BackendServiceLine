@@ -3,7 +3,7 @@ Herramienta: @bsl/cli 0.40.0
 Columnas: 92   Lineas: 37   Lienzo: 915x831 px
 Impreso: 7.96pt con fraccion 1.00
 Codigo de salida: 0
-Fecha: 2026-12-27
+Fecha: 2026-12-28
 
 Salida capturada, sin editar:
 
@@ -16,7 +16,7 @@ Salida capturada, sin editar:
 
   >   Catalog 0.8.0 from the cache
   >   Resolving @bsl/nestjs-hexagonal-api@0.27.0
-  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  1ms
+  ok  @bsl/nestjs-hexagonal-api@0.27.0 resolved  0ms
 
   […] previsualizacion del plan, que el bloque siguiente repite ya aplicado
 Product created at ~/proyectos/term-deposit-api

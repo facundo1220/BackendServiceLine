@@ -1,0 +1,22 @@
+Comando: bsl new --template nestjs-hexagonal-api
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 13   Lienzo: 992x313 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: -15  (interrumpido a proposito al llegar a la pantalla que se captura)
+Fecha: 2026-12-28
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+✔ Business capability the product realises (required · the name of a capability, each word capitalis
+ed, e.g. Buy Now Pay Later) Term Deposit
+✔ Capabilities of the standard the product realises (at least 1) Fixed-term deposit     Term Deposit
+
+? Name of the aggregate of this capability (required · PascalCase, e.g. Loan) (TermDeposit)
