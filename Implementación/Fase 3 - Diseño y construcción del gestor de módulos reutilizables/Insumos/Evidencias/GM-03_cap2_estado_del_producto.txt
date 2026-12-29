@@ -1,0 +1,41 @@
+Comando: bsl status
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 32   Lienzo: 992x723 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: 0
+Fecha: 2026-12-29
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+
+What term-deposit-api is
+────────────────────────
+  Derived from                @bsl/nestjs-hexagonal-api@0.27.0
+  Shape                       nestjs-hexagonal@4
+  Takes a module that serves  nestjs-hexagonal@4; 8 insertion points, 2 ports
+
+Operations of term-deposit-api
+──────────────────────────────
+  Implemented  2
+  Scaffold     0
+
+Modules of term-deposit-api
+───────────────────────────
+ID             PACKAGE             IN PRODUCT  PUBLISHED  STATE
+────────────────────────────────────────────────────────────
+observability  @bsl/observability  -           0.6.0      not incorporated
+persistence    @bsl/persistence    0.7.0       0.8.0      outdated
+  src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts was changed af
+ter 'persistence' was incorporated; an update will leave it as it is.
+
+Next steps:
+───────────
+  bsl modules update persistence

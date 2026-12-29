@@ -88,45 +88,15 @@ Diez cambios sobre siete archivos, en el orden en que se aplican.
 
 ## 6. Qué informa la incorporación
 
-*Salida de `bsl modules add persistence`, con el activo resuelto por ruta local*
+![][cap1]
 
-```
-  >   Resolving @bsl/persistence@0.8.0
-  ok  @bsl/persistence@0.8.0 resolved  0ms
-
-@bsl/persistence@0.8.0 incorporated
-───────────────────────────────────
-  Product         deposit-api
-  Ports provided  DATABASE_PORT
-  Configuration   DATABASE_FILE
-  Written         src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts · Repository adapter of the aggregate, written on the database port
-  ok  10 changes applied; the record of the product declares the module
-
-Next steps:
-───────────
-  npm install
-  review src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts, which is yours from now on
-```
-
-La duración nula es la de un activo que vino de una ruta local. La forma de la salida la decide el adaptador de consola, y lo que la operación decide es qué escribe. Lo que queda registrado en el producto es la entrada del módulo con su versión, sus puertos, el momento y su cableado, en el formato del doc 2 §7.
+La incorporación del módulo de persistencia a un producto recién derivado, con la herramienta instalada del feed. La forma de la salida la decide el adaptador de consola, y lo que la operación decide es qué escribe. Lo que queda registrado en el producto es la entrada del módulo con su versión, sus puertos, el momento y su cableado, en el formato del doc 2 §7.
 
 ## 7. La consulta
 
-*Salida de `bsl status` sobre un producto con el módulo incorporado, una versión posterior disponible y el archivo generado editado por el equipo*
+![][cap2]
 
-```
-Modules of party-directory-api
-──────────────────────────────
-ID             PACKAGE             IN PRODUCT  PUBLISHED  STATE
-────────────────────────────────────────────────────────────
-observability  @bsl/observability  -           0.5.0      not incorporated
-persistence    @bsl/persistence    0.8.0       0.9.0      outdated
-  src/contexts/party-reference/infrastructure/persistence/sql-party-reference.repository.ts was changed after 'persistence' was incorporated; an update will leave it as it is.
-
-Next steps:
-───────────
-  bsl modules update persistence
-```
+El estado de un producto con el módulo incorporado en una versión anterior a la publicada y con el archivo generado editado por el equipo.
 
 | Columna | De dónde sale |
 | :-- | :-- |
@@ -145,19 +115,9 @@ Next steps:
 
 ## 8. La actualización, y el criterio de preservación
 
-*Salida de `bsl modules update persistence`, con una versión posterior que agrega una variable de configuración*
+![][cap3]
 
-```
-  >   Resolving @bsl/persistence@0.9.0
-  ok  @bsl/persistence@0.9.0 resolved  0ms
-
-@bsl/persistence updated from 0.8.0 to 0.9.0
-────────────────────────────────────────────
-  Product        deposit-api
-  Configuration  DATABASE_FILE, DATABASE_BUSY_TIMEOUT_MS
-  !   src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts kept as it is: it was changed after the module was incorporated, so the update left it as it is
-  ok  9 changes applied
-```
+La actualización a la versión publicada sobre el producto anterior, con el archivo que el equipo cambió conservado y declarado.
 
 | Qué | Cómo se toca |
 | :-- | :-- |
@@ -226,6 +186,10 @@ Es una ampliación del alcance de la línea, decidida por el autor, con el argum
 
 **Una consecuencia que apareció al verificarla.** Un archivo generado que el equipo editó y la remoción conserva sigue importando el paquete que el producto acaba de dejar de declarar, así que el producto compila cuando alguien decide qué hacer con él. La herramienta lo dice en su advertencia, y la decisión es del equipo.
 
+![][cap4]
+
+La remoción sobre el producto compuesto, con la ligadura que la derivación había escrito de vuelta en su lugar y la advertencia del archivo que el equipo conserva.
+
 ## 10. Las pruebas de las operaciones
 
 | Suite | Pruebas | Qué fija |
@@ -242,3 +206,7 @@ Es una ampliación del alcance de la línea, decidida por el autor, con el argum
 
 [image1]: <../Insumos/Diagramas/GM-03_fig1_camino_de_la_composicion.svg>
 [image2]: <../Insumos/Diagramas/GM-03_fig2_la_actualizacion_y_los_archivos.svg>
+[cap1]: <../Insumos/Evidencias/GM-03_cap1_incorporacion_de_un_modulo.png>
+[cap2]: <../Insumos/Evidencias/GM-03_cap2_estado_del_producto.png>
+[cap3]: <../Insumos/Evidencias/GM-03_cap3_actualizacion_del_modulo.png>
+[cap4]: <../Insumos/Evidencias/GM-03_cap4_remocion_del_modulo.png>

@@ -1,0 +1,32 @@
+Comando: bsl modules update persistence
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 23   Lienzo: 992x529 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: 0
+Fecha: 2026-12-29
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+  >   Resolving @bsl/persistence@0.8.0
+  ok  @bsl/persistence@0.8.0 resolved  1ms
+
+@bsl/persistence updated from 0.7.0 to 0.8.0
+────────────────────────────────────────────
+  Product        term-deposit-api
+  Configuration  DATABASE_FILE
+  !   src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts kept as it
+ is: it was changed after the module was incorporated, so the update left it as it is
+  ok  9 changes applied
+
+Next steps:
+───────────
+  npm install
+  npm run verify

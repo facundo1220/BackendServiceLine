@@ -1,0 +1,30 @@
+Comando: bsl modules remove persistence
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 21   Lienzo: 992x486 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: 0
+Fecha: 2026-12-29
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+@bsl/persistence@0.7.0 removed from term-deposit-api
+────────────────────────────────────────────────────
+  Changes applied                 9
+  Configuration no longer needed  DATABASE_FILE
+  Ports                           DATABASE_PORT · the adapter the derivation wrote in bsl:repository
+-binding is back
+  !   src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts kept as it
+ is: it was changed after the module was incorporated, so it is yours and stays. It may still import
+ the module, which the product no longer depends on
+
+Next steps:
+───────────
+  npm install
+  npm run verify

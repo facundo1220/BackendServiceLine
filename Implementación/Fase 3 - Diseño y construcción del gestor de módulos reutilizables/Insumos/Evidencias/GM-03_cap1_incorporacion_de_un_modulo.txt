@@ -1,0 +1,34 @@
+Comando: bsl modules add persistence
+Herramienta: @bsl/cli 0.40.0
+Columnas: 100   Lineas: 25   Lienzo: 992x572 px
+Impreso: 7.34pt con fraccion 1.00
+Codigo de salida: 0
+Fecha: 2026-12-29
+
+Salida capturada, sin editar:
+
+  ____   ____  _
+ | __ ) / ___|| |
+ |  _ \ \___ \| |
+ | |_) | ___) | |___
+ |____/ |____/|_____|
+ BACKEND SERVICE LINE · 0.40.0
+
+  >   Catalog 0.8.0 from the cache
+  >   Resolving @bsl/persistence@0.8.0
+  ok  @bsl/persistence@0.8.0 resolved  0ms
+
+@bsl/persistence@0.8.0 incorporated
+───────────────────────────────────
+  Product         term-deposit-api
+  Ports provided  DATABASE_PORT
+  Configuration   DATABASE_FILE
+  Written         src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.t
+s · Repository adapter of the aggregate, written on the database port
+  ok  10 changes applied; the record of the product declares the module
+
+Next steps:
+───────────
+  npm install
+  review src/contexts/term-deposit/infrastructure/persistence/sql-term-deposit.repository.ts, which
+is yours from now on
