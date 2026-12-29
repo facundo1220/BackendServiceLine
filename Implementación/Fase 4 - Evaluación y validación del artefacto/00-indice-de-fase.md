@@ -153,11 +153,14 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
 
 El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita con su fecha y su comando.
 
+El capítulo toma la forma de los capítulos 3, 4 y 5, que es apertura, enfoque metodológico de la fase con sus actividades, una sección por tema y resumen.
+
 | Sección del capítulo | De qué documento sale |
 | :---- | :---- |
-| Diseño de la evaluación: criterios, participantes e instrumento | Doc 2 |
-| La desviación respecto del caso de estudio comprometido | este índice y el doc 2 |
-| La línea base contra la que se compara | Doc 1 |
+| Enfoque metodológico de la fase | este índice y el doc 2 §5 |
+| Diseño: la línea base contra la que se compara | Doc 1 §3, §5, §6 y §9 |
+| Diseño: participantes y alcance de cada participación | Doc 2 §1, §2, §3 y §4, más la forma con que se ejecuta la evaluación |
+| Diseño: criterios de evidencia e instrumento | Doc 2 §5, §6, §8 y §9 |
 | Resultados del criterio 1 | Doc 3 §2 |
 | Resultados del criterio 2 | Doc 3 §3 |
 | Resultados del criterio 3 | Doc 3 §4 |
