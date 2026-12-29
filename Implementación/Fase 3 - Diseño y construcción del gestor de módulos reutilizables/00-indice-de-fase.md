@@ -141,7 +141,7 @@ módulo a un segundo producto.
 | Sección de `src/5-gestor-modulos.tex` | De dónde se destila |
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
-| Capacidades transversales de la línea: inventario, categorización y criterio de selección | Doc 1 entero, con la tabla de las doce capacidades, la de los cinco criterios y la capacidad elegida |
+| Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
 | Anatomía de un módulo reutilizable: estructura canónica, paquete, manifiesto, implementación y puerto técnico | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, la del paquete de persistencia, el manifiesto entero, el método de registro y la figura del contrato en el centro |
 | Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la figura del camino, la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
@@ -149,10 +149,13 @@ módulo a un segundo producto.
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
-plantilla, el motor y el intérprete se narran en el capítulo 4, y lo dice el índice de la Fase 2.
+plantilla, el motor y el intérprete se narran en el capítulo 4, y lo dice el índice de la Fase 2. Los
+cinco criterios con que se eligió la capacidad quedan en el doc 1 por decisión del autor del
+2026-12-28, porque el catálogo tiene dos módulos y admite crecer con otro: el capítulo presenta el
+inventario y lo que se construyó.
 
 **El capítulo está escrito y alineado contra estos cuatro documentos**, en siete secciones con sus
-trece subsecciones, con nueve tablas, doce figuras y tres fragmentos de código. Sus cuatro figuras
+once subsecciones, con ocho tablas, doce figuras y tres fragmentos de código. Sus cuatro figuras
 conceptuales salen de los SVG de esta fase, que son la estructura canónica de un módulo, el paquete
 del módulo de persistencia, el contrato en el centro y el camino de la composición. Sus cinco
 figuras de evidencia son las capturas de las cuatro operaciones del gestor y la del rechazo por
