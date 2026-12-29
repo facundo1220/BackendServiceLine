@@ -73,6 +73,10 @@ El fin declarado es **más ancho que el alcance de la herramienta**. La derivaci
 
 Comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia, así que rige la regla de las tres cubetas: cada tarea se clasifica en **cubierta**, **parcialmente cubierta** o **fuera del alcance**, y la comparación principal se reporta sobre la primera, con el total al lado.
 
+![][image1]
+
+El tramo medido va del inicio al fin de la definición operacional, y las tres cubetas reparten lo que ocurre entre los dos extremos.
+
 | Cubeta | Tareas | Qué agrupa |
 | :---- | :--: | :---- |
 | Cubierta | **23** | Entorno y herramientas, arquitectura del servicio, cuatro transversales y la verificación local |
@@ -159,3 +163,5 @@ Todos estos límites salen de la misma decisión, que es medir con la ventana ce
 | Lo que ninguna solución existente resuelve | Incorporar una capacidad a un proyecto en curso, y propagar el cambio de un módulo |
 | Los requerimientos que se evalúan contra esta referencia | RF-01, RF-08 y RNF-01 |
 | El compromiso del anteproyecto | Objetivo específico 4, criterios 1 y 2 |
+
+[image1]: <../Insumos/Diagramas/EV-01_fig1_tramo_medido_del_arranque.svg>

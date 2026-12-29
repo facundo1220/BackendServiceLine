@@ -20,11 +20,11 @@
 <text x="223" y="404" font-size="13" fill="#323232" text-anchor="middle">Observa la demostración</text>
 <text x="223" y="422" font-size="13" fill="#323232" text-anchor="middle">Responde con sus palabras</text>
 <rect x="448" y="32" width="328" height="414" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="2.6"/>
-<text x="612" y="58" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Artefacto evaluado</text>
-<text x="612" y="203" font-size="13" fill="#323232" text-anchor="middle">Herramienta, plantilla</text>
-<text x="612" y="221" font-size="13" fill="#323232" text-anchor="middle">y dos módulos del catálogo</text>
-<text x="612" y="257" font-size="13" fill="#323232" text-anchor="middle">Instalados del registro</text>
-<text x="612" y="275" font-size="13" fill="#323232" text-anchor="middle">de paquetes de la organización</text>
+<text x="612" y="179" font-size="14" font-weight="700" fill="#1a1a1a" text-anchor="middle">Artefacto evaluado</text>
+<text x="612" y="219" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Herramienta, plantilla</text>
+<text x="612" y="239" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y dos módulos del catálogo</text>
+<text x="612" y="279" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Instalados del registro</text>
+<text x="612" y="299" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">de paquetes de la organización</text>
 <polyline points="414,77 448,77" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <polyline points="414,185 448,185" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
 <polyline points="414,293 448,293" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
