@@ -20,9 +20,13 @@ Un módulo es un core asset que aporta a un producto de la familia la realizaci�
 
 Un módulo es un paquete publicado en el feed de la línea, con la forma del contrato, que compila a su directorio de salida, publica lo necesario y se verifica solo.
 
+![][image4]
+
+La forma canónica, que todo módulo de la línea tiene bajo `packages/modules/<capacidad>/`. Las dos primeras piezas lo describen, `src/` lleva la implementación que viaja compilada y `templates/` el cableado que la herramienta renderiza dentro del producto.
+
 ![][image3]
 
-La estructura del paquete del módulo de persistencia, bajo `packages/modules/<capacidad>/`. El `index.ts` de `src/` expone el módulo del framework y sus tipos, y `adapters/` lleva un archivo por puerto provisto.
+La misma forma en el módulo de persistencia. El `index.ts` de `src/` expone el módulo del framework y sus tipos, y `adapters/` lleva un archivo por puerto provisto.
 
 | Campo del manifiesto de paquete | Valor | Qué sostiene |
 | :-- | :-- | :-- |
@@ -322,3 +326,4 @@ El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segund
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
 [image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>
 [image3]: <../Insumos/Diagramas/GM-02_fig3_estructura_del_modulo.svg>
+[image4]: <../Insumos/Diagramas/GM-02_fig4_estructura_canonica_del_modulo.svg>

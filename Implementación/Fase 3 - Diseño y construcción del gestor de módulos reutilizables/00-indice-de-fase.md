@@ -141,19 +141,21 @@ módulo a un segundo producto.
 | Sección de `src/5-gestor-modulos.tex` | De dónde se destila |
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
-| Activo componible de la línea: capacidades, validez, estructura del paquete y módulos implementados | Doc 1 entero, con el criterio de elección y lo descartado; doc 2 §1 y §2, con la figura del árbol del paquete; doc 2 §9 y §10 |
-| Contrato de composición: manifiesto, reparto, puntos de inserción y puerto técnico | Doc 2 §3 a §8, con la figura del paquete al producto, la tabla de los ocho puntos y la figura del contrato en el centro. El manifiesto nombra además qué característica del modelo realiza el módulo, y su entrada del catálogo trae como pista las formas que sirve (doc 2 §3) |
-| Gestor de módulos: operaciones, reglas de rechazo, consulta, actualización y remoción | Doc 3 entero, con la figura del camino de la composición, la de las tres clases de archivo y las cuatro capturas de sus operaciones. La composición es el único camino que incorpora, y el comando que crea un producto pasa por él con el producto ya escrito (doc 3 §2) |
-| Verificación de la composición | Doc 4, citando la evidencia sin reproducirla, con la captura del rechazo por forma de producto. Declara por su cuenta los tres niveles de prueba y cierra en las diez condiciones de un producto compuesto, porque la sección de conformidad del capítulo 4 está retirada mientras el autor decide dónde la coloca |
+| Capacidades transversales de la línea: inventario, categorización y criterio de selección | Doc 1 entero, con la tabla de las doce capacidades, la de los cinco criterios y la capacidad elegida |
+| Anatomía de un módulo reutilizable: estructura canónica, paquete, manifiesto, implementación y puerto técnico | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, la del paquete de persistencia, el manifiesto entero, el método de registro y la figura del contrato en el centro |
+| Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la figura del camino, la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
+| Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
+| Verificación de la composición | Doc 4, citando la evidencia sin reproducirla, con los tres niveles de prueba, el circuito en cinco momentos y las diez condiciones de conformidad con el requerimiento que pide cada una |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
 plantilla, el motor y el intérprete se narran en el capítulo 4, y lo dice el índice de la Fase 2.
 
-**El capítulo está escrito y alineado contra estos cuatro documentos**, en cinco secciones con sus
-once subsecciones, con cinco tablas, diez figuras y dos fragmentos de código. Sus cinco figuras
-conceptuales salen de los SVG de esta fase, que son la estructura del paquete del módulo, del paquete
-al producto, el contrato en el centro, el camino de la composición y la actualización frente a las tres
-clases de archivo. Sus cinco figuras de evidencia son las capturas de las cuatro operaciones del gestor
-y la del rechazo por forma de producto. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`
+**El capítulo está escrito y alineado contra estos cuatro documentos**, en siete secciones con sus
+trece subsecciones, con nueve tablas, doce figuras y tres fragmentos de código. Sus cuatro figuras
+conceptuales salen de los SVG de esta fase, que son la estructura canónica de un módulo, el paquete
+del módulo de persistencia, el contrato en el centro y el camino de la composición. Sus cinco
+figuras de evidencia son las capturas de las cuatro operaciones del gestor y la del rechazo por
+forma de producto, y sus tres fragmentos son el manifiesto, el método de registro y la región
+nombrada del punto de composición. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`
 Parte VI), y lo que una ronda posterior mueva se anota acá y se cobra en `PENDIENTES.md`.

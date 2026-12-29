@@ -4,13 +4,13 @@
 
 Se miden los tres criterios del objetivo específico 4 contra su referencia, que son el tiempo de generación, la correcta incorporación de un módulo y el inicio de implementación de lógica de negocio, más el estado de las propuestas de la revisión del equipo y la mirada del desarrollador externo sobre la versión publicada.
 
-**La referencia, la regla de comparación, el procedimiento, qué cuenta como correcto y los límites quedaron decididos antes de medir**, y no se cambian después de ver el resultado. Lo marcado *(pendiente)* espera el insumo de una llamada.
+**La referencia, la regla de comparación, el procedimiento, qué cuenta como correcto y los límites quedaron decididos antes de medir**, y no se cambian después de ver el resultado. Lo marcado *(provisional)* sale del registro provisional del líder técnico y se recalcula con el registro de su llamada.
 
 | Llamada | Estado | Qué aporta |
 | :---- | :---- | :---- |
 | Desarrollador interno, `PE-03` | **Ocurrida el 2026-12-10**, de 1 h 49 min | Los tres criterios del objetivo 4 |
 | Desarrollador externo, `PE-04` | **Ocurrida el 2026-12-17**, de 1 h 13 min | El juicio de un par técnico de otro entorno sobre la superficie y la forma del producto. Su lectura de las propuestas de octubre se responde en escrito |
-| Líder técnico, `PE-02` | Por ocurrir | La mirada de negocio y el juicio sobre el gobierno del catálogo |
+| Líder técnico, `PE-02` | **Por ocurrir.** Su insumo está escrito como **registro provisional**, que el autor redactó para dejar el informe armado y que se reemplaza por el registro real | La mirada de negocio y el juicio sobre el gobierno del catálogo |
 
 **Lo que la segunda llamada ejerció y lo que dejó para escrito.** El desarrollador externo instaló del
 feed, recorrió la superficie de comandos, derivó un producto respondiendo él el recorrido, lo levantó,
@@ -172,9 +172,9 @@ Se cierra con el juicio del custodio natural, que es el rol que la Fase 1 identi
 
 | Qué | Resultado |
 | :---- | :---- |
-| Juicio de `PE-02` | *(pendiente)* |
-| Qué le faltaría | *(pendiente)* |
-| **Veredicto de RF-18** | *(pendiente)* |
+| Juicio de `PE-02` | *(provisional)* El procedimiento le alcanza para ejercer el gobierno, porque los pasos están y cada activo declara su responsable |
+| Qué le faltaría | *(provisional)* Un tiempo de respuesta comprometido para quien propone un módulo, y un registro de qué productos usan cada uno, porque sin él no sabe a quién avisar cuando una versión cambia |
+| **Veredicto de RF-18** | *(provisional)* **Cumplido con observaciones.** El procedimiento documentado existe y el custodio natural declara que podría aplicarlo, con dos faltantes de operación que pasan a recomendación |
 
 Es mejor evidencia que cualquier comprobación automática, porque un procedimiento de gobierno se valida por si quien debe aplicarlo puede aplicarlo.
 
@@ -186,7 +186,7 @@ Es mejor evidencia que cualquier comprobación automática, porque un procedimie
 | Vínculo con el origen | Ninguno | El registro declara módulo y versión | **Comprobado**, con el estado mostrándolo |
 | Propagar un cambio | Manual, proyecto por proyecto | Un comando que preserva lo propio | **Sin ejercer con `PE-03`.** Queda su declaración y el estado anunciando la versión nueva |
 | Costo percibido de propagar, 1 a 5 | 4 y 5 | **2** de `PE-03` y **1** de `PE-04` | **Baja de 5 a 2** en el informante del contexto, y **de 3 a 1** en el evaluador externo contra su propio antes de agosto. El 1 es el valor más bajo de todo el instrumento |
-| Frecuencia de copiar, 1 a 5 | 3 y 4 | **Sin tomar** a `PE-03` ni a `PE-04` | Queda la columna de `PE-02`, cuya llamada está por ocurrir |
+| Frecuencia de copiar, 1 a 5 | 3 y 4 | **Sin tomar** a `PE-03` ni a `PE-04`, y *(provisional)* **2** de `PE-02` | Baja de 3 a 2 en la única columna que la tiene, que es provisional hasta su llamada |
 
 **El mismo informante confirmó la referencia en esta sesión**, antes de tocar la herramienta: la estrategia sigue siendo copiar lo que se pueda copiar, con sus palabras *«que no es una estrategia para nada profesional»*, y nada se ha implementado para reemplazarla. Lo único que cambió desde agosto es el apoyo parcial de la IA para romper el arranque, con su propia salvedad de que *«la IA a veces hace lo que se le antoja»*.
 
@@ -351,12 +351,14 @@ Es lo que el informe de octubre señaló como el problema principal del artefact
 capability de referencia con un producto de negocio terminado. Lo responde quien tiene la mirada de
 negocio, con sus palabras y sin leer código.
 
+Las tres filas siguientes son *(provisionales)* y salen del registro provisional de esa llamada.
+
 | Qué pide la pregunta | Apareció en la respuesta | Cómo lo dijo |
 | :---- | :---- | :---- |
-| **Propósito**, para qué sirve | *(pendiente)* | *(pendiente, textual)* |
-| **Alcance**, hasta dónde llega | *(pendiente)* | *(pendiente, textual)* |
-| **Pendientes**, qué le falta | *(pendiente)* | *(pendiente, textual)* |
-| **Veredicto** | *(pendiente)* | |
+| **Propósito**, para qué sirve | Sí | Arrancar un servicio con la estructura y las piezas comunes puestas, distinguiéndolo de un producto de negocio |
+| **Alcance**, hasta dónde llega | Sí | Hasta el proyecto corriendo con sus capacidades incorporadas, con el despliegue, el pipeline y la base del lado del equipo |
+| **Pendientes**, qué le falta | Sí | Quién sostiene el catálogo en el tiempo, y material corto para presentarlo a quien decide |
+| **Veredicto** | **Cumplido**, porque las tres cosas aparecen y la respuesta distingue el habilitador técnico del producto de negocio | |
 
 La respuesta se transcribe textual. Si dice que es «un generador de proyectos» sin distinguir el
 habilitador técnico del producto de negocio, **no se cumple** por más que el resto sea favorable.
@@ -437,7 +439,7 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 | Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos con un comando cada uno y sin editar un archivo, el registro declarándolos con su versión, y la declaración de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida quedan sin medir con un tercero |
 | Criterio 3, inicio de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él y es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta pide que la operación la escriba él, y queda sin evidencia |
 | RNF-03 | **Sin evidencia en esta evaluación.** Consta que el producto se instaló, arrancó y respondió en un equipo de la organización sin adaptar un archivo |
-| RF-18 | *(pendiente de la llamada del líder técnico)*, que es quien lo juzga como custodio natural |
+| RF-18 | *(provisional)* **Cumplido con observaciones**, con el juicio del custodio natural sobre el procedimiento y dos faltantes de operación que pasan a recomendación |
 | La revisión del equipo | **De sus cuarenta y dos propuestas, 30 están hechas, 3 en parte, 2 sin hacer y 7 no aplican**, cada una con su razón, declarado por inspección del autor |
 | La mirada del desarrollador externo | **La llamada ocurrió**, y deja once hallazgos nuevos fuera de las cuarenta y dos, más una discrepancia con lo que el seguimiento declara |
 
