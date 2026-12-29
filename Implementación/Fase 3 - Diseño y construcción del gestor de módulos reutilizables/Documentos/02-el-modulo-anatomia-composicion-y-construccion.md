@@ -20,19 +20,9 @@ Un módulo es un core asset que aporta a un producto de la familia la realizaci�
 
 Un módulo es un paquete publicado en el feed de la línea, con la forma del contrato, que compila a su directorio de salida, publica lo necesario y se verifica solo.
 
-```
-packages/modules/<capacidad>/
-  package.json              nombre, versión, peerDependencies y files
-  bsl-module.json           manifiesto: qué provee y qué cableado necesita
-  bsl-module.schema.json    su esquema, para la ayuda del editor y su propia prueba
-  README.md                 qué capacidad aporta, qué configura y qué escribe el equipo
-  src/
-    index.ts                superficie pública: el módulo del framework y sus tipos
-    <capacidad>.module.ts   módulo del framework con su método de registro
-    adapters/               los adaptadores de los puertos que provee
-  templates/                plantillas de cableado que la herramienta renderiza, cuando las hay
-  test/                     pruebas del módulo, sin producto alrededor
-```
+![][image3]
+
+La estructura del paquete del módulo de persistencia, bajo `packages/modules/<capacidad>/`. El `index.ts` de `src/` expone el módulo del framework y sus tipos, y `adapters/` lleva un archivo por puerto provisto.
 
 | Campo del manifiesto de paquete | Valor | Qué sostiene |
 | :-- | :-- | :-- |
@@ -331,3 +321,4 @@ El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segund
 
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
 [image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>
+[image3]: <../Insumos/Diagramas/GM-02_fig3_estructura_del_modulo.svg>
