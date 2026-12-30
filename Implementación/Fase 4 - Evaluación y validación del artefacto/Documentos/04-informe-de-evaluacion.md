@@ -102,8 +102,6 @@ pasos y el README— y ninguno en lo que el producto hace. El undécimo es de la
 una propuesta de diseño antes que un defecto. Dicho al revés: **el evaluador externo no encontró una
 sola falla en el comportamiento de lo derivado**, y encontró once en cómo se llega a él.
 
-![][image1]
-
 El camino de entrada es donde se concentra lo que la evaluación encontró, y el producto derivado es
 lo que las dos llamadas juzgaron favorablemente por su forma y por su mecanismo de módulos.
 
@@ -258,4 +256,3 @@ De las recomendaciones cuyo destino queda fuera del alcance de este trabajo de g
 | **La medición de la plantilla de funciones**, incluido su arranque, que ninguna puerta del repositorio comprueba | La decisión de medir una sola plantilla |
 | **Un camino para que una capacidad declarada por un equipo llegue al catálogo común**, por la vía del ticket al equipo que mantiene la línea | La propuesta del evaluador externo, que describió cómo su propia organización lo resuelve hoy |
 
-[image1]: <../Insumos/Diagramas/EV-03_fig1_camino_de_entrada_y_producto.svg>

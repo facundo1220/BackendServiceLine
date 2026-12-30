@@ -13,8 +13,6 @@ Participa quien puede sostener algo que la evaluación necesita, y cada uno apor
 
 La clasificación es por **distancia respecto del artefacto**, que es el mismo criterio de la Fase 1, porque esa distancia decide el valor de una respuesta: cuanto más cerca, más confiable lo que la persona dice sobre el funcionamiento y menos confiable lo que dice sobre la claridad.
 
-![][image1]
-
 Las cuatro participaciones se ordenan por esa distancia, y lo que cada una ejerce sobre el artefacto es lo que fija hasta dónde llega su juicio.
 
 | Distancia | Qué puede afirmar con autoridad | Hasta dónde llega |
@@ -230,4 +228,3 @@ Un criterio se declara cumplido con evidencia y no con una impresión favorable.
 
 **Cinco cosas quedan fuera del alcance de esta evaluación**, que son la adopción en el tiempo, la consistencia entre productos desde la perspectiva de cliente, el costo en alcance de negocio, el cumplimiento de las definiciones de arquitectura más allá del análisis estático, y cualquier lectura con promedio o dispersión, porque hay una persona por rol.
 
-[image1]: <../Insumos/Diagramas/EV-02_fig1_participaciones_por_distancia.svg>
