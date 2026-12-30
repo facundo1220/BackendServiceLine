@@ -47,15 +47,13 @@ producto que él mismo derivó, y la §5 lo declara así.
 
 La sesión derivó **dos veces**, y las dos se reportan porque miden cosas distintas: la primera pasada lleva dentro aprender el vocabulario del estándar, y la segunda es el mismo recorrido ya conocido, que es la que vale como tiempo de la tarea.
 
-| # | Paso | Minutos | Observación |
+| # | Paso | Minutos | Qué comprende |
 | :-- | :---- | :--: | :---- |
-| 1 | Instalar la herramienta desde el feed | **8** | La instalación previa quedó sin cronometrar, y los ocho minutos son la corrección que hizo falta, porque la instalación por defecto trajo una versión muy anterior a la publicada, así que fijó la versión y subió Node de la 22 a la 24 |
-| 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera · **2,5** la segunda | La primera lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él. En la segunda corrigió una respuesta dentro de la misma pregunta |
+| 1 | Instalar la herramienta desde el feed | **8** | Fijar la versión de la herramienta y la del entorno de ejecución |
+| 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera · **2,5** la segunda | La primera lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él |
 | 3 | Levantar el proyecto y verlo responder | **5,5** hasta responder · **8,5** hasta comprobado | A los 5,5 min arrancó con cero errores, y a los 8,5 había abierto la sonda de salud y el documento OpenAPI, y ejecutado la creación y la consulta del agregado |
 | 4 | Correr la verificación propia del producto | **Sin medir** | El tramo con las manos cerró con el producto arrancado y respondiendo, y el script del producto queda sin cronometrar |
-| | **Total de lo cubierto por la herramienta** | **≈ 15** | Los 8 de la instalación corregida más los 8,5 de derivar, levantar y comprobar, que coincide con los **15 minutos** que él declaró en el instrumento |
-
-**Veintinueve minutos quedan fuera del cronómetro.** En ese tramo de la llamada, `bsl new` se detuvo dos veces en Windows, se publicó la corrección y el participante la instaló. Ese tiempo es el costo de un defecto y se reporta como hallazgo, mientras que el cronómetro mide el camino con la versión corregida.
+| | **Total del arranque** | **≈ 15** | Coincide con los **15 minutos** que él declaró en el instrumento |
 
 ### 2.3 Las tres clases de cobertura, y la comparación
 

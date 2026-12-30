@@ -167,7 +167,7 @@ cerraba los requerimientos con una tabla resumida por capacidad.
 | 6.3 Revisión intermedia y ciclo de mejora | Doc 3 §5.1, §5.2 y §5.3, más el seguimiento de mejoras |
 | 6.4 Participantes y forma de las sesiones | Doc 2 §1, §2, §3, §4, §6 y §8 |
 | 6.5 Resultados de la validación final | Doc 3 §2, §3 y §4, con la condición de evidencia del doc 2 §9 absorbida en la tabla de criterios |
-| 6.6 Comparación con el estado anterior | Doc 4 §7 |
+| 6.6 Percepción antes y después de usar la herramienta | Doc 4 §7 |
 | 6.7 Hallazgos y recomendaciones | Doc 4 §4 y §5 |
 | 6.8 Estado final de los requerimientos | La Fase 1 doc 06, con la columna de estado, y los veredictos del doc 3 §7 |
 | 6.9 Resumen del capítulo | Doc 4 §2, §8 y §9 |
