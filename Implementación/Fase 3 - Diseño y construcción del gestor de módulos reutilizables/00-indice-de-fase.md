@@ -142,7 +142,8 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
 | Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los módulos que las realizan |
-| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro y las dos figuras de paquete |
+| Anatomía de un módulo reutilizable: condiciones de validez, estructura canónica con sus dos capas, manifiesto y puntos de entrada del paquete | Doc 2 §1 a §4, con la figura del árbol canónico, el manifiesto entero, el método de registro y la tabla del reparto entre lo empaquetado y lo generado |
+| Catálogo de módulos de la línea: los seis construidos, el reparto de la realización y la cobertura de formas | Doc 1 §3 y §7 y doc 2 §8 a §10, con la tabla de los seis módulos, los nueve puertos del contrato y las dos figuras de paquete |
 | Incorporación de un módulo a un producto: momentos del comando y reglas de rechazo | Doc 3 §1 a §3, con la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
@@ -157,20 +158,28 @@ centro y el camino de la composición quedan en los insumos de la fase. Y la ver
 composición entera queda en el doc 4 por decisión del autor del 2026-12-29, con sus tres niveles de
 prueba, el circuito y la tabla de las diez condiciones de conformidad. Del mismo día y del mismo
 autor, la elección del motor relacional con sus cuatro opciones, las decisiones de la plantilla del
-adaptador de repositorio y las doce pruebas del módulo quedan en el doc 2 §9, porque el capítulo
+adaptador de repositorio y las once pruebas del módulo quedan en el doc 2 §9, porque el capítulo
 explica la naturaleza de cada módulo y no las decisiones internas de uno. Y los ocho puntos de
 inserción con sus dos clases, la región nombrada, las sustituciones admitidas y la tabla de los diez
-cambios que la incorporación aplica quedan en el doc 2 §4 y §5 y en el doc 3 §2, con el capítulo
+cambios que la incorporación aplica quedan en el doc 2 §5 y en el doc 3 §3, con el capítulo
 narrando la incorporación en sus cinco momentos. Del mismo día y del mismo
 autor, lo que el manifiesto de paquete de un módulo sostiene y el gobierno que lo mantiene dentro del
 paquete quedan en el doc 2 §3 y §8.
 
-**El capítulo está escrito y alineado contra estos cuatro documentos**, en seis secciones con sus
-nueve subsecciones, con dos tablas, diez figuras y dos fragmentos de código. Su orden va de lo
-general a lo construido, con la forma de un módulo explicada antes de los dos que existen, y después
-el mecanismo que los incorpora y los mantiene. Sus tres figuras conceptuales salen de los SVG de esta
-fase, que son la estructura canónica de un módulo y el paquete de cada uno de los dos construidos, y
-sus dos fragmentos son el manifiesto y el método de registro. Sus cinco
+**El capítulo está escrito y alineado contra estos cuatro documentos**, en siete secciones con sus
+doce subsecciones, con cuatro tablas, diez figuras y dos fragmentos de código. Su orden va de lo
+general a lo construido, con la anatomía de un módulo explicada antes del catálogo que la realiza, y
+después el mecanismo que los incorpora y los mantiene. Sus tres figuras conceptuales salen de los SVG
+de esta fase, que son la estructura canónica de un módulo y el paquete de los dos que dan una
+naturaleza cada uno, y sus dos fragmentos son el manifiesto y el método de registro. Sus cinco
 figuras de evidencia son las capturas de las cuatro operaciones del gestor y la del rechazo por forma
 de producto. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`
 Parte VI), y lo que una ronda posterior mueva se anota acá y se cobra en `PENDIENTES.md`.
+
+**La ronda del 2026-12-29 entró al capítulo el mismo día**, con las seis capacidades que un módulo
+realiza en la tabla del inventario, las dos capas del paquete, la composición declarada por forma,
+los dos puntos de entrada, la tabla de los seis módulos del catálogo, los nueve puertos del contrato
+y la condición que decide a cuántas formas sirve un módulo. Lo que esa ronda deja en el expediente es
+la verificación, que es el doc 4 con sus veintisiete comprobaciones en catorce fases, y el gobierno
+del esquema compartido y su validador, que el capítulo nombra en una oración. Los capítulos 1 y 4, el
+anexo de contratos y el apartado de riesgos éticos quedaron alineados en el mismo pase.
