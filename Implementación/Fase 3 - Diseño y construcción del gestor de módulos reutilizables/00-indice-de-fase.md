@@ -157,7 +157,7 @@ sus tres clases de cambio queda en el doc 2 §10, y las dos figuras que dibujan 
 centro y el camino de la composición quedan en los insumos de la fase.
 
 **El capítulo está escrito y alineado contra estos cuatro documentos**, en siete secciones con sus
-diez subsecciones, con siete tablas, diez figuras y tres fragmentos de código. Sus dos figuras
+diez subsecciones, con seis tablas, diez figuras y tres fragmentos de código. Sus dos figuras
 conceptuales salen de los SVG de esta fase, que son la estructura canónica de un módulo y el paquete
 del módulo de persistencia. Sus cinco figuras de evidencia son las capturas de las cuatro
 operaciones del gestor y la del rechazo por forma de producto, y sus tres fragmentos son el manifiesto, el método de registro y la región
