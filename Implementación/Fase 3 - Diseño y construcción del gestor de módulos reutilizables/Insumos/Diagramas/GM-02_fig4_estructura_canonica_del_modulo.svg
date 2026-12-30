@@ -4,25 +4,25 @@
 <text x="350.0" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace">@bsl/&lt;capacidad&gt;</text>
 <path d="M 53 69 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 69 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
 <text x="78" y="82" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">bsl-module.json</text>
-<text x="352" y="82" font-size="13" fill="#323232">lo que provee y lo que escribe</text>
+<text x="352" y="82" font-size="13" fill="#323232">puertos provistos y código que escribe</text>
 <path d="M 53 102 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 102 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
 <text x="78" y="115" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">bsl-module.schema.json</text>
-<text x="352" y="115" font-size="13" fill="#323232">esquema con que el manifiesto se valida</text>
+<text x="352" y="115" font-size="13" fill="#323232">esquema de validación del manifiesto</text>
 <path d="M 52 135 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="78" y="148" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">src/</text>
 <text x="352" y="148" font-size="13" fill="#323232">implementación que viaja compilada</text>
 <path d="M 79 168 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 168 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
 <text x="104" y="181" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">&lt;capacidad&gt;.module.ts</text>
-<text x="352" y="181" font-size="13" fill="#323232">el módulo del framework y su registro</text>
+<text x="352" y="181" font-size="13" fill="#323232">módulo del framework y su registro</text>
 <path d="M 78 201 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="104" y="214" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">adapters/</text>
-<text x="352" y="214" font-size="13" fill="#323232">un archivo por puerto técnico provisto</text>
+<text x="352" y="214" font-size="13" fill="#323232">archivo por puerto técnico provisto</text>
 <path d="M 52 234 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="78" y="247" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">templates/</text>
 <text x="352" y="247" font-size="13" fill="#323232">código que se renderiza en el producto</text>
 <path d="M 79 267 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 267 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
 <text x="104" y="280" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">&lt;adaptador&gt;.ts.tpl</text>
-<text x="352" y="280" font-size="13" fill="#323232">la plantilla del adaptador de dominio</text>
+<text x="352" y="280" font-size="13" fill="#323232">plantilla del adaptador de dominio</text>
 <path d="M 52 300 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
 <text x="78" y="313" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">test/</text>
 <text x="352" y="313" font-size="13" fill="#323232">pruebas del módulo, sin producto</text>
@@ -31,7 +31,7 @@
 <text x="352" y="346" font-size="13" fill="#323232">dependencias de par y archivos publicados</text>
 <path d="M 53 366 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 366 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
 <text x="78" y="379" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">README.md</text>
-<text x="352" y="379" font-size="13" fill="#323232">la capacidad y la configuración que pide</text>
+<text x="352" y="379" font-size="13" fill="#323232">capacidad aportada y configuración que pide</text>
 <path d="M 58 155 V 178 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
 <path d="M 58 155 V 211 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
 <path d="M 58 254 V 277 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
