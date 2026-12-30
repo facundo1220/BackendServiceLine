@@ -23,7 +23,7 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | Versionado | Todo activo se distribuye con una versión que sigue el versionado semántico |
 | Dependencias declaradas | Todo activo declara de qué otros activos depende, y en qué versión |
 
-**Los cinco activos publicados hoy**.
+**Los nueve activos que el catálogo ofrece hoy**.
 
 | Entrada | Tipo | Paquete |
 | :---- | :---- | :---- |
@@ -32,6 +32,10 @@ Todos viven como paquetes publicados en el registro de la organización, bajo el
 | `azure-functions-api` | Plantilla | `@bsl/azure-functions-api` |
 | `persistence` | Módulo | `@bsl/persistence` |
 | `observability` | Módulo | `@bsl/observability` |
+| `crypto` | Módulo | `@bsl/crypto` |
+| `authentication` | Módulo | `@bsl/authentication` |
+| `messaging` | Módulo | `@bsl/messaging` |
+| `notifications` | Módulo | `@bsl/notifications` |
 
 La herramienta CLI no es un core asset, porque es el mecanismo que los usa y no algo que un producto derivado reutilice.
 
@@ -126,6 +130,8 @@ Con eso la línea tiene un catálogo con modelo de propiedad sin desplegar ni op
 | 3 | El responsable del gobierno la revisa y la aprueba, y la propuesta se integra |
 | 4 | La entrada pasa a `active` |
 | 5 | Se publica una versión nueva del catálogo |
+
+El quinto paso llega después de que el registro sirva el paquete, y el orden de la publicación lo garantiza: el catálogo se publica al final de todos los activos, porque una entrada `active` nombra un paquete que el registro tiene, y publicarla antes ofrecería un activo que todavía no existe.
 
 **El recorrido de `azure-functions-api`**, que es la última plantilla que entró al catálogo, muestra los cinco pasos sobre un activo real.
 

@@ -147,6 +147,7 @@ Las decisiones que aparecieron al construir el código de la fase (`Codigo/bsl-a
 | ADR-227 | El piso de Node de la herramienta es el que la herramienta necesita | Doc 4 | Aceptada | — |
 | ADR-228 | Un producto declara la dependencia que lee su configuración de pruebas | Doc 2 | Aceptada | — |
 | ADR-229 | Declarar una capacidad cuesta su grupo y su nombre | Doc 1 | Aceptada | — |
+| ADR-235 | El catálogo se publica después de los activos que describe | Doc 3 | Aceptada | — |
 
 ---
 
@@ -3634,6 +3635,22 @@ La entidad gobernada deja de ser un punto de variación: para una capacidad decl
 **Verificación (2026-12-11).** **Comprobadas rompiéndolas** las dos piezas, que es lo que ADR-126 pide: anulada la derivación, falla la prueba del camino declarado; con la revisión honrando la derivación, falla la de la enmienda. Más el producto derivado de verdad con los dos valores, en 57 archivos, y **vuelto a derivar desde su propio registro**, que lo reproduce. `check:push` en verde con código 0, cero vulnerabilidades, **363 pruebas** de la herramienta y los dos circuitos con sus cuatro productos en 57, 60, 57 y 80 archivos.
 
 **Traza.** RF-01, RNF-01, ADR-126, ADR-143, ADR-145, ADR-205, Doc 1 §6, §8 y §10.5.
+
+## ADR-235 · El catálogo se publica después de los activos que describe
+
+**Contexto.** La ronda que llevó el catálogo a seis módulos dejó las cuatro entradas nuevas en `proposed`, y el acto que las vuelve usables es pasarlas a `active` y publicar el catálogo. El release publicaba el catálogo primero, en el lugar que ocupa quien no depende de nadie.
+
+**Decisión.** El catálogo se publica al final, después del contrato, los módulos, las plantillas y la herramienta.
+
+**Por qué.** El catálogo describe activos en lugar de contenerlos, así que una entrada `active` afirma que el registro sirve ese paquete. Publicarla antes de los paquetes que nombra ofrece, durante lo que dure la publicación, activos que todavía no existen, y deja esa oferta en pie si un paso posterior se rechaza. El orden nuevo hace que la afirmación sea verdadera en el instante en que llega al feed. Nada de lo que se publica lee el catálogo mientras se publica: la herramienta pinea la versión contra la que se construyó.
+
+**Alternativas.** Publicar el catálogo con las entradas en `proposed` y activarlas en una segunda publicación conserva el orden anterior al precio de dos actos, que es el costo que ADR-162 midió y resolvió. Dejar el orden y aceptar la ventana descansa en que ningún paso falle, que es lo que el release existe para no suponer.
+
+**Consecuencia.** Las cuatro entradas nuevas entran `active` en el mismo commit que los módulos, y el release de un solo comando deja el catálogo diciendo lo que el registro tiene.
+
+**Verificación (2026-12-29).** El plan del release imprime el catálogo en último lugar y el push de los dos repositorios sigue ocurriendo antes de la primera publicación. `verify:artifacts` lee seis entradas de módulo donde leía dos, y `validar-modelo.mjs` mide nueve entradas activas.
+
+**Traza.** RF-14, RF-15, RF-17, ADR-100, ADR-162, ADR-163, ADR-196, ADR-231, Doc 3 §1 y §4.
 
 ## Decisiones pendientes de esta fase
 
