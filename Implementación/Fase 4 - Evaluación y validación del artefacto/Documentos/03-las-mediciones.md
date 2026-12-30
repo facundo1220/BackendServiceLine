@@ -158,7 +158,7 @@ Es lo que distingue al gestor de una copia, porque el mecanismo compara una huel
 | Lo informó en lugar de sobrescribir en silencio | **Sin medir con un tercero**, por lo mismo |
 | Declaración del participante | **Sí**, y es lo que esta fase aporta sobre ese comportamiento |
 
-Si la actualización hubiera sobrescrito el cambio del equipo, el hallazgo sería grave y **se reporta como tal** en lugar de corregirse antes, que es la diferencia entre evaluar y demostrar.
+Si la actualización hubiera sobrescrito el cambio del equipo, el resultado sería adverso y **se reporta como tal** en lugar de corregirse antes, que es la diferencia entre evaluar y demostrar.
 
 ### 3.4 RF-18, que se evalúa acá
 
@@ -246,7 +246,7 @@ La columna de la izquierda está comprobada por la lectura que el participante h
 
 ### 4.4 Qué esperaba encontrar y no estaba
 
-Es el dato que el resultado esperado 4 del anteproyecto pide con el nombre de hallazgos sobre su aplicación práctica. Se recoge con una pregunta abierta y se transcribe sin reinterpretar.
+Es el dato que el resultado esperado 4 del anteproyecto pide sobre la aplicación práctica del artefacto. Se recoge con una pregunta abierta y se transcribe sin reinterpretar.
 
 | Qué | Lo que dijo `PE-03` |
 | :---- | :---- |
@@ -369,10 +369,10 @@ habilitador técnico del producto de negocio, **no se cumple** por más que el r
 | Propuestas sin hacer | **2** |
 | Propuestas que no aplican | **7** |
 | Discrepancias con lo que el seguimiento declara | **Una**, la propuesta 7.2 |
-| Hallazgos nuevos, fuera de las cuarenta y dos | **Once**, los de la §6, todos de superficie y de forma del producto |
+| Observaciones nuevas, fuera de las cuarenta y dos | **Once**, las de la §6, todas de superficie y de forma del producto |
 
 Lo que el desarrollador externo encuentra y no estaba en las cuarenta y dos entra al informe como
-hallazgo y no como propuesta incumplida. **La sesión del 2026-12-17 produjo once de esos**, y es lo que
+recomendación y no como propuesta incumplida. **La sesión del 2026-12-17 produjo once observaciones**, y es lo que
 esa llamada deja medido: ninguno toca lo que el producto hace, y todos están en el camino que un
 usuario nuevo recorre.
 
@@ -439,7 +439,7 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 | RNF-03 | **Sin evidencia en esta evaluación.** Consta que el producto se instaló, arrancó y respondió en un equipo de la organización sin adaptar un archivo |
 | RF-18 | *(provisional)* **Cumplido con observaciones**, con el juicio del custodio natural sobre el procedimiento y dos faltantes de operación que pasan a recomendación |
 | La revisión del equipo | **De sus cuarenta y dos propuestas, 30 están hechas, 3 en parte, 2 sin hacer y 7 no aplican**, cada una con su razón, declarado por inspección del autor |
-| La mirada del desarrollador externo | **La llamada ocurrió**, y deja once hallazgos nuevos fuera de las cuarenta y dos, más una discrepancia con lo que el seguimiento declara |
+| La mirada del desarrollador externo | **La llamada ocurrió**, y deja once observaciones nuevas fuera de las cuarenta y dos, más una discrepancia con lo que el seguimiento declara |
 
 **Y dos veredictos que estas llamadas agregan.** La **viabilidad de adopción** tiene su primera
 respuesta, con un **5 sobre 5** del desarrollador interno, el argumento de que la arquitectura
