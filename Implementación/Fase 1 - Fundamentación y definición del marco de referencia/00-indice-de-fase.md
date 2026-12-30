@@ -74,7 +74,7 @@ El capítulo lleva **una sección por bloque de la fase**, precedidas por la sec
 cerradas por el resumen, de modo que su índice dice en qué se dividió el trabajo antes de decir qué
 se hizo en cada parte. Cada tema agrupa por lo que la fase produjo, y no hay una sección por
 documento: lo que un tema no desarrolla se remite al documento que lo contiene, o al anexo de la
-tesis que lo recoge, que es la forma que fija `ESTANDAR-DE-REDACCION.md` regla 1.3.
+tesis que lo recoge.
 
 | Sección del capítulo | De dónde se destila |
 | :---- | :---- |
@@ -115,9 +115,9 @@ pase que movió los documentos, que es la regla: el mapeo se actualiza y la deud
 | La línea base medida, con su banda y su inventario de tareas | Es la referencia contra la que se compara, y se narra donde se compara | Doc 1 de la Fase 4, y el capítulo 6 |
 | Los números de decisión y de documento | La tesis nombra lo que se decidió, no el registro que lo guarda | Los logs de cada fase |
 
-**El presupuesto del capítulo.** Siete mil quinientas palabras y nueve tablas en el cuerpo, según
-`Estandares/ESTANDAR-DE-REDACCION.md` Parte II.6. Lo que exceda ese techo es material de anexo o de
-expediente, y esta sección dice cuál de los dos. El techo bajó de 9.500 cuando las tres reglas
+**El presupuesto del capítulo.** Siete mil quinientas palabras y nueve tablas en el cuerpo, que es
+lo que mide `Estandares/herramientas/medir-capitulos.mjs`. Lo que exceda ese techo es material de
+anexo o de expediente, y esta sección dice cuál de los dos. El techo bajó de 9.500 cuando las tres reglas
 concretas del marco pasaron a la fase que las construye.
 
 **Una precisión sobre el reparto entre los capítulos 2 y 3.** El capítulo 2 **describe** las ocho
