@@ -126,7 +126,7 @@ módulo a un segundo producto.
 
 | Queda fuera | Razón |
 | :-- | :-- |
-| Construir el resto del catálogo de capacidades transversales | RF-11 pide un módulo y declara el resto como crecimiento. El doc 1 deja la categorización escrita, que es lo que permite construirlas después sin volver a decidir |
+| Las dos capacidades transversales que esperan un contrato privado | RF-11 pide un módulo y declara el resto como crecimiento. Rondas posteriores construyeron cuatro más, y las dos que quedan esperan el documento del servicio concreto, que ninguna especificación pública define |
 | Un módulo de dominio alineado a BIAN | Declarado trabajo futuro en la Fase 1. El catálogo de esta línea agrupa capacidades técnicas |
 | Retiro de un activo del catálogo y migración de sus consumidores | Declarado trabajo futuro en la Fase 1. Retirar un **módulo incorporado de un producto** es otra cosa, y sí está construido |
 | Resolución automática de un conflicto sobre cableado modificado | La herramienta detecta e informa; decidir qué prevalece es del equipo dueño del producto (RNF-02) |
@@ -141,8 +141,8 @@ módulo a un segundo producto.
 | Sección de `src/5-gestor-modulos.tex` | De dónde se destila |
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
-| Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
-| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los dos construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro y las dos figuras de paquete |
+| Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los módulos que las realizan |
+| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro y las dos figuras de paquete |
 | Incorporación de un módulo a un producto: momentos del comando y reglas de rechazo | Doc 3 §1 a §3, con la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
@@ -150,7 +150,7 @@ módulo a un segundo producto.
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
 plantilla, el motor y el intérprete se narran en el capítulo 4, y lo dice el índice de la Fase 2. Los
 cinco criterios con que se eligió la capacidad quedan en el doc 1 por decisión del autor del
-2026-12-28, porque el catálogo tiene dos módulos y admite crecer con otro: el capítulo presenta el
+2026-12-28, porque el catálogo crece con el tiempo: el capítulo presenta el
 inventario y lo que se construyó. Del mismo día y del mismo autor, el crecimiento del contrato con
 sus tres clases de cambio queda en el doc 2 §10, y las dos figuras que dibujan el contrato en el
 centro y el camino de la composición quedan en los insumos de la fase. Y la verificación de la

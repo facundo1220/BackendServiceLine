@@ -75,6 +75,10 @@ Las decisiones que aparecieron al construir la fase (`Codigo/bsl-assets`, `Codig
 | ADR-202 | El manifiesto del módulo declara qué característica realiza, y su entrada del catálogo qué formas sirve | Doc 2 / Doc 3 | Aceptada | — |
 | ADR-212 | La forma declara dónde escribe un módulo, y el módulo deja de adivinarlo | Doc 2 | Aceptada | — |
 | ADR-221 | Un módulo nombra la creación del agregado con el término que el producto declara | Doc 2 | Aceptada | — |
+| ADR-231 | El catálogo crece a seis módulos, con una sola forma de organizarlos | Doc 1 / Doc 2 | Aceptada | — |
+| ADR-232 | Un módulo declara su composición por forma | Doc 2 / Doc 3 | Aceptada | — |
+| ADR-233 | El barril del paquete lleva la capacidad, y el envoltorio vive tras un subcamino | Doc 2 | Aceptada | — |
+| ADR-234 | Una forma sin punto de entorno recibe el esquema de la variable | Doc 2 / Doc 3 | Aceptada | — |
 
 ---
 
@@ -1107,6 +1111,169 @@ la persistencia, instalada y pasando su propia verificación, con la fábrica qu
 `initiate` en nueve, `register` en `Party Reference Data Directory` y `evaluate` en `Underwriting`.
 
 **Traza.** RF-09, RF-12, ADR-105, ADR-198, ADR-212, ADR-219, Doc 2 §4, Doc 2 §5.
+
+## ADR-231 · El catálogo crece a seis módulos, con una sola forma de organizarlos
+
+**Estado:** Aceptada · 2026-12-29
+
+**Contexto.** El catálogo tenía dos módulos y los dos servían a la forma hexagonal, de modo que un
+producto de la otra forma no admitía capacidad alguna. El autor pidió seis, con la condición
+explícita de que explicar uno sirva para explicar los seis. Medido con dos, el problema de escala ya
+estaba: el esquema del manifiesto estaba copiado byte a byte en los dos paquetes, la prueba del
+manifiesto repetía las mismas tres aserciones, y las tres puertas de la raíz del repositorio
+nombraban cada módulo, así que uno que nadie agregara a ellas quedaba sin verificar.
+
+**Decisión.** El catálogo pasa a seis módulos, y la forma que comparten se escribe y se hace
+exigible. Dentro de `src/`, `core/` lleva la capacidad sobre las primitivas de la plataforma,
+`adapters/` el puerto cumplido sobre una tecnología concreta y un archivo por forma con contenedor
+lleva el envoltorio que entra a su raíz. El esquema del manifiesto y el validador viven una sola vez
+en `scripts/` del repositorio y los invoca el `verify` de cada módulo. `packages/modules/README.md`
+es el índice del almacén con la convención de nombres y los seis pasos para agregar uno. Las tres
+puertas de la raíz recorren el directorio de módulos en lugar de nombrarlos.
+
+**Por qué.** Es la solución que las plantillas ya tenían construida y que nadie había llevado a los
+módulos: su índice, su convención y su validador compartido existen desde que el almacén se abrió,
+con el argumento escrito de que una comprobación de la que cada activo lleva su copia es una
+comprobación que se desvía. Compartir el esquema es seguro porque el que viaja publicado es ayuda de
+editor y lo que decide una incorporación es la comprobación campo por campo de la herramienta.
+
+**Qué destrabó cuatro capacidades que el cuarto criterio había dejado como crecimiento.** La
+distinción que la primera redacción no hacía: el mecanismo es un protocolo o un formato publicado
+-un token firmado y las claves que su emisor sirve, un documento de CloudEvents, el diálogo de
+correo, un cifrado autenticado-, y lo institucional es la dirección, la credencial y la política,
+que llegan por configuración. Un módulo que habla un estándar se comprueba por comando contra un
+servidor que la propia prueba levanta, y la organización conserva lo que es suyo.
+
+**Alternativas.** Que los seis sirvieran a las dos formas: dos de ellos guardan trabajo entre
+requests y necesitan que la forma les diga cuándo el servicio arranca y se apaga, que es lo que un
+host de funciones no da. Que cada módulo conservara su copia del esquema con una prueba que las
+comparara: compara copias en lugar de quitar la causa.
+
+**Consecuencia.** El contrato pasa a `0.4.0` con cuatro puertos nuevos y nueve en total; los dos
+módulos publicados pierden su copia del esquema y su prueba de manifiesto baja a tres aserciones
+propias; el catálogo pasa a `0.9.0` con las cuatro entradas nuevas en `proposed`; y agregar un
+módulo deja de tocar un archivo del repositorio fuera de su propia carpeta, salvo el alcance de
+commit y la entrada del catálogo.
+
+**Límite asumido.** Las cuatro entradas nuevas quedan propuestas hasta que el autor publique sus
+paquetes y active su estado, que son los dos actos que el procedimiento declara.
+
+**Verificación (2026-12-29).** El validador compartido en verde sobre los seis y **comprobado
+rompiéndolo** por tres lados: una forma servida sin entrada de composición, un token que el contrato
+no exporta y un identificador que no es el sufijo del paquete ni el nombre de su carpeta. `check:push`
+en verde con código 0 y cero vulnerabilidades. Las pruebas de cada módulo: 11, 33, 14, 34, 19 y 22.
+
+**Traza.** RF-09, RF-13, RNF-07, ADR-101, ADR-105, ADR-192, Doc 1 §3, Doc 1 §5, Doc 1 §7, Doc 2 §2,
+Doc 2 §3, Doc 2 §10.
+
+## ADR-232 · Un módulo declara su composición por forma
+
+**Estado:** Aceptada · 2026-12-29
+
+**Contexto.** El manifiesto declaraba una sola sección de composición, con el import y la expresión
+de registro que el producto escribe en su punto de composición. Con todos los módulos sirviendo a
+una sola forma era suficiente; un módulo que sirve a dos entra a cada raíz de otra manera, porque
+una forma con contenedor registra un envoltorio y una que compone por construcción directa
+construye el adaptador y lo exporta.
+
+**Decisión.** La sección de composición pasa a declarar una entrada por forma, bajo el identificador
+de la forma, y la incorporación toma la de la forma del producto. Una composición escrita como una
+entrada sola se lee como la de la forma que el manifiesto sirve, y esa cláusula se retira en `1.0.0`
+junto a las otras dos. El validador del manifiesto compara las formas servidas y las entradas por
+los dos lados.
+
+**Por qué.** Es la misma razón por la que un módulo declara a qué formas sirve: lo que cambia entre
+una forma y otra es cómo se llega a su raíz de composición, y declararlo es lo que permite que la
+capacidad viaje sin cambiar. Un módulo que declarara una sola entrada para dos formas escribiría en
+una de ellas un registro que su host no sabe ejecutar.
+
+**Alternativas.** Que el módulo publicara un paquete por forma: multiplica el catálogo por la forma
+del producto y obliga a mantener dos veces la misma capacidad. Que la herramienta dedujera la
+entrada de la forma: sería la herramienta conociendo un framework, que es lo que el manifiesto existe
+para evitar.
+
+**Consecuencia.** El esquema del manifiesto pasa a `1.2` y acepta las dos escrituras. Un módulo que
+declara servir a una forma y no trae su entrada se rechaza nombrando esa forma, al verificar el
+paquete y otra vez al incorporarlo.
+
+**Verificación (2026-12-29).** El circuito de composición deriva un producto de la plantilla de
+funciones e incorpora el módulo de cifrado, comprobando que el producto recibe la entrada de su forma
+y no la de la otra. **Comprobado rompiéndolo**: igualadas las dos entradas del manifiesto, el
+circuito falla nombrando la entrada que esa forma esperaba. 370 pruebas de la herramienta, con las
+del manifiesto por forma entre ellas.
+
+**Traza.** RF-09, RF-13, ADR-101, ADR-180, ADR-202, ADR-231, Doc 2 §3, Doc 3 §2.
+
+## ADR-233 · El barril del paquete lleva la capacidad, y el envoltorio vive tras un subcamino
+
+**Estado:** Aceptada · 2026-12-29
+
+**Contexto.** Apareció al ejecutar, y no al razonar. Incorporado el módulo de cifrado a un producto
+de la plantilla de funciones, el producto compiló y sus pruebas no corrieron: el archivo de
+composición importa del barril del paquete, el barril reexportaba el envoltorio de NestJS, y un
+producto de esa forma no tiene NestJS. La dependencia está declarada como opcional, así que la
+instalación no falla y el fallo aparece al importar.
+
+**Decisión.** El barril de un módulo exporta la capacidad y su adaptador, y el envoltorio de una
+forma con contenedor vive tras un subcamino propio, `@bsl/<id>/nestjs`, declarado en los puntos de
+entrada del paquete. La entrada de composición de una forma con contenedor importa de ese subcamino.
+
+**Por qué.** El barril lo lee un producto de cualquier forma que el módulo sirva, de modo que lo que
+el barril arrastra lo carga toda forma. Separarlo por subcamino deja la regla en un solo lugar y la
+hace igual en los seis módulos, aunque hoy solo duela en los dos que sirven a dos formas.
+
+**Alternativas.** Que el envoltorio importara el framework de forma diferida: esconde el acoplamiento
+en lugar de quitarlo, y el producto de la forma sin contenedor seguiría cargando código que no usa.
+Que los módulos de dos formas publicaran su envoltorio aparte: una regla distinta por módulo es lo
+que el estándar existe para evitar.
+
+**Consecuencia.** Los seis módulos declaran los dos puntos de entrada, y la entrada de composición de
+los dos ya publicados cambia de import, de modo que un producto compuesto la recibe al actualizar el
+módulo.
+
+**Verificación (2026-12-29).** El producto de la plantilla de funciones con el módulo incorporado
+pasa su propia verificación, con análisis estático, pruebas y compilación. El producto de la forma
+hexagonal también, en el mismo circuito.
+
+**Traza.** RF-09, RNF-07, ADR-231, ADR-232, Doc 2 §2.
+
+## ADR-234 · Una forma sin punto de entorno recibe el esquema de la variable
+
+**Estado:** Aceptada · 2026-12-29
+
+**Contexto.** La incorporación escribía el esquema de una variable y su ejemplo bajo una sola
+condición, de modo que una forma cuyo archivo de ajustes es JSON estricto -y que por eso no declara
+punto de entorno, porque un punto de inserción es una línea de comentario- se quedaba sin el esquema
+también. El efecto era que **ningún módulo con configuración podía entrar a esa forma**, y la causa
+no estaba declarada en ningún documento.
+
+**Decisión.** Los dos cambios se separan: el esquema se escribe siempre que la forma declare su
+punto de configuración, y el ejemplo se escribe cuando la forma declara además su punto de entorno.
+La resolución de un punto de rol opcional queda nombrada como tal en el núcleo. La actualización
+hace lo mismo con las dos regiones.
+
+**Por qué.** El esquema es lo que hace que la variable se valide al arrancar, que es la propiedad que
+el producto necesita; el ejemplo es documentación del valor. Atarlos cambiaba lo que el producto
+comprueba por una comodidad de quien lo configura.
+
+**Alternativas.** Dar a esa forma un archivo de ejemplo con punto de inserción: agrega al producto un
+archivo que su host no lee. Que los módulos con configuración no sirvieran a esa forma: deja fuera a
+cuatro de las seis capacidades por una razón que no es de la capacidad.
+
+**Consecuencia.** En esa forma el valor de la variable se escribe a mano en el archivo de ajustes, y
+el README del módulo dice cuál es y qué significa. El plan de la incorporación pasa a tener nueve o
+diez cambios según la forma.
+
+**Límite asumido.** Un producto de esa forma lee su configuración donde compone, así que una variable
+requerida es un valor que el producto necesita para arrancar, y arranca también al correr sus
+pruebas.
+
+**Verificación (2026-12-29).** El circuito comprueba que el esquema del producto gana la variable y
+que su archivo de ajustes queda intacto, y que el producto supera después su propia verificación.
+370 pruebas de la herramienta, con la del esquema escrito en una forma que lleva su ejemplo en otro
+lugar entre ellas.
+
+**Traza.** RF-09, RF-13, ADR-176, ADR-194, ADR-231, Doc 2 §5, Doc 3 §3.
 
 ## Decisiones pendientes de esta fase
 

@@ -6,7 +6,7 @@ Un módulo es un core asset que aporta a un producto de la familia la realizaci�
 
 | Condición | Forma en el artefacto | Quién la comprueba |
 | :-- | :-- | :-- |
-| Implementa contrato | Exporta un módulo del framework que registra al menos un adaptador de un puerto técnico del contrato | El manifiesto declara qué puertos provee, y la operación comprueba que el producto no tenga ya un adaptador de ese puerto |
+| Implementa contrato | Aporta al menos un adaptador de un puerto técnico del contrato, y la forma de entrar a la raíz de composición de cada forma que sirve | El manifiesto declara qué puertos provee, y la operación comprueba que el producto no tenga ya un adaptador de ese puerto |
 | Declara versión de contrato | Su manifiesto trae la versión mayor del contrato que implementa, y la entrada del catálogo repite ese número | La operación la compara con la que el producto declara en su registro |
 | Mantiene el dominio fuera | El contrato es su única dependencia de la línea, y nombra conceptos técnicos | El análisis estático del módulo en su repositorio, y la revisión de su entrada del catálogo |
 
@@ -24,14 +24,17 @@ Un módulo es un paquete publicado en el feed de la línea, con la forma del con
 
 La forma canónica, que todo módulo de la línea tiene bajo `packages/modules/<capacidad>/`. Las dos primeras piezas lo describen, `src/` lleva la implementación que viaja compilada y `templates/` el código que la herramienta renderiza dentro del producto.
 
+**Dentro de `src/` el reparto es el que hace legible a un módulo cualquiera.** `core/` lleva la capacidad escrita sobre las primitivas de la plataforma, `adapters/` el puerto cumplido sobre una tecnología concreta, y un archivo por forma con contenedor lleva el envoltorio que entra a su raíz de composición. Las dos primeras las lee un producto de cualquier forma, y el envoltorio es la única pieza que conoce una. De ahí sale que servir una forma más cueste una entrada del manifiesto: la capacidad viaja y lo que se vuelve a escribir es la manera de llegar a la raíz.
+
 ![][image3]
 
-La misma forma en el módulo de persistencia. El `index.ts` de `src/` expone el módulo del framework y sus tipos, y `adapters/` lleva un archivo por puerto provisto.
+La misma forma en el módulo de persistencia. El `index.ts` de `src/` expone la capacidad y sus tipos, y `adapters/` lleva un archivo por puerto provisto.
 
 | Campo del manifiesto de paquete | Valor | Qué sostiene |
 | :-- | :-- | :-- |
 | `name` | El espacio de nombres de la línea más el identificador del catálogo | Quien lee el nombre sabe de qué entrada se trata |
 | `peerDependencies` | El contrato y el framework | El módulo usa la copia del producto, porque dos copias del contrato producen dos símbolos y el adaptador queda sin resolver |
+| `exports` | Dos puntos de entrada, la capacidad y el envoltorio de una forma con contenedor | El barril lo lee un producto de cualquier forma, y una forma sin contenedor no tiene el framework que el envoltorio importa |
 | `files` | El compilado, el manifiesto y las plantillas | Lo que viaja al producto, con el código fuente fuera |
 | `engines.node` | El mismo piso que la plantilla | Un módulo que exija más que el producto lo rompe al instalarse |
 
@@ -45,8 +48,8 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
 
 ```json
 {
-  "$schema": "./bsl-module.schema.json",
-  "schemaVersion": "1.1",
+  "$schema": "../../../scripts/bsl-module.schema.json",
+  "schemaVersion": "1.2",
   "id": "persistence",
   "package": "@bsl/persistence",
   // La versión mayor del contrato que implementa
@@ -56,10 +59,12 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
   "provides": ["DATABASE_PORT"],
   // Las formas de producto a las que sirve
   "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
-  // Las dos líneas que el producto escribe en su punto de composición
+  // Las dos líneas que el producto escribe en su punto de composición, una entrada por forma
   "composition": {
-    "import": "import { PersistenceModule } from '@bsl/persistence';",
-    "register": "PersistenceModule.register(),"
+    "nestjs-hexagonal": {
+      "import": "import { PersistenceModule } from '@bsl/persistence/nestjs';",
+      "register": "PersistenceModule.register(),"
+    }
   },
   // Lo que el producto agrega a su esquema de configuración
   "configuration": [
@@ -93,7 +98,7 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
 | :---- | :---- |
 | Raíz | `schemaVersion`, `id`, `package`, `contractVersion`, `provides`, `serves` y `composition`, con `realises` admitido |
 | Una forma servida | `shape` y `version` |
-| `composition` | `import` y `register` |
+| Una entrada de composición | `import` y `register`, bajo el identificador de la forma |
 | Una variable de configuración | `name`, `schema`, `example` y `comment` |
 | Un scaffold | `template`, `target` y `describe` |
 | Un cableado | `region`, `path` y `replace` |
@@ -104,13 +109,17 @@ Un manifiesto que no los cumpla falla al verificar el paquete del módulo, antes
 
 **Las formas que sirve se declaran dos veces a propósito.** El manifiesto es el veredicto y la entrada del catálogo es la pista con que el comando que crea un producto ofrece las capacidades que sirven a la forma que va a derivar, porque responderlo desde los manifiestos exigiría descargar cada módulo para dibujar una lista. La validación compara las dos declaraciones y falla si difieren.
 
-**El esquema viaja junto al manifiesto**, dentro del paquete, para que el editor ayude mientras se escribe y la prueba del módulo valide contra él. En ejecución decide la comprobación que la herramienta hace campo por campo, con mensajes que nombran lo que falta y dan un ejemplo, porque un esquema responde que algo no es válido y quien escribe un módulo necesita saber qué campo y cómo.
+**El esquema es uno solo para los seis módulos**, en `scripts/` del repositorio, y cada módulo lo apunta desde su manifiesto para que el editor ayude mientras se escribe. Lo comparte por la razón que ya valía para las plantillas: un esquema del que cada módulo lleva su copia es un esquema que se desvía, porque el día que uno gana una regla los demás siguen pasando sin ella. En ejecución decide la comprobación que la herramienta hace campo por campo, con mensajes que nombran lo que falta y dan un ejemplo, porque un esquema responde que algo no es válido y quien escribe un módulo necesita saber qué campo y cómo.
+
+**El validador comparte la misma suerte.** `scripts/validate-module-manifest.mjs` comprueba lo que el esquema no puede decir: que el paquete del manifiesto sea aquel en que viaja, que el identificador sea el sufijo del paquete y el nombre de su carpeta, que la versión mayor del contrato corresponda al intervalo que el paquete declara, que cada token de `provides` exista en el contrato, que cada plantilla declarada esté en el paquete y ninguna sobre, y que las formas servidas y las entradas de composición sean la misma lista por los dos lados. El `verify` de cada módulo lo invoca antes de su lint.
 
 **El manifiesto viaja dentro del paquete y no en el catálogo**, porque el cableado es parte del activo y cambia con él. En el catálogo, incorporar una versión nueva exigiría cambiar dos repositorios de forma coordinada, y una desincronización dejaría a la herramienta aplicando el cableado de otra versión.
 
 **La gramática del manifiesto es la sustitución de nombres**, y las admitidas son las que el apartado de puntos de inserción enumera. Un manifiesto capaz de ejecutar lógica sería código del módulo corriendo dentro de la herramienta, y la herramienta dejaría de poder prever qué va a cambiar.
 
-**Dos cláusulas de lectura tienen fecha de retiro.** El nombre anterior de la sección de composición se lee como alias de la actual, y un manifiesto que no declara a qué formas sirve se lee como si sirviera a la forma hexagonal, porque cuando los dos módulos se publicaron existía una sola. Las dos se retiran en `1.0.0`.
+**La composición se declara por forma, y una entrada sola se lee como la de la única forma servida.** Un módulo que sirve dos formas declara cómo entra a la raíz de cada una, porque una forma con contenedor registra el envoltorio y una que compone por construcción directa construye el adaptador. La incorporación busca la entrada de la forma del producto y rechaza nombrándola cuando el módulo no la trae.
+
+**Tres cláusulas de lectura tienen fecha de retiro.** El nombre anterior de la sección de composición se lee como alias de la actual, un manifiesto que no declara a qué formas sirve se lee como si sirviera a la forma hexagonal, y una composición escrita como una entrada sola se lee como la de la forma que el manifiesto sirve. Las tres se retiran en `1.0.0`.
 
 ## 4. Frontera entre lo empaquetado y lo generado
 
@@ -159,6 +168,8 @@ Se comprueban antes de producir un solo cambio, de modo que un rechazo deja el p
 | 9 | Ningún archivo que el módulo genera existe ya en el producto | Nombra el archivo, porque lo que el equipo escribió se conserva |
 
 **Una condición más es del producto**, y es que su registro declare el agregado, porque de ahí salen los nombres del cableado. Un producto derivado antes de que el registro lo guardara se rechaza diciéndolo.
+
+**Y una más es del módulo**, y es que traiga la entrada de composición de la forma del producto. Un módulo que declara servir a una forma y no dice cómo entra a su raíz se rechaza nombrando esa forma, y el validador del manifiesto lo rechaza antes, al verificar el paquete.
 
 **Las reglas 1, 6 y 7 las comprueba también la actualización.** Sin ellas, un cambio de versión podía mover un módulo a una versión construida contra otra mayor del contrato, o que cambió de forma, sin que nadie lo mirara.
 
@@ -214,7 +225,18 @@ Un módulo nuevo normalmente necesita puertos que todavía no existen, y cada cl
 | Un método opcional en un puerto existente | Menor | Las implementaciones existentes siguen siendo válidas |
 | Una firma distinta, un método menos o un token renombrado | Mayor | Rompe toda implementación existente |
 
-Los puertos de los dos módulos entraron como submódulo nuevo, que es la primera fila, y la versión que un módulo declara sigue siendo la mayor.
+Los puertos de los seis módulos entraron como submódulo nuevo, que es la primera fila, y la versión que un módulo declara sigue siendo la mayor. El contrato declara nueve puertos y ninguna de las seis incorporaciones movió su versión mayor, que es la propiedad que la primera fila promete medida sobre seis casos.
+
+| Puerto técnico | Módulo que lo realiza | Qué expresa |
+| :-- | :-- | :-- |
+| `DatabasePort` | `@bsl/persistence` | La conexión al almacén y la ejecución de sentencias dentro de una transacción |
+| `TelemetryPort` | `@bsl/observability` | La entrega de lo que el producto observa de sí mismo |
+| `CryptoPort` | `@bsl/crypto` | La protección de un valor con una clave y su lectura de vuelta |
+| `TokenVerifierPort` | `@bsl/authentication` | La verificación del token que presenta quien llama |
+| `NotificationPort` | `@bsl/notifications` | La entrega de un mensaje a una persona |
+| `MessageBrokerPort` | `@bsl/messaging` | La salida de un mensaje hacia otro servicio de la organización |
+
+**El puerto se nombra por lo que el producto necesita y no por la tecnología que lo cumple.** Un puerto llamado por su protocolo ataría el producto al protocolo, que es lo contrario de lo que el puerto existe para evitar: el producto pide proteger un valor o entregar un mensaje, y qué cifrado o qué servidor lo hace es decisión del adaptador y de la configuración.
 
 **El rango de `0.x` cobra una republicación.** Un cambio menor del contrato conserva la compatibilidad, y en `0.x` un intervalo sobre `0.2.0` no acepta `0.3.0`, así que la plantilla y cada módulo se republican con el rango movido, sin un cambio de código.
 
@@ -304,9 +326,9 @@ El adaptador usa el motor relacional que la plataforma de ejecución trae consig
 
 **La prueba de la inyección de valores vive acá y no en el circuito**, porque es una propiedad del adaptador, que falla sola si deja de preparar la sentencia, sin levantar un producto.
 
-## 10. El segundo módulo del catálogo
+## 10. Los módulos del catálogo
 
-El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segundo, `@bsl/observability`, construye la primera capacidad del orden de crecimiento y queda registrado acá porque es lo que prueba que esta forma sirve para un módulo de otra naturaleza.
+El módulo de la fase es el de persistencia, y el catálogo tiene seis. El segundo, `@bsl/observability`, construye la primera capacidad del orden de crecimiento y queda registrado acá porque es lo que prueba que esta forma sirve para un módulo de otra naturaleza.
 
 | | `@bsl/persistence` | `@bsl/observability` |
 | :-- | :-- | :-- |
@@ -326,6 +348,21 @@ La misma forma en el módulo de observabilidad. Donde el de persistencia tiene `
 **Lo que el segundo exporta** son las entradas del log, el span de cada request y su duración, entregadas a un colector en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. Raspar métricas desde fuera exigiría un adaptador de entrada, que es del producto.
 
 **Construirlo dejó una regla nueva.** Un módulo recibe por constructor los puertos que consume, y el puerto al que el producto le reporta lo que ese módulo exporta queda fuera: el adaptador pedía el puerto de registro, cerró un ciclo con el logger del producto, y el contenedor lo resolvió dejando al logger sin puerto **en silencio**, con el producto arrancando, atendiendo y sin exportar nada. Queda entre los límites del doc 4 §7, con su prueba de regresión en la plantilla.
+
+**Los cuatro que siguieron cierran cuatro capacidades del inventario**, y entran con la misma forma que los dos primeros.
+
+| Módulo | Capacidad | Formas que sirve | Configuración |
+| :-- | :-- | :-- | :-- |
+| `@bsl/persistence` | Persistencia relacional | La hexagonal | Una variable |
+| `@bsl/observability` | Exportación de la telemetría | La hexagonal | Seis variables |
+| `@bsl/crypto` | Protección de un valor con una clave | Las dos | Una variable |
+| `@bsl/authentication` | Verificación del token de quien llama | Las dos | Cuatro variables |
+| `@bsl/messaging` | Salida de un mensaje hacia otro servicio | La hexagonal | Cinco variables |
+| `@bsl/notifications` | Entrega de un mensaje a una persona | La hexagonal | Ocho variables |
+
+**Qué decide a cuántas formas sirve un módulo**, medido sobre los seis. Un módulo cuya capacidad es una llamada que responde sirve a toda forma, porque su adaptador se construye y se usa. Un módulo que **guarda trabajo entre requests** necesita que la forma le diga cuándo el servicio arranca y cuándo se apaga, y un host que atiende una request por vez y no conserva nada entre ellas no tiene dónde guardarlo: por eso la mensajería y las notificaciones sirven a una sola forma, y el cifrado y la autenticación a las dos.
+
+**Dónde vive cada decisión, que es lo que un módulo declara en su README.** La capacidad es del módulo, lo que se protege, se publica o se notifica es del producto, y la dirección, la credencial y la política son de la organización y llegan por configuración. Ese reparto es el que permitió construir cuatro capacidades que el cuarto criterio de selección había dejado como crecimiento: lo institucional nunca entra al código del módulo.
 
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
 [image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>

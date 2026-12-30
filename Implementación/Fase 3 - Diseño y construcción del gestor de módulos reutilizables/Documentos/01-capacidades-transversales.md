@@ -32,15 +32,15 @@ El inventario completo, con el estado medido sobre el artefacto de hoy. La evide
 | :-- | :-- | :-- | :-- |
 | C-01 Registro de eventos de aplicación (T-08) | Todo el módulo | Ninguna | Cubierta por la plantilla, con sus líneas JSON y el registro de cada request |
 | C-02 Observabilidad, con correlación, métricas y exportación (T-08, T-09) | Todo el módulo | Una dirección en la configuración | **Cubierta**, con la traza en la plantilla y la exportación en `@bsl/observability` |
-| C-03 Publicación y consumo de eventos entre servicios (T-09) | Todo el módulo | Bus institucional | Mínimo cubierto, con el adaptador en proceso que la plantilla trae |
+| C-03 Publicación y consumo de eventos entre servicios (T-09) | Todo el módulo | Bus institucional | **Cubierta**, con el adaptador en proceso en la plantilla y la salida al bus en `@bsl/messaging` |
 | C-04 Configuración externalizada y validada (T-07) | Todo el módulo | Ninguna | Cubierta por la plantilla, con validación al arranque |
 | C-05 Verificación de estado del servicio (T-08) | Todo el módulo | Ninguna | Cubierta por la plantilla, con sus dos sondas |
 | C-06 Persistencia de datos del producto (revisión externa) | Módulo más adaptador del producto | Ninguna, con un motor en proceso | **Cubierta** por el módulo que esta fase construye |
-| C-07 Autenticación y autorización (T-09) | Todo el módulo, con política por producto | Proveedor de identidad institucional | Por cubrir |
+| C-07 Autenticación y autorización (T-09) | Todo el módulo, con política por producto | Proveedor de identidad institucional | **Cubierta** por `@bsl/authentication`, con la política en el producto |
 | C-08 Validación de identidad de personas (T-09) | Todo el módulo | Proveedor externo | Por cubrir |
-| C-09 Cifrado y manejo de tokens y secretos (caracterización) | Todo el módulo | Custodia de claves institucional | Por cubrir |
+| C-09 Cifrado y manejo de tokens y secretos (caracterización) | Todo el módulo | Custodia de claves institucional | **Cubierta** por `@bsl/crypto`, con la clave recibida por configuración |
 | C-10 Consumo de servicios corporativos (T-05) | Módulo más tipos del producto | Servicio institucional | Por cubrir |
-| C-11 Notificaciones al usuario (T-09) | Todo el módulo | Proveedor externo | Por cubrir |
+| C-11 Notificaciones al usuario (T-09) | Todo el módulo | Proveedor externo | **Cubierta** por `@bsl/notifications`, sobre el servidor de correo de la organización |
 | C-12 Forma uniforme de respuesta y de error (caracterización) | De la plantilla | Ninguna | Cubierta por la plantilla, y es forma del producto en lugar de un puerto |
 
 **Dos capacidades del análisis cualitativo son de negocio bancario**, que son la trazabilidad de procesos y el recaudo. El marco las sitúa como módulos de dominio alineados al estándar y las deja como trabajo futuro.
@@ -72,13 +72,13 @@ La fase construye un módulo, y lo elige con cinco criterios en orden de peso.
 | C-06 Persistencia | Cumple los cinco, y es el caso más exigente de la composición, con puerto técnico del contrato, puerto de dominio del producto y adaptador escrito por el equipo | **Elegida** |
 | C-02 Observabilidad | Cumple los cinco y agrega el caso del módulo que recibe lo que el producto ya produce | Construida después |
 | C-10 Servicios corporativos | Su valor está en contratos reales que son privados, y el contrato del servicio es de la organización | Crecimiento |
-| C-07 Autenticación | Exige el proveedor de identidad institucional, y su contrato lo fija la organización | Crecimiento |
-| C-09 Cifrado y tokens | El módulo aporta el adaptador y el producto no escribe nada, y la custodia de claves es institucional | Crecimiento |
-| C-03 Mensajería | Exige el bus institucional, y el mínimo en proceso ya está cubierto | Crecimiento |
+| C-07 Autenticación | El módulo verifica el token contra las claves que publica el emisor, y el emisor llega por configuración | Construida después |
+| C-09 Cifrado y tokens | El módulo aporta el adaptador sobre las primitivas de la plataforma, y la clave llega por configuración | Construida después |
+| C-03 Mensajería | El módulo escribe el mensaje en un formato publicado y lo entrega por HTTP, y el bus llega por configuración | Construida después |
 | C-08 Validación de identidad | Exige un proveedor externo y su contrato | Crecimiento |
-| C-11 Notificaciones | Exige un proveedor externo y la política de canales | Crecimiento |
+| C-11 Notificaciones | El módulo habla el protocolo de correo, y el servidor y el remitente llegan por configuración | Construida después |
 
-**La capacidad más recurrente queda como crecimiento, y es la autenticación.** El análisis cualitativo la pone primero, y la detiene el cuarto criterio, porque su contrato lo fija la organización y sin el proveedor de identidad ningún comando puede comprobar que un producto compuesto arranca y responde. Una versión simulada daría un módulo que nadie incorporaría.
+**La capacidad más recurrente se construyó después, y es la autenticación.** El análisis cualitativo la pone primero, y en esta fase la detuvo el cuarto criterio. Lo que la destrabó es la distinción que el cuarto criterio pedía: el mecanismo es un estándar publicado -un token firmado y las claves que su emisor sirve-, y lo que la organización fija es quién emite, qué audiencia acepta y qué permiso exige cada operación, que llegan por configuración y por el producto. Con eso el módulo se comprueba por comando contra las claves que la propia prueba sirve.
 
 ## 6. La capacidad elegida, que es la persistencia
 
@@ -101,15 +101,13 @@ La fase construye el módulo de persistencia de datos del producto, sobre un mot
 
 ## 7. Qué queda como crecimiento del catálogo
 
-Seis capacidades quedan con su categorización escrita, en el orden que los criterios sugieren, y cada una espera algo concreto.
+Dos capacidades quedan con su categorización escrita, y cada una espera algo concreto.
 
 | Orden | Capacidad | Qué espera |
 | :-- | :-- | :-- |
 | 1 | C-10 Consumo de servicios corporativos | Los contratos reales de los servicios, que son privados, y un cliente HTTP en la plantilla |
-| 2 | C-07 Autenticación y autorización | Que la organización fije el contrato de integración y permisos, y acceso al proveedor para verificar |
-| 3 | C-09 Cifrado y manejo de tokens | Decidir dónde viven las claves, porque las primitivas son locales y la custodia es institucional |
-| 4 | C-03 Mensajería entre servicios | El bus institucional, con el puerto y el adaptador en proceso ya construidos |
-| 5 | C-08 Validación de identidad | El proveedor externo y su contrato |
-| 6 | C-11 Notificaciones al usuario | El proveedor externo y la política de canales |
+| 2 | C-08 Validación de identidad | El proveedor externo y su contrato |
 
-**C-02 salió de esta lista construida.** Releídos los cinco criterios contra el artefacto, los cumplía todos y agregaba un caso de composición que la persistencia no da, que es el de un módulo que recibe lo que el producto ya produce. **C-12 crece con la plantilla** y no con el catálogo, porque es forma del producto.
+**Cinco salieron de esta lista construidas**, que son C-02, C-03, C-07, C-09 y C-11. Lo que las cinco tienen en común es la distinción que el cuarto criterio pedía y que la primera redacción no hacía: **el mecanismo es un protocolo o un formato publicado, y lo institucional es la dirección, la credencial y la política**, que llegan por configuración. Un módulo que habla un estándar se comprueba por comando contra un servidor que la propia prueba levanta, y la organización conserva lo que es suyo.
+
+**Las dos que quedan se distinguen por eso mismo.** C-10 y C-08 esperan un contrato que ninguna especificación pública define, de modo que escribir su adaptador exige el documento del servicio concreto. **C-12 crece con la plantilla** y no con el catálogo, porque es forma del producto.

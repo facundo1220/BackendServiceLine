@@ -16,11 +16,11 @@ Tres niveles, y cada uno alcanza hasta donde el anterior deja de ver.
 
 ## 2. El circuito
 
-Veintitrés comprobaciones agrupadas en trece fases, en este orden.
+Veintisiete comprobaciones agrupadas en catorce fases, en este orden.
 
 | Fase | Qué comprueba |
 | :-- | :-- |
-| Preparación | Compila la herramienta, el contrato y los módulos, empaqueta lo que el producto va a recibir, copia el catálogo con sus entradas activas, escribe una versión posterior de un módulo con una variable más y levanta un colector propio |
+| Preparación | Compila la herramienta, el contrato y los módulos, empaqueta lo que el producto va a recibir, copia el catálogo activando las entradas de los módulos que empaquetó, escribe una versión posterior de un módulo con una variable más y levanta un colector propio |
 | Derivación | Deriva un producto con la plantilla de este repositorio, nombrándola |
 | Rechazos antes de incorporar | Los cuatro que no necesitan el módulo adentro |
 | Incorporación | El registro del producto declara el módulo, su versión y el archivo que generó, y el README dice qué almacena |
@@ -33,6 +33,11 @@ Veintitrés comprobaciones agrupadas en trece fases, en este orden.
 | Segundo módulo | Incorpora el segundo al mismo producto y comprueba contra el colector que las señales salen y que la traza del llamador se continúa |
 | Segundo producto | Incorpora el mismo módulo a otro producto con otro agregado, lo instala y lo compila |
 | Remoción | Quita los dos módulos del primer producto y comprueba que vuelve a ser conforme sin ninguno |
+| Segunda forma | Deriva un producto de la otra plantilla e incorpora un módulo que sirve a las dos, comprobando qué escribió |
+
+**La segunda forma mide lo que una sola forma deja sin medir.** Un módulo que sirve a dos declara cómo entra a la raíz de cada una, y mientras nada derive la otra forma esas líneas son una afirmación del manifiesto. El tramo comprueba que el producto recibe la entrada de **su** forma y no la de la otra, que su esquema de configuración gana la variable del módulo, que su archivo de ajustes queda intacto porque esa forma no declara punto de entorno, y que el producto supera después su propia verificación. Comprobado rompiéndolo: igualadas las dos entradas del manifiesto, el circuito falla nombrando la entrada que esa forma esperaba.
+
+**El valor de una variable requerida lo pone el circuito, y es lo que un operador hace.** Un producto de esa forma lee su configuración donde compone, así que correr su propia verificación lo arranca, y una variable que el módulo declara obligatoria es un valor que el producto necesita. En esa forma el valor se escribe a mano en el archivo de ajustes, porque su archivo de ejemplo es JSON estricto y un punto de inserción es un comentario; el README del módulo lo dice.
 
 **El segundo producto se compila, y el primero no alcanza.** El primero realiza una capacidad que el estándar inicia, así que componer sobre él acepta cualquier palabra de creación que el módulo traiga escrita; el segundo realiza una que el estándar registra, y ahí la palabra tiene que ser la que su entidad declara. Leer el archivo generado dice de qué se llama, y solo el compilador dice que lo que llama existe.
 
@@ -105,12 +110,12 @@ Cada fila es una corrida concreta con su fecha. Los conteos corresponden a esa f
 
 | Comprobación | Comando | Resultado | Fecha |
 | :-- | :-- | :-- | :-- |
-| El circuito completo | `npm run verify:composition -w @bsl/cli` | Termina en 0, con sus veintitrés comprobaciones y sus ocho rechazos | 2026-12-15 |
-| Pruebas de la herramienta | `npm test -w @bsl/cli` | 33 suites, 363 pruebas | 2026-12-15 |
+| El circuito completo | `npm run verify:composition -w @bsl/cli` | Termina en 0, con sus veintisiete comprobaciones y sus ocho rechazos | 2026-12-29 |
+| Pruebas de la herramienta | `npm test -w @bsl/cli` | 33 suites, 370 pruebas | 2026-12-29 |
 | Pruebas del contrato | `npm test -w @bsl/contracts` | 1 suite, 2 pruebas | 2026-12-15 |
-| Pruebas de los dos módulos | El `test` de cada paquete | 12 en persistencia y 36 en observabilidad | 2026-12-15 |
+| Pruebas de los seis módulos | El `test` de cada paquete | 11 en persistencia, 33 en observabilidad, 14 en cifrado, 34 en autenticación, 19 en mensajería y 22 en notificaciones | 2026-12-29 |
 | Pruebas del producto de referencia | El `test` del producto de la plantilla hexagonal | 17 suites, 107 pruebas | 2026-12-15 |
-| Puerta completa de envío | `npm run check:push` | Termina en 0 | 2026-12-15 |
+| Puerta completa de envío | `npm run check:push` | Termina en 0, con cero vulnerabilidades | 2026-12-29 |
 | Auditoría de producción | `npm run audit:prod` | Cero vulnerabilidades | 2026-12-15 |
 
 Las líneas con que el circuito afirma cada paso, de la corrida de esa fecha.

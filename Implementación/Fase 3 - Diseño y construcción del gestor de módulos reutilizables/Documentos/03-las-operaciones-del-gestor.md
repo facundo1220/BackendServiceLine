@@ -24,7 +24,7 @@ Once pasos, en este orden.
 | 3 | Rechaza lo que no es un módulo o no está activo |
 | 4 | Resuelve la versión, que es la de la invocación o la última publicada |
 | 5 | Resuelve el activo y deja su contenido en disco |
-| 6 | Lee el manifiesto del módulo y comprueba lo que la herramienta necesita de él |
+| 6 | Lee el manifiesto del módulo, comprueba lo que la herramienta necesita de él y toma la entrada de composición de la forma del producto |
 | 7 | Comprueba las nueve reglas sobre el producto |
 | 8 | Produce el plan de cambios |
 | 9 | Con la vista previa, imprime el plan y termina |
@@ -51,12 +51,14 @@ Diez cambios sobre siete archivos, en el orden en que se aplican.
 | 6 | Reemplazo de la región de la ligadura | La ligadura del puerto de dominio al adaptador generado |
 | 7 | Reemplazo de la región del README | Qué almacén usa el producto y si el dato sobrevive a un reinicio |
 | 8 | Inserción en el punto de la configuración | La variable con su validación y su documentación |
-| 9 | Inserción en el punto del archivo de entorno | El ejemplo y el comentario de la variable |
+| 9 | Inserción en el punto del archivo de entorno | El ejemplo y el comentario de la variable, en la forma que declara ese punto |
 | 10 | Reescritura del registro del producto | La entrada del módulo |
 
 **El README entra al plan.** Un producto que declara en su readme que persiste en memoria y acaba de incorporar el módulo de persistencia se contradice a sí mismo, y la región la escribió la plantilla para que el módulo la reemplace, con la misma mecánica del cableado.
 
 **El orden de aplicación es el declarado**, porque varios cambios tocan el mismo archivo y cada uno se apila sobre el anterior. La vista previa ordena por ruta, que es como se lee.
+
+**El noveno cambio depende de la forma, y los otros nueve no.** Una forma cuyo archivo de ajustes es JSON estricto no declara punto de entorno, porque un punto de inserción es una línea de comentario, de modo que el plan escribe el esquema de la variable y deja su ejemplo al README del producto. Los dos cambios estaban ligados en una sola condición y eso dejaba a un producto de esa forma sin el esquema tampoco, así que un módulo con configuración no podía entrar.
 
 ## 4. Qué creció en el núcleo
 
