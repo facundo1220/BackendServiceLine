@@ -142,7 +142,7 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
 | Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
-| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los dos construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro, las dos figuras de paquete y la tabla de la plantilla de adaptador de persistencia |
+| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los dos construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro y las dos figuras de paquete |
 | Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
@@ -156,11 +156,14 @@ sus tres clases de cambio queda en el doc 2 §10, y las dos figuras que dibujan 
 centro y el camino de la composición quedan en los insumos de la fase. Y la verificación de la
 composición entera queda en el doc 4 por decisión del autor del 2026-12-29, con sus tres niveles de
 prueba, el circuito y la tabla de las diez condiciones de conformidad. Del mismo día y del mismo
+autor, la elección del motor relacional con sus cuatro opciones, las decisiones de la plantilla del
+adaptador de repositorio y las doce pruebas del módulo quedan en el doc 2 §9, porque el capítulo
+explica la naturaleza de cada módulo y no las decisiones internas de uno. Del mismo día y del mismo
 autor, lo que el manifiesto de paquete de un módulo sostiene y el gobierno que lo mantiene dentro del
 paquete quedan en el doc 2 §3 y §8.
 
 **El capítulo está escrito y alineado contra estos cuatro documentos**, en seis secciones con sus
-diez subsecciones, con cinco tablas, once figuras y tres fragmentos de código. Su orden va de lo
+diez subsecciones, con cuatro tablas, once figuras y tres fragmentos de código. Su orden va de lo
 general a lo construido, con la forma de un módulo explicada antes de los dos que existen, y después
 el mecanismo que los incorpora y los mantiene. Sus tres figuras conceptuales salen de los SVG de esta
 fase, que son la estructura canónica de un módulo y el paquete de cada uno de los dos construidos. Sus cinco
