@@ -67,24 +67,11 @@ Es la parte vinculante del documento, porque la medición de esta fase usa esta 
 
 **M4 es la única métrica enteramente objetiva**, y lo es porque mide un artefacto del proyecto y no uno de la organización. Son los **57 archivos** que una derivación escribe para un producto de una capacidad con dos operaciones, medidos el 2026-12-15 por el circuito de generación. Lo que M4 dice es qué superficie deja de escribirse a mano, y el tiempo lo aportan M1 y M2.
 
-## 5. El inventario, y la regla de las tres clases de cobertura
+## 5. El fin declarado frente al alcance de la herramienta
 
 El fin declarado es **más ancho que el alcance de la herramienta**. La derivación deja un proyecto que corre y pasa su propia verificación, y el repositorio en el servidor corporativo, la integración continua, el despliegue y la base de datos siguen siendo trabajo del equipo.
 
-Comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia, así que rige la regla de las tres clases de cobertura: cada tarea se clasifica en **cubierta**, **parcialmente cubierta** o **fuera del alcance**, y la comparación principal se reporta sobre las cubiertas, con el total al lado.
-
-El tramo medido va del inicio al fin de la definición operacional, y las tres clases de cobertura reparten lo que ocurre entre los dos extremos.
-
-| Clase | Tareas | Qué agrupa |
-| :---- | :--: | :---- |
-| Cubierta | **23** | Entorno y herramientas, arquitectura del servicio, cuatro transversales y la verificación local |
-| Parcialmente cubierta | **2** | Exportar las señales a un colector y persistir el agregado, que exigen incorporar un módulo |
-| Fuera del alcance | **6** | Autenticación, y el tramo de repositorio, integración continua, despliegue y base de datos |
-| **Total** | **31** | |
-
-El inventario completo, con el archivo que resuelve cada fila, está en el insumo de las tareas del arranque.
-
-**El recuento no es el beneficio.** Una tarea cubierta no pesa lo mismo que una fuera del alcance, y crear el repositorio, el pipeline y la base de datos puede costar más que varias cubiertas juntas. Lo que el recuento fija es sobre qué subconjunto se puede comparar sin inflar el resultado.
+Comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia, así que la comparación del primer criterio se reporta sobre las tareas que la herramienta ejecuta, y la lectura sobre el arranque completo se reporta sin cifra. El inventario de las 31 tareas, con el archivo que resuelve cada una y con cuáles quedan a cargo del equipo, está en el insumo de las tareas del arranque.
 
 ## 6. La línea base del arranque
 
