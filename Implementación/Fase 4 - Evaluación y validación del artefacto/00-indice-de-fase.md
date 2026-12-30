@@ -164,8 +164,8 @@ cerraba los requerimientos con una tabla resumida por capacidad.
 | :---- | :---- |
 | 6.1 Enfoque metodológico de la fase | este índice y el doc 2 §5 |
 | 6.2 Línea base del arranque de un proyecto | Doc 1 §3, §5, §6, §7 y §9 |
-| 6.3 Participantes y forma de las sesiones | Doc 2 §1, §2, §3, §4, §6 y §8 |
-| 6.4 Revisión intermedia y ciclo de mejora | Doc 3 §5.1, §5.2 y §5.3, más el seguimiento de mejoras |
+| 6.3 Revisión intermedia y ciclo de mejora | Doc 3 §5.1, §5.2 y §5.3, más el seguimiento de mejoras |
+| 6.4 Participantes y forma de las sesiones | Doc 2 §1, §2, §3, §4, §6 y §8 |
 | 6.5 Resultados de la validación final | Doc 3 §2, §3 y §4, con la condición de evidencia del doc 2 §9 absorbida en la tabla de criterios |
 | 6.6 Comparación con el estado anterior | Doc 4 §7 |
 | 6.7 Hallazgos y recomendaciones | Doc 4 §4 y §5 |
