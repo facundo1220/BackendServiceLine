@@ -142,7 +142,7 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
 | Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
-| Anatomía de un módulo reutilizable: estructura canónica, paquete, manifiesto e implementación | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, la del paquete de persistencia, el manifiesto entero y el método de registro |
+| Elementos de un módulo reutilizable: estructura canónica, paquete, manifiesto e implementación | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, la del paquete de persistencia, el manifiesto entero y el método de registro |
 | Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
 | Verificación de la composición | Doc 4, citando la evidencia sin reproducirla, con los tres niveles de prueba, el circuito en cinco momentos y las diez condiciones de conformidad con el requerimiento que pide cada una |
