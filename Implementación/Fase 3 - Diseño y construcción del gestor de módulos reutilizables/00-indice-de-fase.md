@@ -142,10 +142,9 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
 | Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
-| Elementos de un módulo reutilizable: estructura canónica, paquete, manifiesto e implementación | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, la del paquete de persistencia, el manifiesto entero y el método de registro |
+| El módulo reutilizable: estructura canónica, manifiesto, implementación, publicación y los dos módulos construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro, la figura del paquete de persistencia y la tabla de su plantilla de adaptador |
 | Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
-| Verificación de la composición | Doc 4, citando la evidencia sin reproducirla, con los tres niveles de prueba, el circuito en cinco momentos y las diez condiciones de conformidad con el requerimiento que pide cada una |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
 
 **Qué de las rondas posteriores no entra al capítulo 5.** El almacén de plantillas, el manifiesto de una
@@ -154,12 +153,16 @@ cinco criterios con que se eligió la capacidad quedan en el doc 1 por decisión
 2026-12-28, porque el catálogo tiene dos módulos y admite crecer con otro: el capítulo presenta el
 inventario y lo que se construyó. Del mismo día y del mismo autor, el crecimiento del contrato con
 sus tres clases de cambio queda en el doc 2 §10, y las dos figuras que dibujan el contrato en el
-centro y el camino de la composición quedan en los insumos de la fase.
+centro y el camino de la composición quedan en los insumos de la fase. Y la verificación de la
+composición entera queda en el doc 4 por decisión del autor del 2026-12-29, con sus tres niveles de
+prueba, el circuito y la tabla de las diez condiciones de conformidad.
 
-**El capítulo está escrito y alineado contra estos cuatro documentos**, en siete secciones con sus
-diez subsecciones, con seis tablas, diez figuras y tres fragmentos de código. Sus dos figuras
-conceptuales salen de los SVG de esta fase, que son la estructura canónica de un módulo y el paquete
-del módulo de persistencia. Sus cinco figuras de evidencia son las capturas de las cuatro
-operaciones del gestor y la del rechazo por forma de producto, y sus tres fragmentos son el manifiesto, el método de registro y la región
-nombrada del punto de composición. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`
+**El capítulo está escrito y alineado contra estos cuatro documentos**, en seis secciones con sus
+once subsecciones, con cinco tablas, diez figuras y tres fragmentos de código. Su orden va de lo
+general a lo construido, con la forma de un módulo explicada antes de los dos que existen, y después
+el mecanismo que los incorpora y los mantiene. Sus dos figuras conceptuales salen de los SVG de esta
+fase, que son la estructura canónica de un módulo y el paquete del módulo de persistencia. Sus cinco
+figuras de evidencia son las capturas de las cuatro operaciones del gestor y la del rechazo por forma
+de producto, y sus tres fragmentos son el manifiesto, el método de registro y la región nombrada del
+punto de composición. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`
 Parte VI), y lo que una ronda posterior mueva se anota acá y se cobra en `PENDIENTES.md`.
