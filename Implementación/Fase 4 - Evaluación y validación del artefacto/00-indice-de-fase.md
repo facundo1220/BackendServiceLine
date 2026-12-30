@@ -127,7 +127,7 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
 
 ## Convenciones de la fase
 
-- **Diagramas:** prefijo `EV-`, patrón `EV-0N_figM_...`, donde `N` es el documento al que la figura pertenece, con `Estandares/ESTANDAR-DE-DIAGRAMACION.md`.
+- **Sin diagramas.** La fase mide, y su evidencia son datos ordenados en tablas con su fuente y su fecha. Los tres diagramas `EV-` que llegó a tener los retiró el autor el 2026-12-29, porque dibujaban lo que la tabla de cada medición ya dice con sus cifras.
 - **Participantes:** identificador `PE-xx`, estable y citable desde cualquier documento o ADR.
 - **Confidencialidad:** la bitácora puede nombrar a la persona; los documentos de la fase la citan por su
   `PE-xx` y su rol; la tesis, solo por su rol. Ningún dato privado de la organización entra al expediente.
@@ -153,21 +153,32 @@ El paso que más problemas evita, y acá no mira hacia adelante sino hacia atrá
 
 El mapeo con que se narra el capítulo. Destila; no reproduce evidencia, la cita con su fecha y su comando.
 
-El capítulo toma la forma de los capítulos 3, 4 y 5, que es apertura, enfoque metodológico de la fase con sus actividades, una sección por tema y resumen.
+**El capítulo se organiza por las tres etapas de la fase**, que son la línea base contra la que se
+compara, la revisión intermedia que abrió el ciclo de mejoras y la validación final con las personas
+del contexto. Son nueve secciones planas, sin subsecciones y **sin ninguna figura**. La forma la fijó
+el autor el 2026-12-29, midiendo que el capítulo anterior gastaba tres subsecciones de diseño antes
+del primer resultado, dejaba la etapa de retroalimentación dentro de la sección del juicio externo y
+cerraba los requerimientos con una tabla resumida por capacidad.
 
 | Sección del capítulo | De qué documento sale |
 | :---- | :---- |
-| Enfoque metodológico de la fase | este índice y el doc 2 §5 |
-| Diseño: la línea base contra la que se compara | Doc 1 §3, §5, §6 y §9 |
-| Diseño: participantes y alcance de cada participación | Doc 2 §1, §2, §3 y §4, más la forma con que se ejecuta la evaluación |
-| Diseño: criterios de evidencia e instrumento | Doc 2 §5, §6, §8 y §9 |
-| Resultados del criterio 1 | Doc 3 §2 |
-| Resultados del criterio 2 | Doc 3 §3 |
-| Resultados del criterio 3 | Doc 3 §4 |
-| El antes y el después de la mirada externa | Doc 3 §5 |
-| Hallazgos y recomendaciones | Doc 4 §4 y §5 |
-| Pertinencia del artefacto | Doc 4 §8 |
-| Límites de la evaluación | Doc 4 §9 |
-| Cobertura de los veintiséis requerimientos | El documento de trazabilidad del cierre |
-| Trabajos futuros, para el capítulo 7 | Doc 4 §6 |
-| Lecciones aprendidas, para el capítulo 7 | La §9 del doc 1 —la ventana de medición que se venció— y los hallazgos de método del doc 4 |
+| 6.1 Enfoque metodológico de la fase | este índice y el doc 2 §5 |
+| 6.2 Línea base del arranque de un proyecto | Doc 1 §3, §5, §6, §7 y §9 |
+| 6.3 Participantes y forma de las sesiones | Doc 2 §1, §2, §3, §4, §6 y §8 |
+| 6.4 Revisión intermedia y ciclo de mejora | Doc 3 §5.1, §5.2 y §5.3, más el seguimiento de mejoras |
+| 6.5 Resultados de la validación final | Doc 3 §2, §3 y §4, con la condición de evidencia del doc 2 §9 absorbida en la tabla de criterios |
+| 6.6 Comparación con el estado anterior | Doc 4 §7 |
+| 6.7 Hallazgos y recomendaciones | Doc 4 §4 y §5 |
+| 6.8 Estado final de los requerimientos | La Fase 1 doc 06, con la columna de estado, y los veredictos del doc 3 §7 |
+| 6.9 Resumen del capítulo | Doc 4 §2, §8 y §9 |
+
+**Qué no narra el capítulo.** La pertinencia del artefacto y los límites del informe dejan de tener
+sección propia y entran al resumen y a los hallazgos, porque como secciones repetían lo que las
+tablas de resultado ya afirman. Las divergencias respecto del anteproyecto del doc 4 §10 viven en el
+capítulo 1, y el trabajo futuro del doc 4 §11 en el capítulo de conclusiones.
+
+| Destino fuera del capítulo 6 | De qué documento sale |
+| :---- | :---- |
+| Trabajos futuros, para el capítulo 7 | Doc 4 §6 y §11 |
+| Lecciones aprendidas, para el capítulo 7 | La §9 del doc 1 y los hallazgos de método del doc 4 |
+| Instrumento ítem por ítem y ficha de cada hallazgo | El anexo del instrumento de evaluación |
