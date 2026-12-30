@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="427" viewBox="0 0 700 427" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect width="700" height="427" fill="#ffffff"/>
+<rect x="16" y="16" width="668" height="395" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="350.0" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a1a" font-family="ui-monospace, Menlo, monospace">@bsl/observability</text>
+<path d="M 53 69 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 69 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="78" y="82" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">bsl-module.json</text>
+<text x="352" y="82" font-size="13" fill="#323232">puerto provisto y región que reemplaza</text>
+<path d="M 53 102 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 102 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="78" y="115" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">bsl-module.schema.json</text>
+<text x="352" y="115" font-size="13" fill="#323232">esquema de validación del manifiesto</text>
+<path d="M 52 135 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="78" y="148" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">src/</text>
+<text x="352" y="148" font-size="13" fill="#323232">implementación que viaja compilada</text>
+<path d="M 79 168 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 168 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="104" y="181" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">observability.module.ts</text>
+<text x="352" y="181" font-size="13" fill="#323232">módulo del framework y su registro</text>
+<path d="M 78 201 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="104" y="214" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">adapters/</text>
+<text x="352" y="214" font-size="13" fill="#323232">adaptador del puerto de telemetría</text>
+<path d="M 79 234 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 234 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="104" y="247" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">otlp-payload.ts</text>
+<text x="352" y="247" font-size="13" fill="#323232">armado del documento del protocolo</text>
+<path d="M 79 267 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 267 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="104" y="280" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">sampling.ts</text>
+<text x="352" y="280" font-size="13" fill="#323232">muestreo de la traza que se abre</text>
+<path d="M 79 300 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 89 300 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="104" y="313" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">metric-series.ts</text>
+<text x="352" y="313" font-size="13" fill="#323232">series de medición que acumula</text>
+<path d="M 52 333 h 6 l 2.5 3 h 8.5 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 h -17 a 2 2 0 0 1 -2 -2 v -11 a 2 2 0 0 1 2 -2 z" fill="#f0f0f0" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="78" y="346" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">test/</text>
+<text x="352" y="346" font-size="13" fill="#323232">cinco pruebas, sin producto alrededor</text>
+<path d="M 53 366 h 10 l 5 5 v 11 a 1.6 1.6 0 0 1 -1.6 1.6 h -13.4 a 1.6 1.6 0 0 1 -1.6 -1.6 v -14.4 a 1.6 1.6 0 0 1 1.6 -1.6 z" fill="#ffffff" stroke="#323232" stroke-width="1.4" stroke-linejoin="round"/><path d="M 63 366 v 5 h 5" fill="none" stroke="#323232" stroke-width="1.4"/>
+<text x="78" y="379" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#323232">package.json · README.md</text>
+<text x="352" y="379" font-size="13" fill="#323232">identidad y documentación del paquete</text>
+<path d="M 58 155 V 178 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
+<path d="M 58 155 V 211 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
+<path d="M 58 155 V 244 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
+<path d="M 58 155 V 277 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
+<path d="M 58 155 V 310 h 14" fill="none" stroke="#323232" stroke-width="1.4"/>
+</svg>

@@ -142,7 +142,7 @@ módulo a un segundo producto.
 | :-- | :-- |
 | Enfoque metodológico de la fase | este índice, con las cuatro actividades y la frontera con la evaluación |
 | Capacidades transversales de la línea | Doc 1, con las cuatro fuentes del inventario, la tabla de las doce capacidades y los dos módulos que la fase construyó |
-| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los dos construidos | Doc 2 §1 a §3 y §8 a §9, con la figura del árbol canónico, el manifiesto entero, el método de registro, la figura del paquete de persistencia y la tabla de su plantilla de adaptador |
+| Módulos reutilizables de la línea: estructura canónica, manifiesto, implementación y los dos construidos | Doc 2 §1 a §3 y §8 a §10, con la figura del árbol canónico, el manifiesto entero, el método de registro, las dos figuras de paquete y la tabla de la plantilla de adaptador de persistencia |
 | Incorporación de un módulo a un producto: puntos de inserción, pasos del comando y reglas de rechazo | Doc 2 §4 a §6 y doc 3 §1 a §3, con la tabla de los diez cambios del plan, la captura de la incorporación y la del rechazo por forma |
 | Operaciones sobre un producto compuesto: consulta, actualización y remoción | Doc 3 §7 a §9, con una captura por operación y las tres clases de archivo que la actualización distingue |
 | Cobertura de requerimientos y decisiones | El documento de trazabilidad del cierre |
@@ -160,10 +160,10 @@ autor, lo que el manifiesto de paquete de un módulo sostiene y el gobierno que 
 paquete quedan en el doc 2 §3 y §8.
 
 **El capítulo está escrito y alineado contra estos cuatro documentos**, en seis secciones con sus
-diez subsecciones, con cinco tablas, diez figuras y tres fragmentos de código. Su orden va de lo
+diez subsecciones, con cinco tablas, once figuras y tres fragmentos de código. Su orden va de lo
 general a lo construido, con la forma de un módulo explicada antes de los dos que existen, y después
-el mecanismo que los incorpora y los mantiene. Sus dos figuras conceptuales salen de los SVG de esta
-fase, que son la estructura canónica de un módulo y el paquete del módulo de persistencia. Sus cinco
+el mecanismo que los incorpora y los mantiene. Sus tres figuras conceptuales salen de los SVG de esta
+fase, que son la estructura canónica de un módulo y el paquete de cada uno de los dos construidos. Sus cinco
 figuras de evidencia son las capturas de las cuatro operaciones del gestor y la del rechazo por forma
 de producto, y sus tres fragmentos son el manifiesto, el método de registro y la región nombrada del
 punto de composición. La tesis se narra al cerrar una fase (`GUIA-DE-TRABAJO.md`

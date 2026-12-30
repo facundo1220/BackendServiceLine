@@ -22,7 +22,7 @@ Un módulo es un paquete publicado en el feed de la línea, con la forma del con
 
 ![][image4]
 
-La forma canónica, que todo módulo de la línea tiene bajo `packages/modules/<capacidad>/`. Las dos primeras piezas lo describen, `src/` lleva la implementación que viaja compilada y `templates/` el cableado que la herramienta renderiza dentro del producto.
+La forma canónica, que todo módulo de la línea tiene bajo `packages/modules/<capacidad>/`. Las dos primeras piezas lo describen, `src/` lleva la implementación que viaja compilada y `templates/` el código que la herramienta renderiza dentro del producto.
 
 ![][image3]
 
@@ -317,6 +317,10 @@ El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segund
 | Cableado | Dos regiones de código y una del README | Una región del README |
 | Configuración | Una variable | Seis, con el nombre que el estándar les da |
 
+![][image5]
+
+La misma forma en el módulo de observabilidad. Donde el de persistencia tiene `templates/`, éste lleva tres archivos más en `src/` —el documento del protocolo, el muestreo y las series de medición—, y todos viajan compilados.
+
 **Un módulo de otra naturaleza entró sin cambiar el núcleo, ni el esquema del manifiesto, ni la operación.** Los scaffolds y los cableados ya eran opcionales, y la herramienta sigue sin conocer un módulo por su nombre, de modo que lo único que creció fue el catálogo, con una entrada.
 
 **Lo que el segundo exporta** son las entradas del log, el span de cada request y su duración, entregadas a un colector en el protocolo OpenTelemetry sobre HTTP y sin dependencias de ejecución, con el muestreo del estándar y una cola acotada. Raspar métricas desde fuera exigiría un adaptador de entrada, que es del producto.
@@ -327,3 +331,4 @@ El módulo de la fase es el de persistencia, y el catálogo tiene dos. El segund
 [image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>
 [image3]: <../Insumos/Diagramas/GM-02_fig3_estructura_del_modulo.svg>
 [image4]: <../Insumos/Diagramas/GM-02_fig4_estructura_canonica_del_modulo.svg>
+[image5]: <../Insumos/Diagramas/GM-02_fig5_estructura_del_modulo_de_observabilidad.svg>
