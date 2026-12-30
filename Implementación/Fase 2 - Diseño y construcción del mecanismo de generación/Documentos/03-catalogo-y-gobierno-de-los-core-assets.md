@@ -61,7 +61,7 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
 | `serves` | Las formas de producto que el manifiesto del módulo declara servir. Admitida solo para un módulo |
 | `status` | `proposed`, `active` o `deprecated` |
 
-*Archivo: `catalog.json` en `bsl-catalog` - un arreglo `assets` con una entrada por activo, con dos de las cinco*
+*Archivo: `catalog.json` en `bsl-catalog` - un arreglo `assets` con una entrada por activo, con dos de las nueve*
 
 ```json
 {
@@ -91,7 +91,12 @@ El catálogo es un manifiesto declarativo, y una entrada no contiene el activo s
       // Los dos campos que solo un módulo lleva: la versión mayor del contrato
       // que implementa, y las formas de producto a las que sirve
       "contractVersion": 0,
-      "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
+      "serves": [
+        {
+          "shape": "nestjs-hexagonal",
+          "version": 4
+        }
+      ],
       "status": "active"
     }
   ]
@@ -148,17 +153,16 @@ Lo que no depende de quién publique es que el activo esté sano, porque eso lo 
 {
   // Identidad del paquete en el registro
   "name": "@bsl/persistence",
-  "version": "0.8.0",
+  "version": "0.9.0",
   // Qué viaja dentro del paquete publicado
   "files": [
     "dist",
     "bsl-module.json",
-    "bsl-module.schema.json",
     "templates"
   ],
   "scripts": {
     // Lo que el activo debe superar para considerarse válido
-    "verify": "npm run lint && npm run test && npm run build",
+    "verify": "npm run verify:manifest && npm run lint && npm run test && npm run build",
     // La puerta que el gestor ejecuta antes de subirlo al registro
     "prepublishOnly": "npm run verify && node ../../../scripts/verify-publish-order.mjs"
     // ...

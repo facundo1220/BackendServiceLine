@@ -24,7 +24,7 @@ Un módulo es un paquete publicado en el feed de la línea, con la forma del con
 
 La forma canónica, que todo módulo de la línea tiene bajo `packages/modules/<capacidad>/`. Las dos primeras piezas lo describen, `src/` lleva la implementación que viaja compilada y `templates/` el código que la herramienta renderiza dentro del producto.
 
-**Dentro de `src/` el reparto es el que hace legible a un módulo cualquiera.** `core/` lleva la capacidad escrita sobre las primitivas de la plataforma, `adapters/` el puerto cumplido sobre una tecnología concreta, y un archivo por forma con contenedor lleva el envoltorio que entra a su raíz de composición. Las dos primeras las lee un producto de cualquier forma, y el envoltorio es la única pieza que conoce una. De ahí sale que servir una forma más cueste una entrada del manifiesto: la capacidad viaja y lo que se vuelve a escribir es la manera de llegar a la raíz.
+**Dentro de `src/` el reparto es el que hace legible a un módulo cualquiera.** `core/` lleva la capacidad escrita sobre las primitivas de la plataforma, `adapters/` el puerto cumplido sobre una tecnología concreta, y un archivo por forma con contenedor lleva el envoltorio que entra a su raíz de composición. Las dos primeras las lee un producto de cualquier forma, y el envoltorio es la única pieza que conoce una. Un módulo cuya capacidad es el adaptador entero, como la persistencia sobre el motor de la plataforma, no lleva `core/`. De ahí sale que servir una forma más cueste una entrada del manifiesto: la capacidad viaja y lo que se vuelve a escribir es la manera de llegar a la raíz.
 
 ![][image3]
 
@@ -58,7 +58,12 @@ Es la pieza que hace genérica a la operación. El módulo declara qué provee y
   "realises": ["reusable-capabilities"],
   "provides": ["DATABASE_PORT"],
   // Las formas de producto a las que sirve
-  "serves": [{ "shape": "nestjs-hexagonal", "version": 4 }],
+  "serves": [
+    {
+      "shape": "nestjs-hexagonal",
+      "version": 4
+    }
+  ],
   // Las dos líneas que el producto escribe en su punto de composición, una entrada por forma
   "composition": {
     "nestjs-hexagonal": {
@@ -317,12 +322,12 @@ El adaptador usa el motor relacional que la plataforma de ejecución trae consig
 
 **El módulo reemplaza dos regiones de código y no una**, que son la que declara de dónde viene el adaptador y la que lo liga al puerto de dominio, porque reemplazar solo la ligadura deja sin uso el import anterior.
 
-**Doce pruebas, sin producto alrededor.** El almacén de las pruebas es el mismo adaptador sobre un archivo que vive lo que vive el proceso.
+**Once pruebas, sin producto alrededor.** El almacén de las pruebas es el mismo adaptador sobre un archivo que vive lo que vive el proceso.
 
 | Prueba | Qué fija |
 | :-- | :-- |
 | Del adaptador | Que una fila guardada se lee de vuelta, que un booleano se enlaza como el entero que el motor acepta, que una consulta sin coincidencias devuelve vacío, que un valor nunca se interpola en la sentencia —probado con uno que intenta cerrarla y borrar la tabla—, que lo confirmado en una unidad de trabajo queda, que lo escrito en una que falla se deshace, que una unidad dentro de otra se une a la abierta, y que la apertura del almacén se informa por el puerto de registro |
-| Del manifiesto | Que valida contra su esquema, que declara el paquete en el que viaja, que su versión de contrato es la mayor que el paquete declara como peer, y que cada plantilla que declara existe en el paquete |
+| Del manifiesto | Que declara el paquete en el que viaja, que su versión de contrato es la mayor que el paquete declara como peer, y que la entrada de composición escribe el subcamino del envoltorio. Lo demás lo comprueba el validador compartido |
 
 **La prueba de la inyección de valores vive acá y no en el circuito**, porque es una propiedad del adaptador, que falla sola si deja de preparar la sentencia, sin levantar un producto.
 
@@ -341,7 +346,7 @@ El módulo de la fase es el de persistencia, y el catálogo tiene seis. El segun
 
 ![][image5]
 
-La misma forma en el módulo de observabilidad. Donde el de persistencia tiene `templates/`, éste lleva tres archivos más en `src/` —el documento del protocolo, el muestreo y las series de medición—, y todos viajan compilados.
+La misma forma en el módulo de observabilidad. Donde el de persistencia tiene `templates/`, éste lleva su `core/` con tres archivos —el documento del protocolo, el muestreo y las series de medición—, y todos viajan compilados.
 
 **Un módulo de otra naturaleza entró sin cambiar el núcleo, ni el esquema del manifiesto, ni la operación.** Los scaffolds y los cableados ya eran opcionales, y la herramienta sigue sin conocer un módulo por su nombre, de modo que lo único que creció fue el catálogo, con una entrada.
 

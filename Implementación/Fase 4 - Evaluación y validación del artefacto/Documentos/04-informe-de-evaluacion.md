@@ -26,11 +26,11 @@ Es el resultado esperado 4 del anteproyecto, que pide el informe de evaluación 
 
 | # | Criterio | Referencia | Resultado |
 | :-- | :---- | :---- | :---- |
-| 1 | Tiempo requerido para la generación de un proyecto | 8 a 15 días, o 52 a 98 horas-persona | **≈ 15 minutos** sobre las 23 tareas cubiertas, con el producto arrancando y respondiendo por HTTP. Cumplido sobre la cubeta cubierta, y la lectura sobre el total se reporta sin cifra |
+| 1 | Tiempo requerido para la generación de un proyecto | 8 a 15 días, o 52 a 98 horas-persona | **≈ 15 minutos** sobre las 23 tareas cubiertas, con el producto arrancando y respondiendo por HTTP. Cumplido sobre las tareas cubiertas, y la lectura sobre el total se reporta sin cifra |
 | 2 | Correcta incorporación de un módulo reutilizable | Copia de carpetas sin vínculo con el origen | **Tres de las cuatro comprobaciones.** Dos módulos con un comando cada uno y sin editar un archivo, el registro declarándolos con su versión, y la declaración de que era lo que esperaba |
 | 3 | Inicio de implementación de lógica de negocio | El andamio del producto derivado | **Cuatro de las cinco condiciones.** Capacidad elegida por él y de su trabajo real, andamio que atraviesa las capas, responde por HTTP y trae su prueba. La operación escrita por él queda sin evidencia |
 
-**La comparación del criterio 1 se reporta en dos lecturas**, como exige la regla de las tres cubetas: sobre las 23 tareas que la herramienta cubre y sobre el arranque completo, que incluye las 6 que no cubre. Leer solo la primera exagera, y leer solo la segunda esconde lo que la herramienta hace.
+**La comparación del criterio 1 se reporta en dos lecturas**, como exige la regla de las tres clases de cobertura: sobre las 23 tareas que la herramienta cubre y sobre el arranque completo, que incluye las 6 que no cubre. Leer solo la primera exagera, y leer solo la segunda esconde lo que la herramienta hace.
 
 La evidencia de cada criterio vive en el documento de las mediciones, criterio por criterio.
 
@@ -220,7 +220,7 @@ Es la pregunta final del anteproyecto y la única que exige un juicio en lugar d
 | Faltan el tester y el líder de producto | La consistencia entre productos y el costo en alcance de negocio quedan sin medir |
 | La línea base es autoreporte de dos informantes | La comparación del primer criterio hereda esa debilidad |
 | Se evaluó una versión | Lo que se corrija después no está evaluado |
-| El participante que carga los tres criterios aportó una sesión | De ahí que el criterio 1 se reporte sobre la cubeta cubierta, que el 2 traiga tres de sus cuatro comprobaciones, que el 3 se sostenga en su lectura del producto, y que RNF-03 quede sin evidencia |
+| El participante que carga los tres criterios aportó una sesión | De ahí que el criterio 1 se reporte sobre las tareas cubiertas, que el 2 traiga tres de sus cuatro comprobaciones, que el 3 se sostenga en su lectura del producto, y que RNF-03 quede sin evidencia |
 | El estado de las cuarenta y dos lo declara el autor por inspección | Lo sostiene la inspección y no el uso; la sesión de diciembre ya dejó una discrepancia, la propuesta 7.2 |
 | Las dos llamadas las condujo el autor | En las dos explicó el fundamento cuando se lo pidieron, así que lo que miden es uso acompañado, y la estimación de cuánto cuesta aprenderla sola es la del propio participante |
 | Se evaluó una de las dos plantillas | La sesión mide la hexagonal, que es la que la línea base compara y la única con módulos que la sirvan. De la de funciones el informe dice que existe, que deriva un producto que pasa su propia verificación y que ningún módulo la sirve todavía |

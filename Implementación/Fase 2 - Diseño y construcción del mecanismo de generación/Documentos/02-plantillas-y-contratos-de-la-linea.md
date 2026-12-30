@@ -70,7 +70,7 @@ El esquema declara qué secciones son obligatorias, de qué tipo es cada una y q
   // El contrato contra el que se construyó, con su versión exacta
   "contract": {
     "package": "@bsl/contracts",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   // La forma del producto que deriva, con sus puntos de inserción y sus puertos
   "productShape": {

@@ -804,7 +804,7 @@ Con ellas se fija la definición operacional que gobierna las dos mediciones, la
 | Unidad primaria | Días, reportados como banda y nunca como promedio |
 | Unidad derivada | Horas-persona, con los supuestos S-1, S-2 y S-3 declarados en el documento 7 |
 | Métricas | M1 días · M2 horas-persona · M3 pasos manuales · M4 superficie que hoy no se escribe · M5 divergencia · M6 costo de propagar un cambio |
-| Regla de las tres cubetas | La comparación principal se reporta sobre las tareas cubiertas por la herramienta; el total se reporta al lado, como contexto |
+| Regla de las tres clases de cobertura | La comparación principal se reporta sobre las tareas cubiertas por la herramienta; el total se reporta al lado, como contexto |
 | Contraste externo | El dato del contexto externo se reporta aparte y no se suma a la banda del contexto estudiado |
 
 **Alternativas.**
@@ -813,11 +813,11 @@ Con ellas se fija la definición operacional que gobierna las dos mediciones, la
 
 *Ejecución controlada hoy: construir un proyecto a mano, cronometrado, sin la herramienta.* Se descarta porque está contaminada en su origen —quien la ejecutara ya conoce la estructura objetivo que la línea produce, de modo que mediría un arranque informado y no el arranque real— y porque cuesta días-persona que no mejoran la evidencia.
 
-**Por qué.** El autoreporte es la única fuente de esta medición que es anterior al artefacto, y su valor no depende de que la herramienta exista hoy. El inventario es lo que vuelve la comparación conmensurable: el fin declarado es más ancho que el alcance de la herramienta, que deja un proyecto que corre y pasa su verificación pero no crea el repositorio ni despliega el servicio, de modo que comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia. La regla de las tres cubetas es la que impide ese error, y por eso es parte de la decisión y no del documento.
+**Por qué.** El autoreporte es la única fuente de esta medición que es anterior al artefacto, y su valor no depende de que la herramienta exista hoy. El inventario es lo que vuelve la comparación conmensurable: el fin declarado es más ancho que el alcance de la herramienta, que deja un proyecto que corre y pasa su verificación pero no crea el repositorio ni despliega el servicio, de modo que comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia. La regla de las tres clases de cobertura es la que impide ese error, y por eso es parte de la decisión y no del documento.
 
 **Límites declarados.** La línea base queda con dos puntos de dato para el contexto estudiado y sin corroboración independiente **publicable** del autoreporte. El documento 7 lo declara en su sección de límites, en lugar de presentar una banda como si fuera una medición instrumentada. Cuántos repositorios hay que tocar para propagar un cambio de una capacidad compartida queda como dato no disponible, también declarado.
 
-**Consecuencia.** El documento 7 del Bloque A se escribe sobre esta decisión y cierra el pendiente P-01. La Fase 4 mide el otro lado con esta misma definición operacional y reporta su comparación sobre la cubeta de las tareas cubiertas. Las afirmaciones de las fases 2 y 3 que declaran la línea base como no tomada quedan anotadas con nota fechada, sin reescribir su texto de cierre. El log de decisiones de la Fase 4 abre en **ADR-166**, porque la numeración es global continua y este número queda tomado.
+**Consecuencia.** El documento 7 del Bloque A se escribe sobre esta decisión y cierra el pendiente P-01. La Fase 4 mide el otro lado con esta misma definición operacional y reporta su comparación sobre las tareas cubiertas. Las afirmaciones de las fases 2 y 3 que declaran la línea base como no tomada quedan anotadas con nota fechada, sin reescribir su texto de cierre. El log de decisiones de la Fase 4 abre en **ADR-166**, porque la numeración es global continua y este número queda tomado.
 
 **Traza.** T-01, T-03, T-04, T-05, T-14, P-01, objetivo específico 4.
 

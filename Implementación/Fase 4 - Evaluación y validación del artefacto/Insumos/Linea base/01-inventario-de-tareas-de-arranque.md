@@ -24,13 +24,13 @@ de la organización, que es material privado y queda fuera del expediente por la
 
 ## 2. Regla de clasificación
 
-| Cubeta | Qué significa |
+| Clase | Qué significa |
 | :---- | :---- |
 | **Cubierta** | La herramienta la resuelve completa al derivar el producto, sin intervención del equipo |
 | **Parcialmente cubierta** | La herramienta entrega una parte y el equipo completa la otra, o la tarea exige incorporar un módulo del catálogo con una operación de la herramienta |
 | **Fuera del alcance** | La herramienta no la toca, y la línea lo declara así |
 
-La cubeta es una propiedad de la herramienta, no de la tarea: una fila fuera del alcance sigue siendo trabajo
+La clase de cobertura es una propiedad de la herramienta, no de la tarea: una fila fuera del alcance sigue siendo trabajo
 que el arranque exige, y por eso se cuenta. Lo que la regla evita es sumar al beneficio de la herramienta un
 trabajo que la herramienta no hace.
 
@@ -38,7 +38,7 @@ trabajo que la herramienta no hace.
 
 Corresponde al *levantamiento de entornos* de T-01.
 
-| # | Tarea | Qué la resuelve hoy en el activo base | Cubeta |
+| # | Tarea | Qué la resuelve hoy en el activo base | Clase |
 | :-- | :---- | :---- | :---- |
 | A1 | Fijar la versión del runtime y el registro de paquetes | `.npmrc`, `npmrc`, `engines.node` en `package.json` (`>=24.9.0`) | Cubierta |
 | A2 | Declarar dependencias y scripts del proyecto | `package.json`: 7 dependencias de ejecución, 18 de desarrollo y 9 scripts | Cubierta |
@@ -53,7 +53,7 @@ Corresponde al *levantamiento de entornos* de T-01.
 
 Corresponde a la *configuración de la arquitectura* de T-01.
 
-| # | Tarea | Qué la resuelve hoy en el activo base | Cubeta |
+| # | Tarea | Qué la resuelve hoy en el activo base | Clase |
 | :-- | :---- | :---- | :---- |
 | B1 | Establecer la estructura de carpetas por capacidad y capa | Los 31 archivos de `src` repartidos entre `shared/`, la carpeta de cada capacidad y la configuración | Cubierta |
 | B2 | Montar el punto de composición y el arranque del servicio | `src/app.module.ts`, `src/platform.module.ts`, `src/main.ts` | Cubierta |
@@ -69,7 +69,7 @@ Corresponde a la *configuración de la arquitectura* de T-01.
 
 Corresponde a los *componentes de infraestructura* de T-01 y al núcleo transversal que T-09 reconoce.
 
-| # | Tarea | Qué la resuelve hoy | Cubeta |
+| # | Tarea | Qué la resuelve hoy | Clase |
 | :-- | :---- | :---- | :---- |
 | C1 | Registrar los eventos de operación con formato, redacción y contexto de request | `src/platform/logging/` y `src/platform/observability/` (7 archivos) | Cubierta |
 | C2 | Continuar la traza distribuida del llamador | `trace-context.ts`, según el estándar W3C Trace Context | Cubierta |
@@ -83,7 +83,7 @@ Corresponde a los *componentes de infraestructura* de T-01 y al núcleo transver
 
 Corresponde a la condición que T-13 enuncia.
 
-| # | Tarea | Qué la resuelve hoy en el activo base | Cubeta |
+| # | Tarea | Qué la resuelve hoy en el activo base | Clase |
 | :-- | :---- | :---- | :---- |
 | D1 | Escribir la suite de pruebas del esqueleto, con un caso de humo por ruta | Los 18 archivos de `test` | Cubierta |
 | D2 | Poder verificar el proyecto antes de integrarlo | El script `verify`: análisis estático, pruebas y compilación | Cubierta |
@@ -93,7 +93,7 @@ Corresponde a la condición que T-13 enuncia.
 Corresponde al *despliegue del repositorio*, al *despliegue del servicio en la nube* y a la *creación de bases
 de datos* de T-01. Es el tramo que el fin declarado exige y que la herramienta no cubre.
 
-| # | Tarea | Qué la resuelve hoy | Cubeta |
+| # | Tarea | Qué la resuelve hoy | Clase |
 | :-- | :---- | :---- | :---- |
 | E1 | Crear el repositorio en el servidor corporativo y definir sus permisos | Nada | Fuera del alcance |
 | E2 | Definir la integración continua: compilación, pruebas, análisis y auditoría de dependencias | Nada: el activo base no incluye definición de pipeline | Fuera del alcance |
@@ -103,7 +103,7 @@ de datos* de T-01. Es el tramo que el fin declarado exige y que la herramienta n
 
 ## 8. Recuento
 
-| Cubeta | Tareas | Cuáles |
+| Clase | Tareas | Cuáles |
 | :---- | :--: | :---- |
 | Cubierta | **23** | A1 a A8, B1 a B9, C1 a C4, D1, D2 |
 | Parcialmente cubierta | **2** | C5, C6 |

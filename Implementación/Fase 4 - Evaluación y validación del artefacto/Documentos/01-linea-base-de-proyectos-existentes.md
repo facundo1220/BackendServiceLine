@@ -67,15 +67,15 @@ Es la parte vinculante del documento, porque la medición de esta fase usa esta 
 
 **M4 es la única métrica enteramente objetiva**, y lo es porque mide un artefacto del proyecto y no uno de la organización. Son los **57 archivos** que una derivación escribe para un producto de una capacidad con dos operaciones, medidos el 2026-12-15 por el circuito de generación. Lo que M4 dice es qué superficie deja de escribirse a mano, y el tiempo lo aportan M1 y M2.
 
-## 5. El inventario, y la regla de las tres cubetas
+## 5. El inventario, y la regla de las tres clases de cobertura
 
 El fin declarado es **más ancho que el alcance de la herramienta**. La derivación deja un proyecto que corre y pasa su propia verificación, y el repositorio en el servidor corporativo, la integración continua, el despliegue y la base de datos siguen siendo trabajo del equipo.
 
-Comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia, así que rige la regla de las tres cubetas: cada tarea se clasifica en **cubierta**, **parcialmente cubierta** o **fuera del alcance**, y la comparación principal se reporta sobre la primera, con el total al lado.
+Comparar el tiempo de una derivación contra el proceso completo sobreestimaría la ganancia, así que rige la regla de las tres clases de cobertura: cada tarea se clasifica en **cubierta**, **parcialmente cubierta** o **fuera del alcance**, y la comparación principal se reporta sobre las cubiertas, con el total al lado.
 
-El tramo medido va del inicio al fin de la definición operacional, y las tres cubetas reparten lo que ocurre entre los dos extremos.
+El tramo medido va del inicio al fin de la definición operacional, y las tres clases de cobertura reparten lo que ocurre entre los dos extremos.
 
-| Cubeta | Tareas | Qué agrupa |
+| Clase | Tareas | Qué agrupa |
 | :---- | :--: | :---- |
 | Cubierta | **23** | Entorno y herramientas, arquitectura del servicio, cuatro transversales y la verificación local |
 | Parcialmente cubierta | **2** | Exportar las señales a un colector y persistir el agregado, que exigen incorporar un módulo |
@@ -128,12 +128,12 @@ Es la referencia del segundo criterio, que mide la incorporación de un módulo 
 
 ## 8. Cómo se mide el otro lado
 
-Para que la comparación sea válida, la medición de esta fase usa la misma definición y reporta con la regla de las tres cubetas.
+Para que la comparación sea válida, la medición de esta fase usa la misma definición y reporta con la regla de las tres clases de cobertura.
 
 | Regla | Qué exige |
 | :---- | :---- |
 | Mismo inicio y mismo fin | Desde la decisión de construir hasta un servicio que corre y queda desplegable. Si el equipo no despliega el producto, el fin se declara alcanzado parcialmente y se dice qué tramo faltó |
-| Dos tiempos, no uno | El de la derivación y el de las tareas que quedan a cargo del equipo. La suma se compara contra M1 y M2, y el primero solo contra la cubeta cubierta |
+| Dos tiempos, no uno | El de la derivación y el de las tareas que quedan a cargo del equipo. La suma se compara contra M1 y M2, y el primero solo contra las tareas cubiertas |
 | La misma unidad | Horas-persona con los dos primeros supuestos, para no comparar minutos contra días |
 | El inventario como lista de verificación | Cada una de las 31 tareas se marca como resuelta por la herramienta, hecha por el equipo o no aplicable, y esa marca es la evidencia |
 
@@ -147,7 +147,7 @@ Para que la comparación sea válida, la medición de esta fase usa la misma def
 | El contexto estudiado aporta dos puntos de dato | La banda es el resultado, y es lo máximo que estos datos sostienen |
 | La corroboración del autor no es publicable | Es conocimiento sobre su contexto, declarado sin valor probatorio porque no se puede verificar leyendo el expediente |
 | El conteo de propagación falta | Cuántos repositorios toca un cambio de capacidad compartida sigue sin dato |
-| El fin es más ancho que el alcance de la herramienta | Seis de las treinta y una tareas siguen siendo trabajo del equipo, y la regla de las tres cubetas existe para que la banda completa no se lea como ahorro |
+| El fin es más ancho que el alcance de la herramienta | Seis de las treinta y una tareas siguen siendo trabajo del equipo, y la regla de las tres clases de cobertura existe para que la banda completa no se lea como ahorro |
 | El análisis previo y el tiempo muerto quedan fuera | Están declarados en la definición operacional |
 
 Todos estos límites salen de la misma decisión, que es medir con la ventana cerrada, y son la razón por la que el índice de la fase pedía tomar el dato antes. Esa lección va al capítulo de lecciones aprendidas de la tesis.

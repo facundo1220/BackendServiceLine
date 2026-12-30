@@ -57,11 +57,11 @@ La sesión derivó **dos veces**, y las dos se reportan porque miden cosas disti
 
 **Veintinueve minutos quedan fuera del cronómetro.** En ese tramo de la llamada, `bsl new` se detuvo dos veces en Windows, se publicó la corrección y el participante la instaló. Ese tiempo es el costo de un defecto y se reporta como hallazgo, mientras que el cronómetro mide el camino con la versión corregida.
 
-### 2.3 Las tres cubetas, y la comparación
+### 2.3 Las tres clases de cobertura, y la comparación
 
 El fin declarado es más ancho que el alcance de la herramienta, así que el total se reparte, que es lo que vuelve honesta la comparación.
 
-| Cubeta | Tareas | Resultado |
+| Clase | Tareas | Resultado |
 | :---- | :--: | :---- |
 | **Cubierta** por la herramienta | 23 | **≈ 15 minutos**, por el cronómetro |
 | **Parcialmente cubierta** | 2 | **≈ 2,5 minutos** de las dos incorporaciones, con lo que quede manual |
@@ -435,7 +435,7 @@ Los tres criterios del objetivo 4 los medía la llamada del desarrollador intern
 
 | Qué | Veredicto |
 | :---- | :---- |
-| Criterio 1, tiempo de generación | **Cumplido sobre la cubeta cubierta.** Quince minutos para las 23 tareas que la herramienta resuelve, con el producto arrancando y respondiendo, contra una referencia de días en el mismo informante. La lectura sobre el total se reporta sin cifra |
+| Criterio 1, tiempo de generación | **Cumplido sobre las tareas cubiertas.** Quince minutos para las 23 tareas que la herramienta resuelve, con el producto arrancando y respondiendo, contra una referencia de días en el mismo informante. La lectura sobre el total se reporta sin cifra |
 | Criterio 2, correcta incorporación de un módulo | **Cumplido en tres de las cuatro comprobaciones.** Dos módulos con un comando cada uno y sin editar un archivo, el registro declarándolos con su versión, y la declaración de que era lo que esperaba. El dato sobreviviendo al reinicio y la actualización ejercida quedan sin medir con un tercero |
 | Criterio 3, inicio de lógica de negocio | **Cumplido en cuatro de las cinco condiciones.** La capacidad la eligió él y es trabajo suyo real, el andamio atraviesa las capas, responde por HTTP y trae su prueba. La quinta pide que la operación la escriba él, y queda sin evidencia |
 | RNF-03 | **Sin evidencia en esta evaluación.** Consta que el producto se instaló, arrancó y respondió en un equipo de la organización sin adaptar un archivo |

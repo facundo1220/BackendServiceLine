@@ -102,7 +102,7 @@ Se miden los tres criterios del objetivo específico 4, el estado de las propues
 | **Fin** | El proyecto corre en local y queda desplegable en la rama principal |
 | **Unidad primaria** | Días, y en esta fase además minutos para la parte que la herramienta ejecuta |
 | **Unidad derivada** | Horas-persona, con los tres supuestos de la línea base |
-| **Regla de las tres cubetas** | La comparación principal se reporta sobre las **23 tareas cubiertas**, con las **2 parciales** y las **6 fuera de alcance** al lado, estimadas con `PE-03` |
+| **Regla de las tres clases de cobertura** | La comparación principal se reporta sobre las **23 tareas cubiertas**, con las **2 parciales** y las **6 fuera de alcance** al lado, estimadas con `PE-03` |
 
 La línea base contra la que se compara es de **8 a 15 días**, equivalentes a 52 a 98 horas-persona, con dos puntos de dato y sin corroboración publicable.
 
