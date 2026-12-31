@@ -208,7 +208,7 @@ No tienen antes, porque no existían en agosto.
 | Ítem | `PE-03` | `PE-04` | `PE-02` *(provisional)* |
 | :---- | :--: | :--: | :--: |
 | Claridad de qué produce la herramienta | **3** | **4** | **4** |
-| Facilidad de la instalación y del primer uso | **4** | **4** | no aplica |
+| Facilidad de la instalación y del primer uso | **4** | **4** | **4** |
 | Confianza en el proyecto generado frente a uno hecho a mano | **5** | **4** | **4** |
 | Suficiencia del andamio para empezar la lógica de negocio | sin tomar | sin tomar | no aplica |
 | Claridad del mantenimiento | **3** | **4** | **3** |

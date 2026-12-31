@@ -91,14 +91,14 @@ catálogo como custodio natural de ese gobierno.
 | Costo de propagar un cambio de una capacidad compartida, con un módulo incorporado | 1 bajo - 5 muy alto | 2 |
 | Divergencia esperable entre proyectos generados por la herramienta | 1 ninguna - 5 mucha | 2 |
 | Utilidad comprobada de la herramienta, después de verla funcionar | 1 nula - 5 muy alta | 4 |
+| Facilidad de la instalación y del primer uso | 1 difícil - 5 muy fácil | 4 |
 | Claridad de qué produce la herramienta y qué no | 1 confuso - 5 muy claro | 4 |
 | Confianza en el proyecto generado frente a uno hecho a mano | 1 ninguna - 5 mucha | 4 |
 | Claridad del mantenimiento: cómo se actualiza y quién lo sostiene | 1 confuso - 5 muy claro | 3 |
 | Viabilidad de adoptarlo en el equipo | 1 nula - 5 muy alta | 4 |
 
-**Dos ítems quedan sin tomar**, la facilidad de la instalación y del primer uso y la suficiencia del
-andamio para empezar la lógica de negocio, porque los responde quien usó la herramienta con las manos
-y esta llamada es de observación.
+**Un ítem queda sin tomar**, la suficiencia de la estructura inicial para empezar la lógica de
+negocio, porque lo responde quien escribió la primera operación de negocio sobre el producto.
 
 **El tiempo que declara es de medio día y no de minutos**, y es coherente con su rol: lo que él mide
 es el arranque completo que su equipo entrega, con el repositorio, el pipeline y la base incluidos,
