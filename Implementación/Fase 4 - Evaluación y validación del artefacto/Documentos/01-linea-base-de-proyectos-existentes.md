@@ -139,13 +139,3 @@ Para que la comparación sea válida, la medición de esta fase usa la misma def
 
 Todos estos límites salen de la misma decisión, que es medir con la ventana cerrada, y son la razón por la que el índice de la fase pedía tomar el dato antes. Esa lección va al capítulo de lecciones aprendidas de la tesis.
 
-## 10. Hacia dónde traza
-
-| Elemento | Traza |
-| :---- | :---- |
-| El problema que la línea base cuantifica | T-01, T-02 y T-03, con el arranque manual, concentrado y pagado en alcance |
-| El mecanismo de reutilización que describe | T-04 y T-05 |
-| Lo que ninguna solución existente resuelve | Incorporar una capacidad a un proyecto en curso, y propagar el cambio de un módulo |
-| Los requerimientos que se evalúan contra esta referencia | RF-01, RF-08 y RNF-01 |
-| El compromiso del anteproyecto | Objetivo específico 4, criterios 1 y 2 |
-

@@ -208,16 +208,3 @@ Cuatro cosas más establece la evaluación, cada una con su fuente.
 | **RNF-03** | El producto generado pasa por el analizador de la organización **sin adaptación previa**, y si hubo que adaptarlo se declara qué y el criterio se reporta como no cumplido |
 | **RF-18** | El juicio del custodio natural del catálogo sobre el procedimiento de incorporación, porque un procedimiento de gobierno se valida por si quien debe aplicarlo puede aplicarlo |
 
-## 10. Amenazas a la validez, y los límites del diseño
-
-| Amenaza | Qué la contiene |
-| :---- | :---- |
-| Dos participantes del mismo equipo comparten lo que vieron | Cada uno tiene su llamada y completa su instrumento al cerrarla, antes de la siguiente, y el orden se declara con su fecha |
-| El autor conduce y condiciona | Se registra como observación de método en el registro de cada sesión, y el autor no responde ningún ítem |
-| Cortesía hacia el autor | El instrumento es escrito e individual, y la tercera pregunta abierta obliga a nombrar un cambio |
-| Los participantes conocen el proyecto | Declarado participante por participante, y es el costo de que sean los mismos informantes de la Fase 1, que es lo que hace válido el antes y después |
-| Una hora alcanza para ver y no para usar | La llamada del desarrollador interno dura noventa minutos y tiene la herramienta en sus manos |
-| El artefacto se corrige después de evaluarlo | La medición declara qué versión servía el feed el día de cada llamada, y corregir es otra ronda |
-
-**Cinco cosas quedan fuera del alcance de esta evaluación**, que son la adopción en el tiempo, la consistencia entre productos desde la perspectiva de cliente, el costo en alcance de negocio, el cumplimiento de las definiciones de arquitectura más allá del análisis estático, y cualquier lectura con promedio o dispersión, porque hay una persona por rol.
-
