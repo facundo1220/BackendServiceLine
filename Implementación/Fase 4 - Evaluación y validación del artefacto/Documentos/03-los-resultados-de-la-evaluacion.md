@@ -37,14 +37,16 @@ La evaluación se ejecutó en **tres sesiones de uso y entrevista**, una por par
 
 ### 2.2 El cronómetro, paso por paso
 
-La sesión del desarrollador interno derivó **dos veces**, y las dos se reportan porque miden cosas distintas: la primera pasada lleva dentro aprender el vocabulario del estándar, y la segunda es el mismo recorrido ya conocido, que es la que vale como tiempo de la tarea.
+**En las sesiones se derivó más de una vez**, y por eso el paso de la generación se reporta en dos renglones. La primera generación lleva dentro el aprendizaje del vocabulario del estándar, y las posteriores recorren el mismo camino ya conocido, que son las que valen como tiempo de la tarea. El cronómetro de abajo es el de la sesión conducida paso por paso.
 
 | # | Paso | Minutos | Qué comprende |
 | :-- | :---- | :--: | :---- |
 | 1 | Instalar la herramienta desde el feed | **8** | Fijar la versión de la herramienta y la del entorno de ejecución |
-| 2 | Derivar el proyecto respondiendo las preguntas | **14** la primera · **2,5** la segunda | La primera lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por él |
-| 3 | Levantar el proyecto y verlo responder | **5,5** hasta responder · **8,5** hasta comprobado | A los 5,5 min arrancó con cero errores, y a los 8,5 había abierto la sonda de salud y el documento OpenAPI, y ejecutado la creación y la consulta del agregado |
-| | **Total del arranque** | **≈ 15** | Coincide con los **15 minutos** que él declaró en el instrumento de cierre |
+| 2 | Primera generación, con el aprendizaje del vocabulario | **14** | Lleva dentro la explicación del estándar y del vocabulario del agregado, pedida por el participante |
+| 3 | Generación con el camino ya conocido | **2,5** | Responder el recorrido de preguntas y escribir el producto |
+| 4 | Levantar el proyecto y verlo responder | **5,5** | Arrancó con cero errores |
+| 5 | Dejarlo comprobado por HTTP | **3**, para un acumulado de 8,5 | La sonda de salud y el documento OpenAPI abiertos, y la creación y la consulta del agregado ejecutadas |
+| | **Total del arranque** | **≈ 15** | Instalar, generar con el camino conocido y levantar, que coincide con los **15 minutos** que él declaró en el instrumento de cierre |
 
 ### 2.3 Las tres clases de cobertura, y la comparación
 
@@ -67,7 +69,7 @@ El fin declarado es más ancho que el alcance de la herramienta, así que el tot
 | Hasta dónde llega | Qué significa |
 | :---- | :---- |
 | Mide las 23 tareas cubiertas en condiciones de sesión | Sin las interrupciones, las esperas ni las decisiones de negocio de un arranque real |
-| Mide el primer uso, con el autor disponible | La curva de aprendizaje la aproxima el tiempo de la segunda derivación, y el costo de aprenderla lo estima el propio participante en *«dos o tres días de práctica»* |
+| Mide el primer uso, con el autor disponible | La curva de aprendizaje la aproxima el tiempo de la generación con el camino ya conocido, y el costo de aprenderla lo estima el propio participante en *«dos o tres días de práctica»* |
 | Hereda la referencia de dos informantes | La debilidad de la línea base viaja con la comparación |
 
 ## 3. La incorporación y la remoción de un módulo
