@@ -140,6 +140,8 @@ Lo que es implementación viaja en el paquete, y lo que es cableado o configurac
 | La dependencia en el manifiesto del producto | Producto | Es la declaración de consumo, bajo su control de versiones |
 | La entrada del registro | Producto | Es la memoria de lo incorporado |
 
+**El recorrido completo, de un paquete publicado a un producto compuesto.** El comando toma del paquete la declaración contra la que corren las nueve reglas, la dependencia que el plan escribe y la plantilla que renderiza, y de ahí salen diez cambios repartidos entre la composición, el contexto, la configuración y la identidad del producto.
+
 ![][image1]
 
 **El módulo aporta una plantilla y no una clase base.** La herencia entre un activo del catálogo y el código del producto crea un acoplamiento que ninguna de las dos partes controla entera, mientras que una plantilla renderizada produce código que desde ese momento es del equipo, que puede editarlo sin pedir permiso porque la herramienta guarda su huella.

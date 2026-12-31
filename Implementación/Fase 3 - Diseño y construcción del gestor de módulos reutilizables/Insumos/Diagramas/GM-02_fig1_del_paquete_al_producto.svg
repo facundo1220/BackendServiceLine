@@ -1,68 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="680" viewBox="0 0 820 680" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="730" viewBox="0 0 820 730" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif">
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#323232"/></marker></defs>
-<rect width="820" height="680" fill="#ffffff"/>
+<rect width="820" height="730" fill="#ffffff"/>
 <rect x="26" y="28" width="768" height="138" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="410" y="54" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/persistence · paquete del módulo</text>
-<rect x="44" y="74" width="229" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="158.5" y="102" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">bsl-module.json</text>
-<text x="158.5" y="120" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">declaración del módulo</text>
-<rect x="295" y="74" width="229" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="409.5" y="102" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">dist/</text>
-<text x="409.5" y="120" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">adaptador del puerto</text>
-<rect x="546" y="74" width="229" height="70" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="660.5" y="102" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">templates/</text>
-<text x="660.5" y="120" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">adaptador del repositorio</text>
-<rect x="26" y="218" width="768" height="186" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="410" y="244" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl modules add · incorporación</text>
-<rect x="44" y="264" width="229" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="158.5" y="292" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Comprueba nueve reglas</text>
-<rect x="295" y="264" width="229" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="409.5" y="292" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Instala el paquete</text>
-<rect x="546" y="264" width="229" height="52" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="660.5" y="292" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Renderiza el adaptador</text>
-<rect x="44" y="332" width="731" height="52" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
-<text x="409.5" y="360" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">Arma el plan · diez cambios</text>
-<path d="M 158.5 314 L 158.5 332" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M 409.5 314 L 409.5 332" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M 660.5 314 L 660.5 332" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="26" y="460" width="768" height="192" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="410" y="486" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
-<rect x="44" y="506" width="174" height="124" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="131" y="534" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Composición</text>
-<text x="131" y="552" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">app.module.ts</text>
-<text x="131" y="570" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">registro del módulo</text>
-<text x="131" y="588" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">y la ligadura</text>
-<text x="131" y="606" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">4 cambios</text>
-<rect x="230" y="506" width="174" height="124" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="317" y="534" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Contexto</text>
-<text x="317" y="552" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">repository.ts</text>
-<text x="317" y="570" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">adaptador generado</text>
-<text x="317" y="588" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">del repositorio</text>
-<text x="317" y="606" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">1 cambio</text>
-<rect x="416" y="506" width="174" height="124" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="503" y="534" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Configuración</text>
-<text x="503" y="552" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">config.schema.ts</text>
-<text x="503" y="570" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">.env.example</text>
-<text x="503" y="588" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">variable del módulo</text>
-<text x="503" y="606" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">2 cambios</text>
-<rect x="602" y="506" width="174" height="124" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
-<text x="689" y="534" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Identidad</text>
-<text x="689" y="552" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">package.json</text>
-<text x="689" y="570" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">project.json</text>
-<text x="689" y="588" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">README.md</text>
-<text x="689" y="606" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">3 cambios</text>
-<path d="M 158.5 166 L 158.5 218" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="131.8" y="182" width="53.400000000000006" height="18" fill="#ffffff" stroke="none"/>
-<text x="158.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">lo lee</text>
-<path d="M 409.5 166 L 409.5 218" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="369" y="182" width="81" height="18" fill="#ffffff" stroke="none"/>
-<text x="409.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">lo instala</text>
-<path d="M 660.5 166 L 660.5 218" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<rect x="613.1" y="182" width="94.80000000000001" height="18" fill="#ffffff" stroke="none"/>
-<text x="660.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">lo renderiza</text>
-<path d="M 410 382 L 410 432 M 131 432 L 689 432" fill="none" stroke="#323232" stroke-width="1.6"/>
-<path d="M 131 432 L 131 506" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M 317 432 L 317 506" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M 503 432 L 503 506" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
-<path d="M 689 432 L 689 506" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<text x="410" y="54" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">@bsl/persistence · módulo del catálogo</text>
+<rect x="44" y="74" width="229" height="70" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="158.5" y="101" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Manifiesto</text>
+<text x="158.5" y="121" font-size="12.5" font-weight="400" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">bsl-module.json</text>
+<rect x="295" y="74" width="229" height="70" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="409.5" y="101" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Adaptador del puerto</text>
+<text x="409.5" y="121" font-size="12.5" font-weight="400" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">dist/</text>
+<rect x="546" y="74" width="229" height="70" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="660.5" y="101" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plantillas del adaptador</text>
+<text x="660.5" y="121" font-size="12.5" font-weight="400" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">templates/</text>
+<rect x="26" y="218" width="768" height="112" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="410" y="308" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">bsl modules add · comando de @bsl/cli</text>
+<rect x="44" y="240" width="229" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="158.5" y="267" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Reglas de composición</text>
+<rect x="295" y="240" width="229" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="409.5" y="267" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Plan de cambios</text>
+<rect x="546" y="240" width="229" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="660.5" y="267" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Escritura de archivos</text>
+<path d="M 273 262 L 295 262" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<path d="M 524 262 L 546 262" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="26" y="414" width="768" height="288" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="410" y="440" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Producto derivado</text>
+<rect x="52" y="460" width="160" height="108" rx="8" fill="none" stroke="#323232" stroke-width="1.6"/>
+<text x="132" y="486" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Composición</text>
+<rect x="66" y="506" width="132" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="132" y="533" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">app.module.ts</text>
+<rect x="230" y="460" width="160" height="108" rx="8" fill="none" stroke="#323232" stroke-width="1.6"/>
+<text x="310" y="486" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Contexto</text>
+<rect x="244" y="506" width="132" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="310" y="533" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">repository.ts</text>
+<rect x="408" y="460" width="182" height="164" rx="8" fill="none" stroke="#323232" stroke-width="1.6"/>
+<text x="499" y="486" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Configuración</text>
+<rect x="422" y="506" width="154" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="499" y="533" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">config.schema.ts</text>
+<rect x="422" y="562" width="154" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="499" y="589" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">.env.example</text>
+<rect x="608" y="460" width="160" height="220" rx="8" fill="none" stroke="#323232" stroke-width="1.6"/>
+<text x="688" y="486" font-size="13" font-weight="700" fill="#1a1a1a" text-anchor="middle">Identidad</text>
+<rect x="622" y="506" width="132" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="688" y="533" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">package.json</text>
+<rect x="622" y="562" width="132" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="688" y="589" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">project.json</text>
+<rect x="622" y="618" width="132" height="44" rx="6" fill="#dcdcdc" stroke="#323232" stroke-width="1.4"/>
+<text x="688" y="645" font-size="12.5" font-weight="700" fill="#1a1a1a" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">README.md</text>
+<path d="M 158.5 166 L 158.5 240" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="114.55" y="182" width="87.9" height="18" fill="#ffffff" stroke="none"/>
+<text x="158.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">declaración</text>
+<path d="M 409.5 166 L 409.5 240" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="365.55" y="182" width="87.9" height="18" fill="#ffffff" stroke="none"/>
+<text x="409.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">dependencia</text>
+<path d="M 660.5 166 L 660.5 240" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="623.45" y="182" width="74.1" height="18" fill="#ffffff" stroke="none"/>
+<text x="660.5" y="195" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">adaptador</text>
+<path d="M 660.5 284 L 660.5 358" fill="none" stroke="#323232" stroke-width="1.6"/>
+<rect x="613.1" y="297" width="94.80000000000001" height="18" fill="#ffffff" stroke="none"/>
+<text x="660.5" y="310" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">diez cambios</text>
+<path d="M 132 358 L 688 358" fill="none" stroke="#323232" stroke-width="1.6"/>
+<path d="M 132 358 L 132 460" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="94.95" y="374" width="74.1" height="18" fill="#ffffff" stroke="none"/>
+<text x="132" y="387" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">4 cambios</text>
+<path d="M 310 358 L 310 460" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="276.4" y="374" width="67.2" height="18" fill="#ffffff" stroke="none"/>
+<text x="310" y="387" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">1 cambio</text>
+<path d="M 499 358 L 499 460" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="461.95" y="374" width="74.1" height="18" fill="#ffffff" stroke="none"/>
+<text x="499" y="387" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">2 cambios</text>
+<path d="M 688 358 L 688 460" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#p)"/>
+<rect x="650.95" y="374" width="74.1" height="18" fill="#ffffff" stroke="none"/>
+<text x="688" y="387" font-size="13" font-weight="400" fill="#323232" text-anchor="middle">3 cambios</text>
 </svg>
