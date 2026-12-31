@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="1057" viewBox="0 0 612 1057">
+<defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#323232"/></marker></defs>
+<rect x="0" y="0" width="612" height="1057" fill="#ffffff"/>
+<rect x="74" y="899" width="464" height="126" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<rect x="32" y="587" width="548" height="276" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="32" y="275" width="548" height="276" rx="8" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="74" y="32" width="464" height="207" rx="8" fill="#dcdcdc" stroke="#323232" stroke-width="1.6"/>
+<text x="306" y="80" font-size="13" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Dimensión del problema</text>
+<text x="306" y="98" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Caracterización del contexto · Stakeholders</text>
+<text x="306" y="116" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Entrevistas · Análisis cualitativo</text>
+<text x="306" y="134" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Requerimientos funcionales y no funcionales</text>
+<text x="306" y="161" font-size="13" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Dimensión de la solución</text>
+<text x="306" y="179" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Antecedentes y soluciones existentes</text>
+<text x="306" y="197" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Principios: DDD, Hexagonal</text>
+<text x="306" y="215" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Estándares: BIAN, ISO 20022 · Convenciones</text>
+<text x="306" y="58" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Fase 1 - Fundamentación y definición</text>
+<rect x="54" y="321" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="169" y="347" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Diseñar</text>
+<text x="169" y="369" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Plantilla base</text>
+<text x="169" y="387" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Convenciones</text>
+<rect x="328" y="321" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="443" y="347" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Prototipar</text>
+<text x="443" y="369" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Estructura modular</text>
+<text x="443" y="387" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Entorno base</text>
+<rect x="328" y="443" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="443" y="469" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Refinar</text>
+<text x="443" y="491" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Ajustar según</text>
+<text x="443" y="509" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">retroalimentación</text>
+<path d="M 284 366 H 328" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 443 411 V 443" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 328 488 H 169 V 411" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#punta)"/>
+<text x="306" y="301" font-size="13" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Fase 2 - Mecanismo de generación de proyectos</text>
+<rect x="54" y="633" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="169" y="659" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Construir</text>
+<text x="169" y="681" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Gestor de</text>
+<text x="169" y="699" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">módulos</text>
+<rect x="328" y="633" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="443" y="659" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Probar</text>
+<text x="443" y="681" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Contratos de</text>
+<text x="443" y="699" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">integración</text>
+<rect x="328" y="755" width="230" height="90" rx="6" fill="#f0f0f0" stroke="#323232" stroke-width="1.4"/>
+<text x="443" y="781" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Refinar</text>
+<text x="443" y="803" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Ajustar según</text>
+<text x="443" y="821" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">retroalimentación</text>
+<path d="M 284 678 H 328" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 443 723 V 755" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 328 800 H 169 V 723" fill="none" stroke="#323232" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#punta)"/>
+<text x="306" y="613" font-size="13" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Fase 3 - Gestor de módulos reutilizables</text>
+<text x="306" y="947" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Caso de estudio:</text>
+<text x="306" y="965" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Laboratorio Digital del Banco W</text>
+<text x="306" y="983" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Tiempo de configuración, incorporación</text>
+<text x="306" y="1001" font-size="13" font-weight="400" fill="#323232" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">de módulo, inicio de implementación</text>
+<text x="306" y="925" font-size="14" font-weight="700" fill="#1a1a1a" font-family="Inter, Segoe UI, Helvetica Neue, Arial, sans-serif" text-anchor="middle">Fase 4 - Evaluación y validación</text>
+<path d="M 306 239 V 275" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 306 551 V 587" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+<path d="M 306 863 V 899" fill="none" stroke="#323232" stroke-width="1.6" marker-end="url(#punta)"/>
+</svg>
