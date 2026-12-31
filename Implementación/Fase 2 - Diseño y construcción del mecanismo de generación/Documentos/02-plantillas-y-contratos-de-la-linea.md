@@ -252,7 +252,7 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | De dominio | Un puerto cuya firma menciona conceptos del dominio del producto | En la capa de dominio del producto | El producto | Repositorio de un agregado |
 | Técnico | Un puerto cuya firma se expresa sin conocer ningún dominio | En el contract package | Una capacidad reutilizable, o el producto | Registro, configuración, persistencia, telemetría |
 
-**Los cinco puertos técnicos del contrato.**
+**Los nueve puertos técnicos del contrato.**
 
 | Puerto | Qué operación declara | Quién lo implementa |
 | :---- | :---- | :---- |
@@ -261,6 +261,14 @@ Ese artefacto es el **contract package**, y contiene las declaraciones de los pu
 | `EventPublisherPort` | Publicar un evento de dominio | El producto, en proceso |
 | `DatabasePort` | Conectar y ejecutar sentencias en una transacción | La capacidad de persistencia |
 | `TelemetryPort` | Entregar entradas, spans y mediciones a un colector | La capacidad de observabilidad |
+| `CryptoPort` | Proteger un valor con una clave y leerlo de vuelta | La capacidad de cifrado |
+| `TokenVerifierPort` | Verificar el token que presenta quien llama | La capacidad de autenticación |
+| `MessageBrokerPort` | Entregar un mensaje a otro servicio de la organización | La capacidad de mensajería |
+| `NotificationPort` | Entregar un aviso a una persona | La capacidad de notificaciones |
+
+**Los dos lados que se apoyan en él.** Los adaptadores del producto realizan los tres primeros, cada módulo del catálogo realiza el puerto técnico que aporta, y el caso de uso pide por su símbolo el puerto que necesita sin conocer quién lo realiza.
+
+![][image3]
 
 **La estructura del paquete.** Un archivo por puerto, agrupado por la capacidad a la que sirve.
 
@@ -479,3 +487,4 @@ Un producto derivado no son archivos sueltos con una forma acordada. Llega con e
 
 [image1]: <../Insumos/Diagramas/MG-02_fig1_estructura_de_una_plantilla.svg>
 [image2]: <../Insumos/Diagramas/MG-02_fig2_estructura_del_contrato.svg>
+[image3]: <../Insumos/Diagramas/MG-02_fig3_el_contrato_en_el_centro.svg>

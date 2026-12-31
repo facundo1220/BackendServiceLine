@@ -270,9 +270,7 @@ export const DATABASE_PORT = Symbol('DatabasePort');
 
 **El reparto que esto respeta** pone el repositorio del agregado como puerto de dominio del producto, la conexión y la transacción como puertos técnicos del contrato, y el adaptador que los une del lado del equipo. Con eso el dominio del producto desconoce el motor.
 
-Las dos dependencias apuntan al contrato, y entre el producto y el módulo no hay ninguna.
-
-![][image2]
+Las dos implementaciones apuntan al contrato, y la raíz de composición es la única pieza del producto que nombra al módulo.
 
 ## 9. El módulo de persistencia construido
 
@@ -370,7 +368,6 @@ La misma forma en el módulo de observabilidad. Donde el de persistencia tiene `
 **Dónde vive cada decisión, que es lo que un módulo declara en su README.** La capacidad es del módulo, lo que se protege, se publica o se notifica es del producto, y la dirección, la credencial y la política son de la organización y llegan por configuración. Ese reparto es el que permitió construir cuatro capacidades que el cuarto criterio de selección había dejado como crecimiento: lo institucional nunca entra al código del módulo.
 
 [image1]: <../Insumos/Diagramas/GM-02_fig1_del_paquete_al_producto.svg>
-[image2]: <../Insumos/Diagramas/GM-02_fig2_el_contrato_en_el_centro.svg>
 [image3]: <../Insumos/Diagramas/GM-02_fig3_estructura_del_modulo.svg>
 [image4]: <../Insumos/Diagramas/GM-02_fig4_estructura_canonica_del_modulo.svg>
 [image5]: <../Insumos/Diagramas/GM-02_fig5_estructura_del_modulo_de_observabilidad.svg>
