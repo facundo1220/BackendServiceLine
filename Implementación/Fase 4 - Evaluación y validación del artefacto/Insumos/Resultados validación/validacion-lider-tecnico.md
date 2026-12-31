@@ -12,7 +12,7 @@
 **Fecha:** por agendar
 **Duración prevista:** 1 h
 **Modo:** remota, con el autor compartiendo pantalla y ejecutando él la herramienta
-**Versión:** `0.40.0`, instalada del feed de la organización
+**Versión:** `0.41.0`, instalada del feed de la organización
 
 Es la única llamada donde la herramienta la maneja el autor, porque lo que se mide es qué entiende
 quien mira. El participante observa la demostración de punta a punta, reacciona, responde la pregunta

@@ -5,7 +5,7 @@
 **Fecha:** 17 de diciembre de 2026
 **Duración:** 1 h 13 min, de las 15:32 a las 16:46
 **Modo:** remota, con el participante compartiendo pantalla y ejecutando él la herramienta en su propia máquina
-**Versión:** `0.40.0`, instalada del feed de la organización
+**Versión:** `0.41.0`, instalada del feed de la organización
 
 La sesión tiene dos mitades. En la primera el participante instala la herramienta del feed de la
 organización, recorre su superficie de comandos, deriva un producto respondiendo él el recorrido, lo

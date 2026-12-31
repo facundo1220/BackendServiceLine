@@ -2,7 +2,7 @@
 
 ## 1. Las tres sesiones de validación
 
-La evaluación se ejecutó en **tres sesiones de uso y entrevista**, una por participante, sobre la versión **`0.40.0`** de la herramienta instalada del feed de la organización. Lo que se mide y qué cuenta como evidencia quedó fijado en el diseño de la evaluación, antes de la primera sesión, y no se cambia después de ver el resultado.
+La evaluación se ejecutó en **tres sesiones de uso y entrevista**, una por participante, sobre la versión **`0.41.0`** de la herramienta instalada del feed de la organización. Lo que se mide y qué cuenta como evidencia quedó fijado en el diseño de la evaluación, antes de la primera sesión, y no se cambia después de ver el resultado.
 
 | Sesión | Cuándo y cuánto | Entorno |
 | :---- | :---- | :---- |

@@ -9,7 +9,7 @@ Es el resultado esperado 4 del anteproyecto, que pide el informe de evaluación 
 | Qué | Valor |
 | :---- | :---- |
 | Qué se evaluó | La línea completa, con la herramienta, la plantilla y los dos módulos del catálogo, instalados del feed |
-| Versión evaluada | Herramienta **`0.40.0`**, la misma en las tres sesiones |
+| Versión evaluada | Herramienta **`0.41.0`**, la misma en las tres sesiones |
 | Quiénes participaron | El desarrollador interno, el desarrollador externo y el líder técnico, con el autor conduciendo |
 | Cómo | Tres sesiones separadas, una por participante, con el uso de la herramienta adelante y la entrevista después, y el catálogo de preguntas cerradas respondido en escrito al cierre |
 | Qué fue en lugar del caso de estudio | Una evaluación con las personas del contexto y en sus propios entornos, porque el autor salió del contexto de aplicación |
