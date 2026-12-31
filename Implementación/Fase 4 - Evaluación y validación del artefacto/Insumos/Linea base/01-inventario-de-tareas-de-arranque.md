@@ -1,12 +1,5 @@
 # Inventario de tareas de arranque
 
-La lista de lo que hay que hacer para llevar un proyecto backend nuevo desde la
-decisión de construirlo hasta que corre en local y queda desplegable en la rama principal, con cada tarea
-clasificada según qué hace hoy la línea de producto con ella. Es el instrumento de la línea base: el documento
-13 lo usa para medir M3 y M4, y la Fase 4 lo usa para saber sobre qué subconjunto puede comparar.
-
----
-
 ## 1. De dónde sale cada fila
 
 Dos fuentes, y ninguna otra:

@@ -118,17 +118,3 @@ lectura como piso. La conclusión no depende del supuesto:
 
 En las dos lecturas el arranque está en el orden de **una a dos semanas y media de trabajo efectivo de una sola
 persona**.
-
-## 6. Qué no hay, y por eso no se reporta
-
-- **Corroboración publicable del autoreporte.** No la hay, y la razón es el historial de los proyectos
-  anteriores es material privado que no entra al expediente, ni completo ni anonimizado, y además el acceso se
-  perdió. **Nota del 2026-11-07:** sí existe una corroboración que el autor conoce —la banda es consistente con
-  los registros de tiempo con que el contexto mide su propio trabajo—, y el doc 1 §6 la menciona
-  declarando que no cuenta como evidencia. No se transcribe nada de ese material, no se identifica ningún
-  proyecto y no se reporta ninguna de sus cifras.
-- **Cuántos repositorios hay que tocar** para propagar un cambio de una capacidad compartida. Las entrevistas
-  dan el costo percibido, no el conteo.
-- **Horas cargadas o tickets** del arranque de un proyecto concreto. No se dispone de ese rastro.
-- **Un tercer punto de dato del contexto estudiado.** No se levanta autoreporte nuevo: el equipo ya conoce la
-  herramienta, de modo que una respuesta de hoy no mediría el proceso anterior.
