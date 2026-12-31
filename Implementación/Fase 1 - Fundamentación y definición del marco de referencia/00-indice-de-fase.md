@@ -87,7 +87,7 @@ tesis que lo recoge.
 | 3.3 Marco de referencia de la solución | Bloque B. Es la sección que agrupa los tres temas siguientes, y su apertura dice qué define el bloque |
 | 3.3.1 Encuadre como línea de producto de software | Bloque B, MR-01 entero, con los cuatro elementos constitutivos, el modelo de referencia que los articula y el alcance de la familia con su condición mínima de pertenencia, que es un apartado sin numerar dentro del tema. **Desde el 11 de diciembre de 2026** el modelo se adopta como marco conceptual que ubica las actividades, que es el uso que sus autores declaran, y el punto 5 declara hasta dónde llega esa adopción. Desde el 15 de noviembre de 2026 la tabla de los cuatro elementos **contrasta tres estados** —lo que el enfoque exige, cómo estaba en el contexto y cómo se materializa en la línea—, porque la pertinencia del encuadre está en que los cuatro ya existían sin declarar |
 | 3.3.2 Fundamentos adoptados | Bloque B, MR-02, con el alcance de adopción de cada uno. **Abre con el acoplamiento heredado de la plantilla interna**, que es la condición observada que vuelve la adopción una respuesta y no una preferencia, y que hasta el 19 de diciembre de 2026 vivía en un tema propio de caracterización del contexto, retirado porque el capítulo 1 ya establece ese contexto. La adopción de BIAN, los dos fundamentos de arquitectura y la exclusión razonada de ISO 20022 son apartados sin numerar dentro del tema, porque el índice nombra la decisión y no cada fundamento |
-| 3.4 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
+| 3.4 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve |
 | El cierre del marco | **No tiene tema propio.** «Qué queda acotado y qué queda abierto» salió del capítulo el 15 de noviembre de 2026 por decisión del autor, porque el `Resumen del capítulo` ya dice qué queda abierto y a qué fase va cada una de las tres reglas concretas. Lo que esa sección declaraba y no estaba en otro lugar —el modelo de características asignado a la Fase 2, y la relación entre bounded contexts como punto de extensión— lo dicen el apartado del modelo de referencia y el de los fundamentos de arquitectura |
 | La línea base | **No tiene tema propio.** La subsección que la anunciaba salió del capítulo el 15 de noviembre de 2026; lo que queda es la frase del protocolo que dice que las preguntas cerradas la sostienen, apuntando al capítulo 6, que es donde se narra |
 
@@ -114,11 +114,6 @@ pase que movió los documentos, que es la regla: el mapeo se actualiza y la deud
 | Las cuarenta y seis capacidades del subconjunto del estándar | Es material de referencia, y once de las doce servidas siguen siendo paráfrasis | El insumo de BIAN |
 | La línea base medida, con su banda y su inventario de tareas | Es la referencia contra la que se compara, y se narra donde se compara | Doc 1 de la Fase 4, y el capítulo 6 |
 | Los números de decisión y de documento | La tesis nombra lo que se decidió, no el registro que lo guarda | Los logs de cada fase |
-
-**El presupuesto del capítulo.** Siete mil quinientas palabras y nueve tablas en el cuerpo, que es
-lo que mide `Estandares/herramientas/medir-capitulos.mjs`. Lo que exceda ese techo es material de
-anexo o de expediente, y esta sección dice cuál de los dos. El techo bajó de 9.500 cuando las tres reglas
-concretas del marco pasaron a la fase que las construye.
 
 **Una precisión sobre el reparto entre los capítulos 2 y 3.** El capítulo 2 **describe** las ocho
 soluciones, una por una, y el 3 las **evalúa** contra un marco derivado de los temas. Son dos

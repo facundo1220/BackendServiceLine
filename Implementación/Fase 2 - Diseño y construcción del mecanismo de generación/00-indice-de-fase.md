@@ -125,13 +125,13 @@ actividades del enfoque no se veía en ninguna parte.
 | 4.4.4 Recolección de las decisiones de variabilidad | Doc 4 §5, con las seis etapas repartidas entre esta sección y la siguiente, las tres vías de entrada, el espacio de selección del dominio, la captura del recorrido asistido y las cuatro condiciones que hacen válida a una configuración, del doc 1 §14 |
 | 4.4.5 Ensamblaje del producto | Doc 4 §10 y §11, con los tres insumos del ensamblaje, la captura de una derivación completa, el intérprete que recorre el manifiesto, el determinismo y los códigos de salida |
 | Verificación y conformidad del producto derivado | **Retirada del capítulo el 27 de diciembre de 2026, por decisión del autor, que la va a colocar o a ajustar después.** El doc 5 conserva los tres niveles de prueba, las trece comprobaciones de conformidad y las dos puertas del repositorio. Mientras la sección falte, el capítulo tampoco la anuncia: su apertura declara dos partes y su enfoque metodológico cinco actividades. El capítulo 5 dejó de remitir a ella y declara sus tres niveles por su cuenta |
-| 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve, según la regla 2.4 del estándar |
+| 4.5 Resumen del capítulo | El argumento del capítulo en su forma más corta, con lo que queda abierto y la fase que lo resuelve |
 | Instalación y uso | **No tiene tema propio.** El capítulo no es un manual, y el camino de uso vive en `packages/cli/TUTORIAL.md`, que viaja con la herramienta publicada |
 | Cobertura de requerimientos y decisiones | **No tiene tema propio.** Se consolida al cerrar el proyecto, en el documento de trazabilidad |
 
 **Qué narra el capítulo con el artefacto a la vista, desde el 25 de diciembre de 2026.** El autor
 midió que la Fase 1 se entiende leyendo la tesis y la Fase 2 no, teniendo las dos su expediente igual
-de completo, y la causa era el estándar de redacción, que admitía un fragmento de código de doce
+de completo, y la causa era el cupo de código del capítulo, que admitía un fragmento de doce
 líneas y dos por capítulo para una fase cuyo artefacto son **seis archivos declarativos**. El capítulo
 muestra ahora el manifiesto de la plantilla, la forma del producto y la declaración de un puerto, y
 gana **dos anexos**: el de la especificación de la variabilidad, con los once elementos campo por
