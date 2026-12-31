@@ -35,8 +35,6 @@ Once pasos, en este orden.
 
 **Es el único camino que incorpora.** El comando que crea un producto ofrece las capacidades reutilizables del catálogo y, con el producto ya escrito, pasa por esta misma función, con sus once pasos, sus nueve reglas y sus mismos rechazos. Elegir una capacidad al crear el producto y elegirla meses después se distinguen en el momento, y el circuito comprueba que los dos caminos dejan el mismo producto. Un rechazo en el camino de la creación deja el producto escrito sin esa capacidad, que es un producto válido de la línea, y la incorporación queda disponible para volver a intentarlo.
 
-![][image1]
-
 ## 3. El plan que produce
 
 Diez cambios sobre siete archivos, en el orden en que se aplican.
@@ -139,8 +137,6 @@ Son nueve cambios y no diez porque el archivo generado quedó fuera del plan, da
 
 Las tres clases de archivo del producto, lo que la actualización hace con cada una y las dos salidas que dejan el disco intacto.
 
-![][image2]
-
 | Caso | Qué hace | Por qué |
 | :-- | :-- | :-- |
 | La huella coincide | Reescribe con la plantilla de la versión nueva | Nadie lo tocó, y el equipo recibe la mejora sin hacer nada |
@@ -206,8 +202,6 @@ La remoción sobre el producto compuesto, con la ligadura que la derivación hab
 
 **Las pruebas de la actualización trabajan sobre un producto compuesto por la propia operación de composición**, en lugar de un árbol escrito a mano, de modo que nunca prueban contra una forma que la composición ya no produce.
 
-[image1]: <../Insumos/Diagramas/GM-03_fig1_camino_de_la_composicion.svg>
-[image2]: <../Insumos/Diagramas/GM-03_fig2_la_actualizacion_y_los_archivos.svg>
 [cap1]: <../Insumos/Evidencias/GM-03_cap1_incorporacion_de_un_modulo.png>
 [cap2]: <../Insumos/Evidencias/GM-03_cap2_estado_del_producto.png>
 [cap3]: <../Insumos/Evidencias/GM-03_cap3_actualizacion_del_modulo.png>
