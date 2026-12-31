@@ -2,18 +2,16 @@
 
 ## 1. Cómo se clasifica a un participante
 
-Participa quien puede sostener algo que la evaluación necesita, y la clasificación es por **distancia respecto del artefacto**, que es el mismo criterio de la Fase 1: esa distancia decide el valor de una respuesta, porque cuanto más cerca, más confiable lo que la persona dice sobre el funcionamiento y menos confiable lo que dice sobre la claridad.
+Participa quien usa o usaría la herramienta, y la clasificación es por **lo que cada rol hace con ella**, porque los tres criterios del objetivo 4 preguntan por el uso. El autor entra aparte, como quien conduce la sesión.
 
-Lo que cada participación ejerce sobre el artefacto es lo que fija hasta dónde llega su juicio.
+Lo que cada participación ejerce sobre la herramienta es lo que fija hasta dónde llega su juicio.
 
-| Distancia | Qué ejerce sobre el artefacto | Qué puede afirmar con autoridad | Hasta dónde llega |
+| Rol | Qué hace con la herramienta | Qué puede afirmar con autoridad | Hasta dónde llega |
 | :---- | :---- | :---- | :---- |
-| **Constructor** | Conduce la sesión, muestra, cronometra y anota | Qué hace el artefacto, cuánto tarda y qué pasos exige | Su juicio sobre claridad y adopción queda fuera |
-| **Usuario del contexto** | Instala, ejecuta y produce con la herramienta | Si le sirve, si lo adoptaría, qué le costó y qué le faltó | Habla de su contexto |
-| **Par técnico externo** | Instala y ejecuta, y valora sin haberlo construido | Si el artefacto se sostiene fuera del contexto que lo originó | La comparación contra la línea base es de otro contexto |
-| **Mirada de negocio** | Observa la demostración y reacciona, sin leer código | Si el propósito, el alcance y los pendientes se entienden sin leer código | Habla del producto y no del código |
-
-**El uso con las manos es el único aporte que mide los tres criterios del objetivo 4**, porque los tres preguntan por el uso.
+| **Autor** | Conduce la sesión, muestra, cronometra y anota | Qué hace el artefacto, cuánto tarda y qué pasos exige | Su juicio sobre claridad y adopción queda fuera |
+| **Desarrollador del contexto** | Instala, ejecuta y produce con la herramienta | Si le sirve, si lo adoptaría, qué le costó y qué le faltó | Habla de su contexto |
+| **Desarrollador de otra organización** | Instala y ejecuta sin haber construido la línea | Si el artefacto se sostiene fuera del contexto que lo originó | La comparación contra la línea base es de otro contexto |
+| **Líder técnico** | Recorre la herramienta y lee el producto, con una mirada de producto sobre el conjunto de servicios | Si el propósito, el alcance y los pendientes se entienden, y si el catálogo se gobierna | Habla del producto y del gobierno del catálogo |
 
 ## 2. Los cuatro participantes
 
@@ -21,12 +19,12 @@ Lo que cada participación ejerce sobre el artefacto es lo que fija hasta dónde
 revisión del 2026-10-28, cuyas cuarenta y dos propuestas gobernaron la primera iteración de mejoras.
 Su aporte es anterior a esta fase y vive en el seguimiento de mejoras.
 
-| | Rol | Distancia | Qué hace en la evaluación |
+| | Rol | Qué usa de la herramienta | Qué hace en la evaluación |
 | :---- | :---- | :---- | :---- |
-| `PE-01` | Autor del artefacto | Constructor | Conduce las tres llamadas, muestra, cronometra y registra |
-| `PE-02` | Líder técnico, con mirada de producto | Mirada de negocio | Observa la demostración, reacciona y responde el instrumento |
-| `PE-03` | Desarrollador interno | Usuario del contexto | Usa la herramienta con las manos y escribe la primera operación |
-| `PE-04` | Desarrollador externo | Par técnico externo | Usa la herramienta y vuelve a mirar lo que su informe pidió |
+| `PE-01` | Autor del artefacto | La conduce | Conduce las tres llamadas, muestra, cronometra y registra |
+| `PE-02` | Líder técnico, con mirada de producto | El recorrido y el producto derivado | Observa la demostración, reacciona y responde el instrumento |
+| `PE-03` | Desarrollador interno | Toda la superficie, con las manos | Usa la herramienta con las manos y escribe la primera operación |
+| `PE-04` | Desarrollador externo | Toda la superficie, con las manos | Usa la herramienta y vuelve a mirar lo que su informe pidió |
 
 **`PE-01`, el autor.** Construyó la línea completa, con el marco, el mecanismo, el gestor y los dos módulos. Lo que sostiene es la medición instrumentada, con tiempos, pasos, conteos y comandos con su salida, que es todo lo que un tercero podría repetir leyendo el registro. **Lo que lo sesga** es que conoce la respuesta antes de la pregunta, así que cualquier medición suya de usabilidad, de claridad o de tiempo de aprendizaje está contaminada de origen, y su presencia conduciendo condiciona lo que los demás dicen, que se anota como observación de método en el registro de cada sesión. Ninguno de los tres criterios del objetivo 4 se sostiene en él, porque los tres preguntan por el uso.
 
@@ -59,7 +57,7 @@ Ninguna pregunta de la fase queda sin fuente, y ninguna participación existe si
 | Transferibilidad fuera del contexto | `PE-04` |
 | Conformidad técnica y reproducibilidad | `PE-01` |
 | El análisis con las herramientas de la organización que RNF-03 pide | `PE-03`, por tener acceso a ellas |
-| Oportunidades de mejora y recomendaciones | Los cuatro, cada uno desde su distancia |
+| Oportunidades de mejora y recomendaciones | Los cuatro, cada uno desde su uso |
 
 **Tres perspectivas quedan sin participante**, y se declaran para que su ausencia no se lea como olvido.
 
@@ -134,7 +132,7 @@ El proceso es una **entrevista semiestructurada por participante**, con la forma
 | Desarrollador externo, `PE-04` | 60 min | **En sus manos**, sin cronómetro, con las preguntas de transferibilidad agregadas al instrumento |
 | Líder técnico, `PE-02` | 60 min | **Conducido por el autor**, con la lista de plantillas, la derivación, lo que queda escrito y las tres operaciones sobre un módulo |
 
-**Cada sesión es a solas con el autor, y separarlas es lo que hace que cada dato tenga una sola fuente.** En una sesión compartida la respuesta del primero sería el marco en que el segundo escucha la pregunta, y con roles de distancia distinta el efecto es asimétrico, porque el líder técnico mide la claridad de lo que ve y lo que ve incluiría las reacciones del desarrollador que trabaja a su lado.
+**Cada sesión es a solas con el autor, y separarlas es lo que hace que cada dato tenga una sola fuente.** En una sesión compartida la respuesta del primero sería el marco en que el segundo escucha la pregunta, y el efecto es asimétrico, porque el líder técnico mide la claridad de lo que ve y lo que ve incluiría las reacciones del desarrollador que trabaja a su lado.
 
 **Los pasos del tramo con las manos**, en el orden en que se ejecutan y con lo que se cronometra de cada uno.
 
