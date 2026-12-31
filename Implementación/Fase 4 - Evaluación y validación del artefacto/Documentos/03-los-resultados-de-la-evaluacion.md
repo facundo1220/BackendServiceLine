@@ -193,7 +193,7 @@ Se repiten con la misma escala y la misma redacción, ahora sobre el artefacto, 
 | Frecuencia de reutilizar por copia | 3 | **2** | 4 | sin tomar | 4 | sin tomar |
 | Costo de propagar un cambio | 4 | **2** | 5 | **2** | 3 | **1** |
 | Divergencia entre proyectos | 2 | **2** | 3 | sin tomar | — | sin tomar |
-| Utilidad, esperada antes y comprobada después | 5 | **4** | 5 | **4** | — | **4** |
+| Utilidad, esperada antes y comprobada después | 5 | **4** | 5 | **4** | 4 | **4** |
 
 **Los tres se mueven en la misma dirección y con la misma forma.** La dificultad del arranque baja a 2 en los tres, el tiempo pasa de 8 días a 15 minutos y de 2 semanas a 1 hora, y el costo de propagar baja de 5 a 2 y de 3 a 1. Que personas de entornos distintos, con la misma escala y su propia respuesta de agosto delante, muevan los tres ítems hacia el mismo lado es el dato más fuerte de esta tabla.
 
