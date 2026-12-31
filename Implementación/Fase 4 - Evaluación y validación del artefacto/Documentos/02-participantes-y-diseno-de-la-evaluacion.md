@@ -1,26 +1,19 @@
-# Participantes y diseño de la evaluación
+# Participantes y proceso de evaluación
 
 ## 1. Cómo se clasifica a un participante
 
-Participa quien puede sostener algo que la evaluación necesita, y cada uno aporta de una de cuatro formas.
+Participa quien puede sostener algo que la evaluación necesita, y la clasificación es por **distancia respecto del artefacto**, que es el mismo criterio de la Fase 1: esa distancia decide el valor de una respuesta, porque cuanto más cerca, más confiable lo que la persona dice sobre el funcionamiento y menos confiable lo que dice sobre la claridad.
 
-| Forma de aportar | Qué significa |
-| :---- | :---- |
-| Uso | Instala, ejecuta y produce con la herramienta, que es el único aporte que mide los criterios del objetivo 4 |
-| Juicio técnico | Valora el artefacto sin haberlo construido |
-| Observación de negocio | Dice si entiende qué es esto y para qué sirve, sin leer código |
-| Conducción y registro | Muestra, cronometra y anota |
+Lo que cada participación ejerce sobre el artefacto es lo que fija hasta dónde llega su juicio.
 
-La clasificación es por **distancia respecto del artefacto**, que es el mismo criterio de la Fase 1, porque esa distancia decide el valor de una respuesta: cuanto más cerca, más confiable lo que la persona dice sobre el funcionamiento y menos confiable lo que dice sobre la claridad.
+| Distancia | Qué ejerce sobre el artefacto | Qué puede afirmar con autoridad | Hasta dónde llega |
+| :---- | :---- | :---- | :---- |
+| **Constructor** | Conduce la sesión, muestra, cronometra y anota | Qué hace el artefacto, cuánto tarda y qué pasos exige | Su juicio sobre claridad y adopción queda fuera |
+| **Usuario del contexto** | Instala, ejecuta y produce con la herramienta | Si le sirve, si lo adoptaría, qué le costó y qué le faltó | Habla de su contexto |
+| **Par técnico externo** | Instala y ejecuta, y valora sin haberlo construido | Si el artefacto se sostiene fuera del contexto que lo originó | La comparación contra la línea base es de otro contexto |
+| **Mirada de negocio** | Observa la demostración y reacciona, sin leer código | Si el propósito, el alcance y los pendientes se entienden sin leer código | Habla del producto y no del código |
 
-Las cuatro participaciones se ordenan por esa distancia, y lo que cada una ejerce sobre el artefacto es lo que fija hasta dónde llega su juicio.
-
-| Distancia | Qué puede afirmar con autoridad | Hasta dónde llega |
-| :---- | :---- | :---- |
-| **Constructor** | Qué hace el artefacto, cuánto tarda y qué pasos exige | Su juicio sobre claridad y adopción queda fuera |
-| **Usuario del contexto** | Si le sirve, si lo adoptaría, qué le costó y qué le faltó | Habla de su contexto |
-| **Par técnico externo** | Si el artefacto se sostiene fuera del contexto que lo originó | La comparación contra la línea base es de otro contexto |
-| **Mirada de negocio** | Si el propósito, el alcance y los pendientes se entienden sin leer código | Habla del producto y no del código |
+**El uso con las manos es el único aporte que mide los tres criterios del objetivo 4**, porque los tres preguntan por el uso.
 
 ## 2. Los cuatro participantes
 
@@ -35,7 +28,7 @@ Su aporte es anterior a esta fase y vive en el seguimiento de mejoras.
 | `PE-03` | Desarrollador interno | Usuario del contexto | Usa la herramienta con las manos y escribe la primera operación |
 | `PE-04` | Desarrollador externo | Par técnico externo | Usa la herramienta y vuelve a mirar lo que su informe pidió |
 
-**`PE-01`, el autor.** Construyó la línea completa, con el marco, el mecanismo, el gestor y los dos módulos. Lo que sostiene es la medición instrumentada, con tiempos, pasos, conteos y comandos con su salida, que es todo lo que un tercero podría repetir leyendo el registro. **Lo que lo sesga** es que conoce la respuesta antes de la pregunta, así que cualquier medición suya de usabilidad, de claridad o de tiempo de aprendizaje está contaminada de origen, y su presencia conduciendo condiciona lo que los demás dicen, que se anota como observación de método en cada entrada de la bitácora. Ninguno de los tres criterios del objetivo 4 se sostiene en él, porque los tres preguntan por el uso.
+**`PE-01`, el autor.** Construyó la línea completa, con el marco, el mecanismo, el gestor y los dos módulos. Lo que sostiene es la medición instrumentada, con tiempos, pasos, conteos y comandos con su salida, que es todo lo que un tercero podría repetir leyendo el registro. **Lo que lo sesga** es que conoce la respuesta antes de la pregunta, así que cualquier medición suya de usabilidad, de claridad o de tiempo de aprendizaje está contaminada de origen, y su presencia conduciendo condiciona lo que los demás dicen, que se anota como observación de método en el registro de cada sesión. Ninguno de los tres criterios del objetivo 4 se sostiene en él, porque los tres preguntan por el uso.
 
 **`PE-02`, el líder técnico.** Informante de la Fase 1 el 2026-08-05, es el único rol con visión horizontal sobre el conjunto de productos y la Fase 1 lo identificó como el **custodio natural del catálogo**, función que no tiene titular. Sostiene la mirada de negocio, que es lo que el informe externo señaló como el problema principal del artefacto, porque su respuesta textual **es** esa medición; sostiene además la adoptabilidad y el antes y después de sus propios ítems cerrados de agosto. **Lo que lo sesga** es que declaró la banda de 15 días que forma parte de la línea base, de modo que es juez y parte de la referencia, y conoce el proyecto desde su inicio.
 
@@ -85,7 +78,7 @@ Rige lo mismo que en la Fase 1, que es la regla de confidencialidad del proyecto
 | Regla | Qué exige |
 | :---- | :---- |
 | Qué se dice al abrir | Para qué es la sesión, que se registra, qué se publica —el rol y no el nombre— y que puede pedir que algo no quede registrado |
-| Cómo se cita | La bitácora puede nombrar a la persona, los documentos la citan por su identificador y su rol, y la tesis solo por el rol |
+| Cómo se cita | El registro de la sesión puede nombrar a la persona, los documentos la citan por su identificador y su rol, y la tesis solo por el rol |
 | Qué no entra al expediente | Ningún dato privado de la organización, y lo que haya que nombrar se describe por su propiedad |
 
 ## 5. Qué se mide, con qué forma y con qué definición
@@ -121,21 +114,29 @@ Es una decisión que la sesión no puede improvisar, porque la herramienta tiene
 
 **La consecuencia que se acepta** es que la forma de producto de la plantilla de funciones queda sin medir, incluido su arranque, que ninguna puerta del repositorio comprueba porque exige una herramienta externa. Queda declarado como límite del informe y como trabajo futuro.
 
-## 7. Las tres llamadas
+## 7. El proceso de evaluación
 
-**Una llamada por participante, cada una a solas con el autor**, que conduce las tres, muestra lo que cada sesión necesita y cronometra. Son conversadas y no guionadas, porque el rigor está en el instrumento del cierre, y una hoja de conducción por participante vive en los insumos.
-
-**Separarlas es lo que hace que cada dato tenga una sola fuente.** En una sesión compartida la respuesta del primero sería el marco en que el segundo escucha la pregunta, y con roles de distancia distinta el efecto es asimétrico, porque el líder técnico mide la claridad de lo que ve y lo que ve incluiría las reacciones del desarrollador que trabaja a su lado.
-
-**La llamada del desarrollador interno dura noventa minutos** y es la que mide el objetivo 4. El participante teclea, y es **el primero que recorre la herramienta**, porque ver antes el camino hecho convertiría la medición de usabilidad en una copia de lo que acaba de mirar.
+El proceso es una **entrevista semiestructurada por participante**, con la forma del protocolo de la Fase 1, y lo que la precede dentro de la misma sesión es el **uso de la herramienta**: se instala, se deriva un proyecto, se levanta y se le incorpora una capacidad del catálogo. La conversación se da sobre lo que el participante acaba de hacer o de ver, y no sobre una descripción de lo que la herramienta haría.
 
 | Tramo | Qué ocurre |
 | :---- | :---- |
-| 10 min | Para qué es la sesión, qué se registra y qué se publica, con el consentimiento, y qué es la línea en dos frases |
-| 10 min | Cómo se arranca un proyecto hoy, con sus palabras y antes de tocar la herramienta |
-| 55 min | La herramienta en sus manos, cronometrada paso por paso |
-| 10 min | Conversación abierta sobre qué dio por supuesto, qué tuvo que buscar y qué no supo resolver |
-| 5 min | Cierre y entrega del instrumento, que completa por separado y en escrito |
+| Apertura | Para qué es la sesión, qué se registra y qué se publica, con el consentimiento, y qué es la línea en dos frases |
+| El arranque de hoy | Cómo se arranca un proyecto sin la herramienta, con las palabras del participante y antes de tocarla |
+| La herramienta | La instalación, la derivación de un proyecto, su arranque y las operaciones del gestor sobre el producto derivado |
+| Preguntas abiertas | Qué dio por supuesto, qué tuvo que buscar, qué no supo resolver y cuál sería el único cambio que pediría |
+| Preguntas cerradas | El catálogo de ítems, que cada participante completa por separado y en escrito al cerrar |
+
+**El tramo de la herramienta es el que cambia entre participantes**, porque de qué manos pasa decide qué mide la sesión: con las manos del participante mide el uso, y conducida por el autor mide qué entiende quien mira.
+
+| Participante | Duración | El tramo de la herramienta |
+| :---- | :---- | :---- |
+| Desarrollador interno, `PE-03` | 90 min | **En sus manos y cronometrado paso por paso.** Es la sesión que mide el objetivo 4, y es **la primera que recorre la herramienta**, porque ver antes el camino hecho convertiría la medición de usabilidad en una copia de lo que acaba de mirar |
+| Desarrollador externo, `PE-04` | 60 min | **En sus manos**, sin cronómetro, con las preguntas de transferibilidad agregadas al instrumento |
+| Líder técnico, `PE-02` | 60 min | **Conducido por el autor**, con la lista de plantillas, la derivación, lo que queda escrito y las tres operaciones sobre un módulo |
+
+**Cada sesión es a solas con el autor, y separarlas es lo que hace que cada dato tenga una sola fuente.** En una sesión compartida la respuesta del primero sería el marco en que el segundo escucha la pregunta, y con roles de distancia distinta el efecto es asimétrico, porque el líder técnico mide la claridad de lo que ve y lo que ve incluiría las reacciones del desarrollador que trabaja a su lado.
+
+**Los pasos del tramo con las manos**, en el orden en que se ejecutan y con lo que se cronometra de cada uno.
 
 | # | Paso con las manos | Qué se cronometra |
 | :-- | :---- | :---- |
@@ -148,19 +149,7 @@ Es una decisión que la sesión no puede improvisar, porque la herramienta tiene
 
 **Dos cosas se reportan después de la sesión**, porque dependen de recursos de la organización y ninguna gana con el cronómetro corriendo: pasar el producto por **el analizador estático de la organización** sin adaptarlo antes, que es el criterio textual de RNF-03, y **estimar las seis tareas que la herramienta no cubre**. El último paso también admite terminarse así, declarando cuánto llevaba hecho al cerrar la llamada.
 
-**Si esa llamada no ocurre**, los reemplazos están decididos de antemano y hay que declarar cuál se usó. El primero es la misma tarea de forma asincrónica, entregándole la hoja de pasos para que reporte sus tiempos, y pierde la observación de dónde se trabó. El segundo es que la ejecute el autor y `PE-03` revise el resultado, y es el más débil, porque mide el artefacto en manos de quien lo construyó, de modo que la medición lo dirá en su primera línea.
-
-**La llamada del desarrollador externo dura una hora.** Usa la herramienta durante la llamada, con la misma apertura y la misma conversación abierta, y lo que el instrumento le agrega son las preguntas de transferibilidad, que es lo que su mirada sostiene.
-
-**La llamada del líder técnico dura una hora** y es la única donde la herramienta la maneja el autor, porque lo que se mide es qué entiende quien mira.
-
-| Tramo | Qué ocurre |
-| :---- | :---- |
-| 5 min | Para qué es la sesión, qué se registra y qué se publica, con el consentimiento |
-| 10 min | Qué es la línea, qué produce la herramienta y hasta dónde llega, dicho como habilitador técnico |
-| 20 min | Demostración de punta a punta, con la lista de plantillas, la derivación, lo que queda escrito y las tres operaciones sobre un módulo |
-| 20 min | Conversación abierta, donde lo que el participante trae sin que se le pregunte es el dato más valioso |
-| 5 min | Cierre y entrega del instrumento, con su pregunta de respuesta libre |
+**Si la sesión del desarrollador interno no ocurre**, los reemplazos están decididos de antemano y hay que declarar cuál se usó. El primero es la misma tarea de forma asincrónica, entregándole la hoja de pasos para que reporte sus tiempos, y pierde la observación de dónde se trabó. El segundo es que la ejecute el autor y `PE-03` revise el resultado, y es el más débil, porque mide el artefacto en manos de quien lo construyó, de modo que la medición lo dirá en su primera línea.
 
 ## 8. El instrumento de cierre
 
@@ -204,23 +193,29 @@ El criterio pide que un líder no técnico explique propósito, alcance y pendie
 
 ## 9. Qué cuenta como evidencia
 
-Un criterio se declara cumplido con evidencia y no con una impresión favorable.
+Un criterio se declara cumplido con evidencia y no con una impresión favorable, y qué cuenta como evidencia queda fijado acá, antes de medir. Los tres criterios del objetivo específico 4 se miden sobre lo que el participante ejecuta en su sesión.
 
-| Criterio | Evidencia suficiente |
+| Criterio del objetivo 4 | Cómo se mide | Qué cuenta como cumplido |
+| :---- | :---- | :---- |
+| **Tiempo de creación de un proyecto** | El cronómetro de la sesión, paso por paso, en minutos sobre las tareas que la herramienta cubre y en horas-persona sobre el arranque completo | El proyecto corre y responde por HTTP, y su tiempo se compara contra la banda de la línea base |
+| **Correcta incorporación de un módulo reutilizable** | La incorporación y la remoción ejecutadas sobre el producto derivado, y el registro del producto leído después | La capacidad llega con un comando y sin que el participante edite un archivo, y el registro del producto declara el módulo con su versión |
+| **Inicio de implementación de lógica de negocio** | La lectura del producto derivado y la capacidad que el participante elige de su propio trabajo | El andamio atraviesa las capas, responde por HTTP y trae su prueba, y el participante declara qué le faltó para empezar |
+
+Cuatro cosas más establece la evaluación, cada una con su fuente.
+
+| Qué | Cómo se mide |
 | :---- | :---- |
-| **Tiempo de generación** | El cronómetro de la llamada del desarrollador interno, paso por paso, más su estimación de las seis tareas no cubiertas, reportado en minutos para lo cubierto y en horas-persona para el total |
-| **Correcta incorporación de un módulo** | Tres hechos comprobados en ejecución, que el producto sigue arrancando, que su registro declara el módulo y su versión, y que el dato sobrevive al reinicio, más la declaración de `PE-03`. RF-18 se evalúa aparte, con el juicio de `PE-02` sobre el procedimiento de incorporación al catálogo |
-| **Inicio de lógica de negocio** | La operación escrita por `PE-03`, corriendo y con su prueba, y la lista de lo que tuvo que resolver él |
+| **La adopción** | El ítem de viabilidad del instrumento y las condiciones que cada participante pone para adoptarla |
+| **La usabilidad** | Los ítems de claridad, de facilidad del primer uso y de confianza en lo generado, más lo que cada participante pide en las preguntas abiertas |
 | **RNF-03** | El producto generado pasa por el analizador de la organización **sin adaptación previa**, y si hubo que adaptarlo se declara qué y el criterio se reporta como no cumplido |
-| **Mirada externa** | El juicio de `PE-04` sobre la superficie y la forma del producto, más la mirada de negocio, que responde `PE-02` |
-| **Viabilidad y adopción** | Los ítems N5 y N6 y las tres preguntas abiertas de los tres participantes, más lo que haya quedado en la bitácora |
+| **RF-18** | El juicio del custodio natural del catálogo sobre el procedimiento de incorporación, porque un procedimiento de gobierno se valida por si quien debe aplicarlo puede aplicarlo |
 
 ## 10. Amenazas a la validez, y los límites del diseño
 
 | Amenaza | Qué la contiene |
 | :---- | :---- |
 | Dos participantes del mismo equipo comparten lo que vieron | Cada uno tiene su llamada y completa su instrumento al cerrarla, antes de la siguiente, y el orden se declara con su fecha |
-| El autor conduce y condiciona | Se registra como observación de método en cada entrada de la bitácora, y el autor no responde ningún ítem |
+| El autor conduce y condiciona | Se registra como observación de método en el registro de cada sesión, y el autor no responde ningún ítem |
 | Cortesía hacia el autor | El instrumento es escrito e individual, y la tercera pregunta abierta obliga a nombrar un cambio |
 | Los participantes conocen el proyecto | Declarado participante por participante, y es el costo de que sean los mismos informantes de la Fase 1, que es lo que hace válido el antes y después |
 | Una hora alcanza para ver y no para usar | La llamada del desarrollador interno dura noventa minutos y tiene la herramienta en sus manos |
